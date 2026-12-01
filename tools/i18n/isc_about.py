@@ -6,9 +6,16 @@ A = {
 
 **Max Webster**, West End’de beş Olivier, Broadway’de üç Tony Ödülü kazanan Life of Pi’ın yönetmeni ve çağdaş İngiliz tiyatrosunun öne çıkan yönetmenlerinden biri. National Theatre, The Old Vic, Donmar Warehouse ve Shakespeare’s Globe gibi dünyanın en saygın sahnelerinde çalışan Webster, kampta yönetmenler ve yönetmen adaylarıyla doğrudan çalışacak.
 
-- Klasik metinlerin bugünün sahnesinde nasıl yeniden hayat bulduğu
-- Oyuncu ile yönetmen arasındaki yaratıcı ilişki
-- Sahne dramaturjisi
+**The Director’s Imagination** · Eserinize hayat vermek için uygulamalı bir araç seti
+
+Atölye, var olan bir oyunu sahnelemenin temel alanlarını bir dizi uygulamalı egzersiz ve araştırmayla ele alıyor; katılımcıları tiyatro yapıcısı olarak kendi vizyonlarını ve üsluplarını ifade etmeye teşvik ediyor. Katılımcılar fikirleri yalnızca tartışmaya değil, onları pratikte ve bedensel olarak keşfetmeye de hazır gelmeli.
+
+- **Oyunu seçmek ve okumak:** Nasıl bir prodüksiyon yaratmak istediğinizi bulmak. Konsept nedir, sahnede nasıl görünür kılınır?
+- **Tasarımcılarla çalışmak:** Görsel bir dünya ve üslup dili kurmak. Sahnede fiziksel dekor ile fiziksel yapı arasındaki fark nedir ve bu, oyuncularla nasıl ilişkilenir?
+- **Oyuncularla çalışmak:** En iyi performansları ortaya çıkarmak ve tutarlı bir oyunculuk üslubu kurmak.
+- **Lider olarak yönetmen:** İşe dair duygularınızı, stresinizi, umutlarınızı ve korkularınızı yöneterek olmak istediğiniz lider olmak.
+
+Atölyenin sonunda hedef; politika, estetik, tasarım, oyunculuk çalışması ve kişisel duruştan oluşan tüm bu katmanların nasıl bir araya gelip bütünlüklü bir eser oluşturduğunu netleştirmek.
 
 ## GILES TERERA · OYUNCULUK ATÖLYESİ
 
@@ -35,9 +42,16 @@ Kamp, Kandıra’da yaklaşık 120 dönümlük bir vadiye kurulu Narköy Ekoloji
 
 **Max Webster** directed Life of Pi, winner of five Olivier Awards in the West End and three Tony Awards on Broadway, and is one of the leading directors in contemporary British theatre. Having worked on some of the world’s most respected stages, including the National Theatre, The Old Vic, the Donmar Warehouse and Shakespeare’s Globe, he will work directly with directors and aspiring directors at the camp.
 
-- How classical texts come alive on today’s stage
-- The creative relationship between actor and director
-- Stage dramaturgy
+**The Director’s Imagination** · A practical toolkit for bringing your work to life
+
+This workshop covers the key areas of directing a pre-existing play through a series of practical exercises and investigations, and encourages participants to articulate their unique vision and style as theatre makers. Participants should be prepared not only to discuss ideas but also to explore them practically and physically.
+
+- **Choosing and reading a play:** working out what sort of production you wish to create. What is a concept, and how do you make it visible?
+- **Working with designers:** creating a visual world and a stylistic language. What is the difference between physical decoration and physical structure on stage, and how does this relate to the actors?
+- **Working with actors:** coaching the best possible performances and creating a coherent acting style.
+- **The director as leader:** managing your own emotions, stress, hopes and fears around the work so you can be the kind of leader you wish to be.
+
+By the end of the workshop, the aim is to make clear how all these layers (the politics, the aesthetics, the design work, the acting work and the personal presence) come together to make a coherent piece of work.
 
 ## GILES TERERA · ACTING WORKSHOP
 
@@ -64,9 +78,16 @@ The camp takes place at Narköy Ecological Hotel, set in a valley of about 30 ac
 
 **Max Webster** inszenierte Life of Pi, ausgezeichnet mit fünf Olivier Awards im West End und drei Tony Awards am Broadway, und gehört zu den herausragenden Regisseuren des zeitgenössischen britischen Theaters. Er arbeitete an einigen der renommiertesten Bühnen der Welt, darunter das National Theatre, das Old Vic, das Donmar Warehouse und Shakespeare’s Globe, und wird im Camp direkt mit Regisseuren und angehenden Regisseuren arbeiten.
 
-- Wie klassische Texte auf der heutigen Bühne lebendig werden
-- Die kreative Beziehung zwischen Schauspieler und Regie
-- Bühnendramaturgie
+**The Director’s Imagination** · Ein praktisches Werkzeug, um die eigene Arbeit zum Leben zu erwecken
+
+Der Workshop behandelt in einer Reihe praktischer Übungen und Untersuchungen die zentralen Bereiche der Inszenierung eines bestehenden Stücks und ermutigt die Teilnehmenden, ihre eigene Vision und ihren eigenen Stil als Theatermacher zu formulieren. Die Teilnehmenden sollten bereit sein, Ideen nicht nur zu diskutieren, sondern sie auch praktisch und körperlich zu erforschen.
+
+- **Ein Stück wählen und lesen:** herausfinden, welche Art von Inszenierung man schaffen möchte. Was ist ein Konzept, und wie macht man es sichtbar?
+- **Arbeit mit Bühnen- und Kostümbildnern:** eine visuelle Welt und eine stilistische Sprache entwickeln. Was unterscheidet Dekoration von Struktur auf der Bühne, und was bedeutet das für die Schauspieler?
+- **Arbeit mit Schauspielern:** die bestmöglichen Leistungen fördern und einen stimmigen Spielstil schaffen.
+- **Regie als Führung:** mit den eigenen Gefühlen, dem Stress, den Hoffnungen und Ängsten rund um die Arbeit umgehen, um die Führungsperson zu sein, die man sein möchte.
+
+Am Ende des Workshops soll klar sein, wie all diese Ebenen (Politik, Ästhetik, Gestaltung, Schauspielarbeit und persönliche Präsenz) zu einem stimmigen Werk zusammenfinden.
 
 ## GILES TERERA · SCHAUSPIEL-WORKSHOP
 
@@ -93,9 +114,16 @@ Das Camp findet im Narköy Ökohotel statt, das in einem rund 12 Hektar großen 
 
 **Макс Вебстер** поставил «Жизнь Пи» — спектакль, получивший пять премий Olivier в Вест-Энде и три премии Tony на Бродвее, — и входит в число ведущих режиссёров современного британского театра. Он работал на самых уважаемых сценах мира, среди которых National Theatre, The Old Vic, Donmar Warehouse и Shakespeare’s Globe, и в лагере будет напрямую работать с режиссёрами и начинающими режиссёрами.
 
-- Как классические тексты оживают на современной сцене
-- Творческие отношения актёра и режиссёра
-- Сценическая драматургия
+**The Director’s Imagination** · Практический инструментарий, чтобы вдохнуть жизнь в вашу работу
+
+Мастер-класс через серию практических упражнений и исследований охватывает ключевые этапы постановки уже существующей пьесы и побуждает участников сформулировать собственное видение и стиль как создателей театра. Участники должны быть готовы не только обсуждать идеи, но и исследовать их на практике и физически.
+
+- **Выбор и чтение пьесы:** понять, какой спектакль вы хотите создать. Что такое концепция и как сделать её видимой?
+- **Работа с художниками:** создание визуального мира и стилистического языка. В чём разница между декорацией и структурой на сцене и как это связано с актёрами?
+- **Работа с актёрами:** как добиться наилучшей игры и создать цельный актёрский стиль.
+- **Режиссёр как лидер:** как справляться со своими эмоциями, стрессом, надеждами и страхами в работе, чтобы быть тем лидером, которым вы хотите быть.
+
+К концу мастер-класса цель — показать, как все эти слои (политика, эстетика, работа над оформлением, работа с актёрами и личное присутствие) соединяются в цельное произведение.
 
 ## ДЖАЙЛС ТЕРРЕРА · АКТЁРСКИЙ МАСТЕР-КЛАСС
 
@@ -122,9 +150,16 @@ Das Camp findet im Narköy Ökohotel statt, das in einem rund 12 Hektar großen 
 
 **Max Webster** a mis en scène Life of Pi, lauréat de cinq Olivier Awards dans le West End et de trois Tony Awards à Broadway, et compte parmi les metteurs en scène les plus en vue du théâtre britannique contemporain. Passé par certaines des scènes les plus prestigieuses du monde, dont le National Theatre, The Old Vic, le Donmar Warehouse et le Shakespeare’s Globe, il travaillera directement avec des metteurs en scène et futurs metteurs en scène.
 
-- Comment les textes classiques prennent vie sur la scène d’aujourd’hui
-- La relation créative entre acteur et metteur en scène
-- La dramaturgie scénique
+**The Director’s Imagination** · Une boîte à outils pratique pour donner vie à votre travail
+
+L’atelier aborde les étapes clés de la mise en scène d’une pièce existante à travers une série d’exercices pratiques et d’explorations, et encourage les participants à formuler leur vision et leur style propres en tant que créateurs de théâtre. Les participants doivent être prêts non seulement à discuter des idées, mais aussi à les explorer de manière pratique et physique.
+
+- **Choisir et lire une pièce :** déterminer quel spectacle vous voulez créer. Qu’est-ce qu’un concept, et comment le rendre visible ?
+- **Travailler avec les concepteurs :** créer un univers visuel et un langage stylistique. Quelle différence entre décoration et structure sur scène, et quel lien avec les acteurs ?
+- **Travailler avec les acteurs :** obtenir les meilleures interprétations possibles et créer un style de jeu cohérent.
+- **Le metteur en scène, un leader :** gérer ses émotions, son stress, ses espoirs et ses peurs autour du travail pour devenir le leader que l’on souhaite être.
+
+À la fin de l’atelier, l’objectif est de rendre clair comment toutes ces dimensions (la politique, l’esthétique, la scénographie, le travail d’acteur et la présence personnelle) s’assemblent en une œuvre cohérente.
 
 ## GILES TERERA · ATELIER DE JEU
 
@@ -151,9 +186,16 @@ Le stage se déroule à l’hôtel écologique Narköy, niché dans une vallée 
 
 **Max Webster** dirigió Life of Pi, ganadora de cinco premios Olivier en el West End y tres premios Tony en Broadway, y es uno de los directores más destacados del teatro británico contemporáneo. Ha trabajado en algunos de los escenarios más prestigiosos del mundo, como el National Theatre, The Old Vic, el Donmar Warehouse y el Shakespeare’s Globe, y en el campamento trabajará directamente con directores y aspirantes a director.
 
-- Cómo los textos clásicos cobran vida en el escenario actual
-- La relación creativa entre actor y director
-- La dramaturgia escénica
+**The Director’s Imagination** · Una caja de herramientas práctica para dar vida a tu trabajo
+
+El taller aborda las áreas clave de la dirección de una obra ya existente mediante una serie de ejercicios prácticos e investigaciones, y anima a los participantes a articular su visión y su estilo propios como creadores teatrales. Los participantes deben estar dispuestos no solo a debatir ideas, sino también a explorarlas de forma práctica y física.
+
+- **Elegir y leer una obra:** descubrir qué tipo de montaje quieres crear. ¿Qué es un concepto y cómo hacerlo visible?
+- **Trabajar con diseñadores:** crear un mundo visual y un lenguaje estilístico. ¿Qué diferencia hay entre decoración y estructura en escena, y cómo se relaciona con los actores?
+- **Trabajar con actores:** lograr las mejores interpretaciones posibles y crear un estilo de actuación coherente.
+- **El director como líder:** gestionar tus propias emociones, estrés, esperanzas y miedos en torno al trabajo para ser el líder que quieres ser.
+
+Al final del taller, el objetivo es dejar claro cómo todas estas capas (la política, la estética, el diseño, el trabajo actoral y la presencia personal) se unen para crear una obra coherente.
 
 ## GILES TERERA · TALLER DE INTERPRETACIÓN
 
@@ -180,9 +222,16 @@ El campamento se celebra en el hotel ecológico Narköy, situado en un valle de 
 
 **Max Webster** ha diretto Life of Pi, vincitore di cinque Olivier Award nel West End e di tre Tony Award a Broadway, ed è uno dei registi di punta del teatro britannico contemporaneo. Ha lavorato su alcuni dei palcoscenici più prestigiosi al mondo, tra cui il National Theatre, l’Old Vic, il Donmar Warehouse e lo Shakespeare’s Globe, e al campus lavorerà direttamente con registi e aspiranti registi.
 
-- Come i testi classici prendono vita sulla scena di oggi
-- Il rapporto creativo tra attore e regista
-- La drammaturgia scenica
+**The Director’s Imagination** · Una cassetta degli attrezzi pratica per dare vita al tuo lavoro
+
+Il workshop affronta gli aspetti chiave della regia di un testo esistente attraverso una serie di esercizi pratici e indagini, e incoraggia i partecipanti a formulare la propria visione e il proprio stile come creatori di teatro. I partecipanti devono essere pronti non solo a discutere le idee, ma anche a esplorarle in modo pratico e fisico.
+
+- **Scegliere e leggere un testo:** capire che tipo di spettacolo si vuole creare. Che cos’è un concept e come renderlo visibile?
+- **Lavorare con i designer:** creare un mondo visivo e un linguaggio stilistico. Qual è la differenza tra decorazione e struttura in scena, e che rapporto ha con gli attori?
+- **Lavorare con gli attori:** ottenere le migliori interpretazioni possibili e creare uno stile di recitazione coerente.
+- **Il regista come leader:** gestire le proprie emozioni, lo stress, le speranze e le paure legate al lavoro per essere il leader che si desidera essere.
+
+Alla fine del workshop, l’obiettivo è chiarire come tutti questi livelli (la politica, l’estetica, il lavoro di design, il lavoro con gli attori e la presenza personale) si uniscano in un’opera coerente.
 
 ## GILES TERERA · WORKSHOP DI RECITAZIONE
 
@@ -209,9 +258,16 @@ Il campus si svolge all’hotel ecologico Narköy, in una valle di circa 12 etta
 
 Ο **Max Webster** σκηνοθέτησε το Life of Pi, που κέρδισε πέντε βραβεία Olivier στο West End και τρία βραβεία Tony στο Broadway, και είναι ένας από τους κορυφαίους σκηνοθέτες του σύγχρονου βρετανικού θεάτρου. Έχει εργαστεί σε μερικές από τις πιο σημαντικές σκηνές του κόσμου, όπως το National Theatre, το Old Vic, το Donmar Warehouse και το Shakespeare’s Globe, και στην κατασκήνωση θα δουλέψει απευθείας με σκηνοθέτες και υποψήφιους σκηνοθέτες.
 
-- Πώς τα κλασικά κείμενα ζωντανεύουν στη σημερινή σκηνή
-- Η δημιουργική σχέση ηθοποιού και σκηνοθέτη
-- Η σκηνική δραματουργία
+**The Director’s Imagination** · Μια πρακτική εργαλειοθήκη για να ζωντανέψει η δουλειά σας
+
+Το εργαστήριο καλύπτει τους βασικούς τομείς της σκηνοθεσίας ενός υπάρχοντος έργου μέσα από μια σειρά πρακτικών ασκήσεων και διερευνήσεων, και ενθαρρύνει τους συμμετέχοντες να διατυπώσουν το δικό τους όραμα και ύφος ως δημιουργοί θεάτρου. Οι συμμετέχοντες πρέπει να είναι έτοιμοι όχι μόνο να συζητήσουν ιδέες αλλά και να τις εξερευνήσουν πρακτικά και σωματικά.
+
+- **Επιλογή και ανάγνωση έργου:** να βρείτε τι είδους παράσταση θέλετε να δημιουργήσετε. Τι είναι η σκηνοθετική ιδέα και πώς γίνεται ορατή;
+- **Συνεργασία με σχεδιαστές:** δημιουργία ενός οπτικού κόσμου και μιας υφολογικής γλώσσας. Ποια η διαφορά ανάμεσα στη διακόσμηση και τη δομή στη σκηνή, και πώς σχετίζεται με τους ηθοποιούς;
+- **Συνεργασία με ηθοποιούς:** πώς να αναδείξετε τις καλύτερες δυνατές ερμηνείες και να δημιουργήσετε ένα συνεκτικό υποκριτικό ύφος.
+- **Ο σκηνοθέτης ως ηγέτης:** διαχείριση των δικών σας συναισθημάτων, του άγχους, των ελπίδων και των φόβων γύρω από τη δουλειά, ώστε να γίνετε ο ηγέτης που θέλετε να είστε.
+
+Στο τέλος του εργαστηρίου, ο στόχος είναι να γίνει σαφές πώς όλα αυτά τα επίπεδα (η πολιτική, η αισθητική, η σχεδιαστική δουλειά, η δουλειά με τους ηθοποιούς και η προσωπική παρουσία) ενώνονται σε ένα συνεκτικό έργο.
 
 ## GILES TERERA · ΕΡΓΑΣΤΗΡΙΟ ΥΠΟΚΡΙΤΙΚΗΣ
 
