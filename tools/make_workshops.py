@@ -54,7 +54,7 @@ items=[
 
 L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English version',lang_code='en',reg='Başvur',regmsg=' programına kayıt olmak istiyorum',tut='Eğitmenler',
    empty='Bu sekmede henüz program yok.',ph='Görsel yakında',close='Kapat',photos='Fotoğraflar',up_h='siradaki',past_h='gecmis',
-   atolye=dict(slug='atolyeler',title='Atölyeler — NO Tiyatro',kick='International Stage Lab.',h1='Atölyeler',
+   atolye=dict(slug='atolyeler',title='Atölyeler — NO Tiyatro',kick='International Stage Lab. (ISL)',h1='Atölyeler',
      lede='Uluslararası drama okullarının ve sanatçılarının eğitmenleriyle yoğun atölyeler. Sıradaki atölyelere kayıt olabilir, geçmiş atölyelerimize göz atabilirsin.',
      up='Sıradaki atölyeler',past='Geçmiş atölyeler',lang_href='../en/workshops/'),
    kamp=dict(slug='kamplar',title='Kamplar — NO Tiyatro',kick='International Stage Camp',h1='Kamplar',
@@ -62,7 +62,7 @@ L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English vers
      up='Sıradaki kamplar',past='Geçmiş kamplar',lang_href='../en/camps/')),
  'en':dict(back='Home',home='../',lang_label='TR',lang_aria='Türkçe sürüm',lang_code='tr',reg='Apply',regmsg='',tut='Tutors',
    empty='No programmes in this tab yet.',ph='Image coming soon',close='Close',photos='Photos',up_h='upcoming',past_h='past',
-   atolye=dict(slug='workshops',title='Workshops — NO Tiyatro',kick='International Stage Lab.',h1='Workshops',
+   atolye=dict(slug='workshops',title='Workshops — NO Tiyatro',kick='International Stage Lab. (ISL)',h1='Workshops',
      lede='Intensive workshops with tutors from international drama schools and artists. Register for upcoming workshops or browse our past ones.',
      up='Upcoming workshops',past='Past workshops',lang_href='../../atolyeler/'),
    kamp=dict(slug='camps',title='Camps — NO Tiyatro',kick='International Stage Camp',h1='Camps',
