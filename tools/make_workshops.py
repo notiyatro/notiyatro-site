@@ -52,20 +52,20 @@ items=[
  dict(s='past',type='atolye',d_tr='17–18 Mayıs ve 6–7 Eylül 2025',d_en='17–18 May and 6–7 Sep 2025',t_tr='Silvia Farias Heredia — Pina Bausch Lab',t_en='Silvia Farias Heredia — Pina Bausch Lab',place_tr='',place_en='',tags_tr=['Tanztheater'],tags_en=['Tanztheater'],p_tr='Pina Bausch Vakfı iş birliğiyle.',p_en='In collaboration with the Pina Bausch Foundation.',tut='Silvia Farias Heredia',img='w/pina'),
 ]
 
-L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English version',lang_code='en',reg='Başvur',regmsg=' programına kayıt olmak istiyorum',tut='Eğitmenler',
+L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English version',lang_code='en',reg='Başvur',info='Bilgi',regmsg=' programına kayıt olmak istiyorum',tut='Eğitmenler',
    empty='Bu sekmede henüz program yok.',ph='Görsel yakında',close='Kapat',photos='Fotoğraflar',up_h='siradaki',past_h='gecmis',
    atolye=dict(slug='atolyeler',title='Atölyeler — NO Tiyatro',kick='International Stage Lab. (ISL)',h1='Atölyeler',
      lede='Uluslararası drama okullarının ve sanatçılarının eğitmenleriyle yoğun atölyeler. Sıradaki atölyelere kayıt olabilir, geçmiş atölyelerimize göz atabilirsin.',
      up='Sıradaki atölyeler',past='Geçmiş atölyeler',lang_href='../en/workshops/'),
-   kamp=dict(slug='kamplar',title='Kamplar — NO Tiyatro',kick='International Stage Camp',h1='Kamplar',
+   kamp=dict(slug='kamplar',title='Kamplar — NO Tiyatro',kick='International Stage Camp (ISC)',h1='Kamplar',
      lede='Birkaç gün boyunca uluslararası eğitmenlerle birlikte çalışıp birlikte yaşadığımız International Stage Camp edisyonları. Sıradaki kamplara kayıt olabilir, geçmiş kamplarımıza göz atabilirsin.',
      up='Sıradaki kamplar',past='Geçmiş kamplar',lang_href='../en/camps/')),
- 'en':dict(back='Home',home='../',lang_label='TR',lang_aria='Türkçe sürüm',lang_code='tr',reg='Apply',regmsg='',tut='Tutors',
+ 'en':dict(back='Home',home='../',lang_label='TR',lang_aria='Türkçe sürüm',lang_code='tr',reg='Apply',info='Details',regmsg='',tut='Tutors',
    empty='No programmes in this tab yet.',ph='Image coming soon',close='Close',photos='Photos',up_h='upcoming',past_h='past',
    atolye=dict(slug='workshops',title='Workshops — NO Tiyatro',kick='International Stage Lab. (ISL)',h1='Workshops',
      lede='Intensive workshops with tutors from international drama schools and artists. Register for upcoming workshops or browse our past ones.',
      up='Upcoming workshops',past='Past workshops',lang_href='../../atolyeler/'),
-   kamp=dict(slug='camps',title='Camps — NO Tiyatro',kick='International Stage Camp',h1='Camps',
+   kamp=dict(slug='camps',title='Camps — NO Tiyatro',kick='International Stage Camp (ISC)',h1='Camps',
      lede='International Stage Camp editions: a few days of working and living alongside international tutors. Register for upcoming camps or browse our past editions.',
      up='Upcoming camps',past='Past camps',lang_href='../../kamplar/'))}
 
@@ -119,7 +119,7 @@ def build(lang, kind):
 .wcard .pl{font-weight:700;font-size:14px;color:#555}
 .wcard h3{font-size:22px;margin:6px 0 8px}
 .wcard p{font-size:15px;color:#444;margin-bottom:14px}
-.wcard .btn{align-self:flex-start;margin-top:auto}
+.wcard .btn{align-self:flex-start}.wacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
 .wtags{margin-bottom:6px}
 .tag.camp{background:#55D8CA;border-color:#55D8CA;color:#fff}.tag.camp.y{background:#FCDC18;border-color:#FCDC18;color:#000}
 .stb{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;padding:4px 11px 4px 9px;border-radius:999px;margin:0 6px 6px 0;vertical-align:middle;background:#e7f4ea;color:#16632b}
@@ -139,7 +139,7 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
     js=f'''<script>
 {{
   const D={json.dumps(data,ensure_ascii=False)};
-  const T={json.dumps(dict(reg=x['reg'],regmsg=x['regmsg'],empty=x['empty'],ph=x['ph'],tut=x['tut'],close=x['close'],photos=x['photos']),ensure_ascii=False)};
+  const T={json.dumps(dict(reg=x['reg'],info=x['info'],regmsg=x['regmsg'],empty=x['empty'],ph=x['ph'],tut=x['tut'],close=x['close'],photos=x['photos']),ensure_ascii=False)};
   const H={json.dumps(dict(up=x['up_h'],past=x['past_h']))}, KIND={json.dumps(kind)};
   const ALIAS={json.dumps({'gelecek':'up','upcoming':'up','siradaki':'up','gecmis':'past','past':'past'})};
   {{const h=location.hash.slice(1); if(KIND==='atolye'&&(h==='kamplar'||h==='camps')) location.replace('../'+(h==='kamplar'?'kamplar':'camps')+'/');}}
@@ -158,7 +158,8 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
     const tags=`<div class="wtags">${{stb}}${{w.tags.map((g,i)=>`<span class="tag${{(w.f&&i===1)||['Resmî İş Birliği','Official partnership','Offizielle Partnerschaft','Официальное партнёрство','Partenariat officiel','Colaboración oficial','Partnership ufficiale','Επίσημη συνεργασία'].includes(g)?' f':''}}${{i===0&&w.type==='kamp'?(/summer/.test(w.pid||'')?' camp y':' camp'):''}}">${{esc(g)}}</span>`).join('')}}</div>`;
     const msg={json.dumps(lang)}==='tr'?w.t+T.regmsg:"I'd like to register for "+w.t;
     const btn=w.s!=='up'?'':x&&(x.state==='full'||x.state==='closed')?`<span class="btn solid dis" aria-disabled="true">${{esc(SL[x.state])}}</span>`:`<a class="btn solid" href="{'../basvuru/' if lang=='tr' else '../apply/'}?p=${{w.pid}}">${{esc(x&&x.state==='pre'?SL.prebtn:T.reg)}}</a>`;
-    return `<article class="wcard">${{img}}${{tags}}<div class="when">${{esc(w.d)}}</div>${{w.pl?`<div class="pl">${{esc(w.pl)}}</div>`:''}}<h3>${{esc(w.t)}}</h3>${{w.p?`<p>${{esc(w.p)}}</p>`:''}}${{w.tut?`<p class="tut"><b>${{esc(T.tut)}}:</b> ${{esc(w.tut)}}</p>`:''}}${{btn}}</article>`;
+    const info=w.s==='up'&&w.pid?`<a class="btn ghost" href="../program/${{w.pid}}/">${{esc(T.info)}}</a>`:'';
+    return `<article class="wcard">${{img}}${{tags}}<div class="when">${{esc(w.d)}}</div>${{w.pl?`<div class="pl">${{esc(w.pl)}}</div>`:''}}<h3>${{esc(w.t)}}</h3>${{w.p?`<p>${{esc(w.p)}}</p>`:''}}${{w.tut?`<p class="tut"><b>${{esc(T.tut)}}:</b> ${{esc(w.tut)}}</p>`:''}}${{(info||btn)?`<div class="wacts">${{info}}${{btn}}</div>`:''}}</article>`;
   }};
   const render=()=>{{
     const list=D.filter(w=>w.s===tab&&(KIND==='kamp')===(w.type==='kamp'));

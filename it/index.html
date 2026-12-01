@@ -277,7 +277,7 @@ main{overflow-x:clip}
 .season li[id]{scroll-margin-top:96px}
 .season .infobtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-weight:800}
 .season .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-.season .infobtn[aria-expanded=true] .chev{transform:rotate(-135deg) translate(-2px,0)}
+.season .infobtn .chev{transform:rotate(-45deg)}
 .season .info{grid-column:1/-1;background:#F6F4EA;border-radius:18px;padding:24px 28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;margin-top:4px}
 .season .info[hidden]{display:none}
 .season .iabout h4{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
@@ -499,6 +499,8 @@ main{overflow-x:clip}
       <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
+    
     
     
     
@@ -942,7 +944,7 @@ main{overflow-x:clip}
         <h3>${esc(s.t)}</h3><p>${md(s.p)}</p>
       </div>
       <div class="acts">
-        <button type="button" class="btn ghost infobtn" aria-expanded="false" aria-controls="inf${n}">${esc(L.btn)}<span class="chev" aria-hidden="true"></span></button>
+        <a class="btn ghost infobtn" href="program/${s.id}/">${esc(L.btn)}<span class="chev" aria-hidden="true"></span></a>
         <a class="btn solid" data-ap="${s.id}" href="${APPLY}?p=${s.id}">${esc(L.apply)}</a>
       </div>
       <div class="info" id="inf${n}" hidden>
@@ -1016,10 +1018,11 @@ main{overflow-x:clip}
     if (g) { const im = lbx.querySelector('img'); im.src = g.dataset.full; im.alt = g.getAttribute('aria-label'); lbx.hidden = false; return; }
     const b = e.target.closest('.infobtn'); if (!b) return;
     const box = document.getElementById(b.getAttribute('aria-controls'));
+    if (!box) return;
     const open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', open); box.hidden = !open;
   });
-  const openHash = () => { const h = location.hash; if (!/^#p-/.test(h)) return; const li = document.getElementById(h.slice(1)); if (!li) return; const b = li.querySelector('.infobtn'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); li.scrollIntoView({block: 'start'}); setTimeout(() => li.scrollIntoView({block: 'start'}), 600); };
+  const openHash = () => { const h = location.hash; if (!/^#p-/.test(h)) return; if (document.getElementById(h.slice(1))) { location.replace('program/' + h.slice(3) + '/'); return; } const li = document.getElementById(h.slice(1)); if (!li) return; const b = li.querySelector('.infobtn'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); li.scrollIntoView({block: 'start'}); setTimeout(() => li.scrollIntoView({block: 'start'}), 600); };
   openHash(); addEventListener('hashchange', openHash);
 
   const header = document.getElementById('top'), menu = document.getElementById('menu');

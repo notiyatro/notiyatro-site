@@ -9,3 +9,4 @@ python3 make_payment.py
 python3 make_lang.py
 python3 inject_icons.py
 python3 seo.py
+node make_programs.mjs
