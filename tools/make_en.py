@@ -145,6 +145,8 @@ T=[
 ('>Jasmin Vardimon dans atölyesi · Ocak 2026<','>Jasmin Vardimon dance workshop · January 2026<'),
 ('alt="International Stage Camp Winter Edition katılımcıları Narköy’de vadiye bakan ahşap sahnede toplu fotoğrafta"','alt="International Stage Camp Winter Edition participants in a group photo on a wooden stage overlooking the valley in Narköy"'),
 ('>International Stage Camp (ISC) — Winter Edition · Ocak 2026<','>International Stage Camp (ISC) — Winter Edition · January 2026<'),
+('alt="International Stage Camp Winter Edition’da eğitmen bir katılımcıyla birebir hareket çalışıyor"','alt="A tutor working one-to-one with a participant on movement at International Stage Camp Winter Edition"'),
+('>ISC Winter Edition · Hareket çalışması · Ocak 2026<','>ISC Winter Edition · Movement session · January 2026<'),
 ('alt="LAMDA atölyesinde katılımcılar yarım daire oturmuş eğitmeni dinliyor"','alt="Participants seated in a semicircle listening to the tutor at the LAMDA workshop"'),
 ('>LAMDA Audition Bootcamp · Ağustos 2026<','>LAMDA Audition Bootcamp · August 2026<'),
 ('alt="Konstantinos Moraitis stüdyoda havada sıçrarken"','alt="Konstantinos Moraitis leaping mid-air in the studio"'),
