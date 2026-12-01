@@ -143,6 +143,8 @@ T=[
 ('aria-label="Atölyelerimizden kareler"','aria-label="Moments from our workshops"'),
 ('alt="Jasmin Vardimon dans atölyesinin katılımcıları siyah sahnede toplu fotoğrafta"','alt="Jasmin Vardimon dance workshop participants in a group photo on a black stage"'),
 ('>Jasmin Vardimon dans atölyesi · Ocak 2026<','>Jasmin Vardimon dance workshop · January 2026<'),
+('alt="International Stage Camp Winter Edition katılımcıları Narköy’de vadiye bakan ahşap sahnede toplu fotoğrafta"','alt="International Stage Camp Winter Edition participants in a group photo on a wooden stage overlooking the valley in Narköy"'),
+('>International Stage Camp (ISC) — Winter Edition · Ocak 2026<','>International Stage Camp (ISC) — Winter Edition · January 2026<'),
 ('alt="LAMDA atölyesinde katılımcılar yarım daire oturmuş eğitmeni dinliyor"','alt="Participants seated in a semicircle listening to the tutor at the LAMDA workshop"'),
 ('>LAMDA Audition Bootcamp · Ağustos 2026<','>LAMDA Audition Bootcamp · August 2026<'),
 ('alt="Konstantinos Moraitis stüdyoda havada sıçrarken"','alt="Konstantinos Moraitis leaping mid-air in the studio"'),
