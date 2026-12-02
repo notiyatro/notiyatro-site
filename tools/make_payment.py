@@ -54,7 +54,7 @@ T = {
    summary='Program', total='Toplam', inst='Taksit', single='Tek çekim', x='taksit',
    you='Bilgilerin', name='Ad soyad', email='E-posta', phone='Telefon (WhatsApp)',
    card='Kart bilgileri', holder='Kart üzerindeki isim', cardno='Kart numarası', exp='Son kullanma (AA/YY)', cvv='CVV',
-   consent='<a href="{p}yasal/{c}/" target="_blank">{cn}</a>\'ni ve <a href="{p}yasal/on-bilgilendirme/" target="_blank">Ön Bilgilendirme Formu</a>\'nu okudum, kabul ediyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
+   consent='<a href="{p}yasal/{c}/" target="_blank">{cn}</a>\'ni ve <a href="{p}yasal/on-bilgilendirme/" target="_blank">Ön Bilgilendirme Formu</a>\'nu okudum, kabul ediyorum. Programa 45 günden az kala yapılan iptallerde ve kişisel nedenlerle katılamamam halinde iade yapılmayacağını biliyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    cn=dict(atolye='Atölye Katılım Sözleşmesi', kamp='Kamp Katılım Sözleşmesi'),
    mkt='<b>İsteğe bağlı:</b> Gelecekteki atölye ve kamplar hakkında bilgilendirme almak ve verilerimin bu amaçla işlenmesi için açık rıza veriyorum.',
    minor='18 yaşından küçüksen kayıt veli onayıyla yapılır; ödemeden sonra velinin bilgileri için seninle iletişime geçeriz.',
@@ -80,7 +80,7 @@ T = {
    summary='Programme', total='Total', inst='Instalments', single='Single payment', x='instalments',
    you='Your details', name='Full name', email='Email', phone='Phone (WhatsApp)',
    card='Card details', holder='Name on card', cardno='Card number', exp='Expiry (MM/YY)', cvv='CVV',
-   consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>, and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>. <small>(Documents in Turkish.)</small>',
+   consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>. <small>(Documents in Turkish.)</small>',
    cn=dict(atolye='Workshop Participation Agreement', kamp='Camp Participation Agreement'),
    mkt='<b>Optional:</b> I consent to receiving information about future workshops and camps and to my data being processed for that purpose.',
    minor='If you are under 18, registration requires a parent or guardian’s consent; we will contact you after payment for their details.',
@@ -813,7 +813,7 @@ LEGAL_CSS = '''
 def legal_page(slug):
     title, fn = LEGAL[slug]
     nav = ''.join(f'<a href="../{k}/"' + (' aria-current="page"' if k == slug else '') + f'>{v[0]}</a>' for k, v in LEGAL.items())
-    body = f'<section class="band"><div class="wrap lg"><p class="kick2">NO Tiyatro · Yasal</p><h1>{title}</h1>{fn()}<p class="lg-date">Son güncelleme: 27 Kasım 2026</p><nav class="lg-nav" aria-label="Yasal metinler">{nav}</nav></div></section>'
+    body = f'<section class="band"><div class="wrap lg"><p class="kick2">NO Tiyatro · Yasal</p><h1>{title}</h1>{fn()}<p class="lg-date">Son güncelleme: 3 Aralık 2026</p><nav class="lg-nav" aria-label="Yasal metinler">{nav}</nav></div></section>'
     return shell('tr', '../../', '../../en/', f'{title} — NO Tiyatro', LEGAL_CSS, body, '')
 
 out = {
