@@ -12,4 +12,5 @@ python3 seo.py
 node make_programs.mjs
 python3 make_membership.py
 python3 make_support.py
+python3 make_abroad.py
 python3 make_legal.py
