@@ -489,7 +489,30 @@ main{overflow-x:clip}
 .pgcta h2{margin:0;font-size:clamp(24px,3vw,36px)}
 .pglb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:4vw}.pglb[hidden]{display:none}
 .pglb img{max-width:100%;max-height:100%;border-radius:8px}.pglb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer}
-@media(max-width:820px){#prog .season .info{grid-template-columns:1fr;padding:20px 18px}#prog .season .ifacts{grid-template-columns:1fr}.pghead{grid-template-columns:1fr}.pgacts .btn{flex:1 1 100%}.pgcta .btn{width:100%;justify-content:center}}</style></head>
+@media(max-width:820px){#prog .season .info{grid-template-columns:1fr;padding:20px 18px}#prog .season .ifacts{grid-template-columns:1fr}.pghead{grid-template-columns:1fr}.pgacts .btn{flex:1 1 100%}.pgcta .btn{width:100%;justify-content:center}}</style><style id="bgpop-css">
+#bgpop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62)}
+#bgpop.on{display:flex}
+#bgpop .bgbox{position:relative;max-width:460px;width:100%;max-height:92vh;overflow:auto;background:#000;color:#E0DBBA;border:1px solid #2a2a2a;border-radius:18px;padding:30px 26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-family:Urbanist,"Gilroy",system-ui,sans-serif;animation:bgin .28s ease-out}
+@keyframes bgin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+#bgpop .bgx{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#E0DBBA;font-size:26px;line-height:1;cursor:pointer}
+#bgpop .bgx:hover{background:#1c1c1c}
+#bgpop .bglogo{display:block;width:250px;max-width:80%;height:auto;margin:0 0 16px}
+#bgpop .bghead{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+#bgpop .bghead img{width:64px;height:auto}
+#bgpop .bghead b{font-size:30px;font-weight:900;line-height:1.05;color:#E0DBBA}
+#bgpop h3{margin:0 0 8px;font-size:21px;line-height:1.25;color:#fff}
+#bgpop p{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:#E0DBBA}
+#bgpop .bgl{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E4452F;font-weight:800}
+#bgpop ul{list-style:none;margin:0 0 10px;padding:0}
+#bgpop li a{display:block;padding:9px 0;border-bottom:1px solid #222;color:#E0DBBA;text-decoration:none;font-size:14.5px}
+#bgpop li a span{display:block;margin-top:2px;color:#9a9580;font-size:12.5px}
+#bgpop li a:hover{color:#fff}
+#bgpop small{display:block;margin:4px 0 16px;color:#9a9580;font-size:12.5px}
+#bgpop .bga{display:flex;flex-wrap:wrap;gap:10px}
+#bgpop .bga a{flex:1 1 160px;text-align:center;padding:12px 14px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}
+#bgpop .bga .s{background:#E4452F;color:#fff}
+#bgpop .bga .g{border:1.5px solid #E0DBBA;color:#E0DBBA}
+</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -516,6 +539,9 @@ main{overflow-x:clip}
       <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
+    
+    
     
     
     
@@ -770,5 +796,12 @@ fetch('/api/status').then(r=>r.ok?r.json():{}).then(st=>{const x=st[id];if(!x)re
 document.querySelectorAll('.pgap').forEach(a=>{if(x.state==='pre'&&L.ap_pre)a.textContent=L.ap_pre;if(x.state==='full'||x.state==='closed'){const s=document.createElement('span');s.className='btn solid dis';s.setAttribute('aria-disabled','true');s.textContent=L['st_'+x.state];a.replaceWith(s)}})}).catch(()=>{});
 const lb=document.createElement('div');lb.className='pglb';lb.hidden=true;lb.innerHTML='<button type="button" aria-label="×">×</button><img alt="">';document.body.appendChild(lb);
 document.addEventListener('click',e=>{const g=e.target.closest('.igimg');if(g){e.preventDefault();lb.querySelector('img').src=g.dataset.full||g.querySelector('img').src;lb.hidden=false;return}if(!lb.hidden&&(e.target===lb||e.target.tagName==='BUTTON'))lb.hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});})()</script></body>
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});})()</script><div id="bgpop" role="dialog" aria-modal="true" aria-label="Ελάτε μαζί"><div class="bgbox"><button class="bgx" type="button" aria-label="Κλείσιμο">×</button><div class="bghead"><img src="/img/birlikte-gel-mark.svg" alt=""><b>Ελάτε μαζί</b></div><h3>Φέρτε έναν φίλο και κερδίζετε και οι δύο.</h3><p>Όταν εγγράφεστε δύο μαζί στα εργαστήρια και τις κατασκηνώσεις μας, ο καθένας συμμετέχει σε πιο συμφέρουσα τιμή.</p><div class="bgl">Προγράμματα της προσφοράς</div><ul><li><a href="/el/program/pfs-2027-01/">Prague Film School — Acting for Film<span>22–24 Ιανουαρίου 2027</span></a></li><li><a href="/el/program/isc-winter-2027/">International Stage Camp (ISC) — Winter Edition<span>28–31 Ιανουαρίου 2027</span></a></li><li><a href="/el/program/central-2027-02/">Royal Central School of Speech and Drama — Audition Bootcamp<span>5–7 Φεβρουαρίου 2027</span></a></li><li><a href="/el/program/frantic-2027-03/">Frantic Assembly — Scott Graham<span>20–21 Μαρτίου 2027</span></a></li></ul><small>Οι τιμές «Ελάτε μαζί» αναγράφονται στη σελίδα κάθε προγράμματος.</small><div class="bga"><a class="s" href="/el/workshops/">Δείτε τα προγράμματα</a><a class="g" href="https://wa.me/905304808292?text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B8%CE%AD%CE%BB%CE%BF%CF%85%CE%BC%CE%B5%20%CE%BD%CE%B1%20%CE%B5%CE%B3%CE%B3%CF%81%CE%B1%CF%86%CE%BF%CF%8D%CE%BC%CE%B5%20%CE%B4%CF%8D%CE%BF%20%CE%AC%CF%84%CE%BF%CE%BC%CE%B1%20%CE%BC%CE%B5%20%CF%84%CE%B7%CE%BD%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%20%C2%AB%CE%95%CE%BB%CE%AC%CF%84%CE%B5%20%CE%BC%CE%B1%CE%B6%CE%AF%C2%BB." target="_blank" rel="noopener">Γράψτε μας στο WhatsApp</a></div></div></div><script id="bgpop-js">(function(){var K='bgpop-seen',D=7*864e5,el=document.getElementById('bgpop');if(!el)return;
+function seen(){try{var t=+localStorage.getItem(K);return t&&Date.now()-t<D}catch(e){return false}}
+function mark(){try{localStorage.setItem(K,Date.now())}catch(e){}}
+function close(){el.classList.remove('on');mark();document.removeEventListener('keydown',esc)}
+function esc(e){if(e.key==='Escape')close()}
+function open(){if(seen()||el.classList.contains('on'))return;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');x&&x.focus()}
+el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('a'))mark()});
+if(!seen()){var t=setTimeout(open,7000);window.addEventListener('scroll',function s(){if(window.scrollY>window.innerHeight*.6){clearTimeout(t);open();window.removeEventListener('scroll',s)}},{passive:true})}})();</script></body>
 </html>
