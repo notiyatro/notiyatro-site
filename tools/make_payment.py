@@ -56,7 +56,7 @@ T = {
    card='Kart bilgileri', holder='Kart üzerindeki isim', cardno='Kart numarası', exp='Son kullanma (AA/YY)', cvv='CVV',
    consent='<a href="{p}yasal/{c}/" target="_blank">{cn}</a>\'ni ve <a href="{p}yasal/on-bilgilendirme/" target="_blank">Ön Bilgilendirme Formu</a>\'nu okudum, kabul ediyorum. Programa 45 günden az kala yapılan iptallerde ve kişisel nedenlerle katılamamam halinde iade yapılmayacağını biliyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    cn=dict(atolye='Atölye Katılım Sözleşmesi', kamp='Kamp Katılım Sözleşmesi'),
-   pm_h='Nasıl ödemek istersin?', pm_card='Kredi kartı', pm_card_s='3 taksite kadar vade farksız', pm_bank='Havale / EFT', pm_bank_s='%5 indirimli', bank_disc='Havale indirimi (%5)', inst_fee='Vade farkı (%{r})', inst_line='{n} taksit × {m}', inst_opt1='Tek çekim', inst_optn='{n} taksit', inst_free='vade farksız', inst_plus='+%{r} vade farkı',
+   pm_h='Nasıl ödemek istersin?', pm_card='Kredi kartı', pm_card_s='2 taksite kadar vade farksız', pm_bank='Havale / EFT', pm_bank_s='%5 indirimli', bank_disc='Havale indirimi (%5)', inst_fee='Vade farkı (%{r})', inst_line='{n} taksit × {m}', inst_opt1='Tek çekim', inst_optn='{n} taksit', inst_free='vade farksız', inst_plus='+%{r} vade farkı',
    mem='Üyelik bilgileri', mem_note='Bu bilgiler üyelik sözleşmesine ve faturaya yazılır.', idno='T.C. kimlik no (yabancı uyrukluysan pasaport no)', address='Açık adres', minorq='18 yaşından küçüğüm', guardian='Yasal temsilcinin (veli) adı soyadı',
    consent_m='<a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Üyelik Sözleşmesi</a>\'ni okudum, kabul ediyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    mkt_m='<b>İsteğe bağlı:</b> Kişisel verilerimin duyuru, bilgilendirme, tanıtım ve arşiv amaçlarıyla işlenmesine ve gelecekteki etkinlikler hakkında bilgilendirilmeye açık rıza veriyorum.',
@@ -88,7 +88,7 @@ T = {
    card='Card details', holder='Name on card', cardno='Card number', exp='Expiry (MM/YY)', cvv='CVV',
    consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    cn=dict(atolye='Workshop Participation Agreement', kamp='Camp Participation Agreement'),
-   pm_h='How would you like to pay?', pm_card='Credit card', pm_card_s='up to 3 instalments, no extra charge', pm_bank='Bank transfer', pm_bank_s='5% discount', bank_disc='Bank transfer discount (5%)', inst_fee='Instalment charge ({r}%)', inst_line='{n} instalments × {m}', inst_opt1='Single payment', inst_optn='{n} instalments', inst_free='no extra charge', inst_plus='+{r}% charge',
+   pm_h='How would you like to pay?', pm_card='Credit card', pm_card_s='up to 2 instalments, no extra charge', pm_bank='Bank transfer', pm_bank_s='5% discount', bank_disc='Bank transfer discount (5%)', inst_fee='Instalment charge ({r}%)', inst_line='{n} instalments × {m}', inst_opt1='Single payment', inst_optn='{n} instalments', inst_free='no extra charge', inst_plus='+{r}% charge',
    mem='Membership details', mem_note='These details are written on the membership agreement and the invoice.', idno='Turkish ID number (passport number if you are not a Turkish citizen)', address='Full address', minorq='I am under 18', guardian='Full name of your parent or legal guardian',
    consent_m='I have read and accept the <a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Membership Agreement</a>, and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    mkt_m='<b>Optional:</b> I consent to my personal data being processed for announcements, information, promotion and archive purposes, and to receiving information about future events.',
@@ -334,7 +334,8 @@ def pay_page(lang):
   };
   let METHOD = null;
   const r2 = n => Math.round(n * 100) / 100;
-  const RATE = n => (!p || p.type === 'uyelik' || n <= 3) ? 0 : n <= 6 ? 5 : n <= 9 ? 10 : 14;
+  const RATES = [0, 0, 0, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
+  const RATE = n => (!p || p.type === 'uyelik') ? 0 : (RATES[n] || 0);
   const instN = () => +(($('inst') && $('inst').value) || 1);
   const FINAL = () => METHOD === 'bank' ? r2(TOTAL * 0.95) : r2(TOTAL * (1 + RATE(instN()) / 100));
   let APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';

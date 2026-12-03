@@ -24,10 +24,11 @@ export default async (req) => {
   const email = app ? app.email : clean(b.email, 120).toLowerCase();
   const phone = app ? app.phone : clean(b.phone, 25);
   const lang = b.lang === 'en' ? 'en' : 'tr';
-  // Atölye/kamp: 12 taksite kadar (1-3 vade farksız, 4-6 %5, 7-9 %10, 10-12 %14). Üyelik kartı: programs.json'daki sınır, vade farksız.
+  // Atölye/kamp: 12 taksite kadar (1-2 vade farksız, 3: %3, 4-6: %5, 7: %8, 8-9: %10, 10-12: %14). Üyelik kartı: programs.json'daki sınır, vade farksız.
   const maxInst = program?.type === 'uyelik' ? (program?.maxInstallment || 1) : 12;
   const installment = Math.max(1, Math.min(Number.parseInt(b.installment, 10) || 1, maxInst));
-  const rate = program?.type === 'uyelik' || installment <= 3 ? 0 : installment <= 6 ? 5 : installment <= 9 ? 10 : 14;
+  const RATES = [0, 0, 0, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
+  const rate = program?.type === 'uyelik' ? 0 : (RATES[installment] || 0);
 
   if (!program) return json(400, { error: 'program' });
   if (name.length < 3) return json(400, { error: 'name' });

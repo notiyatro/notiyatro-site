@@ -717,6 +717,7 @@ main{overflow-x:clip}
     
     
     
+    
     <div class="hright"><a class="hshop" href="/#hediyeler">Hediyeler</a><a class="hcart" id="hcart" href="/#sepet" aria-label="Sepet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">TR</summary><div class="langm"><a href="/odeme/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="/en/payment/" hreflang="en" lang="en">English</a><a href="/en/payment/" hreflang="de" lang="de">Deutsch</a><a href="/en/payment/" hreflang="ru" lang="ru">Русский</a><a href="/en/payment/" hreflang="fr" lang="fr">Français</a><a href="/en/payment/" hreflang="es" lang="es">Español</a><a href="/en/payment/" hreflang="it" lang="it">Italiano</a><a href="/en/payment/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menü</button>
   </div>
@@ -755,7 +756,7 @@ main{overflow-x:clip}
       <p class="hello" id="b-hello" hidden></p>
       <div class="paym" id="paym" hidden role="radiogroup" aria-labelledby="pm-h">
         <p class="pm-h" id="pm-h">Nasıl ödemek istersin?</p>
-        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>Kredi kartı</b><small>3 taksite kadar vade farksız</small></button>
+        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>Kredi kartı</b><small>2 taksite kadar vade farksız</small></button>
         <button type="button" class="pmb" role="radio" aria-checked="false" data-m="bank"><b>Havale / EFT</b><small>%5 indirimli</small></button>
       </div>
       <div id="bank" class="bank" hidden>
@@ -1166,7 +1167,8 @@ main{overflow-x:clip}
   };
   let METHOD = null;
   const r2 = n => Math.round(n * 100) / 100;
-  const RATE = n => (!p || p.type === 'uyelik' || n <= 3) ? 0 : n <= 6 ? 5 : n <= 9 ? 10 : 14;
+  const RATES = [0, 0, 0, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
+  const RATE = n => (!p || p.type === 'uyelik') ? 0 : (RATES[n] || 0);
   const instN = () => +(($('inst') && $('inst').value) || 1);
   const FINAL = () => METHOD === 'bank' ? r2(TOTAL * 0.95) : r2(TOTAL * (1 + RATE(instN()) / 100));
   let APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';
