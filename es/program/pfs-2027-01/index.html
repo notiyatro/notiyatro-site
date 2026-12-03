@@ -496,10 +496,10 @@ main{overflow-x:clip}
 @keyframes bgin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 #bgpop .bgx{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#E0DBBA;font-size:26px;line-height:1;cursor:pointer}
 #bgpop .bgx:hover{background:#1c1c1c}
-#bgpop .bglogo{display:block;width:250px;max-width:80%;height:auto;margin:0 0 16px}
+#bgpop .bglogo{display:block;width:230px;max-width:80%;height:auto;margin:0 0 16px}
 #bgpop .bghead{display:flex;align-items:center;gap:12px;margin:0 0 16px}
 #bgpop .bghead img{width:64px;height:auto}
-#bgpop .bghead b{font-size:30px;font-weight:900;line-height:1.05;color:#E0DBBA}
+#bgpop .bghead b{font-size:30px;font-weight:700;line-height:1.05;color:#E0DBBA}
 #bgpop h3{margin:0 0 8px;font-size:21px;line-height:1.25;color:#fff}
 #bgpop p{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:#E0DBBA}
 #bgpop .bgl{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E4452F;font-weight:800}
@@ -539,6 +539,7 @@ main{overflow-x:clip}
       <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
@@ -796,7 +797,7 @@ fetch('/api/status').then(r=>r.ok?r.json():{}).then(st=>{const x=st[id];if(!x)re
 document.querySelectorAll('.pgap').forEach(a=>{if(x.state==='pre'&&L.ap_pre)a.textContent=L.ap_pre;if(x.state==='full'||x.state==='closed'){const s=document.createElement('span');s.className='btn solid dis';s.setAttribute('aria-disabled','true');s.textContent=L['st_'+x.state];a.replaceWith(s)}})}).catch(()=>{});
 const lb=document.createElement('div');lb.className='pglb';lb.hidden=true;lb.innerHTML='<button type="button" aria-label="×">×</button><img alt="">';document.body.appendChild(lb);
 document.addEventListener('click',e=>{const g=e.target.closest('.igimg');if(g){e.preventDefault();lb.querySelector('img').src=g.dataset.full||g.querySelector('img').src;lb.hidden=false;return}if(!lb.hidden&&(e.target===lb||e.target.tagName==='BUTTON'))lb.hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});})()</script><div id="bgpop" role="dialog" aria-modal="true" aria-label="Ven acompañado"><div class="bgbox"><button class="bgx" type="button" aria-label="Cerrar">×</button><div class="bghead"><img src="/img/birlikte-gel-mark.svg" alt=""><b>Ven acompañado</b></div><h3>Ven con un amigo y ahorráis los dos.</h3><p>Si os inscribís en pareja en nuestros talleres y campamentos, cada uno participa a un precio más ventajoso.</p><div class="bgl">Programas de la oferta</div><ul><li><a href="/es/program/pfs-2027-01/">Prague Film School — Acting for Film<span>22–24 de enero 2027</span></a></li><li><a href="/es/program/isc-winter-2027/">International Stage Camp (ISC) — Winter Edition<span>28–31 de enero 2027</span></a></li><li><a href="/es/program/central-2027-02/">Royal Central School of Speech and Drama — Audition Bootcamp<span>5–7 de febrero 2027</span></a></li><li><a href="/es/program/frantic-2027-03/">Frantic Assembly — Scott Graham<span>20–21 de marzo 2027</span></a></li></ul><small>Los precios de «Ven acompañado» aparecen en la página de cada programa.</small><div class="bga"><a class="s" href="/es/workshops/">Ver programas</a><a class="g" href="https://wa.me/905304808292?text=Hola%2C%20queremos%20inscribirnos%20dos%20personas%20con%20la%20oferta%20%C2%ABVen%20acompa%C3%B1ado%C2%BB." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></div></div><script id="bgpop-js">(function(){var K='bgpop-seen',D=7*864e5,el=document.getElementById('bgpop');if(!el)return;
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});})()</script><div id="bgpop" role="dialog" aria-modal="true" aria-label="Ven acompañado"><div class="bgbox"><button class="bgx" type="button" aria-label="Cerrar">×</button><div class="bghead"><img src="/img/birlikte-gel-mark.svg" alt=""><b>Ven acompañado</b></div><h3>Ven con un amigo y ahorráis los dos.</h3><p>Si os inscribís en pareja, cada uno participa a un precio más ventajoso. Válido en todos nuestros talleres y campamentos.</p><small>Los precios de «Ven acompañado» aparecen en la página de cada programa.</small><div class="bga"><a class="s" href="/es/workshops/">Ver programas</a><a class="g" href="https://wa.me/905304808292?text=Hola%2C%20queremos%20inscribirnos%20dos%20personas%20con%20la%20oferta%20%C2%ABVen%20acompa%C3%B1ado%C2%BB." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></div></div><script id="bgpop-js">(function(){var K='bgpop-seen',D=7*864e5,el=document.getElementById('bgpop');if(!el)return;
 function seen(){try{var t=+localStorage.getItem(K);return t&&Date.now()-t<D}catch(e){return false}}
 function mark(){try{localStorage.setItem(K,Date.now())}catch(e){}}
 function close(){el.classList.remove('on');mark();document.removeEventListener('keydown',esc)}
