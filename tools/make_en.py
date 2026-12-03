@@ -160,8 +160,8 @@ T=[
 ('<span>Instagram takipçisi</span>','<span>Instagram followers</span>'),
 ('<b>177B+</b>','<b>177K+</b>'),
 ('<span>aylık sosyal medya görüntülenmesi</span>','<span>monthly social media views</span>'),
-('<b>5B+</b><span>atölye katılımcısı</span>','<b>5K+</b><span>workshop participants</span>'),
-('<span>uluslararası program</span>','<span>international programmes</span>'),
+('<b>3B+</b><span>atölye katılımcısı</span>','<b>3K+</b><span>workshop participants</span>'),
+('<b>32</b><span>uluslararası atölye</span>','<b>32</b><span>international workshops</span>'),
 ('<span>uluslararası kamp</span>','<span>international camps</span>'),
 
 ('2026–2027 sezonu','2026–2027 season'),
