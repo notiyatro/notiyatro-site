@@ -107,7 +107,7 @@ def build():
       <h1>{c["h1"]}</h1>
       <p class="pgwhen">{c["when"]} <span>· {c["when2"]}</span></p>
       <p class="pglead">{c["lead"]}</p>
-      <div class="pgacts"><a class="btn solid" href="#kartlar">{c["pick"]}</a><a class="btn ghost" href="{ct}">{c["read"]}</a></div>
+      <div class="pgacts"><a class="btn solid" href="{url(lg)}#kartlar">{c["pick"]}</a><a class="btn ghost" href="{ct}">{c["read"]}</a></div>
     </div>
   </div>
 </div></section>

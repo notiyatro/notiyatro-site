@@ -138,7 +138,6 @@ T=[
 ('2026–2027 sezonu boyunca geçerlidir. ','Valid throughout the 2026–2027 season. '),
 ('>Üyelik hakkında bilgi al<','>Ask about membership<'),
 ('aria-label="Üyelik kartlarını göster"','aria-label="Show the membership passes"'),
-('?text=ISL%20Community%20Pass%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum','?text='+quote("I would like to know more about the ISL Community Pass")),
 ('>%25<','>25%<'),('>%50<','>50%<'),
 ('NO çatısı altındaki yapım şirketimiz NO Yapım, tiyatro ve film prodüksiyonları üretir. Yapımcısı ya da yürütücü yapımcısı olduğu oyunlar:', 'NO Yapım, our production company under the NO umbrella, creates theatre and film productions. Plays it has produced or executive-produced:'),
 ('aria-label="Atölyelerimizden kareler"','aria-label="Moments from our workshops"'),
