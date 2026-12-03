@@ -532,6 +532,11 @@ main{overflow-x:clip}
 .res .ok{background:#e7f4ea;color:#16632b}.res .no{background:#fde9e6;color:var(--red)}
 .res .ord{font-weight:800;background:#F6F4EA;border-radius:12px;padding:12px 16px;display:inline-block;margin:6px 0 16px}
 .res .btn{margin:10px 10px 0 0}
+.paym[hidden],.paycol .hello[hidden]{display:none}
+.paym{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}.pm-h{grid-column:1/-1;font-weight:800;margin:0}
+.pmb{appearance:none;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;display:grid;gap:3px}
+.pmb b{font-size:17px}.pmb small{font-size:13px;color:#555;font-weight:700}.pmb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
+.pinfo{font-size:13px;font-weight:700;color:#555;margin:6px 0 0;text-align:right}.pinfo:empty{display:none}
 .memnote{font-size:13px;color:#555;margin:-4px 0 14px}
 #mem-fs textarea{font:inherit;padding:12px 14px;border:1.5px solid #bbb;border-radius:12px;width:100%;box-sizing:border-box;resize:vertical}
 .dcode{margin:16px 0 0}
@@ -705,6 +710,9 @@ main{overflow-x:clip}
     
     
     
+    
+    
+    
     <div class="hright"><a class="hshop" href="/en/#hediyeler">Gifts</a><a class="hcart" id="hcart" href="/en/#sepet" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">EN</summary><div class="langm"><a href="/odeme/" hreflang="tr" lang="tr">Türkçe</a><a href="/en/payment/" hreflang="en" lang="en" aria-current="page">English</a><a href="/en/payment/" hreflang="de" lang="de">Deutsch</a><a href="/en/payment/" hreflang="ru" lang="ru">Русский</a><a href="/en/payment/" hreflang="fr" lang="fr">Français</a><a href="/en/payment/" hreflang="es" lang="es">Español</a><a href="/en/payment/" hreflang="it" lang="it">Italiano</a><a href="/en/payment/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menu</button>
   </div>
@@ -734,13 +742,19 @@ main{overflow-x:clip}
           <p class="dmsg" id="d-msg" role="status" aria-live="polite"></p>
         </div>
         <div class="tot"><span>Total</span><b><s id="s-old" class="old"></s> <span id="s-total"></span></b></div>
+        <p class="pinfo" id="s-line"></p>
         <p class="vatl" id="s-vat"></p>
         <p class="refund" id="s-refund"></p>
         <p class="sec"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your card details never reach NO Tiyatro’s servers. The payment is taken with 3D Secure on Tosla İşim, run by AKÖde, a subsidiary of Akbank.</span></p>
       </aside>
       <div class="paycol">
+      <p class="hello" id="b-hello" hidden></p>
+      <div class="paym" id="paym" hidden role="radiogroup" aria-labelledby="pm-h">
+        <p class="pm-h" id="pm-h">How would you like to pay?</p>
+        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>Credit card</b><small>up to 3 instalments, no extra charge</small></button>
+        <button type="button" class="pmb" role="radio" aria-checked="false" data-m="bank"><b>Bank transfer</b><small>5% discount</small></button>
+      </div>
       <div id="bank" class="bank" hidden>
-        <p class="hello" id="b-hello"></p>
         <h2 class="bh">Pay by bank transfer</h2>
         <dl class="ibanbox">
           <div><dt>Account holder</dt><dd id="b-name"></dd></div>
@@ -1131,7 +1145,7 @@ main{overflow-x:clip}
 <script>{const h=document.getElementById('top'),m=document.getElementById('menu');m&&m.addEventListener('click',()=>{const o=h.classList.toggle('open');m.setAttribute('aria-expanded',o)})}</script>
 <script>
 {
-  const CAT = [{"id": "pfs-2027-01", "t": "Prague Film School — Acting for Film", "d": "22–24 January 2027 · DasDas Ataşehir, Istanbul", "price": 26400, "cur": "TRY", "max": 1, "type": "atolye", "start": "2027-01-22"}, {"id": "isc-winter-2027", "t": "International Stage Camp (ISC) — Winter Edition", "d": "28–31 January 2027 · Narköy Ecological Hotel, Kandıra", "price": 42000, "cur": "TRY", "max": 1, "type": "kamp", "start": "2027-01-28"}, {"id": "central-2027-02", "t": "Royal Central School of Speech and Drama — Audition Bootcamp", "d": "5–7 February 2027 · Istanbul", "price": 26400, "cur": "TRY", "max": 1, "type": "atolye", "start": "2027-02-05"}, {"id": "frantic-2027-03", "t": "Frantic Assembly — Scott Graham", "d": "20–21 March 2027 · Istanbul", "price": 12000, "cur": "TRY", "max": 1, "type": "atolye", "start": "2027-03-20"}, {"id": "isc-summer-2027", "t": "International Stage Camp (ISC) — Summer Edition", "d": "22–25 July 2027 · Çeşmeköy, İzmir", "price": null, "cur": "TRY", "max": 1, "type": "kamp", "start": "2027-07-22"}, {"id": "pass-start", "t": "ISL Community · Start Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 48000, "cur": "TRY", "max": 4, "type": "uyelik", "start": null}, {"id": "pass-stage", "t": "ISL Community · Stage Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 90000, "cur": "TRY", "max": 4, "type": "uyelik", "start": null}, {"id": "pass-premium", "t": "ISL Community · Premium Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 120000, "cur": "TRY", "max": 4, "type": "uyelik", "start": null}], T = {"vat": "Includes {net} + {r}% VAT ({v})", "vat_in": "VAT included", "ct_need": "Please scroll to the end of the agreement to be able to accept it.", "ct_done": "You have read the whole agreement and can now accept it.", "hello": "Hi {n}, your application has been approved. You can now complete your registration by paying below.", "copy": "Copy", "copied": "Copied", "bank_reported": "We have received your payment notice. Once it reaches our account, we will confirm your place and let you know.", "bank_paid": "Your payment is confirmed and you are registered. See you soon!", "badlink": "This payment link is invalid, or your application has not been approved yet.", "noiban": "Bank details will appear here shortly. In the meantime, message us on WhatsApp.", "bconsent": "Please accept the agreement to continue.", "err": {"idno": "Please enter a valid Turkish ID or passport number.", "address": "Please enter your full address.", "guardian": "Please enter your parent or guardian’s full name.", "name": "Please enter your full name.", "email": "Please enter a valid email address.", "phone": "Please enter your phone number.", "holder": "Please enter the name on the card.", "cardno": "This card number doesn’t look right.", "exp": "Enter the expiry date as MM/YY.", "expired": "This card has expired.", "cvv": "CVV must be 3 or 4 digits.", "consent": "Please accept the agreements to continue.", "not_configured": "Online payment isn’t active right now. Message us on WhatsApp to register.", "gateway": "The payment system isn’t responding. Please try again shortly or message us on WhatsApp.", "network": "We couldn’t connect. Check your internet connection and try again.", "program": "Online payment is not open for this programme."}, "pay": "Pay", "paying": "Redirecting you to your bank…", "single": "Single payment", "x": "instalments", "regmsg": "", "consent": "I have read and accept the <a href=\"/en/legal/{c}/\" target=\"_blank\">{cn}</a> and the <a href=\"/en/legal/on-bilgilendirme/\" target=\"_blank\">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "cn": {"atolye": "Workshop Participation Agreement", "kamp": "Camp Participation Agreement"}, "refund_ok": "Cancel by {d} for a full refund.", "refund_no": "Fewer than {n} days remain before the programme, so this booking is non-refundable.", "dc": {"q": "Have a discount code?", "ph": "CODE", "lbl": "Discount code", "apply": "Apply", "rm": "Remove", "ok": "Code {c} applied", "line": "Discount", "checking": "Checking…", "e": {"invalid": "This code is not valid.", "inactive": "This code cannot be used right now.", "expired": "This code has expired.", "not_started": "This code is not active yet.", "used_up": "This code has reached its usage limit.", "program": "This code is not valid for this programme.", "used_by_you": "You have already used this code.", "min_total": "This code cannot be applied to this programme.", "network": "The code could not be checked. Please try again."}}, "consent_m": "I have read and accept the <a href=\"/en/legal/uyelik-sozlesmesi/\" target=\"_blank\">ISL Community Membership Agreement</a>, and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "mkt_m": "<b>Optional:</b> I consent to my personal data being processed for announcements, information, promotion and archive purposes, and to receiving information about future events."}, LANG = 'en';
+  const CAT = [{"id": "pfs-2027-01", "t": "Prague Film School — Acting for Film", "d": "22–24 January 2027 · DasDas Ataşehir, Istanbul", "price": 26400, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-01-22"}, {"id": "isc-winter-2027", "t": "International Stage Camp (ISC) — Winter Edition", "d": "28–31 January 2027 · Narköy Ecological Hotel, Kandıra", "price": 42000, "cur": "TRY", "max": 12, "type": "kamp", "start": "2027-01-28"}, {"id": "central-2027-02", "t": "Royal Central School of Speech and Drama — Audition Bootcamp", "d": "5–7 February 2027 · Istanbul", "price": 26400, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-02-05"}, {"id": "frantic-2027-03", "t": "Frantic Assembly — Scott Graham", "d": "20–21 March 2027 · Istanbul", "price": 12000, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-03-20"}, {"id": "isc-summer-2027", "t": "International Stage Camp (ISC) — Summer Edition", "d": "22–25 July 2027 · Çeşmeköy, İzmir", "price": null, "cur": "TRY", "max": 12, "type": "kamp", "start": "2027-07-22"}, {"id": "pass-start", "t": "ISL Community · Start Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 48000, "cur": "TRY", "max": 4, "type": "uyelik", "start": null}, {"id": "pass-stage", "t": "ISL Community · Stage Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 90000, "cur": "TRY", "max": 4, "type": "uyelik", "start": null}, {"id": "pass-premium", "t": "ISL Community · Premium Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 120000, "cur": "TRY", "max": 4, "type": "uyelik", "start": null}], T = {"vat": "Includes {net} + {r}% VAT ({v})", "vat_in": "VAT included", "ct_need": "Please scroll to the end of the agreement to be able to accept it.", "ct_done": "You have read the whole agreement and can now accept it.", "hello": "Hi {n}, your application has been approved. You can now complete your registration by paying below.", "copy": "Copy", "copied": "Copied", "bank_reported": "We have received your payment notice. Once it reaches our account, we will confirm your place and let you know.", "bank_paid": "Your payment is confirmed and you are registered. See you soon!", "badlink": "This payment link is invalid, or your application has not been approved yet.", "noiban": "Bank details will appear here shortly. In the meantime, message us on WhatsApp.", "bconsent": "Please accept the agreement to continue.", "err": {"idno": "Please enter a valid Turkish ID or passport number.", "address": "Please enter your full address.", "guardian": "Please enter your parent or guardian’s full name.", "name": "Please enter your full name.", "email": "Please enter a valid email address.", "phone": "Please enter your phone number.", "holder": "Please enter the name on the card.", "cardno": "This card number doesn’t look right.", "exp": "Enter the expiry date as MM/YY.", "expired": "This card has expired.", "cvv": "CVV must be 3 or 4 digits.", "consent": "Please accept the agreements to continue.", "not_configured": "Online payment isn’t active right now. Message us on WhatsApp to register.", "gateway": "The payment system isn’t responding. Please try again shortly or message us on WhatsApp.", "network": "We couldn’t connect. Check your internet connection and try again.", "program": "Online payment is not open for this programme."}, "pay": "Pay", "paying": "Redirecting you to your bank…", "single": "Single payment", "x": "instalments", "regmsg": "", "consent": "I have read and accept the <a href=\"/en/legal/{c}/\" target=\"_blank\">{cn}</a> and the <a href=\"/en/legal/on-bilgilendirme/\" target=\"_blank\">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "cn": {"atolye": "Workshop Participation Agreement", "kamp": "Camp Participation Agreement"}, "refund_ok": "Cancel by {d} for a full refund.", "refund_no": "Fewer than {n} days remain before the programme, so this booking is non-refundable.", "pm": {"bank_disc": "Bank transfer discount (5%)", "inst_fee": "Instalment charge ({r}%)", "inst_line": "{n} instalments × {m}", "o1": "Single payment", "on": "{n} instalments", "free": "no extra charge", "plus": "+{r}% charge"}, "dc": {"q": "Have a discount code?", "ph": "CODE", "lbl": "Discount code", "apply": "Apply", "rm": "Remove", "ok": "Code {c} applied", "line": "Discount", "checking": "Checking…", "e": {"invalid": "This code is not valid.", "inactive": "This code cannot be used right now.", "expired": "This code has expired.", "not_started": "This code is not active yet.", "used_up": "This code has reached its usage limit.", "program": "This code is not valid for this programme.", "used_by_you": "You have already used this code.", "min_total": "This code cannot be applied to this programme.", "network": "The code could not be checked. Please try again."}}, "consent_m": "I have read and accept the <a href=\"/en/legal/uyelik-sozlesmesi/\" target=\"_blank\">ISL Community Membership Agreement</a>, and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "mkt_m": "<b>Optional:</b> I consent to my personal data being processed for announcements, information, promotion and archive purposes, and to receiving information about future events."}, LANG = 'en';
   const $ = id => document.getElementById(id);
   const fmt = (n, cur) => cur === 'TRY' || !cur ? new Intl.NumberFormat(LANG === 'tr' ? 'tr-TR' : 'en-GB', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}).format(n) + ' TL' : new Intl.NumberFormat(LANG === 'tr' ? 'tr-TR' : 'en-GB', {style:'currency', currency:cur, maximumFractionDigits:2}).format(n);
   const Q = new URLSearchParams(location.search), BT = Q.get('b');
@@ -1146,12 +1160,19 @@ main{overflow-x:clip}
     $('s-refund').textContent = ok ? T.refund_ok.replace('{d}', ds) : T.refund_no.replace('{n}', DAYS);
     $('s-refund').classList.toggle('no', !ok);
   };
+  let METHOD = null;
+  const r2 = n => Math.round(n * 100) / 100;
+  const RATE = n => (!p || p.type === 'uyelik' || n <= 3) ? 0 : n <= 6 ? 5 : n <= 9 ? 10 : 14;
+  const instN = () => +(($('inst') && $('inst').value) || 1);
+  const FINAL = () => METHOD === 'bank' ? r2(TOTAL * 0.95) : r2(TOTAL * (1 + RATE(instN()) / 100));
   let APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';
-  const vatLine = () => { if (VATR) { const net = TOTAL / (1 + VATR / 100); $('s-vat').textContent = T.vat.replace('{net}', fmt(Math.round(net * 100) / 100, CUR)).replace('{r}', VATR).replace('{v}', fmt(Math.round((TOTAL - net) * 100) / 100, CUR)); } };
+  const vatLine = () => { if (VATR) { const TOTAL_ = TOTAL; { const TOTAL = FINAL(); const net = TOTAL / (1 + VATR / 100); $('s-vat').textContent = T.vat.replace('{net}', fmt(Math.round(net * 100) / 100, CUR)).replace('{r}', VATR).replace('{v}', fmt(Math.round((TOTAL - net) * 100) / 100, CUR)); } } };
   const showTotal = () => {
-    $('s-total').textContent = fmt(TOTAL, CUR); $('s-old').textContent = CODE ? fmt(BASE, CUR) : ''; vatLine();
-    if ($('b-amt').textContent) $('b-amt').textContent = fmt(TOTAL, CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
-    if (p && !$('pay-form').hidden) $('paybtn').textContent = LANG === 'tr' ? fmt(TOTAL, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(TOTAL, CUR);
+    const F = FINAL(), n = instN(), r = METHOD === 'bank' ? 0 : RATE(n);
+    $('s-total').textContent = fmt(F, CUR); $('s-old').textContent = (CODE || METHOD === 'bank') && F !== BASE ? fmt(BASE, CUR) : ''; vatLine();
+    $('s-line').textContent = METHOD === 'bank' ? T.pm.bank_disc + ': −' + fmt(r2(TOTAL - F), CUR) : (n > 1 ? (r ? T.pm.inst_fee.replace('{r}', r) + ': +' + fmt(r2(F - TOTAL), CUR) + ' · ' : '') + T.pm.inst_line.replace('{n}', n).replace('{m}', fmt(r2(F / n), CUR)) : '');
+    if ($('b-amt').textContent) $('b-amt').textContent = fmt(r2(TOTAL * 0.95), CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
+    if (p && !$('pay-form').hidden) $('paybtn').textContent = LANG === 'tr' ? fmt(F, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(F, CUR);
   };
   const dmsg = (t, ok) => { $('d-msg').textContent = t || ''; $('d-msg').className = 'dmsg' + (ok ? ' ok' : t ? ' no' : ''); };
   const clearCode = () => { CODE = null; TOTAL = BASE; $('d-apply').textContent = T.dc.apply; $('d-in').disabled = false; $('d-in').value = ''; dmsg(''); showTotal(); };
@@ -1202,7 +1223,7 @@ main{overflow-x:clip}
       if (typeof d.price === 'number' && d.net) $('s-vat').textContent = T.vat.replace('{net}', fmt(d.net, d.currency)).replace('{r}', d.vat).replace('{v}', fmt(d.price - d.net, d.currency));
       $('b-hello').textContent = T.hello.replace('{n}', d.name.split(' ')[0]);
       if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null);
-      $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
+      $('b-hello').hidden = false; $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
       if (d.iban) {
         $('b-name').textContent = d.ibanName; $('b-iban').textContent = d.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
         if (d.bank) $('b-bank').textContent = d.bank; else $('b-bank-row').hidden = true;
@@ -1221,10 +1242,20 @@ main{overflow-x:clip}
         if (!READ) { $('m-bconsent').textContent = T.ct_need; $('ctbox').focus(); return; }
         if (!$('b-consent').checked) { $('m-bconsent').textContent = T.bconsent; $('b-consent').focus(); return; }
         $('b-done').disabled = true;
-        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } setState(j.status || 'payment_reported'); }
+        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined, method: 'bank'})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } setState(j.status || 'payment_reported'); }
         catch { $('b-done').disabled = false; }
       });
-      if (d.card && d.status === 'approved' && typeof prog.price === 'number') { p = prog; $('card-h').hidden = false; $('you-fs').hidden = true; CARD(); }
+      if (d.card && d.status === 'approved' && typeof prog.price === 'number') {
+        p = prog; $('you-fs').hidden = true; CARD();
+        const setM = m => {
+          METHOD = m; document.querySelectorAll('.pmb').forEach(b => b.setAttribute('aria-checked', String(b.dataset.m === m)));
+          $('bank').hidden = m !== 'bank'; $('pay-form').hidden = m !== 'card'; $('inst-wrap').hidden = m !== 'card' || p.max < 2;
+          if (m === 'card') $('pay-form').insertBefore($('ctwrap'), $('f-consent').closest('label')); else $('bank').insertBefore($('ctwrap'), $('b-consent').closest('label'));
+          showTotal();
+        };
+        $('paym').hidden = false; document.querySelectorAll('.pmb').forEach(b => b.addEventListener('click', () => setM(b.dataset.m))); setM('card');
+      }
+      else if (d.status === 'approved' && typeof d.price === 'number') { METHOD = 'bank'; $('pay-form').hidden = true; document.querySelector('.pay-sum .sec').hidden = true; showTotal(); }
       else { $('pay-form').hidden = true; document.querySelector('.pay-sum .sec').hidden = true; }
     })();
   } else if (!p) {
@@ -1248,7 +1279,9 @@ main{overflow-x:clip}
     $('paybtn').textContent = LANG === 'tr' ? fmt(TOTAL, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(TOTAL, CUR);
     if (p.max > 1) {
       $('inst-wrap').hidden = false;
-      $('inst').innerHTML = Array.from({length: p.max}, (_, i) => i + 1).map(n => `<option value="${n}">${n === 1 ? T.single : n + ' ' + T.x}</option>`).join('');
+      const lab = () => Array.from({length: p.max}, (_, i) => i + 1).map(n => { const r = RATE(n); return `<option value="${n}">${n === 1 ? T.pm.o1 : T.pm.on.replace('{n}', n) + ' · ' + (r ? T.pm.plus.replace('{r}', r) : T.pm.free)}</option>`; }).join('');
+      const cur = instN(); $('inst').innerHTML = lab(); $('inst').value = String(Math.min(cur, p.max));
+      if (!$('inst').dataset.b) { $('inst').dataset.b = 1; $('inst').addEventListener('change', showTotal); }
     }
     const digits = s => s.replace(/\D/g, '');
     $('c-no').addEventListener('input', e => { e.target.value = digits(e.target.value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim(); });

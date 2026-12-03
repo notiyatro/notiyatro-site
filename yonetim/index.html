@@ -532,6 +532,11 @@ main{overflow-x:clip}
 .res .ok{background:#e7f4ea;color:#16632b}.res .no{background:#fde9e6;color:var(--red)}
 .res .ord{font-weight:800;background:#F6F4EA;border-radius:12px;padding:12px 16px;display:inline-block;margin:6px 0 16px}
 .res .btn{margin:10px 10px 0 0}
+.paym[hidden],.paycol .hello[hidden]{display:none}
+.paym{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}.pm-h{grid-column:1/-1;font-weight:800;margin:0}
+.pmb{appearance:none;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;display:grid;gap:3px}
+.pmb b{font-size:17px}.pmb small{font-size:13px;color:#555;font-weight:700}.pmb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
+.pinfo{font-size:13px;font-weight:700;color:#555;margin:6px 0 0;text-align:right}.pinfo:empty{display:none}
 .memnote{font-size:13px;color:#555;margin:-4px 0 14px}
 #mem-fs textarea{font:inherit;padding:12px 14px;border:1.5px solid #bbb;border-radius:12px;width:100%;box-sizing:border-box;resize:vertical}
 .dcode{margin:16px 0 0}
@@ -622,6 +627,9 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
+    
+    
     
     
     
@@ -915,7 +923,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
     const info = [['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], ['E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ['Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
-      .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL · beklenen ${o.amountDue} TL` : '']])
+      .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL` : ''], ['Beklenen havale tutarı', o.amountDue ? `${o.amountDue} TL (%5 havale indirimi dahil)` : '']])
       .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd></div>`).join('');
     const hist = (o.history || []).map(h => `${dt(h.at)} · ${AST[h.status] || h.status}${h.by === 'card' ? ' (kartla)' : ''}`).join('<br>');
     return `<details class="acard"${o.status === 'pending' ? ' open' : ''}><summary><span class="st ${o.status}">${AST[o.status] || o.status}</span><b>${esc(o.name)}</b><span class="ap">${esc(o.program)}</span><span class="ad">${dt(o.createdAt)} · ${esc(o.id)}</span></summary>

@@ -27,11 +27,13 @@ export default async (req) => {
     const a = await byToken(b.b);
     if (!a || a.status !== 'approved') return json(a ? 200 : 404, { status: a?.status || 'not_found' });
     // Havale + indirim kodu: kod yeniden doğrulanır, indirimli tutar başvuruya yazılır.
+    const progB = findProgram(a.programId);
+    if (progB) { a.amountDue = Math.round(progB.price * 0.95 * 100) / 100; a.bankDiscount = 5; }
     if (b.code) {
-      const prog = findProgram(a.programId);
+      const prog = progB;
       const r = prog ? await evaluate(b.code, prog, a.email) : { ok: false, reason: 'program' };
       if (!r.ok) return json(400, { error: 'code', reason: r.reason });
-      a.code = r.code; a.discount = r.discount; a.amountDue = r.total;
+      a.code = r.code; a.discount = r.discount; a.amountDue = Math.round(r.total * 0.95 * 100) / 100;
       await markUsed(r.code, a.email);
     }
     a.status = 'payment_reported'; a.reportedAt = new Date().toISOString();

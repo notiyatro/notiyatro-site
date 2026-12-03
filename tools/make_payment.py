@@ -56,6 +56,7 @@ T = {
    card='Kart bilgileri', holder='Kart üzerindeki isim', cardno='Kart numarası', exp='Son kullanma (AA/YY)', cvv='CVV',
    consent='<a href="{p}yasal/{c}/" target="_blank">{cn}</a>\'ni ve <a href="{p}yasal/on-bilgilendirme/" target="_blank">Ön Bilgilendirme Formu</a>\'nu okudum, kabul ediyorum. Programa 45 günden az kala yapılan iptallerde ve kişisel nedenlerle katılamamam halinde iade yapılmayacağını biliyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    cn=dict(atolye='Atölye Katılım Sözleşmesi', kamp='Kamp Katılım Sözleşmesi'),
+   pm_h='Nasıl ödemek istersin?', pm_card='Kredi kartı', pm_card_s='3 taksite kadar vade farksız', pm_bank='Havale / EFT', pm_bank_s='%5 indirimli', bank_disc='Havale indirimi (%5)', inst_fee='Vade farkı (%{r})', inst_line='{n} taksit × {m}', inst_opt1='Tek çekim', inst_optn='{n} taksit', inst_free='vade farksız', inst_plus='+%{r} vade farkı',
    mem='Üyelik bilgileri', mem_note='Bu bilgiler üyelik sözleşmesine ve faturaya yazılır.', idno='T.C. kimlik no (yabancı uyrukluysan pasaport no)', address='Açık adres', minorq='18 yaşından küçüğüm', guardian='Yasal temsilcinin (veli) adı soyadı',
    consent_m='<a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Üyelik Sözleşmesi</a>\'ni okudum, kabul ediyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    mkt_m='<b>İsteğe bağlı:</b> Kişisel verilerimin duyuru, bilgilendirme, tanıtım ve arşiv amaçlarıyla işlenmesine ve gelecekteki etkinlikler hakkında bilgilendirilmeye açık rıza veriyorum.',
@@ -87,6 +88,7 @@ T = {
    card='Card details', holder='Name on card', cardno='Card number', exp='Expiry (MM/YY)', cvv='CVV',
    consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    cn=dict(atolye='Workshop Participation Agreement', kamp='Camp Participation Agreement'),
+   pm_h='How would you like to pay?', pm_card='Credit card', pm_card_s='up to 3 instalments, no extra charge', pm_bank='Bank transfer', pm_bank_s='5% discount', bank_disc='Bank transfer discount (5%)', inst_fee='Instalment charge ({r}%)', inst_line='{n} instalments × {m}', inst_opt1='Single payment', inst_optn='{n} instalments', inst_free='no extra charge', inst_plus='+{r}% charge',
    mem='Membership details', mem_note='These details are written on the membership agreement and the invoice.', idno='Turkish ID number (passport number if you are not a Turkish citizen)', address='Full address', minorq='I am under 18', guardian='Full name of your parent or legal guardian',
    consent_m='I have read and accept the <a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Membership Agreement</a>, and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    mkt_m='<b>Optional:</b> I consent to my personal data being processed for announcements, information, promotion and archive purposes, and to receiving information about future events.',
@@ -172,6 +174,11 @@ CSS = '''
 .res .ok{background:#e7f4ea;color:#16632b}.res .no{background:#fde9e6;color:var(--red)}
 .res .ord{font-weight:800;background:#F6F4EA;border-radius:12px;padding:12px 16px;display:inline-block;margin:6px 0 16px}
 .res .btn{margin:10px 10px 0 0}
+.paym[hidden],.paycol .hello[hidden]{display:none}
+.paym{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}.pm-h{grid-column:1/-1;font-weight:800;margin:0}
+.pmb{appearance:none;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;display:grid;gap:3px}
+.pmb b{font-size:17px}.pmb small{font-size:13px;color:#555;font-weight:700}.pmb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
+.pinfo{font-size:13px;font-weight:700;color:#555;margin:6px 0 0;text-align:right}.pinfo:empty{display:none}
 .memnote{font-size:13px;color:#555;margin:-4px 0 14px}
 #mem-fs textarea{font:inherit;padding:12px 14px;border:1.5px solid #bbb;border-radius:12px;width:100%;box-sizing:border-box;resize:vertical}
 .dcode{margin:16px 0 0}
@@ -206,7 +213,7 @@ def pay_page(lang):
         CT_ATOLYE = _fx(_lc.body(lang, 'atolye-sozlesmesi') + _ep)
         CT_KAMP = _fx(_lc.body(lang, 'kamp-sozlesmesi') + _ep)
         CT_UYELIK = _fx(_lc.body(lang, 'uyelik-sozlesmesi'))
-    cat = [dict(id=p['id'], t=p['title'][lang], d=p['date'][lang], price=p['price'], cur=p['currency'], max=p.get('maxInstallment', 1), type=p.get('type', 'atolye'), start=p.get('start')) for p in CAT]
+    cat = [dict(id=p['id'], t=p['title'][lang], d=p['date'][lang], price=p['price'], cur=p['currency'], max=(p.get('maxInstallment', 1) if p.get('type') == 'uyelik' else 12), type=p.get('type', 'atolye'), start=p.get('start')) for p in CAT]
     body = f'''<section class="band" aria-labelledby="h-pay">
   <div class="wrap">
     <p class="kick2">{x["kick"]}</p>
@@ -231,13 +238,19 @@ def pay_page(lang):
           <p class="dmsg" id="d-msg" role="status" aria-live="polite"></p>
         </div>
         <div class="tot"><span>{x["total"]}</span><b><s id="s-old" class="old"></s> <span id="s-total"></span></b></div>
+        <p class="pinfo" id="s-line"></p>
         <p class="vatl" id="s-vat"></p>
         <p class="refund" id="s-refund"></p>
         <p class="sec">{LOCK}<span>{x["secure"]}</span></p>
       </aside>
       <div class="paycol">
+      <p class="hello" id="b-hello" hidden></p>
+      <div class="paym" id="paym" hidden role="radiogroup" aria-labelledby="pm-h">
+        <p class="pm-h" id="pm-h">{x["pm_h"]}</p>
+        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>{x["pm_card"]}</b><small>{x["pm_card_s"]}</small></button>
+        <button type="button" class="pmb" role="radio" aria-checked="false" data-m="bank"><b>{x["pm_bank"]}</b><small>{x["pm_bank_s"]}</small></button>
+      </div>
       <div id="bank" class="bank" hidden>
-        <p class="hello" id="b-hello"></p>
         <h2 class="bh">{x["bank_h"]}</h2>
         <dl class="ibanbox">
           <div><dt>{x["bank_name"]}</dt><dd id="b-name"></dd></div>
@@ -319,12 +332,19 @@ def pay_page(lang):
     $('s-refund').textContent = ok ? T.refund_ok.replace('{d}', ds) : T.refund_no.replace('{n}', DAYS);
     $('s-refund').classList.toggle('no', !ok);
   };
+  let METHOD = null;
+  const r2 = n => Math.round(n * 100) / 100;
+  const RATE = n => (!p || p.type === 'uyelik' || n <= 3) ? 0 : n <= 6 ? 5 : n <= 9 ? 10 : 14;
+  const instN = () => +(($('inst') && $('inst').value) || 1);
+  const FINAL = () => METHOD === 'bank' ? r2(TOTAL * 0.95) : r2(TOTAL * (1 + RATE(instN()) / 100));
   let APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';
-  const vatLine = () => { if (VATR) { const net = TOTAL / (1 + VATR / 100); $('s-vat').textContent = T.vat.replace('{net}', fmt(Math.round(net * 100) / 100, CUR)).replace('{r}', VATR).replace('{v}', fmt(Math.round((TOTAL - net) * 100) / 100, CUR)); } };
+  const vatLine = () => { if (VATR) { const TOTAL_ = TOTAL; { const TOTAL = FINAL(); const net = TOTAL / (1 + VATR / 100); $('s-vat').textContent = T.vat.replace('{net}', fmt(Math.round(net * 100) / 100, CUR)).replace('{r}', VATR).replace('{v}', fmt(Math.round((TOTAL - net) * 100) / 100, CUR)); } } };
   const showTotal = () => {
-    $('s-total').textContent = fmt(TOTAL, CUR); $('s-old').textContent = CODE ? fmt(BASE, CUR) : ''; vatLine();
-    if ($('b-amt').textContent) $('b-amt').textContent = fmt(TOTAL, CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
-    if (p && !$('pay-form').hidden) $('paybtn').textContent = LANG === 'tr' ? fmt(TOTAL, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(TOTAL, CUR);
+    const F = FINAL(), n = instN(), r = METHOD === 'bank' ? 0 : RATE(n);
+    $('s-total').textContent = fmt(F, CUR); $('s-old').textContent = (CODE || METHOD === 'bank') && F !== BASE ? fmt(BASE, CUR) : ''; vatLine();
+    $('s-line').textContent = METHOD === 'bank' ? T.pm.bank_disc + ': −' + fmt(r2(TOTAL - F), CUR) : (n > 1 ? (r ? T.pm.inst_fee.replace('{r}', r) + ': +' + fmt(r2(F - TOTAL), CUR) + ' · ' : '') + T.pm.inst_line.replace('{n}', n).replace('{m}', fmt(r2(F / n), CUR)) : '');
+    if ($('b-amt').textContent) $('b-amt').textContent = fmt(r2(TOTAL * 0.95), CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
+    if (p && !$('pay-form').hidden) $('paybtn').textContent = LANG === 'tr' ? fmt(F, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(F, CUR);
   };
   const dmsg = (t, ok) => { $('d-msg').textContent = t || ''; $('d-msg').className = 'dmsg' + (ok ? ' ok' : t ? ' no' : ''); };
   const clearCode = () => { CODE = null; TOTAL = BASE; $('d-apply').textContent = T.dc.apply; $('d-in').disabled = false; $('d-in').value = ''; dmsg(''); showTotal(); };
@@ -375,7 +395,7 @@ def pay_page(lang):
       if (typeof d.price === 'number' && d.net) $('s-vat').textContent = T.vat.replace('{net}', fmt(d.net, d.currency)).replace('{r}', d.vat).replace('{v}', fmt(d.price - d.net, d.currency));
       $('b-hello').textContent = T.hello.replace('{n}', d.name.split(' ')[0]);
       if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null);
-      $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
+      $('b-hello').hidden = false; $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
       if (d.iban) {
         $('b-name').textContent = d.ibanName; $('b-iban').textContent = d.iban.replace(/\\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
         if (d.bank) $('b-bank').textContent = d.bank; else $('b-bank-row').hidden = true;
@@ -394,10 +414,20 @@ def pay_page(lang):
         if (!READ) { $('m-bconsent').textContent = T.ct_need; $('ctbox').focus(); return; }
         if (!$('b-consent').checked) { $('m-bconsent').textContent = T.bconsent; $('b-consent').focus(); return; }
         $('b-done').disabled = true;
-        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } setState(j.status || 'payment_reported'); }
+        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined, method: 'bank'})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } setState(j.status || 'payment_reported'); }
         catch { $('b-done').disabled = false; }
       });
-      if (d.card && d.status === 'approved' && typeof prog.price === 'number') { p = prog; $('card-h').hidden = false; $('you-fs').hidden = true; CARD(); }
+      if (d.card && d.status === 'approved' && typeof prog.price === 'number') {
+        p = prog; $('you-fs').hidden = true; CARD();
+        const setM = m => {
+          METHOD = m; document.querySelectorAll('.pmb').forEach(b => b.setAttribute('aria-checked', String(b.dataset.m === m)));
+          $('bank').hidden = m !== 'bank'; $('pay-form').hidden = m !== 'card'; $('inst-wrap').hidden = m !== 'card' || p.max < 2;
+          if (m === 'card') $('pay-form').insertBefore($('ctwrap'), $('f-consent').closest('label')); else $('bank').insertBefore($('ctwrap'), $('b-consent').closest('label'));
+          showTotal();
+        };
+        $('paym').hidden = false; document.querySelectorAll('.pmb').forEach(b => b.addEventListener('click', () => setM(b.dataset.m))); setM('card');
+      }
+      else if (d.status === 'approved' && typeof d.price === 'number') { METHOD = 'bank'; $('pay-form').hidden = true; document.querySelector('.pay-sum .sec').hidden = true; showTotal(); }
       else { $('pay-form').hidden = true; document.querySelector('.pay-sum .sec').hidden = true; }
     })();
   } else if (!p) {
@@ -421,7 +451,9 @@ def pay_page(lang):
     $('paybtn').textContent = LANG === 'tr' ? fmt(TOTAL, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(TOTAL, CUR);
     if (p.max > 1) {
       $('inst-wrap').hidden = false;
-      $('inst').innerHTML = Array.from({length: p.max}, (_, i) => i + 1).map(n => `<option value="${n}">${n === 1 ? T.single : n + ' ' + T.x}</option>`).join('');
+      const lab = () => Array.from({length: p.max}, (_, i) => i + 1).map(n => { const r = RATE(n); return `<option value="${n}">${n === 1 ? T.pm.o1 : T.pm.on.replace('{n}', n) + ' · ' + (r ? T.pm.plus.replace('{r}', r) : T.pm.free)}</option>`; }).join('');
+      const cur = instN(); $('inst').innerHTML = lab(); $('inst').value = String(Math.min(cur, p.max));
+      if (!$('inst').dataset.b) { $('inst').dataset.b = 1; $('inst').addEventListener('change', showTotal); }
     }
     const digits = s => s.replace(/\\D/g, '');
     $('c-no').addEventListener('input', e => { e.target.value = digits(e.target.value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim(); });
@@ -477,7 +509,7 @@ def pay_page(lang):
     addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; showTotal(); } });
   }
 }
-</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
+</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], pm=dict(bank_disc=x['bank_disc'], inst_fee=x['inst_fee'], inst_line=x['inst_line'], o1=x['inst_opt1'], on=x['inst_optn'], free=x['inst_free'], plus=x['inst_plus']), dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
     return shell(lang, prefix, lang_href, x['title'], CSS, body, js, noindex=True)
 
 
@@ -781,7 +813,7 @@ def admin_page():
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
     const info = [['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], ['E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ['Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
-      .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL · beklenen ${o.amountDue} TL` : '']])
+      .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL` : ''], ['Beklenen havale tutarı', o.amountDue ? `${o.amountDue} TL (%5 havale indirimi dahil)` : '']])
       .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd></div>`).join('');
     const hist = (o.history || []).map(h => `${dt(h.at)} · ${AST[h.status] || h.status}${h.by === 'card' ? ' (kartla)' : ''}`).join('<br>');
     return `<details class="acard"${o.status === 'pending' ? ' open' : ''}><summary><span class="st ${o.status}">${AST[o.status] || o.status}</span><b>${esc(o.name)}</b><span class="ap">${esc(o.program)}</span><span class="ad">${dt(o.createdAt)} · ${esc(o.id)}</span></summary>

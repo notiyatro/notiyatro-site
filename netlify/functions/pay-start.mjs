@@ -24,7 +24,10 @@ export default async (req) => {
   const email = app ? app.email : clean(b.email, 120).toLowerCase();
   const phone = app ? app.phone : clean(b.phone, 25);
   const lang = b.lang === 'en' ? 'en' : 'tr';
-  const installment = Math.max(1, Math.min(Number.parseInt(b.installment, 10) || 1, program?.maxInstallment || 1));
+  // Atölye/kamp: 12 taksite kadar (1-3 vade farksız, 4-6 %5, 7-9 %10, 10-12 %14). Üyelik kartı: programs.json'daki sınır, vade farksız.
+  const maxInst = program?.type === 'uyelik' ? (program?.maxInstallment || 1) : 12;
+  const installment = Math.max(1, Math.min(Number.parseInt(b.installment, 10) || 1, maxInst));
+  const rate = program?.type === 'uyelik' || installment <= 3 ? 0 : installment <= 6 ? 5 : installment <= 9 ? 10 : 14;
 
   if (!program) return json(400, { error: 'program' });
   if (name.length < 3) return json(400, { error: 'name' });
@@ -61,7 +64,8 @@ export default async (req) => {
     disc = await evaluate(b.code, program, email);
     if (!disc.ok) return json(400, { error: 'code', reason: disc.reason });
   }
-  const total = disc ? disc.total : program.price;
+  const base = disc ? disc.total : program.price;
+  const total = Math.round(base * (1 + rate / 100) * 100) / 100;
 
   let c;
   try { c = tosla(); } catch { return json(503, { error: 'not_configured' }); }
@@ -82,7 +86,7 @@ export default async (req) => {
   }
 
   await orders().setJSON(orderId, {
-    orderId, programId: program.id, program: program.title.tr, amount: total, listPrice: program.price, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
+    orderId, programId: program.id, program: program.title.tr, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
     type: program.type || 'atolye', member, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, status: 'pending', env: c.env, createdAt: new Date().toISOString(),
   });
 

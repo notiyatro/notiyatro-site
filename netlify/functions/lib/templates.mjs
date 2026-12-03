@@ -47,7 +47,7 @@ export const T = {
     return { subject: `Yeni başvuru: ${a.name}`, text: t, html: `<pre style="font-family:Helvetica,Arial,sans-serif;font-size:15px">${esc(t)}</pre>` };
   },
   adminReported(a, url) {
-    const t = `${a.name} (${a.program}) havale/EFT yaptığını bildirdi. Başvuru no: ${a.id}\n${a.code ? `İndirim kodu: ${a.code} (−${a.discount} TL) · Beklenen tutar: ${a.amountDue} TL\n` : ''}Hesabı kontrol edip panelden "Ödendi" olarak işaretle: ${url}/yonetim/`;
+    const t = `${a.name} (${a.program}) havale/EFT yaptığını bildirdi. Başvuru no: ${a.id}\n${a.code ? `İndirim kodu: ${a.code} (−${a.discount} TL)\n` : ''}${a.amountDue ? `Beklenen tutar (havale %5 indirimli): ${a.amountDue} TL\n` : ''}Hesabı kontrol edip panelden "Ödendi" olarak işaretle: ${url}/yonetim/`;
     return { subject: `Ödeme bildirimi: ${a.name}`, text: t, html: `<pre style="font-family:Helvetica,Arial,sans-serif;font-size:15px">${esc(t)}</pre>` };
   },
 };
