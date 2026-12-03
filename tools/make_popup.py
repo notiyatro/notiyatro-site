@@ -106,12 +106,12 @@ function mark(){try{sessionStorage.setItem(K,'1')}catch(e){}}
 function close(){el.classList.remove('on');mark();document.removeEventListener('keydown',esc)}
 function esc(e){if(e.key==='Escape')close()}
 function open(){if(seen()||el.classList.contains('on'))return;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');x&&x.focus()}
-el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('a'))mark()});
+el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('a'))close()});
 if(!seen())setTimeout(open,1200)})();</script>'''
     return (f'<div id="bgpop" role="dialog" aria-modal="true" aria-label="{c["name"]}"><div class="bgbox">'
             f'<button class="bgx" type="button" aria-label="{c["close"]}">×</button>{head}'
             f'<h3>{c["h"]}</h3><p>{c["p"]}</p><small>{c["note"]}</small>'
-            f'<div class="bga"><a class="s" href="{wsurl(l)}">{c["cta"]}</a>'
+            f'<div class="bga"><a class="s" href="{pre(l)}#sezon">{c["cta"]}</a>'
             f'<a class="g" href="https://wa.me/{WA}?text={quote(c["wamsg"])}" target="_blank" rel="noopener">{c["wa"]}</a></div>'
             f'</div></div>{js}')
 
