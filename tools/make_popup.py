@@ -100,14 +100,14 @@ def block(l):
     head = ('<img class="bglogo" src="/img/birlikte-gel-web.svg" alt="Birlikte Gel">' if l == 'tr'
             else f'<div class="bghead"><img src="/img/birlikte-gel-mark.svg" alt=""><b>{c["name"]}</b></div>')
     from urllib.parse import quote
-    js = '''<script id="bgpop-js">(function(){var K='bgpop-seen',D=7*864e5,el=document.getElementById('bgpop');if(!el)return;
-function seen(){try{var t=+localStorage.getItem(K);return t&&Date.now()-t<D}catch(e){return false}}
-function mark(){try{localStorage.setItem(K,Date.now())}catch(e){}}
+    js = '''<script id="bgpop-js">(function(){var K='bgpop-seen',el=document.getElementById('bgpop');if(!el)return;
+function seen(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}}
+function mark(){try{sessionStorage.setItem(K,'1')}catch(e){}}
 function close(){el.classList.remove('on');mark();document.removeEventListener('keydown',esc)}
 function esc(e){if(e.key==='Escape')close()}
 function open(){if(seen()||el.classList.contains('on'))return;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');x&&x.focus()}
 el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('a'))mark()});
-if(!seen()){var t=setTimeout(open,7000);window.addEventListener('scroll',function s(){if(window.scrollY>window.innerHeight*.6){clearTimeout(t);open();window.removeEventListener('scroll',s)}},{passive:true})}})();</script>'''
+if(!seen())setTimeout(open,1200)})();</script>'''
     return (f'<div id="bgpop" role="dialog" aria-modal="true" aria-label="{c["name"]}"><div class="bgbox">'
             f'<button class="bgx" type="button" aria-label="{c["close"]}">×</button>{head}'
             f'<h3>{c["h"]}</h3><p>{c["p"]}</p><small>{c["note"]}</small>'

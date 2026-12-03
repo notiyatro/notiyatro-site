@@ -489,7 +489,9 @@ main{overflow-x:clip}
 .lg-date{color:#666;font-size:14px;margin-top:30px}
 @media(max-width:560px){.lg-firm div{grid-template-columns:1fr;gap:2px}}
 .lg-list{list-style:none;padding:0;display:grid;gap:10px;margin:26px 0}.lg-list a{display:block;border:1.5px solid #000;border-radius:16px;padding:18px 20px;font-size:18px;text-decoration:none}.lg-list a:hover{background:#F6F4EA}</style>
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" id="noicon"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#000000"><!--seo-->#bgpop.on{display:flex}
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" id="noicon"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#000000"><!--seo-->@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(/img/fonts/bricolage-grotesque-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+#bgpop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62)}
+#bgpop.on{display:flex}
 #bgpop .bgbox{position:relative;max-width:460px;width:100%;max-height:92vh;overflow:auto;background:#000;color:#E0DBBA;border:1px solid #2a2a2a;border-radius:18px;padding:30px 26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-family:Urbanist,"Gilroy",system-ui,sans-serif;animation:bgin .28s ease-out}
 @keyframes bgin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 #bgpop .bgx{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#E0DBBA;font-size:26px;line-height:1;cursor:pointer}
@@ -497,7 +499,7 @@ main{overflow-x:clip}
 #bgpop .bglogo{display:block;width:230px;max-width:80%;height:auto;margin:0 0 16px}
 #bgpop .bghead{display:flex;align-items:center;gap:12px;margin:0 0 16px}
 #bgpop .bghead img{width:64px;height:auto}
-#bgpop .bghead b{font-size:30px;font-weight:700;line-height:1.05;color:#E0DBBA}
+#bgpop .bghead b{font-family:"Bricolage Grotesque",Urbanist,system-ui,sans-serif;text-transform:uppercase;font-size:28px;font-weight:600;line-height:1.05;color:#E0DBBA}
 #bgpop h3{margin:0 0 8px;font-size:21px;line-height:1.25;color:#fff}
 #bgpop p{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:#E0DBBA}
 #bgpop .bgl{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E4452F;font-weight:800}
@@ -535,6 +537,7 @@ main{overflow-x:clip}
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
