@@ -31,7 +31,7 @@ export default async (req) => {
     if (progB) { a.amountDue = Math.round(progB.price * 0.95 * 100) / 100; a.bankDiscount = 5; }
     if (b.code) {
       const prog = progB;
-      const r = prog ? await evaluate(b.code, prog, a.email, a.phone) : { ok: false, reason: 'program' };
+      const r = prog ? await evaluate(b.code, prog, a.email, a.phone, a.name) : { ok: false, reason: 'program' };
       if (!r.ok) return json(400, { error: 'code', reason: r.reason });
       a.code = r.code; a.discount = r.discount; a.amountDue = Math.round(r.total * 0.95 * 100) / 100;
       await markUsed(r.code, a.email);

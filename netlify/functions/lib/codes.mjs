@@ -5,14 +5,17 @@ import { getStore } from '@netlify/blobs';
 export const codes = () => getStore({ name: 'discount-codes', consistency: 'strong' });
 export const norm = (c) => String(c ?? '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
 const r2 = (n) => Math.round(n * 100) / 100;
-// Kişiye özel kodlar: liste e-posta ya da telefon içerebilir. Telefonlar son 10 haneyle karşılaştırılır.
+// Kişiye özel kodlar: liste ad soyad, e-posta ya da telefon içerebilir (her satıra bir).
+// Ad soyad büyük/küçük harf ve Türkçe karakter farkı gözetmeden karşılaştırılır; telefonlar son 10 haneyle.
 const ph = (v) => String(v || '').replace(/\D/g, '').slice(-10);
-export const parseList = (raw) => [...new Set(String(raw || '').split(/[\n,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean).map((x) => (x.includes('@') ? x : ph(x))).filter((x) => x.length >= 7))].slice(0, 3000);
-const listed = (c, email, phone) => (c.allow || []).some((x) => (x.includes('@') ? x === String(email || '').toLowerCase() : ph(phone) && x === ph(phone)));
+export const nameKey = (v) => String(v || '').toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' }[c])).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const entry = (x) => (x.includes('@') ? x.toLowerCase() : /[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(x) ? 'n:' + nameKey(x) : ph(x));
+export const parseList = (raw) => [...new Set(String(raw || '').split(/[\n;]+/).map((x) => x.trim()).filter(Boolean).map(entry).filter((x) => x.length >= 5))].slice(0, 3000);
+const listed = (c, email, phone, name) => (c.allow || []).some((x) => (x.startsWith('n:') ? !!name && x === 'n:' + nameKey(name) : x.includes('@') ? x === String(email || '').toLowerCase() : !!ph(phone) && x === ph(phone)));
 
 // Sonuç: { ok:true, code, discount, total, label } ya da { ok:false, reason }
 // reason: invalid | inactive | expired | not_started | used_up | program | used_by_you | min_total | need_contact | not_listed
-export async function evaluate(raw, program, email, phone) {
+export async function evaluate(raw, program, email, phone, name) {
   const code = norm(raw);
   if (code.length < 3) return { ok: false, reason: 'invalid' };
   const c = await codes().get(code, { type: 'json' });
@@ -24,8 +27,8 @@ export async function evaluate(raw, program, email, phone) {
   if (c.maxUses && (c.uses || 0) >= c.maxUses) return { ok: false, reason: 'used_up' };
   if (Array.isArray(c.programs) && c.programs.length && !c.programs.includes(program.id)) return { ok: false, reason: 'program' };
   if (Array.isArray(c.allow) && c.allow.length) {
-    if (!email && !phone) return { ok: false, reason: 'need_contact' };
-    if (!listed(c, email, phone)) return { ok: false, reason: 'not_listed' };
+    if (!email && !phone && !name) return { ok: false, reason: 'need_contact' };
+    if (!listed(c, email, phone, name)) return { ok: false, reason: 'not_listed' };
   }
   if (c.onePerPerson && email && (c.usedBy || []).includes(String(email).toLowerCase())) return { ok: false, reason: 'used_by_you' };
   const price = program.price;

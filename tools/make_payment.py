@@ -68,7 +68,7 @@ T = {
    notfound='Bu program için online ödeme açık değil.', notfound2='Kayıt için WhatsApp\'tan yazabilirsin.',
    wa='WhatsApp\'tan yaz', back='Tüm atölyeler', backhref='atolyeler/',
    dc=dict(q='İndirim kodun var mı?', ph='KOD', lbl='İndirim kodu', apply='Uygula', rm='Kaldır', ok='{c} kodu uygulandı', line='İndirim', checking='Kontrol ediliyor…',
-     e=dict(invalid='Bu kod geçerli değil.', inactive='Bu kod şu an kullanılamıyor.', expired='Bu kodun süresi dolmuş.', not_started='Bu kod henüz kullanıma açılmadı.', used_up='Bu kodun kullanım hakkı dolmuş.', program='Bu kod bu programda geçerli değil.', used_by_you='Bu kodu daha önce kullanmışsın.', min_total='Bu kod bu programa uygulanamıyor.', need_contact='Bu kod kişiye özel. Önce e-posta ve telefonunu yaz, sonra kodu uygula.', not_listed='Bu kod yalnızca katılımcı listesindeki kişiler için geçerli. Atölyeye kayıtta kullandığın e-posta ya da telefonla dene.', network='Kod kontrol edilemedi, tekrar dene.')),
+     e=dict(invalid='Bu kod geçerli değil.', inactive='Bu kod şu an kullanılamıyor.', expired='Bu kodun süresi dolmuş.', not_started='Bu kod henüz kullanıma açılmadı.', used_up='Bu kodun kullanım hakkı dolmuş.', program='Bu kod bu programda geçerli değil.', used_by_you='Bu kodu daha önce kullanmışsın.', min_total='Bu kod bu programa uygulanamıyor.', need_contact='Bu kod kişiye özel. Önce adını soyadını yaz, sonra kodu uygula.', not_listed='Bu kod yalnızca katılımcı listesindeki kişiler için geçerli. Adını soyadını atölye kaydındaki gibi yazdığından emin ol.', network='Kod kontrol edilemedi, tekrar dene.')),
    err=dict(idno='Geçerli bir T.C. kimlik ya da pasaport numarası yaz.', address='Açık adresini yaz.', guardian='Yasal temsilcinin adını ve soyadını yaz.', name='Adını ve soyadını yaz.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.',
             holder='Kart üzerindeki ismi yaz.', cardno='Kart numarası geçersiz görünüyor.', exp='Son kullanma tarihini AA/YY olarak yaz.',
             expired='Kartın son kullanma tarihi geçmiş.', cvv='CVV 3 ya da 4 haneli olmalı.', consent='Devam etmek için sözleşmeleri onaylaman gerekiyor.',
@@ -100,7 +100,7 @@ T = {
    notfound='Online payment is not open for this programme.', notfound2='Message us on WhatsApp to register.',
    wa='Message us on WhatsApp', back='All workshops', backhref='workshops/',
    dc=dict(q='Have a discount code?', ph='CODE', lbl='Discount code', apply='Apply', rm='Remove', ok='Code {c} applied', line='Discount', checking='Checking…',
-     e=dict(invalid='This code is not valid.', inactive='This code cannot be used right now.', expired='This code has expired.', not_started='This code is not active yet.', used_up='This code has reached its usage limit.', program='This code is not valid for this programme.', used_by_you='You have already used this code.', min_total='This code cannot be applied to this programme.', need_contact='This code is personal. Enter your email and phone first, then apply the code.', not_listed='This code is only valid for people on the participant list. Try the email or phone you used to register for the workshop.', network='The code could not be checked. Please try again.')),
+     e=dict(invalid='This code is not valid.', inactive='This code cannot be used right now.', expired='This code has expired.', not_started='This code is not active yet.', used_up='This code has reached its usage limit.', program='This code is not valid for this programme.', used_by_you='You have already used this code.', min_total='This code cannot be applied to this programme.', need_contact='This code is personal. Enter your full name first, then apply the code.', not_listed='This code is only valid for people on the participant list. Make sure your full name matches your workshop registration.', network='The code could not be checked. Please try again.')),
    err=dict(idno='Please enter a valid Turkish ID or passport number.', address='Please enter your full address.', guardian='Please enter your parent or guardian’s full name.', name='Please enter your full name.', email='Please enter a valid email address.', phone='Please enter your phone number.',
             holder='Please enter the name on the card.', cardno='This card number doesn’t look right.', exp='Enter the expiry date as MM/YY.',
             expired='This card has expired.', cvv='CVV must be 3 or 4 digits.', consent='Please accept the agreements to continue.',
@@ -358,7 +358,7 @@ def pay_page(lang):
       const code = $('d-in').value.trim(); if (!code) { $('d-in').focus(); return; }
       $('d-apply').disabled = true; dmsg(T.dc.checking);
       let r = null;
-      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, code, email: BT ? undefined : $('f-email').value.trim(), phone: BT ? undefined : $('f-phone').value.trim()})}); r = await res.json(); } catch {}
+      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, code, email: BT ? undefined : $('f-email').value.trim(), phone: BT ? undefined : $('f-phone').value.trim(), name: BT ? undefined : $('f-name').value.trim()})}); r = await res.json(); } catch {}
       $('d-apply').disabled = false;
       if (!r) { dmsg(T.dc.e.network); return; }
       if (!r.ok) { dmsg(T.dc.e[r.reason] || T.dc.e.invalid); return; }
@@ -755,7 +755,7 @@ def admin_page():
           <label>Bitiş<input name="until" type="date"></label>
           <label>Toplam kullanım limiti<input name="maxUses" type="number" min="0" placeholder="0 = sınırsız"></label>
           <label class="chk"><input name="onePerPerson" type="checkbox"> Kişi başı 1 kez</label>
-          <label class="wide">Sadece bu kişiler kullanabilir <small>(isteğe bağlı · her satıra bir e-posta ya da telefon; boş bırakırsan herkes kullanabilir)</small><textarea name="allow" rows="4" placeholder="ornek@mail.com&#10;0555 123 45 67"></textarea></label>
+          <label class="wide">Sadece bu kişiler kullanabilir <small>(isteğe bağlı · her satıra bir ad soyad, e-posta ya da telefon; boş bırakırsan herkes kullanabilir)</small><textarea name="allow" rows="4" placeholder="Ayşe Yılmaz&#10;ornek@mail.com&#10;0555 123 45 67"></textarea></label>
           <label class="wide">Not (yalnızca sen görürsün)<input name="note" maxlength="120" placeholder="ör. Stage Pass üyeleri"></label>
           <fieldset class="wide"><legend>Geçerli programlar <small>(hiçbiri seçilmezse tümü)</small></legend><div id="codeprogs" class="codeprogs"></div></fieldset>
           <div class="wide"><button class="btn solid" type="submit">Kodu kaydet</button> <button class="btn ghost" type="button" id="codegen">Rastgele kod üret</button> <span id="codemsg" class="codemsg"></span></div>
