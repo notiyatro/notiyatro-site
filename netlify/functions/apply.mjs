@@ -10,7 +10,8 @@ const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export default async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
-  if (clean(b.website, 50)) return json(200, { id: 'OK' }); // bot tuzağı
+  // Bot tuzağı: gizli alan doluysa başvuru yine kaydedilir ama "şüpheli" işaretlenir (tarayıcı otomatik doldurması gerçek başvuruları düşürmesin).
+  const suspect = !!clean(b.website, 50) || (typeof b.t === 'number' && b.t < 2500);
   const ids = [...new Set((Array.isArray(b.programs) ? b.programs : [b.program]).map((x) => clean(x, 60)).filter(Boolean))].slice(0, 10);
   const progs = ids.map(program);
   const f = {
@@ -46,13 +47,13 @@ export default async (req) => {
     if (dup) { out.push({ id: dup.id, program: p.title[lang], duplicate: true }); continue; }
     const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const now = new Date().toISOString();
-    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang, ...f, marketing: b.marketing === true, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
+    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang, ...f, marketing: b.marketing === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
     out.push({ id, program: p.title[lang] });
   }
   const fresh = out.filter((x) => !x.duplicate);
   if (fresh.length) {
     const a = { name: f.name, email: f.email, phone: f.phone, lang };
-    await Promise.all([sendMail(f.email, T.received(a, fresh)), sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', T.adminNew(a, fresh, siteUrl(req)))]);
+    await Promise.all([suspect ? null : sendMail(f.email, T.received(a, fresh)), sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', T.adminNew({ ...a, suspect }, fresh, siteUrl(req)))]);
   }
   return json(200, { applications: out, id: out[0].id });
 };

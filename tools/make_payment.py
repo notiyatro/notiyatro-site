@@ -567,7 +567,7 @@ def apply_page(lang):
         <div class="fld full"><label for="a-last">{x['last']} <small>({x['opt']})</small></label><textarea id="a-last" rows="3"></textarea></div>
         <div class="fld full"><span class="lbl2">{x['cv']} <small>({x['opt']})</small></span><div class="cvbox"><label class="btn ghost cvbtn" for="a-cv">{x['cv_btn']}</label><input type="file" id="a-cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr"><span id="cv-name" class="cvname">{x['cv_none']}</span><button type="button" id="cv-rm" class="copy" hidden>{x['cv_rm']}</button></div><p class="hint" style="margin-top:6px">{x['cv_hint']}</p><div class="msg" id="m-cv"></div></div>
         <div class="fld full"><label for="a-why">{x['why']}</label><textarea id="a-why" rows="5"></textarea><div class="msg" id="m-why"></div></div>
-        <input type="text" id="a-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="text" id="a-website" name="no_fill_hp" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
       <label class="consent" style="margin-top:18px"><input type="checkbox" id="a-kvkk"><span>{x['kvkk'].format(r=root)}</span></label>
       <div class="msg" id="m-kvkk" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
@@ -589,6 +589,7 @@ def apply_page(lang):
     t.textContent = v === 'few' ? X.err.few_tag : X.err.full_tag; sm.after(t);
     if (v !== 'few') { c.checked = false; c.disabled = true; c.closest('.pchk').classList.add('off'); }
   })).catch(() => {});
+  const T0 = Date.now();
   const picked = () => [...document.querySelectorAll('input[name=prog]:checked')].map(c => c.value);
   const F = {program:'a-program', name:'a-name', birth:'a-birth', city:'a-city', email:'a-email', phone:'a-phone', english:'a-english', school:'a-school', why:'a-why', kvkk:'a-kvkk'};
   const setErr = (k, m) => { const el = $(F[k]); if (el) el.setAttribute('aria-invalid', !!m); $('m-' + k).textContent = m || ''; };
@@ -634,7 +635,7 @@ def apply_page(lang):
     try {
       if (CVBUSY) await CVBUSY;
       if (CV) { v.cv = CV.key; v.cvName = CV.name; }
-      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, website:$('a-website').value})});
+      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, website:$('a-website').value, t: Date.now() - T0})});
       if (r.status === 404 || r.status >= 500) throw new TypeError('down');
       const d = await r.json();
       if (!r.ok) { const k = d.error in X.err ? d.error : 'gateway'; if (k in F || k === 'student') { setErr(k, X.err[k]); } else alertBox(esc(X.err[k])); btn.disabled = false; btn.textContent = label; return; }
@@ -813,6 +814,7 @@ def admin_page():
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
     const info = [['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], ['E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ['Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
+      .concat([['Uyarı', o.suspect ? 'Otomatik bot kontrolüne takıldı (gizli alan dolu ya da çok hızlı gönderim). Gerçek biri olabilir, kontrol et.' : '']])
       .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL` : ''], ['Beklenen havale tutarı', o.amountDue ? `${o.amountDue} TL (%5 havale indirimi dahil)` : '']])
       .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd></div>`).join('');
     const hist = (o.history || []).map(h => `${dt(h.at)} · ${AST[h.status] || h.status}${h.by === 'card' ? ' (kartla)' : ''}`).join('<br>');

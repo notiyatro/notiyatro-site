@@ -766,6 +766,8 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
     
     
     
+    
+    
     <details class="langs"><summary aria-label="Language · Dil">TR</summary><div class="langm"><a href="/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></div></details>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menü</button>
   </div>
@@ -925,6 +927,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
     const info = [['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], ['E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ['Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
+      .concat([['Uyarı', o.suspect ? 'Otomatik bot kontrolüne takıldı (gizli alan dolu ya da çok hızlı gönderim). Gerçek biri olabilir, kontrol et.' : '']])
       .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL` : ''], ['Beklenen havale tutarı', o.amountDue ? `${o.amountDue} TL (%5 havale indirimi dahil)` : '']])
       .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd></div>`).join('');
     const hist = (o.history || []).map(h => `${dt(h.at)} · ${AST[h.status] || h.status}${h.by === 'card' ? ' (kartla)' : ''}`).join('<br>');

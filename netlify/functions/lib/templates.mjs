@@ -44,7 +44,7 @@ export const T = {
   },
   adminNew(a, list, url) {
     const t = `${a.name} (${a.email}, ${a.phone}) başvurdu:\n${list.map((x) => `- ${x.program} (${x.id})`).join('\n')}\n\nPanel: ${url}/yonetim/`;
-    return { subject: `Yeni başvuru: ${a.name}`, text: t, html: `<pre style="font-family:Helvetica,Arial,sans-serif;font-size:15px">${esc(t)}</pre>` };
+    return { subject: `${a.suspect ? '[Şüpheli] ' : ''}Yeni başvuru: ${a.name}`, text: (a.suspect ? 'Not: Bu başvuru otomatik bot kontrolüne takıldı (gizli alan dolu ya da form çok hızlı gönderildi). Gerçek biri olabilir; panelden kontrol et.\n\n' : '') + t, html: `<pre style="font-family:Helvetica,Arial,sans-serif;font-size:15px">${esc((a.suspect ? 'Not: otomatik bot kontrolüne takıldı; panelden kontrol et.\n\n' : '') + t)}</pre>` };
   },
   adminReported(a, url) {
     const t = `${a.name} (${a.program}) havale/EFT yaptığını bildirdi. Başvuru no: ${a.id}\n${a.code ? `İndirim kodu: ${a.code} (−${a.discount} TL)\n` : ''}${a.amountDue ? `Beklenen tutar (havale %5 indirimli): ${a.amountDue} TL\n` : ''}Hesabı kontrol edip panelden "Ödendi" olarak işaretle: ${url}/yonetim/`;
