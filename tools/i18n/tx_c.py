@@ -40,7 +40,6 @@ T = {
 '20–22 Nov 2026': ('20.–22. Nov. 2026', '20–22 нояб. 2026'),
 'Shakespeare’s Globe × International Stage Lab. Children’s and adult groups.': ('Shakespeare’s Globe × International Stage Lab. Kinder- und Erwachsenengruppen.', 'Shakespeare’s Globe × International Stage Lab. Детские и взрослые группы.'),
 '10–16 Aug 2026': ('10.–16. Aug. 2026', '10–16 авг. 2026'),
-'Summer School with Prague Film School': ('Sommerschule mit der Prague Film School', 'Летняя школа с Prague Film School'),
 'Summer school': ('Sommerschule', 'Летняя школа'),
 'An intensive production process from idea to shoot and edit.': ('Ein intensiver Produktionsprozess von der Idee über den Dreh bis zum Schnitt.', 'Интенсивный производственный процесс — от идеи до съёмки и монтажа.'),
 '4–7 Aug 2026': ('4.–7. Aug. 2026', '4–7 авг. 2026'),
