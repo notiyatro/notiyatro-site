@@ -155,7 +155,7 @@ T=[
 ('>Familie Flöz · Mayıs 2026<','>Familie Flöz · May 2026<'),
 ('alt="LAMDA atölyesinde katılımcılar yarım daire oturmuş eğitmeni dinliyor"','alt="Participants seated in a semicircle listening to the tutor at the LAMDA workshop"'),
 ('>LAMDA Audition Bootcamp · Ağustos 2026<','>LAMDA Audition Bootcamp · August 2026<'),
-('alt="Animal Body atölyesinin katılımcıları siyah sahnede dört ayak üzerinde toplu fotoğrafta"','alt="Animal Body workshop participants in a group photo on all fours on a black stage"'),
+('alt="Konstantinos Moraitis stüdyoda havada sıçrarken"','alt="Konstantinos Moraitis leaping mid-air in the studio"'),
 ('>Animal Body · Haziran 2026<','>Animal Body · June 2026<'),
 ('aria-label="Önceki fotoğraf"','aria-label="Previous photo"'),
 ('aria-label="Sonraki fotoğraf"','aria-label="Next photo"'),
