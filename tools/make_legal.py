@@ -82,6 +82,7 @@ def rewire():
             if '/legal/' in str(p): continue
             s0 = s = p.read_text()
             s = YAS.sub(lambda mm: mm.group(1) + f'/{lg}/legal/', s)
+            s = s.replace('href="/odeme/?p=', 'href="/en/payment/?p=')
             s = s.replace(' (TR)</a>', '</a>').replace(', TR)</a>', ')</a>')
             s = s.replace(' (TR)<', '<').replace(', TR)<', ')<')
             if s != s0: p.write_text(s); n += 1

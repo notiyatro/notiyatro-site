@@ -6,6 +6,7 @@ import { findProgram } from './lib/catalog.mjs';
 import { orders } from './lib/store.mjs';
 import { byToken } from './lib/apps.mjs';
 import { evaluate } from './lib/codes.mjs';
+import { MEMBERSHIP } from './lib/contracts.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -30,6 +31,29 @@ export default async (req) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'email' });
   if (phone.replace(/\D/g, '').length < 7) return json(400, { error: 'phone' });
   if (b.consent !== true) return json(400, { error: 'consent' });
+
+  // Üyelik kartı: sözleşmeye yazılacak kimlik/adres bilgileri zorunlu.
+  let member = null;
+  if (program.type === 'uyelik') {
+    const m = b.member || {};
+    const idno = clean(m.idno, 20).replace(/\s+/g, '').toUpperCase();
+    const tcOk = (v) => { if (!/^[1-9][0-9]{10}$/.test(v)) return false; const d = [...v].map(Number); return ((d[0] + d[2] + d[4] + d[6] + d[8]) * 7 - (d[1] + d[3] + d[5] + d[7])) % 10 === d[9] && d.slice(0, 10).reduce((a, x) => a + x, 0) % 10 === d[10]; };
+    if (!(/^[0-9]{11}$/.test(idno) ? tcOk(idno) : /^[A-Z0-9]{6,20}$/.test(idno))) return json(400, { error: 'idno' });
+    const address = clean(m.address, 300);
+    if (address.length < 10) return json(400, { error: 'address' });
+    const minor = m.minor === true;
+    const guardian = minor ? clean(m.guardian, 100) : '';
+    if (minor && guardian.length < 3) return json(400, { error: 'guardian' });
+    member = { idno, address, minor, guardian };
+  }
+  // Elektronik onay kaydı (sözleşme kabulünün delili)
+  const acceptance = {
+    at: new Date().toISOString(),
+    ip: req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || null,
+    ua: clean(req.headers.get('user-agent'), 300),
+    doc: program.type === 'uyelik' ? 'uyelik-sozlesmesi' : program.type === 'kamp' ? 'kamp-sozlesmesi' : 'atolye-sozlesmesi',
+    version: program.type === 'uyelik' ? MEMBERSHIP.version : null, lang,
+  };
 
   // İndirim kodu: sunucuda yeniden doğrulanır; geçersizse ödeme başlamaz, kullanıcı uyarılır.
   let disc = null;
@@ -59,7 +83,7 @@ export default async (req) => {
 
   await orders().setJSON(orderId, {
     orderId, programId: program.id, program: program.title.tr, amount: total, listPrice: program.price, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
-    installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, status: 'pending', env: c.env, createdAt: new Date().toISOString(),
+    type: program.type || 'atolye', member, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, status: 'pending', env: c.env, createdAt: new Date().toISOString(),
   });
 
   return json(200, { orderId, sessionId: res.ThreeDSessionId, gateway: `${c.base}/ProcessCardForm` });

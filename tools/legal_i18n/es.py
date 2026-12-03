@@ -173,3 +173,90 @@ KVKK = '''
 <h2>Tus derechos</h2>
 <p>Conforme al artículo 11 de la KVKK, tienes derecho a saber si se tratan tus datos personales, a solicitar información, a pedir su rectificación o supresión, a conocer a los terceros a quienes se ceden y a oponerte. Envía tus solicitudes por escrito a <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> o a la dirección indicada arriba.</p>
 '''
+TITLES['uyelik-sozlesmesi'] = 'Contrato de membresía ISL Community'
+M_BLANK = '<i>se introduce en la página de pago</i>'
+M_TIER = 'Start Pass / Stage Pass / Premium Pass (tarjeta elegida en la página de pago)'
+M_START = 'Fecha del pago'
+M_GUARD = 'Representante legal (menores de 18)'
+MEMBERSHIP = '''
+<p class="lg-meta">Contrato de prestación de servicios a distancia · Fin de la membresía: <b>31.08.2027</b></p>
+<h2>Partes</h2>
+<p>El presente contrato de membresía ISL Community (el «Contrato») se celebra entre No Yapım ve Organizasyon Limited Şirketi, que organiza el programa de membresía (la «Organización»), y la persona que solicita la membresía cuyos datos figuran a continuación (el «Miembro»).</p>
+<p><b>Organización:</b></p>
+{SELLER}
+<p><b>Miembro:</b></p>
+<dl class="lg-firm">
+<div><dt>Nombre y apellidos</dt><dd>{M_name}</dd></div>
+<div><dt>N.º de identidad turco / pasaporte</dt><dd>{M_idno}</dd></div>
+<div><dt>Dirección</dt><dd>{M_address}</dd></div>
+<div><dt>Teléfono</dt><dd>{M_phone}</dd></div>
+<div><dt>Correo electrónico</dt><dd>{M_email}</dd></div>
+{M_guardian}<div><dt>Tipo de membresía</dt><dd>{M_tier}</dd></div>
+<div><dt>Inicio de la membresía</dt><dd>{M_start}</dd></div>
+<div><dt>Fin de la membresía</dt><dd>31.08.2027</dd></div>
+</dl>
+<h2>1. Objeto del Contrato</h2>
+<p>1.1. El objeto del presente Contrato es fijar los derechos y obligaciones de las partes en relación con la incorporación del Miembro al programa de membresía ISL Community gestionado por International Stage Lab. («ISL») y el uso de los derechos y ventajas de su tarjeta de membresía.</p>
+<p>1.2. ISL Community es un programa de membresía creado para facilitar el acceso a talleres internacionales, obras de teatro, campamentos y otras actividades culturales y artísticas organizadas por ISL.</p>
+<p>1.3. Los derechos varían según el tipo de membresía adquirido por el Miembro: Start Pass, Stage Pass o Premium Pass.</p>
+<p>1.4. La tarjeta solo puede ser utilizada por el Miembro a cuyo nombre se emite. No puede cederse, venderse ni ser utilizada por terceros sin el consentimiento escrito de la Organización.</p>
+<h2>2. Tipos de membresía y derechos</h2>
+<p><b>2.1. Start Pass</b><br>El Start Pass está pensado para quienes quieren dar su primer paso en el mundo de International Stage Lab. y aprovechar sus programas internacionales durante la temporada. El Miembro con Start Pass tiene derecho a:</p>
+<ul><li>a) participar en 5 (cinco) talleres internacionales durante la temporada,</li><li>b) un total de 60 (sesenta) horas de participación en dichos talleres,</li><li>c) entradas para 2 (dos) personas para 1 (una) obra de teatro durante la temporada,</li><li>d) un descuento adicional del 25 % en uno de los campamentos ISL de la temporada,</li><li>e) recibir el kit ISL Community.</li></ul>
+<p>Los límites de 5 (cinco) talleres y 60 (sesenta) horas del Start Pass se aplican conjuntamente. Cuando el Miembro haya participado en 5 (cinco) talleres o haya agotado las 60 (sesenta) horas, termina el derecho a participar gratuitamente en talleres, aunque no se haya alcanzado el otro límite.</p>
+<p><b>2.2. Stage Pass</b><br>El Stage Pass está pensado para quienes quieren participar de forma más amplia y regular en el mundo ISL. El Miembro con Stage Pass tiene derecho a:</p>
+<ul><li>a) participar en 10 (diez) talleres internacionales durante la temporada,</li><li>b) un total de 120 (ciento veinte) horas de participación en dichos talleres,</li><li>c) entradas para 2 (dos) personas para cada una de 2 (dos) obras de teatro durante la temporada,</li><li>d) un descuento adicional del 50 % en uno de los campamentos ISL de la temporada,</li><li>e) recibir el kit ISL Community.</li></ul>
+<p>Los límites de 10 (diez) talleres y 120 (ciento veinte) horas del Stage Pass se aplican conjuntamente. Cuando el Miembro haya participado en 10 (diez) talleres o haya agotado las 120 (ciento veinte) horas, termina el derecho a participar gratuitamente en talleres, aunque no se haya alcanzado el otro límite.</p>
+<p><b>2.3. Premium Pass</b><br>El Premium Pass está pensado para quienes quieren acceder a toda la experiencia de talleres, campamentos y escena de International Stage Lab. El Miembro con Premium Pass tiene derecho a:</p>
+<ul><li>a) participar en todos los talleres internacionales organizados por ISL durante la temporada,</li><li>b) entradas para 2 (dos) personas para cada una de 5 (cinco) obras de teatro durante la temporada,</li><li>c) participar gratuitamente en uno de los campamentos ISL de la temporada,</li><li>d) recibir el kit ISL Community.</li></ul>
+<p>La participación en talleres con Premium Pass se limita a los talleres internacionales anunciados por ISL durante el periodo de membresía. Las condiciones de plazas, inscripción y programa de cada taller se aplican por separado.</p>
+<p><b>2.4. Condiciones de participación y reserva</b></p>
+<ul><li>a) El Miembro debe reservar con antelación, mediante el sistema de inscripción fijado por la Organización, los talleres en los que quiera participar con la membresía.</li>
+<li>b) Las plazas para miembros se fijan para cada taller. La Organización puede reservar una parte de las plazas de cada taller a los miembros de ISL Community. Ser miembro no garantiza plaza automática e ilimitada en todos los talleres.</li>
+<li>c) Una vez confirmada la reserva por la Organización, la duración total del taller se descuenta del número de talleres y horas del Miembro.</li>
+<li>d) Las reservas confirmadas no pueden cancelarse por motivos personales del Miembro y las horas no se devuelven a su tarjeta.</li>
+<li>e) Si el Miembro no asiste a un taller reservado, las horas también se consideran utilizadas.</li>
+<li>f) En caso de fuerza mayor documentada ajena al control del Miembro, la Organización podrá, a su criterio, volver a abonar las horas no utilizadas o trasladar la reserva a otro taller.</li>
+<li>g) Si la Organización cancela el taller o este no puede celebrarse por fuerza mayor, las horas descontadas se vuelven a abonar en la cuenta del Miembro.</li></ul>
+<h2>3. Duración de la membresía</h2>
+<p>3.1. Las membresías ISL Community son por temporada.</p>
+<p>3.2. La membresía adquirida en virtud de este Contrato es válida hasta el 31.08.2027.</p>
+<p>3.3. Al finalizar la membresía, los derechos no utilizados (talleres, horas, entradas, campamento u otros) caducan automáticamente.</p>
+<p>3.4. Los derechos no utilizados no pueden trasladarse al siguiente periodo ni canjearse por dinero.</p>
+<h2>4. Precio de la membresía y pago</h2>
+<p>4.1. El precio depende del tipo de membresía elegido y se comunica claramente al Miembro al inscribirse.</p>
+<p>4.2. La membresía se activa una vez pagado íntegramente el precio y aprobada por la Organización.</p>
+<p>4.3. Los derechos ofrecidos se limitan al contenido del paquete adquirido.</p>
+<p>4.4. Salvo indicación expresa en contrario, los derechos concedidos a cambio del precio no pueden reclamarse en efectivo.</p>
+<p>4.5. Las facturas y demás documentos legales se emiten conforme a la legislación vigente.</p>
+<h2>5. Cambios, aplazamiento y cancelación de programas</h2>
+<p>5.1. La Organización tiene derecho a cambiar la fecha de un programa, aplazarlo, cambiar su formato o cancelarlo por motivos como la salud del formador, problemas de transporte, trámites de visado, desastres naturales, guerra, epidemias, huelgas, decisiones de las autoridades, fallos técnicos, fuerza mayor u otras causas similares fuera de su control razonable.</p>
+<p>5.2. La Organización puede cambiar el formador, el contenido, los horarios o el lugar cuando lo considere necesario.</p>
+<p>5.3. Si la Organización cancela un taller, las horas ya descontadas se vuelven a abonar en la cuenta del Miembro.</p>
+<p>5.4. La Organización no responde de los gastos de transporte, alojamiento u otros servicios de terceros del Miembro derivados de un programa cancelado o aplazado.</p>
+<h2>6. Cesión y uso de la membresía</h2>
+<p>6.1. La membresía ISL Community es personal y solo puede usarla el Miembro.</p>
+<p>6.2. La membresía, incluidos la tarjeta, las horas de taller, los derechos de participación, las entradas o los derechos de campamento, no puede cederse a terceros total ni parcialmente.</p>
+<h2>7. Fin de la membresía</h2>
+<p>7.1. La membresía finaliza automáticamente el 31.08.2027.</p>
+<p>7.2. Si el Miembro se comporta de forma que perjudique gravemente la seguridad o el ambiente de trabajo de la Organización, los formadores, el personal u otros participantes, la Organización puede suspender o terminar la membresía.</p>
+<p>7.3. En caso de conducta discriminatoria, amenazante, agresiva, acosadora o ilícita, la Organización puede terminar la membresía de inmediato.</p>
+<p>7.4. Si la membresía termina por culpa del Miembro, no podrá reclamarse reembolso ni valor en efectivo de los derechos no utilizados.</p>
+<h2>8. Uso de fotos y grabaciones</h2>
+<p>8.1. En los talleres, campamentos, obras y demás eventos de ISL Community pueden tomarse fotos, vídeos y grabaciones de sonido.</p>
+<p>8.2. El uso de fotos, vídeos o grabaciones del Miembro en promoción, redes sociales, sitio web, materiales impresos y digitales y archivo se realiza en el marco del consentimiento expreso obtenido por separado cuando sea necesario.</p>
+<p>8.3. El consentimiento sobre imagen y sonido puede obtenerse con independencia de la aceptación del contrato de membresía.</p>
+<p>8.4. El Miembro no reclamará a la Organización honorarios, derechos de autor ni otros derechos por dicho uso.</p>
+<h2>9. Protección de datos personales</h2>
+<p>9.1. Conforme a la Ley turca n.º 6698 de Protección de Datos Personales («KVKK»), No Yapım ve Organizasyon Limited Şirketi puede tratar los datos personales del Miembro como responsable del tratamiento.</p>
+<p>9.2. Pueden tratarse: nombre y apellidos, número de identidad, teléfono, correo electrónico, dirección, datos de facturación y pago, datos de membresía, eventos y asistencia y, cuando sea necesario, grabaciones visuales y sonoras.</p>
+<p>9.3. Los datos pueden tratarse para: a) crear y gestionar la membresía, b) controlar los derechos del Miembro, c) realizar reservas de talleres, teatro y campamentos, d) comunicarse con el Miembro, e) facturación y contabilidad, f) cumplir obligaciones legales.</p>
+<p>9.4. Los datos pueden compartirse, en la medida necesaria, con proveedores de la Organización debidamente autorizados. Más detalles en el <a href="../kvkk/">Aviso de privacidad (KVKK)</a>.</p>
+<p>9.5. El Miembro puede ejercer por escrito ante la Organización sus derechos del artículo 11 de la KVKK.</p>
+<h2>10. Consentimiento expreso</h2>
+<p>El consentimiento expreso para tratar datos personales con fines de gestión de eventos, comunicación, anuncios, información, promoción y archivo, y para recibir información sobre futuros eventos, se obtiene en la página de pago mediante una casilla independiente y opcional. No darlo no afecta a la membresía; el consentimiento dado puede retirarse en cualquier momento escribiendo a <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>.</p>
+<h2>11. Ley aplicable y jurisdicción</h2>
+<p>A los litigios derivados del presente Contrato se aplica la ley turca. Sin perjuicio de las normas imperativas de competencia de la legislación de consumo, son competentes los Tribunales y Oficinas de Ejecución de Estambul Centro (Çağlayan).</p>
+<h2>12. Aprobación y aceptación</h2>
+<p>Al marcar la casilla de la página de pago, el Miembro declara haber leído, comprendido y aceptado íntegramente este contrato de membresía ISL Community, el contenido del paquete adquirido, la duración y demás condiciones de la membresía y el <a href="../kvkk/">Aviso de privacidad (KVKK)</a>. La aceptación electrónica se registra con la fecha, la hora y la dirección IP, y se envía una copia del Contrato al correo del Miembro. Los Miembros menores de 18 años se inscriben con la aprobación de su representante legal, cuyo nombre se solicita en la página de pago.</p>
+'''

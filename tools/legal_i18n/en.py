@@ -173,3 +173,90 @@ KVKK = '''
 <h2>Your rights</h2>
 <p>Under Article 11 of the KVKK, you have the right to learn whether your personal data is processed, to request information, to ask for it to be corrected or deleted, to learn the third parties to whom it is transferred, and to object. You can send your applications in writing to <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> or to the address above.</p>
 '''
+TITLES['uyelik-sozlesmesi'] = 'ISL Community Membership Agreement'
+M_BLANK = '<i>entered on the payment page</i>'
+M_TIER = 'Start Pass / Stage Pass / Premium Pass (the card chosen on the payment page)'
+M_START = 'Date of payment'
+MEMBERSHIP = '''
+<p class="lg-meta">Distance service contract · Membership end date: <b>31.08.2027</b></p>
+<h2>Parties</h2>
+<p>This ISL Community Membership Agreement (the “Agreement”) is concluded between No Yapım ve Organizasyon Limited Şirketi, which runs the membership programme (the “Organiser”), and the person applying for membership whose details are given below (the “Member”).</p>
+<p><b>Organiser:</b></p>
+{SELLER}
+<p><b>Member:</b></p>
+<dl class="lg-firm">
+<div><dt>Full name</dt><dd>{M_name}</dd></div>
+<div><dt>Turkish ID / passport no</dt><dd>{M_idno}</dd></div>
+<div><dt>Address</dt><dd>{M_address}</dd></div>
+<div><dt>Phone</dt><dd>{M_phone}</dd></div>
+<div><dt>Email</dt><dd>{M_email}</dd></div>
+{M_guardian}<div><dt>Membership type</dt><dd>{M_tier}</dd></div>
+<div><dt>Membership start date</dt><dd>{M_start}</dd></div>
+<div><dt>Membership end date</dt><dd>31.08.2027</dd></div>
+</dl>
+<h2>1. Subject of the Agreement</h2>
+<p>1.1. The subject of this Agreement is to set out the rights and obligations of the parties regarding the Member joining the ISL Community membership programme run by International Stage Lab. (“ISL”) and using the rights and benefits of their membership card.</p>
+<p>1.2. ISL Community is a membership programme created to make access easier to international workshops, theatre performances, camps and other cultural and artistic activities organised by ISL.</p>
+<p>1.3. Membership rights differ according to the type purchased by the Member: Start Pass, Stage Pass or Premium Pass.</p>
+<p>1.4. The membership card may only be used by the Member in whose name it is issued. The card may not be transferred, sold or used by a third party without the Organiser’s written consent.</p>
+<h2>2. Membership types and rights</h2>
+<p><b>2.1. Start Pass</b><br>Start Pass is designed for people who want to take their first step into the world of International Stage Lab. and take part in ISL’s international programmes during the season. A Start Pass Member is entitled to:</p>
+<ul><li>a) attend 5 (five) international workshops during the season,</li><li>b) a total of 60 (sixty) hours of workshop attendance within those workshops,</li><li>c) tickets for 2 (two) people for 1 (one) theatre performance during the season,</li><li>d) an additional 25% discount at one of the ISL camps held during the season,</li><li>e) receive the ISL Community Kit.</li></ul>
+<p>The limits of 5 (five) workshops and 60 (sixty) hours under Start Pass apply together. Once the Member has attended 5 (five) workshops or used the total of 60 (sixty) hours, the right to attend workshops free of charge under the membership ends, even if the other limit has not yet been reached.</p>
+<p><b>2.2. Stage Pass</b><br>Stage Pass is designed for people who want to take part in the ISL world more fully and regularly. A Stage Pass Member is entitled to:</p>
+<ul><li>a) attend 10 (ten) international workshops during the season,</li><li>b) a total of 120 (one hundred and twenty) hours of workshop attendance within those workshops,</li><li>c) tickets for 2 (two) people for each of 2 (two) theatre performances during the season,</li><li>d) an additional 50% discount at one of the ISL camps held during the season,</li><li>e) receive the ISL Community Kit.</li></ul>
+<p>The limits of 10 (ten) workshops and 120 (one hundred and twenty) hours under Stage Pass apply together. Once the Member has attended 10 (ten) workshops or used the total of 120 (one hundred and twenty) hours, the right to attend workshops free of charge under the membership ends, even if the other limit has not yet been reached.</p>
+<p><b>2.3. Premium Pass</b><br>Premium Pass is designed for people who want access to the full workshop, camp and stage experience of International Stage Lab. A Premium Pass Member is entitled to:</p>
+<ul><li>a) attend all international workshops organised by ISL during the season,</li><li>b) tickets for 2 (two) people for each of 5 (five) theatre performances during the season,</li><li>c) attend one of the ISL camps held during the season free of charge,</li><li>d) receive the ISL Community Kit.</li></ul>
+<p>Workshop attendance under Premium Pass is limited to the international workshops announced by ISL during the membership period. The places, registration and programme conditions of each workshop apply separately.</p>
+<p><b>2.4. Workshop attendance and booking conditions</b></p>
+<ul><li>a) The Member must book in advance, through the registration system set by the Organiser, any workshop they wish to attend under the membership.</li>
+<li>b) Member places are set separately for each workshop. The Organiser may reserve part of each workshop’s total places for ISL Community members. Membership does not guarantee automatic and unlimited places in every workshop.</li>
+<li>c) Once the Organiser confirms the Member’s workshop booking, the total training time of that workshop is deducted from the Member’s workshop count and hours under the membership.</li>
+<li>d) Confirmed workshop bookings cannot be cancelled for the Member’s personal reasons, and the hours of that workshop are not credited back to the Member’s card.</li>
+<li>e) If the Member does not attend a workshop they have booked, the hours of that workshop are also considered used.</li>
+<li>f) In the case of documented force majeure beyond the Member’s control, the Organiser may, at its discretion, credit unused hours back to the Member’s account or move the booking to another workshop.</li>
+<li>g) If a workshop is cancelled by the Organiser or cannot take place due to force majeure, the hours deducted for that workshop are credited back to the Member’s account.</li></ul>
+<h2>3. Membership period</h2>
+<p>3.1. ISL Community memberships are seasonal.</p>
+<p>3.2. Membership purchased under this Agreement is valid until 31.08.2027.</p>
+<p>3.3. When the membership period ends, any unused workshop, hour, theatre ticket, camp or other membership rights expire automatically.</p>
+<p>3.4. Unused membership rights cannot be carried over to the next membership period or exchanged for cash.</p>
+<h2>4. Membership fee and payment</h2>
+<p>4.1. The membership fee depends on the membership type chosen by the Member and is clearly stated to the Member at registration.</p>
+<p>4.2. The membership becomes active once the fee has been paid in full and the Organiser has approved the membership.</p>
+<p>4.3. The rights offered under the membership are limited to the scope of the membership package purchased.</p>
+<p>4.4. Unless expressly stated otherwise, the rights granted in return for the membership fee cannot be claimed in cash.</p>
+<p>4.5. Invoices or other legal documents for the membership fee are issued in accordance with the applicable legislation.</p>
+<h2>5. Programme changes, postponement and cancellation</h2>
+<p>5.1. The Organiser has the right to change the date of a programme, postpone it, change its format or cancel it for reasons such as the tutor’s health, transport problems, visa procedures, natural disasters, war, epidemics, strikes, decisions of the authorities, technical failures, force majeure or similar reasons beyond the Organiser’s reasonable control.</p>
+<p>5.2. The Organiser may change the tutor, programme content, programme times or venue where it considers this necessary.</p>
+<p>5.3. If a workshop is cancelled by the Organiser, the hours previously deducted from the membership are credited back to the Member’s account.</p>
+<p>5.4. The Organiser is not responsible for the Member’s travel, accommodation or other third-party service costs arising from a programme cancelled or postponed by the Organiser.</p>
+<h2>6. Transfer and use of membership</h2>
+<p>6.1. ISL Community membership is personal and may only be used by the Member.</p>
+<p>6.2. The membership, including the card, workshop hours, workshop attendance rights, theatre tickets or camp rights, cannot be transferred to third parties in whole or in part.</p>
+<h2>7. Termination of membership</h2>
+<p>7.1. The membership ends automatically on 31.08.2027.</p>
+<p>7.2. If the Member behaves in a way that seriously harms the safety or working environment of the Organiser, tutors, staff or other participants, the Organiser may suspend or terminate the membership.</p>
+<p>7.3. In the case of discriminatory, threatening, aggressive, harassing or unlawful behaviour, the Organiser may terminate the membership immediately.</p>
+<p>7.4. If the membership is terminated due to the Member’s fault, no refund or cash value of unused membership rights may be claimed.</p>
+<h2>8. Use of photos and recordings</h2>
+<p>8.1. Photos, videos and audio recordings may be taken at workshops, camps, theatre and other events held within ISL Community.</p>
+<p>8.2. Use of the Member’s photos, videos or audio recordings in promotion, social media, the website, printed and digital promotional materials and archive activities is carried out within the scope of explicit consent obtained separately where required.</p>
+<p>8.3. Explicit consent for the use of images and audio may be obtained independently of the acceptance of the membership agreement.</p>
+<p>8.4. The Member agrees not to claim any fee, royalty or other right from the Organiser for such use.</p>
+<h2>9. Protection of personal data</h2>
+<p>9.1. Under Turkish Law No. 6698 on the Protection of Personal Data (“KVKK”), the Member’s personal data may be processed by No Yapım ve Organizasyon Limited Şirketi as data controller.</p>
+<p>9.2. Data that may be processed include full name, identity number, phone number, email address, address, invoice and payment details, membership details, event and attendance details and, where necessary, visual and audio recordings.</p>
+<p>9.3. Personal data may be processed for the purposes of a) creating and running the ISL Community membership, b) tracking membership rights, c) making workshop, theatre and camp bookings, d) communicating with the Member, e) invoicing and accounting, f) fulfilling legal obligations.</p>
+<p>9.4. Personal data may be shared, as far as necessary, with service providers used by the Organiser and duly authorised under the legislation. Details are in the <a href="../kvkk/">Privacy Notice (KVKK)</a>.</p>
+<p>9.5. The Member may apply to the Organiser in writing to exercise their rights under Article 11 of the KVKK.</p>
+<h2>10. Explicit consent</h2>
+<p>Explicit consent to the processing of personal data for running events, communication, announcements, information, promotion and archive purposes, and to receiving information about future events, is obtained on the payment page with a separate, optional checkbox. Not giving it does not affect the membership; consent given can be withdrawn at any time by writing to <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>.</p>
+<h2>11. Governing law and jurisdiction</h2>
+<p>Turkish law applies to disputes arising from this Agreement. Without prejudice to the mandatory jurisdiction rules of consumer legislation, the Istanbul Central (Çağlayan) Courts and Enforcement Offices have jurisdiction.</p>
+<h2>12. Approval and acceptance</h2>
+<p>By ticking the box on the payment page, the Member declares that they have fully read, understood and accepted this ISL Community Membership Agreement, the scope of the package purchased, the membership period and the other membership conditions, and the <a href="../kvkk/">Privacy Notice (KVKK)</a>. The electronic acceptance is recorded with the date, time and IP address, and a copy of the Agreement is sent to the Member’s email address. Members under 18 are registered with the approval of their legal guardian, whose full name is requested on the payment page.</p>
+'''
+M_GUARD = 'Legal guardian (under 18)'

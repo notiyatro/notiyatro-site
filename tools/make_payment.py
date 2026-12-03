@@ -56,6 +56,9 @@ T = {
    card='Kart bilgileri', holder='Kart üzerindeki isim', cardno='Kart numarası', exp='Son kullanma (AA/YY)', cvv='CVV',
    consent='<a href="{p}yasal/{c}/" target="_blank">{cn}</a>\'ni ve <a href="{p}yasal/on-bilgilendirme/" target="_blank">Ön Bilgilendirme Formu</a>\'nu okudum, kabul ediyorum. Programa 45 günden az kala yapılan iptallerde ve kişisel nedenlerle katılamamam halinde iade yapılmayacağını biliyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    cn=dict(atolye='Atölye Katılım Sözleşmesi', kamp='Kamp Katılım Sözleşmesi'),
+   mem='Üyelik bilgileri', mem_note='Bu bilgiler üyelik sözleşmesine ve faturaya yazılır.', idno='T.C. kimlik no (yabancı uyrukluysan pasaport no)', address='Açık adres', minorq='18 yaşından küçüğüm', guardian='Yasal temsilcinin (veli) adı soyadı',
+   consent_m='<a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Üyelik Sözleşmesi</a>\'ni okudum, kabul ediyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
+   mkt_m='<b>İsteğe bağlı:</b> Kişisel verilerimin duyuru, bilgilendirme, tanıtım ve arşiv amaçlarıyla işlenmesine ve gelecekteki etkinlikler hakkında bilgilendirilmeye açık rıza veriyorum.',
    mkt='<b>İsteğe bağlı:</b> Gelecekteki atölye ve kamplar hakkında bilgilendirme almak ve verilerimin bu amaçla işlenmesi için açık rıza veriyorum.',
    minor='18 yaşından küçüksen kayıt veli onayıyla yapılır; ödemeden sonra velinin bilgileri için seninle iletişime geçeriz.',
    refund_ok='{d} tarihine kadar iptal edersen ücretin tamamı iade edilir.', refund_no='Programa {n} günden az kaldığı için bu kayıtta iade yapılmaz.',
@@ -65,7 +68,7 @@ T = {
    wa='WhatsApp\'tan yaz', back='Tüm atölyeler', backhref='atolyeler/',
    dc=dict(q='İndirim kodun var mı?', ph='KOD', lbl='İndirim kodu', apply='Uygula', rm='Kaldır', ok='{c} kodu uygulandı', line='İndirim', checking='Kontrol ediliyor…',
      e=dict(invalid='Bu kod geçerli değil.', inactive='Bu kod şu an kullanılamıyor.', expired='Bu kodun süresi dolmuş.', not_started='Bu kod henüz kullanıma açılmadı.', used_up='Bu kodun kullanım hakkı dolmuş.', program='Bu kod bu programda geçerli değil.', used_by_you='Bu kodu daha önce kullanmışsın.', min_total='Bu kod bu programa uygulanamıyor.', network='Kod kontrol edilemedi, tekrar dene.')),
-   err=dict(name='Adını ve soyadını yaz.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.',
+   err=dict(idno='Geçerli bir T.C. kimlik ya da pasaport numarası yaz.', address='Açık adresini yaz.', guardian='Yasal temsilcinin adını ve soyadını yaz.', name='Adını ve soyadını yaz.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.',
             holder='Kart üzerindeki ismi yaz.', cardno='Kart numarası geçersiz görünüyor.', exp='Son kullanma tarihini AA/YY olarak yaz.',
             expired='Kartın son kullanma tarihi geçmiş.', cvv='CVV 3 ya da 4 haneli olmalı.', consent='Devam etmek için sözleşmeleri onaylaman gerekiyor.',
             not_configured='Online ödeme şu an etkin değil. Kayıt için WhatsApp\'tan yazabilirsin.',
@@ -84,6 +87,9 @@ T = {
    card='Card details', holder='Name on card', cardno='Card number', exp='Expiry (MM/YY)', cvv='CVV',
    consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    cn=dict(atolye='Workshop Participation Agreement', kamp='Camp Participation Agreement'),
+   mem='Membership details', mem_note='These details are written on the membership agreement and the invoice.', idno='Turkish ID number (passport number if you are not a Turkish citizen)', address='Full address', minorq='I am under 18', guardian='Full name of your parent or legal guardian',
+   consent_m='I have read and accept the <a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Membership Agreement</a>, and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
+   mkt_m='<b>Optional:</b> I consent to my personal data being processed for announcements, information, promotion and archive purposes, and to receiving information about future events.',
    mkt='<b>Optional:</b> I consent to receiving information about future workshops and camps and to my data being processed for that purpose.',
    minor='If you are under 18, registration requires a parent or guardian’s consent; we will contact you after payment for their details.',
    refund_ok='Cancel by {d} for a full refund.', refund_no='Fewer than {n} days remain before the programme, so this booking is non-refundable.',
@@ -93,7 +99,7 @@ T = {
    wa='Message us on WhatsApp', back='All workshops', backhref='workshops/',
    dc=dict(q='Have a discount code?', ph='CODE', lbl='Discount code', apply='Apply', rm='Remove', ok='Code {c} applied', line='Discount', checking='Checking…',
      e=dict(invalid='This code is not valid.', inactive='This code cannot be used right now.', expired='This code has expired.', not_started='This code is not active yet.', used_up='This code has reached its usage limit.', program='This code is not valid for this programme.', used_by_you='You have already used this code.', min_total='This code cannot be applied to this programme.', network='The code could not be checked. Please try again.')),
-   err=dict(name='Please enter your full name.', email='Please enter a valid email address.', phone='Please enter your phone number.',
+   err=dict(idno='Please enter a valid Turkish ID or passport number.', address='Please enter your full address.', guardian='Please enter your parent or guardian’s full name.', name='Please enter your full name.', email='Please enter a valid email address.', phone='Please enter your phone number.',
             holder='Please enter the name on the card.', cardno='This card number doesn’t look right.', exp='Enter the expiry date as MM/YY.',
             expired='This card has expired.', cvv='CVV must be 3 or 4 digits.', consent='Please accept the agreements to continue.',
             not_configured='Online payment isn’t active right now. Message us on WhatsApp to register.',
@@ -166,6 +172,8 @@ CSS = '''
 .res .ok{background:#e7f4ea;color:#16632b}.res .no{background:#fde9e6;color:var(--red)}
 .res .ord{font-weight:800;background:#F6F4EA;border-radius:12px;padding:12px 16px;display:inline-block;margin:6px 0 16px}
 .res .btn{margin:10px 10px 0 0}
+.memnote{font-size:13px;color:#555;margin:-4px 0 14px}
+#mem-fs textarea{font:inherit;padding:12px 14px;border:1.5px solid #bbb;border-radius:12px;width:100%;box-sizing:border-box;resize:vertical}
 .dcode{margin:16px 0 0}
 .dlink{appearance:none;background:none;border:0;padding:0;font:700 14px Urbanist,system-ui,sans-serif;text-decoration:underline;cursor:pointer;color:inherit}
 .drow{display:flex;gap:8px;margin-top:10px}
@@ -190,12 +198,14 @@ def pay_page(lang):
     if lang == 'tr':
         CT_ATOLYE = _fix(_ct('atolye') + '<h2>Ön Bilgilendirme Formu</h2>' + _pre)
         CT_KAMP = _fix(_ct('kamp') + '<h2>Ön Bilgilendirme Formu</h2>' + _pre)
+        CT_UYELIK = _fix(__import__('legal_text').membership())
     else:
         from legal_i18n import core as _lc
         def _fx(h): return h.replace('href="../', 'href="' + root + lang + '/legal/').replace('<a ', '<a target="_blank" ')
         _ep = '<h2>' + _lc.mod(lang).TITLES['on-bilgilendirme'] + '</h2>' + _lc.body(lang, 'on-bilgilendirme')
         CT_ATOLYE = _fx(_lc.body(lang, 'atolye-sozlesmesi') + _ep)
         CT_KAMP = _fx(_lc.body(lang, 'kamp-sozlesmesi') + _ep)
+        CT_UYELIK = _fx(_lc.body(lang, 'uyelik-sozlesmesi'))
     cat = [dict(id=p['id'], t=p['title'][lang], d=p['date'][lang], price=p['price'], cur=p['currency'], max=p.get('maxInstallment', 1), type=p.get('type', 'atolye'), start=p.get('start')) for p in CAT]
     body = f'''<section class="band" aria-labelledby="h-pay">
   <div class="wrap">
@@ -245,6 +255,7 @@ def pay_page(lang):
         </div>
         <template id="ct-atolye">{CT_ATOLYE}</template>
         <template id="ct-kamp">{CT_KAMP}</template>
+        <template id="ct-uyelik">{CT_UYELIK}</template>
         <label class="consent"><input type="checkbox" id="b-consent"><span id="b-consent-t"></span></label>
         <div class="msg" id="m-bconsent" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
         <button class="btn paybtn" id="b-done" type="button">{x["bank_done"]}</button>
@@ -261,6 +272,16 @@ def pay_page(lang):
             <div class="fld half-m"><label for="f-phone">{x["phone"]}</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required><div class="msg" id="m-phone"></div></div>
           </div>
         </fieldset>
+        <fieldset id="mem-fs" hidden>
+          <legend>{x["mem"]}</legend>
+          <p class="memnote">{x["mem_note"]}</p>
+          <div class="fgrid">
+            <div class="fld full"><label for="m-idno-i">{x["idno"]}</label><input id="m-idno-i" autocomplete="off" maxlength="20" required><div class="msg" id="m-idno"></div></div>
+            <div class="fld full"><label for="m-addr-i">{x["address"]}</label><textarea id="m-addr-i" rows="2" autocomplete="street-address" maxlength="300" required></textarea><div class="msg" id="m-address"></div></div>
+            <label class="consent full" style="margin:0"><input type="checkbox" id="m-minor"><span>{x["minorq"]}</span></label>
+            <div class="fld full" id="m-guard-w" hidden><label for="m-guard-i">{x["guardian"]}</label><input id="m-guard-i" autocomplete="off" maxlength="100"><div class="msg" id="m-guardian"></div></div>
+          </div>
+        </fieldset>
         <fieldset>
           <legend>{x["card"]}</legend>
           <div class="fgrid">
@@ -272,8 +293,8 @@ def pay_page(lang):
         </fieldset>
         <label class="consent"><input type="checkbox" id="f-consent"><span id="consent-t"></span></label>
         <div class="msg" id="m-consent" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
-        <label class="consent"><input type="checkbox" id="f-mkt"><span>{x["mkt"]}</span></label>
-        <p class="minor">{x["minor"]}</p>
+        <label class="consent"><input type="checkbox" id="f-mkt"><span id="mkt-t">{x["mkt"]}</span></label>
+        <p class="minor" id="minor-p">{x["minor"]}</p>
         <button class="btn paybtn" id="paybtn" type="submit"></button>
       </form>
       </div>
@@ -289,7 +310,7 @@ def pay_page(lang):
   const Q = new URLSearchParams(location.search), BT = Q.get('b');
   let p = CAT.find(c => c.id === Q.get('p') && typeof c.price === 'number' && c.price > 0);
   const anyP = CAT.find(c => c.id === Q.get('p'));
-  const legal = (el, prog) => { const CT = prog && prog.type === 'kamp' ? 'kamp' : 'atolye'; el.innerHTML = T.consent.replace('{c}', CT + '-sozlesmesi').replace('{cn}', T.cn[CT]); };
+  const legal = (el, prog) => { if (prog && prog.type === 'uyelik') { el.innerHTML = T.consent_m; return; } const CT = prog && prog.type === 'kamp' ? 'kamp' : 'atolye'; el.innerHTML = T.consent.replace('{c}', CT + '-sozlesmesi').replace('{cn}', T.cn[CT]); };
   const refundLine = prog => {
     if (!prog || !prog.start) return;
     const DAYS = 45, st = new Date(prog.start + 'T00:00:00+03:00'), last = new Date(st.getTime() - DAYS * 864e5);
@@ -326,7 +347,7 @@ def pay_page(lang):
   };
   const codeFail = reason => { clearCode(); $('d-row').hidden = false; dmsg(T.dc.e[reason] || T.dc.e.invalid); $('d-in').focus(); };
   const gate = (prog) => {
-    const CT = prog && prog.type === 'kamp' ? 'kamp' : 'atolye';
+    const CT = prog && prog.type === 'uyelik' ? 'uyelik' : prog && prog.type === 'kamp' ? 'kamp' : 'atolye';
     $('ctbox').innerHTML = $('ct-' + CT).innerHTML;
     const boxes = [$('b-consent'), $('f-consent')];
     boxes.forEach(c => { c.disabled = true; c.checked = false; });
@@ -392,6 +413,10 @@ def pay_page(lang):
   }
   function CARD() {
     legal($('consent-t'), p);
+    const MEM = p.type === 'uyelik';
+    if (MEM) { $('mem-fs').hidden = false; $('minor-p').hidden = true; $('mkt-t').innerHTML = T.mkt_m; $('m-minor').addEventListener('change', () => { $('m-guard-w').hidden = !$('m-minor').checked; }); }
+    const tcOk = v => { if (!/^[1-9][0-9]{10}$/.test(v)) return false; const d = v.split('').map(Number); const o = d[0]+d[2]+d[4]+d[6]+d[8], e = d[1]+d[3]+d[5]+d[7]; return (o * 7 - e) %% 10 === d[9] && d.slice(0, 10).reduce((a, b) => a + b, 0) %% 10 === d[10]; };
+    const idOk = v => /^[0-9]{11}$/.test(v) ? tcOk(v) : /^[A-Z0-9]{6,20}$/i.test(v);
     if (TOTAL == null) { BASE = TOTAL = p.price; CUR = p.cur; }
     $('paybtn').textContent = LANG === 'tr' ? fmt(TOTAL, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(TOTAL, CUR);
     if (p.max > 1) {
@@ -403,7 +428,7 @@ def pay_page(lang):
     $('c-exp').addEventListener('input', e => { let d = digits(e.target.value).slice(0, 4); if (d.length > 2) d = d.slice(0, 2) + '/' + d.slice(2); e.target.value = d; });
     $('c-cvv').addEventListener('input', e => { e.target.value = digits(e.target.value).slice(0, 4); });
     const luhn = n => { let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s %% 10 === 0; };
-    const fields = {name:'f-name', email:'f-email', phone:'f-phone', holder:'c-holder', cardno:'c-no', exp:'c-exp', cvv:'c-cvv'};
+    const fields = {name:'f-name', email:'f-email', phone:'f-phone', idno:'m-idno-i', address:'m-addr-i', guardian:'m-guard-i', holder:'c-holder', cardno:'c-no', exp:'c-exp', cvv:'c-cvv'};
     const setErr = (k, msg) => { const el = $(fields[k] || 'f-consent'); if (el) el.setAttribute('aria-invalid', !!msg); $('m-' + k).textContent = msg || ''; };
     Object.entries(fields).forEach(([k, id]) => $(id).addEventListener('input', () => setErr(k, '')));
     $('f-consent').addEventListener('change', () => setErr('consent', ''));
@@ -419,6 +444,8 @@ def pay_page(lang):
       if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v.email)) errs.email = T.err.email;
       if (digits(v.phone).length < 7) errs.phone = T.err.phone;
       }
+      const mem = MEM ? {idno: $('m-idno-i').value.replace(/\s+/g, '').toUpperCase(), address: $('m-addr-i').value.trim(), minor: $('m-minor').checked, guardian: $('m-guard-i').value.trim()} : null;
+      if (MEM) { if (!idOk(mem.idno)) errs.idno = T.err.idno; if (mem.address.length < 10) errs.address = T.err.address; if (mem.minor && mem.guardian.length < 3) errs.guardian = T.err.guardian; }
       if (v.holder.length < 3) errs.holder = T.err.holder;
       if (v.cardno.length < 13 || v.cardno.length > 19 || !luhn(v.cardno)) errs.cardno = T.err.cardno;
       const m = /^(\\d{2})\\/(\\d{2})$/.exec(v.exp);
@@ -426,14 +453,14 @@ def pay_page(lang):
       else { const now = new Date(), y = 2000 + +m[2]; if (y < now.getFullYear() || (y === now.getFullYear() && +m[1] < now.getMonth() + 1)) errs.exp = T.err.expired; }
       if (!/^\\d{3,4}$/.test(v.cvv)) errs.cvv = T.err.cvv;
       if (!READ) errs.consent = T.ct_need; else if (!$('f-consent').checked) errs.consent = T.err.consent;
-      ['name','email','phone','holder','cardno','exp','cvv','consent'].forEach(k => setErr(k, errs[k]));
+      ['name','email','phone','idno','address','guardian','holder','cardno','exp','cvv','consent'].forEach(k => setErr(k, errs[k]));
       const first = Object.keys(errs)[0];
       if (first) { ($(fields[first]) || $('f-consent')).focus(); return; }
       btn.disabled = true; btn.textContent = T.paying;
       try {
         // Kart bilgileri bu isteğe EKLENMEZ; yalnızca kişi ve program bilgisi gider.
         const r = await fetch('/api/pay-start', {method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined})});
+          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined})});
         const d = await r.json().catch(() => ({error: r.status === 404 ? 'not_configured' : 'gateway'}));
         if (d.error === 'code') { btn.disabled = false; codeFail(d.reason); showTotal(); return; }
         if (!r.ok || !d.sessionId) throw new Error(d.error || 'gateway');
@@ -450,7 +477,7 @@ def pay_page(lang):
     addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; showTotal(); } });
   }
 }
-</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], dc=x['dc']), ensure_ascii=False), lang)
+</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
     return shell(lang, prefix, lang_href, x['title'], CSS, body, js, noindex=True)
 
 
@@ -771,7 +798,7 @@ def admin_page():
     const paid = ORDERS.filter(o => o.status === 'paid'); const sums = {}; paid.forEach(o => { sums[o.currency] = (sums[o.currency] || 0) + o.amount; });
     $('n-orders').textContent = ORDERS.length || '';
     $('stats').innerHTML = `<div><b>${paid.length}</b>kartla ödenen</div>` + Object.entries(sums).map(([c, v]) => `<div><b>${money(v, c)}</b>tahsilat</div>`).join('');
-    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span></td></tr>`).join('') || '<tr><td colspan="8">Kartlı ödeme yok.</td></tr>';
+    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}${o.member ? `<br><small>Kimlik: ${esc(o.member.idno)} · ${esc(o.member.address)}${o.member.guardian ? ' · Veli: ' + esc(o.member.guardian) : ''}</small>` : ''}${o.acceptance ? `<br><small>Sözleşme onayı: ${esc(dt(o.acceptance.at))} · IP ${esc(o.acceptance.ip || '-')}</small>` : ''}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span></td></tr>`).join('') || '<tr><td colspan="8">Kartlı ödeme yok.</td></tr>';
   }
   $('alist').addEventListener('click', async e => {
     const cvb = e.target.closest('[data-cv]');
@@ -943,6 +970,14 @@ for k in LEGAL: out[f'yasal/{k}/index.html'] = legal_page(k)
 _items = ''.join(f'<li><a href="{k}/">{v[0]}</a></li>' for k, v in LEGAL.items())
 out['yasal/index.html'] = shell('tr', '../', '../en/', 'Sözleşmeler ve yasal metinler — NO Tiyatro', LEGAL_CSS + '.lg-list{list-style:none;padding:0;display:grid;gap:10px;margin:26px 0}.lg-list a{display:block;border:1.5px solid #000;border-radius:16px;padding:18px 20px;font-size:18px;text-decoration:none}.lg-list a:hover{background:#F6F4EA}',
   f'<section class="band"><div class="wrap lg"><p class="kick2">NO Tiyatro · Yasal</p><h1>Sözleşmeler ve yasal metinler</h1><p>notiyatro.com üzerinden yapılan atölye ve kamp kayıtlarında geçerli mesafeli hizmet sözleşmeleri, Hediyeler bölümündeki ürün siparişlerinde geçerli mesafeli satış sözleşmesi, ön bilgilendirme formları, iptal, cayma ve iade koşulları ile kişisel verilerin korunmasına ilişkin metinler.</p><ul class="lg-list">{_items}</ul>{__import__("legal_text").SELLER}</div></section>', '')
+# Üyelik sözleşmesinin e-posta kopyası için şablonlar (Netlify fonksiyonu doldurur).
+import hashlib as _hl
+from legal_i18n import core as _lcore
+_PH = dict(name='%%name%%', idno='%%idno%%', address='%%address%%', phone='%%phone%%', email='%%email%%', tier='%%tier%%', start='%%start%%', guardian='%%guardian%%')
+_abs = lambda h, base: h.replace('href="../', 'href="https://notiyatro.com' + base)
+_ct = {'tr': _abs(__import__('legal_text').membership(_PH), '/yasal/'), 'en': _abs(_lcore.membership('en', _PH), '/en/legal/')}
+_ct['version'] = _hl.sha256((_ct['tr'] + _ct['en']).encode()).hexdigest()[:16]
+open(f'{ROOT}/netlify/functions/lib/contracts.mjs', 'w').write('// make_payment.py tarafından üretilir; elle düzenleme.\nexport const MEMBERSHIP = ' + json.dumps(_ct, ensure_ascii=False) + ';\n')
 for path, html in out.items():
     full = f'{ROOT}/{path}'; os.makedirs(os.path.dirname(full), exist_ok=True); open(full, 'w').write(html)
 print('pages ok; priced programmes:', PAID or 'none')

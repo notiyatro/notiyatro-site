@@ -173,3 +173,90 @@ KVKK = '''
 <h2>Vos droits</h2>
 <p>Conformément à l’article 11 de la KVKK, vous avez le droit de savoir si vos données sont traitées, de demander des informations, d’en demander la rectification ou la suppression, de connaître les tiers destinataires et de vous opposer au traitement. Adressez vos demandes par écrit à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> ou à l’adresse ci-dessus.</p>
 '''
+TITLES['uyelik-sozlesmesi'] = 'Contrat d’adhésion ISL Community'
+M_BLANK = '<i>saisi sur la page de paiement</i>'
+M_TIER = 'Start Pass / Stage Pass / Premium Pass (carte choisie sur la page de paiement)'
+M_START = 'Date du paiement'
+M_GUARD = 'Représentant légal (moins de 18 ans)'
+MEMBERSHIP = '''
+<p class="lg-meta">Contrat de prestation de services à distance · Fin de l’adhésion : <b>31.08.2027</b></p>
+<h2>Parties</h2>
+<p>Le présent contrat d’adhésion ISL Community (le « Contrat ») est conclu entre No Yapım ve Organizasyon Limited Şirketi, qui organise le programme d’adhésion (l’« Organisation »), et la personne qui demande l’adhésion et dont les informations figurent ci-dessous (le « Membre »).</p>
+<p><b>Organisation :</b></p>
+{SELLER}
+<p><b>Membre :</b></p>
+<dl class="lg-firm">
+<div><dt>Nom et prénom</dt><dd>{M_name}</dd></div>
+<div><dt>N° d’identité turc / passeport</dt><dd>{M_idno}</dd></div>
+<div><dt>Adresse</dt><dd>{M_address}</dd></div>
+<div><dt>Téléphone</dt><dd>{M_phone}</dd></div>
+<div><dt>E-mail</dt><dd>{M_email}</dd></div>
+{M_guardian}<div><dt>Type d’adhésion</dt><dd>{M_tier}</dd></div>
+<div><dt>Début de l’adhésion</dt><dd>{M_start}</dd></div>
+<div><dt>Fin de l’adhésion</dt><dd>31.08.2027</dd></div>
+</dl>
+<h2>1. Objet du Contrat</h2>
+<p>1.1. Le présent Contrat a pour objet de fixer les droits et obligations des parties concernant l’adhésion du Membre au programme ISL Community géré par International Stage Lab. (« ISL ») et l’usage des droits et avantages de sa carte de membre.</p>
+<p>1.2. ISL Community est un programme d’adhésion destiné à faciliter l’accès aux ateliers internationaux, spectacles, stages et autres activités culturelles et artistiques organisés par ISL.</p>
+<p>1.3. Les droits varient selon le type d’adhésion acheté par le Membre : Start Pass, Stage Pass ou Premium Pass.</p>
+<p>1.4. La carte de membre ne peut être utilisée que par le Membre à qui elle est délivrée. Elle ne peut être cédée, vendue ou utilisée par un tiers sans l’accord écrit de l’Organisation.</p>
+<h2>2. Types d’adhésion et droits</h2>
+<p><b>2.1. Start Pass</b><br>Le Start Pass s’adresse à ceux qui veulent faire un premier pas dans l’univers d’International Stage Lab. et profiter des programmes internationaux d’ISL pendant la saison. Le Membre titulaire du Start Pass a droit à :</p>
+<ul><li>a) participer à 5 (cinq) ateliers internationaux pendant la saison,</li><li>b) un total de 60 (soixante) heures de participation dans le cadre de ces ateliers,</li><li>c) des billets pour 2 (deux) personnes pour 1 (un) spectacle pendant la saison,</li><li>d) une réduction supplémentaire de 25 % sur l’un des stages ISL de la saison,</li><li>e) recevoir le kit ISL Community.</li></ul>
+<p>Les limites de 5 (cinq) ateliers et de 60 (soixante) heures du Start Pass s’appliquent ensemble. Dès que le Membre a participé à 5 (cinq) ateliers ou utilisé les 60 (soixante) heures, le droit de participer gratuitement aux ateliers prend fin, même si l’autre limite n’est pas atteinte.</p>
+<p><b>2.2. Stage Pass</b><br>Le Stage Pass s’adresse à ceux qui veulent participer plus largement et régulièrement à l’univers ISL. Le Membre titulaire du Stage Pass a droit à :</p>
+<ul><li>a) participer à 10 (dix) ateliers internationaux pendant la saison,</li><li>b) un total de 120 (cent vingt) heures de participation dans le cadre de ces ateliers,</li><li>c) des billets pour 2 (deux) personnes pour chacun de 2 (deux) spectacles pendant la saison,</li><li>d) une réduction supplémentaire de 50 % sur l’un des stages ISL de la saison,</li><li>e) recevoir le kit ISL Community.</li></ul>
+<p>Les limites de 10 (dix) ateliers et de 120 (cent vingt) heures du Stage Pass s’appliquent ensemble. Dès que le Membre a participé à 10 (dix) ateliers ou utilisé les 120 (cent vingt) heures, le droit de participer gratuitement aux ateliers prend fin, même si l’autre limite n’est pas atteinte.</p>
+<p><b>2.3. Premium Pass</b><br>Le Premium Pass s’adresse à ceux qui veulent accéder à toute l’expérience d’ateliers, de stages et de scène d’International Stage Lab. Le Membre titulaire du Premium Pass a droit à :</p>
+<ul><li>a) participer à tous les ateliers internationaux organisés par ISL pendant la saison,</li><li>b) des billets pour 2 (deux) personnes pour chacun de 5 (cinq) spectacles pendant la saison,</li><li>c) participer gratuitement à l’un des stages ISL de la saison,</li><li>d) recevoir le kit ISL Community.</li></ul>
+<p>La participation aux ateliers avec le Premium Pass est limitée aux ateliers internationaux annoncés par ISL pendant la période d’adhésion. Les conditions de places, d’inscription et de programme de chaque atelier s’appliquent séparément.</p>
+<p><b>2.4. Conditions de participation et de réservation</b></p>
+<ul><li>a) Le Membre doit réserver à l’avance, via le système d’inscription fixé par l’Organisation, tout atelier auquel il souhaite participer dans le cadre de l’adhésion.</li>
+<li>b) Les places réservées aux membres sont fixées pour chaque atelier. L’Organisation peut réserver une partie des places de chaque atelier aux membres ISL Community. L’adhésion ne garantit pas automatiquement une place illimitée dans chaque atelier.</li>
+<li>c) Dès que l’Organisation confirme la réservation, la durée totale de l’atelier est déduite du nombre d’ateliers et des heures du Membre.</li>
+<li>d) Les réservations confirmées ne peuvent pas être annulées pour des raisons personnelles du Membre, et les heures ne sont pas recréditées sur sa carte.</li>
+<li>e) Si le Membre ne participe pas à un atelier réservé, les heures sont également considérées comme utilisées.</li>
+<li>f) En cas de force majeure justifiée échappant au contrôle du Membre, l’Organisation peut, à sa discrétion, recréditer les heures non utilisées ou transférer la réservation sur un autre atelier.</li>
+<li>g) Si l’atelier est annulé par l’Organisation ou ne peut avoir lieu pour cause de force majeure, les heures déduites sont recréditées sur le compte du Membre.</li></ul>
+<h2>3. Durée de l’adhésion</h2>
+<p>3.1. Les adhésions ISL Community sont saisonnières.</p>
+<p>3.2. L’adhésion achetée au titre du présent Contrat est valable jusqu’au 31.08.2027.</p>
+<p>3.3. À la fin de l’adhésion, les droits non utilisés (ateliers, heures, billets de spectacle, stage ou autres) expirent automatiquement.</p>
+<p>3.4. Les droits non utilisés ne peuvent être reportés sur la période suivante ni convertis en espèces.</p>
+<h2>4. Prix de l’adhésion et paiement</h2>
+<p>4.1. Le prix dépend du type d’adhésion choisi et est clairement communiqué au Membre lors de l’inscription.</p>
+<p>4.2. L’adhésion devient active une fois le prix intégralement payé et l’adhésion approuvée par l’Organisation.</p>
+<p>4.3. Les droits offerts sont limités au contenu du forfait acheté.</p>
+<p>4.4. Sauf mention expresse contraire, les droits accordés en contrepartie du prix ne peuvent être réclamés en espèces.</p>
+<p>4.5. Les factures et autres documents légaux sont établis conformément à la législation en vigueur.</p>
+<h2>5. Modification, report et annulation des programmes</h2>
+<p>5.1. L’Organisation peut modifier la date d’un programme, le reporter, en changer le format ou l’annuler pour des raisons telles que la santé de l’intervenant, des problèmes de transport, des procédures de visa, des catastrophes naturelles, une guerre, une épidémie, une grève, des décisions des autorités, des pannes techniques, la force majeure ou des raisons similaires échappant à son contrôle raisonnable.</p>
+<p>5.2. L’Organisation peut changer l’intervenant, le contenu, les horaires ou le lieu lorsqu’elle le juge nécessaire.</p>
+<p>5.3. Si un atelier est annulé par l’Organisation, les heures déjà déduites sont recréditées sur le compte du Membre.</p>
+<p>5.4. L’Organisation n’est pas responsable des frais de transport, d’hébergement ou d’autres services de tiers du Membre liés à un programme annulé ou reporté.</p>
+<h2>6. Cession et utilisation de l’adhésion</h2>
+<p>6.1. L’adhésion ISL Community est personnelle et ne peut être utilisée que par le Membre.</p>
+<p>6.2. L’adhésion, y compris la carte, les heures d’atelier, les droits de participation, les billets de spectacle ou les droits de stage, ne peut être cédée à des tiers, en tout ou en partie.</p>
+<h2>7. Fin de l’adhésion</h2>
+<p>7.1. L’adhésion prend fin automatiquement le 31.08.2027.</p>
+<p>7.2. Si le Membre adopte un comportement portant gravement atteinte à la sécurité ou à l’environnement de travail de l’Organisation, des intervenants, du personnel ou des autres participants, l’Organisation peut suspendre ou résilier l’adhésion.</p>
+<p>7.3. En cas de comportement discriminatoire, menaçant, agressif, harcelant ou illégal, l’Organisation peut résilier l’adhésion immédiatement.</p>
+<p>7.4. Si l’adhésion est résiliée pour faute du Membre, aucun remboursement ni contre-valeur des droits non utilisés ne peut être réclamé.</p>
+<h2>8. Utilisation des photos et enregistrements</h2>
+<p>8.1. Des photos, vidéos et enregistrements sonores peuvent être réalisés lors des ateliers, stages, spectacles et autres événements d’ISL Community.</p>
+<p>8.2. L’utilisation des photos, vidéos ou enregistrements du Membre à des fins de promotion, réseaux sociaux, site internet, supports imprimés et numériques et archives se fait dans le cadre d’un consentement exprès recueilli séparément si nécessaire.</p>
+<p>8.3. Le consentement relatif à l’image et au son peut être recueilli indépendamment de l’acceptation du contrat d’adhésion.</p>
+<p>8.4. Le Membre ne réclamera à l’Organisation aucune rémunération, redevance ou autre droit pour cette utilisation.</p>
+<h2>9. Protection des données personnelles</h2>
+<p>9.1. Conformément à la loi turque n° 6698 sur la protection des données personnelles (« KVKK »), No Yapım ve Organizasyon Limited Şirketi peut traiter les données personnelles du Membre en qualité de responsable du traitement.</p>
+<p>9.2. Les données traitées peuvent inclure : nom et prénom, numéro d’identité, téléphone, e-mail, adresse, données de facturation et de paiement, données d’adhésion, d’événements et de participation et, si nécessaire, enregistrements visuels et sonores.</p>
+<p>9.3. Les données peuvent être traitées pour : a) créer et gérer l’adhésion, b) suivre les droits du Membre, c) effectuer les réservations d’ateliers, de spectacles et de stages, d) communiquer avec le Membre, e) la facturation et la comptabilité, f) respecter les obligations légales.</p>
+<p>9.4. Les données peuvent être partagées, dans la mesure nécessaire, avec les prestataires de l’Organisation dûment autorisés. Détails dans la <a href="../kvkk/">Politique de confidentialité (KVKK)</a>.</p>
+<p>9.5. Le Membre peut exercer par écrit auprès de l’Organisation ses droits prévus à l’article 11 de la KVKK.</p>
+<h2>10. Consentement exprès</h2>
+<p>Le consentement exprès au traitement des données personnelles pour le déroulement des événements, la communication, les annonces, l’information, la promotion et l’archivage, ainsi que pour recevoir des informations sur les événements futurs, est recueilli sur la page de paiement par une case distincte et facultative. Son absence n’affecte pas l’adhésion ; le consentement donné peut être retiré à tout moment en écrivant à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>.</p>
+<h2>11. Droit applicable et juridiction</h2>
+<p>Le droit turc s’applique aux litiges découlant du présent Contrat. Sous réserve des règles de compétence impératives du droit de la consommation, les tribunaux et offices d’exécution d’Istanbul Centre (Çağlayan) sont compétents.</p>
+<h2>12. Approbation et acceptation</h2>
+<p>En cochant la case de la page de paiement, le Membre déclare avoir entièrement lu, compris et accepté le présent contrat d’adhésion ISL Community, le contenu du forfait acheté, la durée et les autres conditions de l’adhésion, ainsi que la <a href="../kvkk/">Politique de confidentialité (KVKK)</a>. L’acceptation électronique est enregistrée avec la date, l’heure et l’adresse IP, et une copie du Contrat est envoyée à l’adresse e-mail du Membre. Les Membres de moins de 18 ans sont inscrits avec l’accord de leur représentant légal, dont le nom est demandé sur la page de paiement.</p>
+'''

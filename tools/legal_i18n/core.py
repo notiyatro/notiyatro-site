@@ -2,7 +2,7 @@ import importlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from legal_text import RETURN_ADDR
 LANGS = ('en','de','ru','fr','es','it','el')
-SLUGS = ('atolye-sozlesmesi','kamp-sozlesmesi','on-bilgilendirme','mesafeli-satis-sozlesmesi','urun-on-bilgilendirme','kvkk')
+SLUGS = ('atolye-sozlesmesi','kamp-sozlesmesi','on-bilgilendirme','mesafeli-satis-sozlesmesi','urun-on-bilgilendirme','kvkk','uyelik-sozlesmesi')
 def mod(lg): return importlib.import_module('legal_i18n.' + lg)
 def seller(lg):
     m = mod(lg); L = m.SELLER_L
@@ -14,8 +14,15 @@ def fill(lg, s, kind=None):
     s = s.replace('{SELLER}', seller(lg)).replace('{RETURN_ADDR}', RETURN_ADDR).replace('{days}', '45')
     if kind: s = s.replace('{ev}', m.UI['ev'][kind]).replace('{Ev}', m.UI['Ev'][kind])
     return s
+def membership(lg, mb=None):
+    m = mod(lg); g = lambda k: (mb or {}).get(k) or m.M_BLANK
+    s = m.MEMBERSHIP.replace('{SELLER}', seller(lg))
+    for k in ('name', 'idno', 'address', 'phone', 'email'): s = s.replace('{M_' + k + '}', g(k))
+    s = s.replace('{M_guardian}', f'<div><dt>{m.M_GUARD}</dt><dd>{mb["guardian"]}</dd></div>' if mb and mb.get('guardian') else '')
+    return s.replace('{M_tier}', (mb or {}).get('tier') or m.M_TIER).replace('{M_start}', (mb or {}).get('start') or m.M_START)
 def body(lg, slug):
     m = mod(lg)
+    if slug == 'uyelik-sozlesmesi': return membership(lg)
     if slug == 'atolye-sozlesmesi': return fill(lg, m.CONTRACT, 'atolye')
     if slug == 'kamp-sozlesmesi': return fill(lg, m.CONTRACT, 'kamp')
     return fill(lg, {'on-bilgilendirme': m.PREINFO, 'mesafeli-satis-sozlesmesi': m.SALES_CONTRACT,

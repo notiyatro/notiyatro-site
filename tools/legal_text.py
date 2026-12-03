@@ -192,6 +192,99 @@ KVKK = f'''
 <p>KVKK'nın 11. maddesi uyarınca kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü kişileri öğrenme ve itiraz etme haklarına sahipsiniz. Başvurularınızı <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> adresine ya da yukarıdaki adrese yazılı olarak iletebilirsiniz.</p>
 '''
 
+# ISL Community Üyelik Sözleşmesi — Serkan Ortaç'ın gönderdiği "ISL-Community-Sozlesme" PDF'inden.
+# Online satış için: üye bilgileri ödeme sayfasından gelir, imza/onay kutuları yerine elektronik onay kullanılır.
+# Üçüncü kartın adı sitedeki gibi "Premium Pass" (PDF'te "Prime Pass").
+MEMBER_END = '31.08.2027'
+def membership(m=None):
+    """m verilirse (e-posta kopyası) üye bilgileri doldurulur; verilmezse sitedeki genel metin."""
+    blank = '<i>ödeme sayfasında girilir</i>'
+    g = (lambda k: (m or {}).get(k) or blank)
+    tier = (m or {}).get('tier') or 'Start Pass / Stage Pass / Premium Pass (ödeme sayfasında seçilen kart)'
+    guardian = f'<div><dt>Yasal temsilci (18 yaş altı)</dt><dd>{m["guardian"]}</dd></div>' if m and m.get('guardian') else ''
+    return f"""
+<p class="lg-meta">Mesafeli hizmet sözleşmesi · Üyelik bitiş tarihi: <b>{MEMBER_END}</b></p>
+<h2>Taraflar</h2>
+<p>İşbu ISL Community Üyelik Sözleşmesi (“Sözleşme”); bir tarafta üyelik programını düzenleyen No Yapım ve Organizasyon Limited Şirketi (“Organizasyon”), diğer tarafta üyelik başvurusu yapan ve aşağıda bilgileri bulunan kişi (“Üye”) arasında akdedilmiştir.</p>
+<p><b>Organizasyon:</b></p>
+{SELLER}
+<p><b>Üye:</b></p>
+<dl class="lg-firm">
+<div><dt>Ad soyad</dt><dd>{g('name')}</dd></div>
+<div><dt>T.C. kimlik / pasaport no</dt><dd>{g('idno')}</dd></div>
+<div><dt>Adres</dt><dd>{g('address')}</dd></div>
+<div><dt>Telefon</dt><dd>{g('phone')}</dd></div>
+<div><dt>E-posta</dt><dd>{g('email')}</dd></div>
+{guardian}<div><dt>Üyelik türü</dt><dd>{tier}</dd></div>
+<div><dt>Üyelik başlangıç tarihi</dt><dd>{(m or {}).get('start') or 'Ödemenin yapıldığı tarih'}</dd></div>
+<div><dt>Üyelik bitiş tarihi</dt><dd>{MEMBER_END}</dd></div>
+</dl>
+<h2>1. Sözleşmenin konusu</h2>
+<p>1.1. İşbu Sözleşme’nin konusu, Üye’nin International Stage Lab. (“ISL”) tarafından yürütülen ISL Community üyelik programına dahil olması ve sahip olduğu üyelik kartının sağladığı hak ve avantajlardan yararlanmasına ilişkin tarafların hak ve yükümlülüklerinin belirlenmesidir.</p>
+<p>1.2. ISL Community; uluslararası atölyeler, tiyatro oyunları, kamplar ve ISL tarafından düzenlenen diğer kültürel ve sanatsal faaliyetlere erişimi kolaylaştırmak amacıyla oluşturulmuş bir üyelik programıdır.</p>
+<p>1.3. Üyelik hakları, Üye’nin satın aldığı Start Pass, Stage Pass veya Premium Pass türüne göre değişiklik gösterir.</p>
+<p>1.4. Üyelik kartı, yalnızca adına düzenlenen Üye tarafından kullanılabilir. Kartın başka bir kişiye devredilmesi, satılması veya üçüncü bir kişi tarafından kullanılması Organizasyonun yazılı onayı olmaksızın mümkün değildir.</p>
+<h2>2. Üyelik türleri ve hakları</h2>
+<p><b>2.1. Start Pass</b><br>Start Pass, International Stage Lab. dünyasına ilk adımını atmak ve sezon boyunca ISL’nin uluslararası programlarından yararlanmak isteyen kişiler için oluşturulmuştur. Start Pass sahibi Üye;</p>
+<ul><li>a) Sezon içerisinde 5 (beş) uluslararası atölyeye katılım hakkına,</li><li>b) Söz konusu atölyeler kapsamında toplam 60 (altmış) saatlik atölye katılım hakkına,</li><li>c) Sezon içerisinde 1 (bir) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>d) Sezon içerisinde gerçekleştirilecek ISL kamplarından birinde %25 ek indirim hakkına,</li><li>e) ISL Community Kit alma hakkına sahiptir.</li></ul>
+<p>Start Pass kapsamında tanımlanan 5 (beş) atölye ve 60 (altmış) saatlik toplam süre sınırı birlikte uygulanır. Üyenin 5 (beş) atölyeye katılması veya toplam 60 (altmış) saatlik katılım hakkını doldurması halinde, diğer sınır henüz tamamlanmamış olsa dahi üyelik kapsamında ücretsiz atölye katılım hakkı sona erer.</p>
+<p><b>2.2. Stage Pass</b><br>Stage Pass, ISL dünyasında daha kapsamlı ve düzenli şekilde yer almak isteyen kişiler için oluşturulmuştur. Stage Pass sahibi Üye;</p>
+<ul><li>a) Sezon içerisinde 10 (on) uluslararası atölyeye katılım hakkına,</li><li>b) Söz konusu atölyeler kapsamında toplam 120 (yüz yirmi) saatlik atölye katılım hakkına,</li><li>c) Sezon içerisinde 2 (iki) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>d) Sezon içerisinde gerçekleştirilecek ISL kamplarından birinde %50 ek indirim hakkına,</li><li>e) ISL Community Kit alma hakkına sahiptir.</li></ul>
+<p>Stage Pass kapsamında tanımlanan 10 (on) atölye ve 120 (yüz yirmi) saatlik toplam süre sınırı birlikte uygulanır. Üyenin 10 (on) atölyeye katılması veya toplam 120 (yüz yirmi) saatlik katılım hakkını doldurması halinde, diğer sınır henüz tamamlanmamış olsa dahi üyelik kapsamında ücretsiz atölye katılım hakkı sona erer.</p>
+<p><b>2.3. Premium Pass</b><br>Premium Pass, International Stage Lab.’ın atölye, kamp ve sahne deneyiminin tamamına erişmek isteyen kişiler için oluşturulmuştur. Premium Pass sahibi Üye;</p>
+<ul><li>a) Sezon içerisinde ISL tarafından düzenlenen tüm uluslararası atölyelere katılım hakkına,</li><li>b) Sezon içerisinde 5 (beş) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>c) Sezon içerisinde gerçekleştirilecek ISL kamplarından birine ücretsiz katılım hakkına,</li><li>d) ISL Community Kit alma hakkına sahiptir.</li></ul>
+<p>Premium Pass kapsamında atölye katılımı, üyelik dönemi içerisinde ISL tarafından ilan edilen uluslararası atölyelerle sınırlıdır. Atölyelerin kontenjan, kayıt ve program koşulları ayrıca uygulanır.</p>
+<p><b>2.4. Atölye katılım ve rezervasyon koşulları</b></p>
+<ul><li>a) Üye, üyelik kapsamında katılmak istediği atölye için Organizasyon tarafından belirlenen kayıt sistemi üzerinden önceden rezervasyon yapmakla yükümlüdür.</li>
+<li>b) Üyelik kontenjanları her atölye için ayrıca belirlenir. Organizasyon, her atölyenin toplam kontenjanının belirli bir bölümünü ISL Community üyelerine ayırabilir. Üyelik sahibi olmak, her atölyede otomatik ve sınırsız kontenjan garantisi vermez.</li>
+<li>c) Üyenin atölye rezervasyonunun Organizasyon tarafından onaylanmasıyla birlikte, ilgili atölyenin toplam eğitim süresi Üyenin üyelik kapsamında bulunan atölye sayısı ve saat hakkından düşülür.</li>
+<li>d) Onaylanan atölye rezervasyonları, Üyenin kişisel sebepleri nedeniyle iptal edilemez ve ilgili atölyenin saat hakkı Üyenin kartından iade edilmez.</li>
+<li>e) Üyenin rezervasyon yaptığı atölyeye katılmaması halinde de ilgili atölyenin saat hakkı kullanılmış sayılır.</li>
+<li>f) Üyenin kontrolü dışında gerçekleşen ve belgelendirilebilen mücbir sebeplerin varlığı halinde Organizasyon, kendi takdirine bağlı olarak kullanılmayan saat hakkının Üyenin hesabına yeniden tanımlanmasına veya rezervasyonun başka bir atölyeye aktarılmasına karar verebilir.</li>
+<li>g) Atölyenin Organizasyon tarafından iptal edilmesi veya mücbir sebep nedeniyle gerçekleştirilememesi halinde, ilgili atölye için düşülen saat hakkı Üyenin hesabına yeniden tanımlanır.</li></ul>
+<h2>3. Üyelik süresi</h2>
+<p>3.1. ISL Community üyelikleri sezonluk olarak düzenlenir.</p>
+<p>3.2. İşbu Sözleşme kapsamında satın alınan üyelik, {MEMBER_END} tarihine kadar geçerlidir.</p>
+<p>3.3. Üyelik süresinin sona ermesiyle birlikte kullanılmamış atölye, saat, tiyatro bileti, kamp veya diğer üyelik hakları kendiliğinden sona erer.</p>
+<p>3.4. Kullanılmayan üyelik hakları bir sonraki üyelik dönemine devredilemez ve nakde çevrilemez.</p>
+<h2>4. Üyelik bedeli ve ödeme</h2>
+<p>4.1. Üyelik bedeli, Üye’nin tercih ettiği üyelik türüne göre belirlenir ve kayıt sırasında Üye’ye açıkça bildirilir.</p>
+<p>4.2. Üyelik bedeli tamamen ödendikten ve Organizasyon tarafından üyelik onaylandıktan sonra üyelik aktif hale gelir.</p>
+<p>4.3. Üyelik kapsamında sunulan haklar, yalnızca satın alınan üyelik paketinin kapsamı ile sınırlıdır.</p>
+<p>4.4. Üyelik bedeli karşılığında tanımlanan haklar, aksi açıkça belirtilmedikçe nakit olarak talep edilemez.</p>
+<p>4.5. Üyelik bedeline ilişkin fatura veya diğer yasal belgeler, yürürlükteki mevzuata uygun şekilde düzenlenir.</p>
+<h2>5. Program değişikliği, ertelenme ve iptal</h2>
+<p>5.1. Eğitmenin sağlık durumu, ulaşım problemleri, vize süreçleri, doğal afet, savaş, salgın hastalık, grev, resmi makam kararları, teknik aksaklıklar, mücbir sebepler veya Organizasyonun makul kontrolü dışında gelişen benzeri nedenlerle Organizasyon, ilgili programın tarihini değiştirme, erteleme, formatını değiştirme veya iptal etme hakkına sahiptir.</p>
+<p>5.2. Organizasyon, gerekli gördüğü durumlarda eğitmen, program içeriği, program saatleri veya etkinlik mekanında değişiklik yapabilir.</p>
+<p>5.3. Bir atölyenin Organizasyon tarafından iptal edilmesi halinde, daha önce üyelik saatinden düşülmüş olan ilgili süre Üye’nin hesabına yeniden tanımlanır.</p>
+<p>5.4. Organizasyon tarafından iptal edilen veya ertelenen program nedeniyle Üye’nin ulaşım, konaklama veya üçüncü kişilerden aldığı diğer hizmetlere ilişkin masraflarından Organizasyon sorumlu değildir.</p>
+<h2>6. Üyeliğin devri ve kullanımı</h2>
+<p>6.1. ISL Community üyeliği kişiseldir ve yalnızca Üye tarafından kullanılabilir.</p>
+<p>6.2. Üyelik; kart, atölye saati, atölye katılım hakkı, tiyatro bileti veya kamp hakkı dahil olmak üzere kısmen veya tamamen üçüncü kişilere devredilemez.</p>
+<h2>7. Üyeliğin sona erdirilmesi</h2>
+<p>7.1. Üyelik, {MEMBER_END} tarihinde kendiliğinden sona erer.</p>
+<p>7.2. Üyenin Organizasyonun, eğitmenlerin, çalışanların veya diğer katılımcıların güvenliğini veya çalışma ortamını ciddi şekilde olumsuz etkileyen davranışlarda bulunması halinde Organizasyon üyeliği askıya alabilir veya sona erdirebilir.</p>
+<p>7.3. Ayrımcı, tehditkâr, saldırgan, taciz niteliğinde veya hukuka aykırı davranışlarda bulunulması halinde Organizasyon üyeliği derhal sona erdirebilir.</p>
+<p>7.4. Üyeliğin Üye’nin kusurlu davranışı nedeniyle sona erdirilmesi halinde, kullanılmamış üyelik haklarının iadesi veya nakde çevrilmesi talep edilemez.</p>
+<h2>8. Fotoğraf ve görüntü kullanımı</h2>
+<p>8.1. ISL Community kapsamında gerçekleştirilen atölye, kamp, tiyatro ve diğer etkinliklerde fotoğraf, video ve ses kayıtları alınabilir.</p>
+<p>8.2. Üye’nin fotoğraf, video veya ses kaydının tanıtım, sosyal medya, internet sitesi, basılı ve dijital tanıtım materyalleri ile arşiv faaliyetlerinde kullanılması, gerekli hallerde ayrıca alınacak açık rıza kapsamında gerçekleştirilir.</p>
+<p>8.3. Görüntü ve ses kullanımına ilişkin açık rıza, üyelik sözleşmesinin kabulünden bağımsız olarak alınabilir.</p>
+<p>8.4. Üye, söz konusu kullanım nedeniyle Organizasyondan herhangi bir ücret, telif veya sair hak talebinde bulunmayacağını kabul eder.</p>
+<h2>9. Kişisel verilerin korunması</h2>
+<p>9.1. 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu sıfatıyla No Yapım ve Organizasyon Limited Şirketi tarafından Üye’ye ait kişisel veriler işlenebilir.</p>
+<p>9.2. İşlenebilecek veriler arasında; ad-soyad, kimlik numarası, telefon numarası, e-posta adresi, adres bilgileri, fatura ve ödeme bilgileri, üyelik bilgileri, etkinlik ve katılım bilgileri ile gerekli hallerde görsel ve işitsel kayıtlar yer alabilir.</p>
+<p>9.3. Kişisel veriler; a) ISL Community üyeliğinin oluşturulması ve yürütülmesi, b) üyelik haklarının takip edilmesi, c) atölye, tiyatro ve kamp rezervasyonlarının gerçekleştirilmesi, d) Üye ile iletişim kurulması, e) faturalandırma ve muhasebe süreçlerinin yürütülmesi, f) hukuki yükümlülüklerin yerine getirilmesi amaçlarıyla işlenebilir.</p>
+<p>9.4. Kişisel veriler, gerekli olduğu ölçüde Organizasyonun hizmet aldığı ve mevzuata uygun şekilde yetkilendirilmiş hizmet sağlayıcılarla paylaşılabilir. Ayrıntılar <a href="../kvkk/">KVKK Aydınlatma Metni</a>'nde yer alır.</p>
+<p>9.5. Üye, KVKK’nın 11. maddesi kapsamında sahip olduğu haklarını kullanmak amacıyla Organizasyona yazılı olarak başvurabilir.</p>
+<h2>10. Açık rıza</h2>
+<p>Kişisel verilerin etkinlik süreçlerinin yürütülmesi, iletişim faaliyetleri, duyuru, bilgilendirme, tanıtım ve arşiv amaçları doğrultusunda işlenmesine ve gelecekte düzenlenecek etkinlikler hakkında bilgilendirme yapılmasına ilişkin açık rıza, ödeme sayfasında ayrı ve isteğe bağlı bir onay kutusuyla alınır. Bu onayın verilmemesi üyeliği etkilemez; verilen onay her zaman <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> adresine yazılarak geri alınabilir.</p>
+<h2>11. Uygulanacak hukuk ve yetkili mahkeme</h2>
+<p>İşbu sözleşmeden doğabilecek uyuşmazlıklarda Türk Hukuku uygulanır. Tüketici mevzuatından kaynaklanan zorunlu yetki hükümleri saklı kalmak kaydıyla İstanbul Merkez (Çağlayan) Mahkemeleri ve İcra Daireleri yetkilidir.</p>
+<h2>12. Onay ve kabul</h2>
+<p>Üye, ödeme sayfasındaki onay kutusunu işaretleyerek işbu ISL Community Üyelik Sözleşmesi’ni, satın aldığı paketin kapsamını, üyelik süresini ve diğer üyelik haklarına ilişkin koşulları ve <a href="../kvkk/">KVKK Aydınlatma Metni</a>'ni tamamen okuduğunu, anladığını ve kabul ettiğini beyan eder. Elektronik onay; tarih, saat ve IP adresiyle kayıt altına alınır ve sözleşmenin bir kopyası Üye’nin e-posta adresine gönderilir. 18 yaşından küçük Üyelerin kaydı, yasal temsilcinin onayıyla yapılır; yasal temsilcinin adı ve soyadı ödeme sayfasında istenir.</p>
+"""
+
 PAGES = {
     'atolye-sozlesmesi': ('Atölye Katılım Sözleşmesi', lambda: contract('atolye')),
     'kamp-sozlesmesi': ('Kamp Katılım Sözleşmesi', lambda: contract('kamp')),
@@ -199,4 +292,5 @@ PAGES = {
     'mesafeli-satis-sozlesmesi': ('Mesafeli Satış Sözleşmesi (Ürünler)', lambda: SALES_CONTRACT),
     'urun-on-bilgilendirme': ('Ürün Satışı Ön Bilgilendirme Formu', lambda: PRODUCT_PREINFO),
     'kvkk': ('KVKK Aydınlatma Metni', lambda: KVKK),
+    'uyelik-sozlesmesi': ('ISL Community Üyelik Sözleşmesi', lambda: membership()),
 }

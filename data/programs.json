@@ -117,6 +117,78 @@
    "open": true,
    "capacity": 0,
    "pre": true
+  },
+  {
+   "id": "pass-start",
+   "title": {
+    "tr": "ISL Community · Start Pass",
+    "en": "ISL Community · Start Pass"
+   },
+   "date": {
+    "tr": "2026–2027 sezonu · 31 Ağustos 2027’ye kadar geçerli",
+    "en": "2026–2027 season · valid until 31 August 2027"
+   },
+   "price": 48000,
+   "currency": "TRY",
+   "maxInstallment": 4,
+   "type": "uyelik",
+   "start": null,
+   "priceText": {
+    "tr": "40.000 TL + KDV",
+    "en": "40,000 TL + VAT"
+   },
+   "open": true,
+   "net": 40000,
+   "vat": 20,
+   "capacity": 0
+  },
+  {
+   "id": "pass-stage",
+   "title": {
+    "tr": "ISL Community · Stage Pass",
+    "en": "ISL Community · Stage Pass"
+   },
+   "date": {
+    "tr": "2026–2027 sezonu · 31 Ağustos 2027’ye kadar geçerli",
+    "en": "2026–2027 season · valid until 31 August 2027"
+   },
+   "price": 90000,
+   "currency": "TRY",
+   "maxInstallment": 4,
+   "type": "uyelik",
+   "start": null,
+   "priceText": {
+    "tr": "75.000 TL + KDV",
+    "en": "75,000 TL + VAT"
+   },
+   "open": true,
+   "net": 75000,
+   "vat": 20,
+   "capacity": 0
+  },
+  {
+   "id": "pass-premium",
+   "title": {
+    "tr": "ISL Community · Premium Pass",
+    "en": "ISL Community · Premium Pass"
+   },
+   "date": {
+    "tr": "2026–2027 sezonu · 31 Ağustos 2027’ye kadar geçerli",
+    "en": "2026–2027 season · valid until 31 August 2027"
+   },
+   "price": 120000,
+   "currency": "TRY",
+   "maxInstallment": 4,
+   "type": "uyelik",
+   "start": null,
+   "priceText": {
+    "tr": "100.000 TL + KDV",
+    "en": "100,000 TL + VAT"
+   },
+   "open": true,
+   "net": 100000,
+   "vat": 20,
+   "capacity": 0
   }
  ]
 }

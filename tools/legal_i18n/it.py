@@ -173,3 +173,90 @@ KVKK = '''
 <h2>I tuoi diritti</h2>
 <p>Ai sensi dell’articolo 11 della KVKK hai il diritto di sapere se i tuoi dati personali sono trattati, di chiedere informazioni, di chiederne la rettifica o la cancellazione, di conoscere i terzi a cui sono comunicati e di opporti. Invia le tue richieste per iscritto a <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> o all’indirizzo indicato sopra.</p>
 '''
+TITLES['uyelik-sozlesmesi'] = 'Contratto di iscrizione ISL Community'
+M_BLANK = '<i>inserito nella pagina di pagamento</i>'
+M_TIER = 'Start Pass / Stage Pass / Premium Pass (carta scelta nella pagina di pagamento)'
+M_START = 'Data del pagamento'
+M_GUARD = 'Rappresentante legale (minori di 18 anni)'
+MEMBERSHIP = '''
+<p class="lg-meta">Contratto di servizio a distanza · Fine dell’iscrizione: <b>31.08.2027</b></p>
+<h2>Parti</h2>
+<p>Il presente contratto di iscrizione ISL Community (il «Contratto») è concluso tra No Yapım ve Organizasyon Limited Şirketi, che organizza il programma di iscrizione (l’«Organizzazione»), e la persona che richiede l’iscrizione i cui dati sono riportati sotto (il «Membro»).</p>
+<p><b>Organizzazione:</b></p>
+{SELLER}
+<p><b>Membro:</b></p>
+<dl class="lg-firm">
+<div><dt>Nome e cognome</dt><dd>{M_name}</dd></div>
+<div><dt>N. identità turco / passaporto</dt><dd>{M_idno}</dd></div>
+<div><dt>Indirizzo</dt><dd>{M_address}</dd></div>
+<div><dt>Telefono</dt><dd>{M_phone}</dd></div>
+<div><dt>E-mail</dt><dd>{M_email}</dd></div>
+{M_guardian}<div><dt>Tipo di iscrizione</dt><dd>{M_tier}</dd></div>
+<div><dt>Inizio dell’iscrizione</dt><dd>{M_start}</dd></div>
+<div><dt>Fine dell’iscrizione</dt><dd>31.08.2027</dd></div>
+</dl>
+<h2>1. Oggetto del Contratto</h2>
+<p>1.1. Oggetto del presente Contratto è stabilire i diritti e gli obblighi delle parti relativi all’adesione del Membro al programma ISL Community gestito da International Stage Lab. («ISL») e all’uso dei diritti e vantaggi della sua carta.</p>
+<p>1.2. ISL Community è un programma di iscrizione creato per facilitare l’accesso a workshop internazionali, spettacoli teatrali, campi e altre attività culturali e artistiche organizzate da ISL.</p>
+<p>1.3. I diritti variano in base al tipo di iscrizione acquistato: Start Pass, Stage Pass o Premium Pass.</p>
+<p>1.4. La carta può essere usata solo dal Membro a cui è intestata. Non può essere ceduta, venduta o usata da terzi senza il consenso scritto dell’Organizzazione.</p>
+<h2>2. Tipi di iscrizione e diritti</h2>
+<p><b>2.1. Start Pass</b><br>Lo Start Pass è pensato per chi vuole fare il primo passo nel mondo di International Stage Lab. e partecipare ai programmi internazionali di ISL durante la stagione. Il Membro con Start Pass ha diritto a:</p>
+<ul><li>a) partecipare a 5 (cinque) workshop internazionali nella stagione,</li><li>b) un totale di 60 (sessanta) ore di partecipazione a tali workshop,</li><li>c) biglietti per 2 (due) persone per 1 (uno) spettacolo nella stagione,</li><li>d) uno sconto aggiuntivo del 25% su uno dei campi ISL della stagione,</li><li>e) ricevere il kit ISL Community.</li></ul>
+<p>I limiti di 5 (cinque) workshop e 60 (sessanta) ore dello Start Pass si applicano insieme. Quando il Membro ha partecipato a 5 (cinque) workshop o ha esaurito le 60 (sessanta) ore, il diritto di partecipare gratuitamente ai workshop termina, anche se l’altro limite non è stato raggiunto.</p>
+<p><b>2.2. Stage Pass</b><br>Lo Stage Pass è pensato per chi vuole partecipare in modo più ampio e regolare al mondo ISL. Il Membro con Stage Pass ha diritto a:</p>
+<ul><li>a) partecipare a 10 (dieci) workshop internazionali nella stagione,</li><li>b) un totale di 120 (centoventi) ore di partecipazione a tali workshop,</li><li>c) biglietti per 2 (due) persone per ciascuno di 2 (due) spettacoli nella stagione,</li><li>d) uno sconto aggiuntivo del 50% su uno dei campi ISL della stagione,</li><li>e) ricevere il kit ISL Community.</li></ul>
+<p>I limiti di 10 (dieci) workshop e 120 (centoventi) ore dello Stage Pass si applicano insieme. Quando il Membro ha partecipato a 10 (dieci) workshop o ha esaurito le 120 (centoventi) ore, il diritto di partecipare gratuitamente ai workshop termina, anche se l’altro limite non è stato raggiunto.</p>
+<p><b>2.3. Premium Pass</b><br>Il Premium Pass è pensato per chi vuole accedere all’intera esperienza di workshop, campi e palcoscenico di International Stage Lab. Il Membro con Premium Pass ha diritto a:</p>
+<ul><li>a) partecipare a tutti i workshop internazionali organizzati da ISL nella stagione,</li><li>b) biglietti per 2 (due) persone per ciascuno di 5 (cinque) spettacoli nella stagione,</li><li>c) partecipare gratuitamente a uno dei campi ISL della stagione,</li><li>d) ricevere il kit ISL Community.</li></ul>
+<p>La partecipazione ai workshop con Premium Pass è limitata ai workshop internazionali annunciati da ISL durante il periodo di iscrizione. Le condizioni di posti, iscrizione e programma di ciascun workshop si applicano separatamente.</p>
+<p><b>2.4. Condizioni di partecipazione e prenotazione</b></p>
+<ul><li>a) Il Membro deve prenotare in anticipo, tramite il sistema di iscrizione stabilito dall’Organizzazione, i workshop a cui vuole partecipare con l’iscrizione.</li>
+<li>b) I posti per i membri sono stabiliti per ciascun workshop. L’Organizzazione può riservare una parte dei posti di ogni workshop ai membri ISL Community. L’iscrizione non garantisce automaticamente un posto illimitato in ogni workshop.</li>
+<li>c) Con la conferma della prenotazione da parte dell’Organizzazione, la durata totale del workshop viene detratta dal numero di workshop e dalle ore del Membro.</li>
+<li>d) Le prenotazioni confermate non possono essere annullate per motivi personali del Membro e le ore non vengono riaccreditate sulla carta.</li>
+<li>e) Se il Membro non partecipa a un workshop prenotato, le ore si considerano comunque utilizzate.</li>
+<li>f) In caso di forza maggiore documentata al di fuori del controllo del Membro, l’Organizzazione può, a sua discrezione, riaccreditare le ore non utilizzate o spostare la prenotazione su un altro workshop.</li>
+<li>g) Se il workshop è annullato dall’Organizzazione o non può svolgersi per forza maggiore, le ore detratte sono riaccreditate sul conto del Membro.</li></ul>
+<h2>3. Durata dell’iscrizione</h2>
+<p>3.1. Le iscrizioni ISL Community sono stagionali.</p>
+<p>3.2. L’iscrizione acquistata con il presente Contratto è valida fino al 31.08.2027.</p>
+<p>3.3. Alla scadenza, i diritti non utilizzati (workshop, ore, biglietti, campo o altri) si estinguono automaticamente.</p>
+<p>3.4. I diritti non utilizzati non possono essere trasferiti al periodo successivo né convertiti in denaro.</p>
+<h2>4. Quota di iscrizione e pagamento</h2>
+<p>4.1. La quota dipende dal tipo di iscrizione scelto ed è comunicata chiaramente al Membro al momento dell’iscrizione.</p>
+<p>4.2. L’iscrizione diventa attiva dopo il pagamento integrale della quota e l’approvazione dell’Organizzazione.</p>
+<p>4.3. I diritti offerti sono limitati al contenuto del pacchetto acquistato.</p>
+<p>4.4. Salvo diversa indicazione espressa, i diritti concessi a fronte della quota non possono essere richiesti in denaro.</p>
+<p>4.5. Fatture e altri documenti legali sono emessi secondo la normativa vigente.</p>
+<h2>5. Modifica, rinvio e annullamento dei programmi</h2>
+<p>5.1. L’Organizzazione ha il diritto di modificare la data di un programma, rinviarlo, cambiarne il formato o annullarlo per motivi quali la salute del docente, problemi di trasporto, procedure di visto, calamità naturali, guerra, epidemie, scioperi, decisioni delle autorità, guasti tecnici, forza maggiore o cause simili al di fuori del suo ragionevole controllo.</p>
+<p>5.2. L’Organizzazione può modificare docente, contenuti, orari o sede quando lo ritiene necessario.</p>
+<p>5.3. Se un workshop è annullato dall’Organizzazione, le ore già detratte sono riaccreditate sul conto del Membro.</p>
+<p>5.4. L’Organizzazione non risponde delle spese di viaggio, alloggio o altri servizi di terzi del Membro legate a un programma annullato o rinviato.</p>
+<h2>6. Cessione e uso dell’iscrizione</h2>
+<p>6.1. L’iscrizione ISL Community è personale e può essere usata solo dal Membro.</p>
+<p>6.2. L’iscrizione, compresi carta, ore di workshop, diritti di partecipazione, biglietti o diritti relativi ai campi, non può essere ceduta a terzi in tutto o in parte.</p>
+<h2>7. Cessazione dell’iscrizione</h2>
+<p>7.1. L’iscrizione termina automaticamente il 31.08.2027.</p>
+<p>7.2. Se il Membro tiene comportamenti che compromettono gravemente la sicurezza o l’ambiente di lavoro dell’Organizzazione, dei docenti, del personale o degli altri partecipanti, l’Organizzazione può sospendere o cessare l’iscrizione.</p>
+<p>7.3. In caso di comportamenti discriminatori, minacciosi, aggressivi, molesti o illeciti, l’Organizzazione può cessare immediatamente l’iscrizione.</p>
+<p>7.4. Se l’iscrizione cessa per colpa del Membro, non può essere richiesto alcun rimborso né il controvalore dei diritti non utilizzati.</p>
+<h2>8. Uso di foto e registrazioni</h2>
+<p>8.1. Durante workshop, campi, spettacoli e altri eventi di ISL Community possono essere realizzate foto, video e registrazioni audio.</p>
+<p>8.2. L’uso di foto, video o registrazioni del Membro per promozione, social media, sito web, materiali stampati e digitali e archivio avviene nell’ambito del consenso esplicito raccolto separatamente ove necessario.</p>
+<p>8.3. Il consenso relativo a immagini e audio può essere raccolto indipendentemente dall’accettazione del contratto di iscrizione.</p>
+<p>8.4. Il Membro non chiederà all’Organizzazione compensi, diritti d’autore o altri diritti per tale uso.</p>
+<h2>9. Protezione dei dati personali</h2>
+<p>9.1. Ai sensi della Legge turca n. 6698 sulla protezione dei dati personali («KVKK»), No Yapım ve Organizasyon Limited Şirketi può trattare i dati personali del Membro in qualità di titolare del trattamento.</p>
+<p>9.2. Possono essere trattati: nome e cognome, numero di identità, telefono, e-mail, indirizzo, dati di fatturazione e pagamento, dati di iscrizione, eventi e partecipazione e, se necessario, registrazioni audio e video.</p>
+<p>9.3. I dati possono essere trattati per: a) creare e gestire l’iscrizione, b) monitorare i diritti del Membro, c) effettuare prenotazioni di workshop, spettacoli e campi, d) comunicare con il Membro, e) fatturazione e contabilità, f) adempiere agli obblighi di legge.</p>
+<p>9.4. I dati possono essere comunicati, nella misura necessaria, ai fornitori dell’Organizzazione debitamente autorizzati. Dettagli nell’<a href="../kvkk/">Informativa sulla privacy (KVKK)</a>.</p>
+<p>9.5. Il Membro può esercitare per iscritto presso l’Organizzazione i diritti di cui all’articolo 11 della KVKK.</p>
+<h2>10. Consenso esplicito</h2>
+<p>Il consenso esplicito al trattamento dei dati personali per la gestione degli eventi, la comunicazione, gli annunci, l’informazione, la promozione e l’archivio, e per ricevere informazioni su eventi futuri, è raccolto nella pagina di pagamento con una casella separata e facoltativa. Il mancato consenso non incide sull’iscrizione; il consenso dato può essere revocato in qualsiasi momento scrivendo a <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>.</p>
+<h2>11. Legge applicabile e foro competente</h2>
+<p>Alle controversie derivanti dal presente Contratto si applica la legge turca. Fatte salve le norme inderogabili sulla competenza previste dalla normativa a tutela dei consumatori, sono competenti i Tribunali e gli Uffici esecutivi di Istanbul Centro (Çağlayan).</p>
+<h2>12. Approvazione e accettazione</h2>
+<p>Spuntando la casella nella pagina di pagamento, il Membro dichiara di aver letto, compreso e accettato integralmente il presente contratto di iscrizione ISL Community, il contenuto del pacchetto acquistato, la durata e le altre condizioni dell’iscrizione e l’<a href="../kvkk/">Informativa sulla privacy (KVKK)</a>. L’accettazione elettronica è registrata con data, ora e indirizzo IP, e una copia del Contratto è inviata all’e-mail del Membro. I Membri minori di 18 anni sono iscritti con l’approvazione del loro rappresentante legale, il cui nome è richiesto nella pagina di pagamento.</p>
+'''

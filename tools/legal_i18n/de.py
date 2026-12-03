@@ -173,3 +173,90 @@ KVKK = '''
 <h2>Ihre Rechte</h2>
 <p>Nach Artikel 11 KVKK haben Sie das Recht zu erfahren, ob Ihre personenbezogenen Daten verarbeitet werden, Auskunft zu verlangen, deren Berichtigung oder Löschung zu verlangen, die Empfänger zu erfahren und Widerspruch einzulegen. Anträge richten Sie bitte schriftlich an <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> oder an die obige Adresse.</p>
 '''
+TITLES['uyelik-sozlesmesi'] = 'ISL Community Mitgliedschaftsvertrag'
+M_BLANK = '<i>wird auf der Zahlungsseite eingegeben</i>'
+M_TIER = 'Start Pass / Stage Pass / Premium Pass (auf der Zahlungsseite gewählte Karte)'
+M_START = 'Datum der Zahlung'
+M_GUARD = 'Gesetzliche Vertretung (unter 18)'
+MEMBERSHIP = '''
+<p class="lg-meta">Fernabsatzvertrag über Dienstleistungen · Ende der Mitgliedschaft: <b>31.08.2027</b></p>
+<h2>Parteien</h2>
+<p>Dieser ISL Community Mitgliedschaftsvertrag („Vertrag“) wird zwischen der No Yapım ve Organizasyon Limited Şirketi, die das Mitgliedschaftsprogramm durchführt („Organisation“), und der unten genannten Person, die die Mitgliedschaft beantragt („Mitglied“), geschlossen.</p>
+<p><b>Organisation:</b></p>
+{SELLER}
+<p><b>Mitglied:</b></p>
+<dl class="lg-firm">
+<div><dt>Vor- und Nachname</dt><dd>{M_name}</dd></div>
+<div><dt>Türkische ID- / Passnummer</dt><dd>{M_idno}</dd></div>
+<div><dt>Adresse</dt><dd>{M_address}</dd></div>
+<div><dt>Telefon</dt><dd>{M_phone}</dd></div>
+<div><dt>E-Mail</dt><dd>{M_email}</dd></div>
+{M_guardian}<div><dt>Art der Mitgliedschaft</dt><dd>{M_tier}</dd></div>
+<div><dt>Beginn der Mitgliedschaft</dt><dd>{M_start}</dd></div>
+<div><dt>Ende der Mitgliedschaft</dt><dd>31.08.2027</dd></div>
+</dl>
+<h2>1. Gegenstand des Vertrags</h2>
+<p>1.1. Gegenstand dieses Vertrags ist die Festlegung der Rechte und Pflichten der Parteien in Bezug auf die Teilnahme des Mitglieds am ISL Community Mitgliedschaftsprogramm von International Stage Lab. („ISL“) und die Nutzung der Rechte und Vorteile seiner Mitgliedskarte.</p>
+<p>1.2. ISL Community ist ein Mitgliedschaftsprogramm, das den Zugang zu internationalen Workshops, Theateraufführungen, Camps und anderen kulturellen und künstlerischen Aktivitäten von ISL erleichtern soll.</p>
+<p>1.3. Die Mitgliedschaftsrechte richten sich nach der vom Mitglied erworbenen Art: Start Pass, Stage Pass oder Premium Pass.</p>
+<p>1.4. Die Mitgliedskarte darf nur von dem Mitglied genutzt werden, auf dessen Namen sie ausgestellt ist. Ohne schriftliche Zustimmung der Organisation darf sie nicht übertragen, verkauft oder von Dritten genutzt werden.</p>
+<h2>2. Arten der Mitgliedschaft und Rechte</h2>
+<p><b>2.1. Start Pass</b><br>Der Start Pass richtet sich an Personen, die einen ersten Schritt in die Welt von International Stage Lab. machen und während der Saison an den internationalen Programmen von ISL teilnehmen möchten. Ein Mitglied mit Start Pass hat Anspruch auf:</p>
+<ul><li>a) Teilnahme an 5 (fünf) internationalen Workshops in der Saison,</li><li>b) insgesamt 60 (sechzig) Stunden Workshop-Teilnahme im Rahmen dieser Workshops,</li><li>c) Tickets für 2 (zwei) Personen für 1 (eine) Theateraufführung in der Saison,</li><li>d) einen zusätzlichen Rabatt von 25 % auf eines der ISL-Camps der Saison,</li><li>e) das ISL Community Kit.</li></ul>
+<p>Die Grenzen von 5 (fünf) Workshops und 60 (sechzig) Stunden gelten beim Start Pass gemeinsam. Sobald das Mitglied an 5 (fünf) Workshops teilgenommen oder die 60 (sechzig) Stunden ausgeschöpft hat, endet das Recht auf kostenlose Workshop-Teilnahme im Rahmen der Mitgliedschaft, auch wenn die andere Grenze noch nicht erreicht ist.</p>
+<p><b>2.2. Stage Pass</b><br>Der Stage Pass richtet sich an Personen, die umfassender und regelmäßiger in der ISL-Welt mitwirken möchten. Ein Mitglied mit Stage Pass hat Anspruch auf:</p>
+<ul><li>a) Teilnahme an 10 (zehn) internationalen Workshops in der Saison,</li><li>b) insgesamt 120 (einhundertzwanzig) Stunden Workshop-Teilnahme im Rahmen dieser Workshops,</li><li>c) Tickets für 2 (zwei) Personen für jeweils 2 (zwei) Theateraufführungen in der Saison,</li><li>d) einen zusätzlichen Rabatt von 50 % auf eines der ISL-Camps der Saison,</li><li>e) das ISL Community Kit.</li></ul>
+<p>Die Grenzen von 10 (zehn) Workshops und 120 (einhundertzwanzig) Stunden gelten beim Stage Pass gemeinsam. Sobald das Mitglied an 10 (zehn) Workshops teilgenommen oder die 120 (einhundertzwanzig) Stunden ausgeschöpft hat, endet das Recht auf kostenlose Workshop-Teilnahme im Rahmen der Mitgliedschaft, auch wenn die andere Grenze noch nicht erreicht ist.</p>
+<p><b>2.3. Premium Pass</b><br>Der Premium Pass richtet sich an Personen, die das gesamte Workshop-, Camp- und Bühnenerlebnis von International Stage Lab. nutzen möchten. Ein Mitglied mit Premium Pass hat Anspruch auf:</p>
+<ul><li>a) Teilnahme an allen internationalen Workshops von ISL in der Saison,</li><li>b) Tickets für 2 (zwei) Personen für jeweils 5 (fünf) Theateraufführungen in der Saison,</li><li>c) kostenlose Teilnahme an einem der ISL-Camps der Saison,</li><li>d) das ISL Community Kit.</li></ul>
+<p>Die Workshop-Teilnahme mit Premium Pass ist auf die von ISL während der Mitgliedschaft angekündigten internationalen Workshops beschränkt. Platz-, Anmelde- und Programmbedingungen der Workshops gelten gesondert.</p>
+<p><b>2.4. Bedingungen für Workshop-Teilnahme und Buchung</b></p>
+<ul><li>a) Das Mitglied muss Workshops, an denen es im Rahmen der Mitgliedschaft teilnehmen möchte, vorab über das von der Organisation festgelegte Anmeldesystem buchen.</li>
+<li>b) Die Plätze für Mitglieder werden für jeden Workshop gesondert festgelegt. Die Organisation kann einen Teil der Plätze jedes Workshops für ISL Community Mitglieder reservieren. Die Mitgliedschaft garantiert nicht in jedem Workshop automatisch und unbegrenzt einen Platz.</li>
+<li>c) Mit der Bestätigung der Buchung durch die Organisation wird die gesamte Unterrichtszeit des Workshops von der Workshop-Anzahl und dem Stundenkontingent des Mitglieds abgezogen.</li>
+<li>d) Bestätigte Buchungen können aus persönlichen Gründen des Mitglieds nicht storniert werden; die Stunden werden der Karte nicht gutgeschrieben.</li>
+<li>e) Nimmt das Mitglied an einem gebuchten Workshop nicht teil, gelten die Stunden ebenfalls als verbraucht.</li>
+<li>f) Bei nachweisbarer höherer Gewalt außerhalb der Kontrolle des Mitglieds kann die Organisation nach eigenem Ermessen ungenutzte Stunden wieder gutschreiben oder die Buchung auf einen anderen Workshop übertragen.</li>
+<li>g) Wird ein Workshop von der Organisation abgesagt oder kann er wegen höherer Gewalt nicht stattfinden, werden die abgezogenen Stunden dem Konto des Mitglieds wieder gutgeschrieben.</li></ul>
+<h2>3. Dauer der Mitgliedschaft</h2>
+<p>3.1. ISL Community Mitgliedschaften gelten jeweils für eine Saison.</p>
+<p>3.2. Die nach diesem Vertrag erworbene Mitgliedschaft gilt bis zum 31.08.2027.</p>
+<p>3.3. Mit Ende der Mitgliedschaft erlöschen nicht genutzte Workshop-, Stunden-, Theaterticket-, Camp- und sonstige Mitgliedschaftsrechte automatisch.</p>
+<p>3.4. Nicht genutzte Rechte können weder auf die nächste Mitgliedschaftsperiode übertragen noch in Geld umgewandelt werden.</p>
+<h2>4. Mitgliedsbeitrag und Zahlung</h2>
+<p>4.1. Der Mitgliedsbeitrag richtet sich nach der gewählten Art der Mitgliedschaft und wird dem Mitglied bei der Anmeldung klar mitgeteilt.</p>
+<p>4.2. Die Mitgliedschaft wird aktiv, sobald der Beitrag vollständig bezahlt und die Mitgliedschaft von der Organisation bestätigt wurde.</p>
+<p>4.3. Die Rechte im Rahmen der Mitgliedschaft sind auf den Umfang des erworbenen Pakets beschränkt.</p>
+<p>4.4. Sofern nicht ausdrücklich anders angegeben, können die gegen den Beitrag gewährten Rechte nicht in bar verlangt werden.</p>
+<p>4.5. Rechnungen und sonstige gesetzliche Belege werden gemäß den geltenden Vorschriften ausgestellt.</p>
+<h2>5. Programmänderung, Verschiebung und Absage</h2>
+<p>5.1. Die Organisation ist berechtigt, Termin, Format oder Durchführung eines Programms zu ändern, es zu verschieben oder abzusagen, etwa wegen der Gesundheit der Dozierenden, Transportproblemen, Visaverfahren, Naturkatastrophen, Krieg, Epidemien, Streiks, behördlichen Entscheidungen, technischen Störungen, höherer Gewalt oder ähnlichen Gründen außerhalb ihrer zumutbaren Kontrolle.</p>
+<p>5.2. Die Organisation kann Dozierende, Programminhalt, Zeiten oder Veranstaltungsort ändern, wenn sie dies für nötig hält.</p>
+<p>5.3. Wird ein Workshop von der Organisation abgesagt, werden die zuvor abgezogenen Stunden dem Konto des Mitglieds wieder gutgeschrieben.</p>
+<p>5.4. Die Organisation haftet nicht für Reise-, Unterkunfts- oder sonstige Kosten des Mitglieds bei Dritten, die durch ein abgesagtes oder verschobenes Programm entstehen.</p>
+<h2>6. Übertragung und Nutzung der Mitgliedschaft</h2>
+<p>6.1. Die ISL Community Mitgliedschaft ist persönlich und darf nur vom Mitglied genutzt werden.</p>
+<p>6.2. Die Mitgliedschaft, einschließlich Karte, Workshop-Stunden, Teilnahmerechten, Theatertickets oder Camp-Rechten, kann weder ganz noch teilweise auf Dritte übertragen werden.</p>
+<h2>7. Beendigung der Mitgliedschaft</h2>
+<p>7.1. Die Mitgliedschaft endet automatisch am 31.08.2027.</p>
+<p>7.2. Verhält sich das Mitglied so, dass die Sicherheit oder das Arbeitsumfeld der Organisation, der Dozierenden, der Mitarbeitenden oder anderer Teilnehmender ernsthaft beeinträchtigt wird, kann die Organisation die Mitgliedschaft aussetzen oder beenden.</p>
+<p>7.3. Bei diskriminierendem, bedrohlichem, aggressivem, belästigendem oder rechtswidrigem Verhalten kann die Organisation die Mitgliedschaft sofort beenden.</p>
+<p>7.4. Wird die Mitgliedschaft wegen schuldhaften Verhaltens des Mitglieds beendet, können für nicht genutzte Rechte weder Erstattung noch Geldwert verlangt werden.</p>
+<h2>8. Verwendung von Fotos und Aufnahmen</h2>
+<p>8.1. Bei Workshops, Camps, Theater- und anderen Veranstaltungen im Rahmen der ISL Community können Fotos, Video- und Tonaufnahmen gemacht werden.</p>
+<p>8.2. Die Verwendung von Fotos, Video- oder Tonaufnahmen des Mitglieds für Werbung, soziale Medien, Website, gedruckte und digitale Werbematerialien sowie das Archiv erfolgt im Rahmen einer gegebenenfalls gesondert eingeholten ausdrücklichen Einwilligung.</p>
+<p>8.3. Die Einwilligung zur Verwendung von Bild und Ton kann unabhängig von der Annahme des Mitgliedschaftsvertrags eingeholt werden.</p>
+<p>8.4. Das Mitglied verlangt für diese Verwendung von der Organisation kein Honorar, keine Lizenzgebühr und keine sonstigen Rechte.</p>
+<h2>9. Schutz personenbezogener Daten</h2>
+<p>9.1. Nach dem türkischen Gesetz Nr. 6698 zum Schutz personenbezogener Daten („KVKK“) kann die No Yapım ve Organizasyon Limited Şirketi als Verantwortliche personenbezogene Daten des Mitglieds verarbeiten.</p>
+<p>9.2. Dazu können gehören: Vor- und Nachname, Identitätsnummer, Telefonnummer, E-Mail-Adresse, Anschrift, Rechnungs- und Zahlungsdaten, Mitgliedschafts-, Veranstaltungs- und Teilnahmedaten sowie gegebenenfalls Bild- und Tonaufnahmen.</p>
+<p>9.3. Die Daten können verarbeitet werden zur a) Begründung und Durchführung der Mitgliedschaft, b) Verwaltung der Mitgliedschaftsrechte, c) Buchung von Workshops, Theater und Camps, d) Kommunikation mit dem Mitglied, e) Rechnungsstellung und Buchhaltung, f) Erfüllung gesetzlicher Pflichten.</p>
+<p>9.4. Die Daten können im erforderlichen Umfang an Dienstleister der Organisation weitergegeben werden, die nach den Vorschriften befugt sind. Einzelheiten im <a href="../kvkk/">Datenschutzhinweis (KVKK)</a>.</p>
+<p>9.5. Das Mitglied kann seine Rechte nach Art. 11 KVKK schriftlich gegenüber der Organisation geltend machen.</p>
+<h2>10. Ausdrückliche Einwilligung</h2>
+<p>Die ausdrückliche Einwilligung zur Verarbeitung personenbezogener Daten für Veranstaltungsabläufe, Kommunikation, Ankündigungen, Information, Werbung und Archiv sowie zum Erhalt von Informationen über künftige Veranstaltungen wird auf der Zahlungsseite über ein gesondertes, freiwilliges Kontrollkästchen eingeholt. Ohne Einwilligung bleibt die Mitgliedschaft unberührt; eine erteilte Einwilligung kann jederzeit per E-Mail an <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> widerrufen werden.</p>
+<h2>11. Anwendbares Recht und Gerichtsstand</h2>
+<p>Für Streitigkeiten aus diesem Vertrag gilt türkisches Recht. Vorbehaltlich zwingender Zuständigkeitsregeln des Verbraucherrechts sind die Gerichte und Vollstreckungsbehörden Istanbul Zentrum (Çağlayan) zuständig.</p>
+<h2>12. Zustimmung und Annahme</h2>
+<p>Mit dem Anklicken des Kästchens auf der Zahlungsseite erklärt das Mitglied, diesen ISL Community Mitgliedschaftsvertrag, den Umfang des erworbenen Pakets, die Laufzeit und die weiteren Bedingungen sowie den <a href="../kvkk/">Datenschutzhinweis (KVKK)</a> vollständig gelesen, verstanden und angenommen zu haben. Die elektronische Zustimmung wird mit Datum, Uhrzeit und IP-Adresse gespeichert, und eine Kopie des Vertrags wird an die E-Mail-Adresse des Mitglieds gesendet. Mitglieder unter 18 Jahren werden mit Zustimmung ihrer gesetzlichen Vertretung angemeldet, deren Name auf der Zahlungsseite abgefragt wird.</p>
+'''
