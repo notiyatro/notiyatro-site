@@ -136,7 +136,7 @@ T=[
 ('>Öncelikli kayıt · Sınırlı kontenjanlarda öncelik · Erken duyuru erişimi<','>Priority registration · Priority for limited places · Early access to announcements<'),
 ('>Öncelikli kayıt · Tüm programlarda en yüksek öncelik · Erken duyuru erişimi<','>Priority registration · Top priority in all programmes · Early access to announcements<'),
 ('2026–2027 sezonu boyunca geçerlidir. ','Valid throughout the 2026–2027 season. '),
-('>Üyelik hakkında bilgi al<','>Ask about membership<'),
+('>Üyelik hakkında bilgi al<','>About the membership<'),
 ('aria-label="Üyelik kartlarını göster"','aria-label="Show the membership passes"'),
 ('>%25<','>25%<'),('>%50<','>50%<'),
 ('NO çatısı altındaki yapım şirketimiz NO Yapım, tiyatro ve film prodüksiyonları üretir. Yapımcısı ya da yürütücü yapımcısı olduğu oyunlar:', 'NO Yapım, our production company under the NO umbrella, creates theatre and film productions. Plays it has produced or executive-produced:'),

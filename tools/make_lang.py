@@ -130,8 +130,9 @@ def dd_js(cur, root):
     for k, nm in (('start', 'StartPass'), ('stage', 'StagePass'), ('prem', 'PremiumPass')):
         m = _r.search(r'id="pass-' + k + r'".*?<li>.*?<b>([^<]+)</b>', hh, _r.S)
         pm.append([nm, m.group(1).strip() if m else '', base + '#pass-' + k])
-    allt = _r.search(r'class="m-open">([^<]+)<', hh)
-    pm.append([allt.group(1).strip() if allt else 'Start / Stage / Premium', '', base + '#pass-all', 1])
+    # Son satır: üyelik bilgi sayfası (ana sayfadaki "Üyelik hakkında bilgi al" düğmesinin metniyle)
+    allt = _r.search(r'<p class="mvalid">.*?<a class="btn solid"[^>]*>([^<]+)</a>', hh, _r.S)
+    pm.append([allt.group(1).strip() if allt else 'ISL Community Pass', '', '/uyelik/' if cur == 'tr' else f'/{cur}/membership/', 1])
     menu['pass'] = pm
     return ('<script id="ddm-js">(()=>{const M=' + _j.dumps(menu, ensure_ascii=False) + ';'
       'const nav=document.querySelector("nav.main");if(!nav)return;'
