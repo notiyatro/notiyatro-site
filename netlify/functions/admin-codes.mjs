@@ -1,6 +1,6 @@
 // Panel: indirim kodları — listele, oluştur/güncelle, aç/kapat, sil.
 import { authorized, json, clean } from './lib/apps.mjs';
-import { codes, norm } from './lib/codes.mjs';
+import { codes, norm, parseList } from './lib/codes.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
 
 const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
@@ -27,12 +27,13 @@ export default async (req) => {
         from: day(b.from), until: day(b.until),
         maxUses: Math.max(0, Math.min(100000, parseInt(b.maxUses, 10) || 0)),
         onePerPerson: b.onePerPerson === true, active: b.active !== false, note: clean(b.note, 120),
+        allow: parseList(b.allow),
       });
     }
   }
   const { blobs } = await s.list();
   const list = (await Promise.all(blobs.map((x) => s.get(x.key, { type: 'json' })))).filter(Boolean)
-    .map(({ usedBy, ...c }) => ({ ...c, people: (usedBy || []).length }))
+    .map(({ usedBy, ...c }) => ({ ...c, people: (usedBy || []).length, allowCount: (c.allow || []).length }))
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   return json(200, { codes: list, programs: data.programs.filter((p) => typeof p.price === 'number' && p.price > 0).map((p) => ({ id: p.id, title: p.title.tr })) });
 };

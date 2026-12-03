@@ -68,7 +68,7 @@ T = {
    notfound='Bu program için online ödeme açık değil.', notfound2='Kayıt için WhatsApp\'tan yazabilirsin.',
    wa='WhatsApp\'tan yaz', back='Tüm atölyeler', backhref='atolyeler/',
    dc=dict(q='İndirim kodun var mı?', ph='KOD', lbl='İndirim kodu', apply='Uygula', rm='Kaldır', ok='{c} kodu uygulandı', line='İndirim', checking='Kontrol ediliyor…',
-     e=dict(invalid='Bu kod geçerli değil.', inactive='Bu kod şu an kullanılamıyor.', expired='Bu kodun süresi dolmuş.', not_started='Bu kod henüz kullanıma açılmadı.', used_up='Bu kodun kullanım hakkı dolmuş.', program='Bu kod bu programda geçerli değil.', used_by_you='Bu kodu daha önce kullanmışsın.', min_total='Bu kod bu programa uygulanamıyor.', network='Kod kontrol edilemedi, tekrar dene.')),
+     e=dict(invalid='Bu kod geçerli değil.', inactive='Bu kod şu an kullanılamıyor.', expired='Bu kodun süresi dolmuş.', not_started='Bu kod henüz kullanıma açılmadı.', used_up='Bu kodun kullanım hakkı dolmuş.', program='Bu kod bu programda geçerli değil.', used_by_you='Bu kodu daha önce kullanmışsın.', min_total='Bu kod bu programa uygulanamıyor.', need_contact='Bu kod kişiye özel. Önce e-posta ve telefonunu yaz, sonra kodu uygula.', not_listed='Bu kod yalnızca katılımcı listesindeki kişiler için geçerli. Atölyeye kayıtta kullandığın e-posta ya da telefonla dene.', network='Kod kontrol edilemedi, tekrar dene.')),
    err=dict(idno='Geçerli bir T.C. kimlik ya da pasaport numarası yaz.', address='Açık adresini yaz.', guardian='Yasal temsilcinin adını ve soyadını yaz.', name='Adını ve soyadını yaz.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.',
             holder='Kart üzerindeki ismi yaz.', cardno='Kart numarası geçersiz görünüyor.', exp='Son kullanma tarihini AA/YY olarak yaz.',
             expired='Kartın son kullanma tarihi geçmiş.', cvv='CVV 3 ya da 4 haneli olmalı.', consent='Devam etmek için sözleşmeleri onaylaman gerekiyor.',
@@ -100,7 +100,7 @@ T = {
    notfound='Online payment is not open for this programme.', notfound2='Message us on WhatsApp to register.',
    wa='Message us on WhatsApp', back='All workshops', backhref='workshops/',
    dc=dict(q='Have a discount code?', ph='CODE', lbl='Discount code', apply='Apply', rm='Remove', ok='Code {c} applied', line='Discount', checking='Checking…',
-     e=dict(invalid='This code is not valid.', inactive='This code cannot be used right now.', expired='This code has expired.', not_started='This code is not active yet.', used_up='This code has reached its usage limit.', program='This code is not valid for this programme.', used_by_you='You have already used this code.', min_total='This code cannot be applied to this programme.', network='The code could not be checked. Please try again.')),
+     e=dict(invalid='This code is not valid.', inactive='This code cannot be used right now.', expired='This code has expired.', not_started='This code is not active yet.', used_up='This code has reached its usage limit.', program='This code is not valid for this programme.', used_by_you='You have already used this code.', min_total='This code cannot be applied to this programme.', need_contact='This code is personal. Enter your email and phone first, then apply the code.', not_listed='This code is only valid for people on the participant list. Try the email or phone you used to register for the workshop.', network='The code could not be checked. Please try again.')),
    err=dict(idno='Please enter a valid Turkish ID or passport number.', address='Please enter your full address.', guardian='Please enter your parent or guardian’s full name.', name='Please enter your full name.', email='Please enter a valid email address.', phone='Please enter your phone number.',
             holder='Please enter the name on the card.', cardno='This card number doesn’t look right.', exp='Enter the expiry date as MM/YY.',
             expired='This card has expired.', cvv='CVV must be 3 or 4 digits.', consent='Please accept the agreements to continue.',
@@ -358,7 +358,7 @@ def pay_page(lang):
       const code = $('d-in').value.trim(); if (!code) { $('d-in').focus(); return; }
       $('d-apply').disabled = true; dmsg(T.dc.checking);
       let r = null;
-      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, code, email: BT ? undefined : $('f-email').value.trim()})}); r = await res.json(); } catch {}
+      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, code, email: BT ? undefined : $('f-email').value.trim(), phone: BT ? undefined : $('f-phone').value.trim()})}); r = await res.json(); } catch {}
       $('d-apply').disabled = false;
       if (!r) { dmsg(T.dc.e.network); return; }
       if (!r.ok) { dmsg(T.dc.e[r.reason] || T.dc.e.invalid); return; }
@@ -755,6 +755,7 @@ def admin_page():
           <label>Bitiş<input name="until" type="date"></label>
           <label>Toplam kullanım limiti<input name="maxUses" type="number" min="0" placeholder="0 = sınırsız"></label>
           <label class="chk"><input name="onePerPerson" type="checkbox"> Kişi başı 1 kez</label>
+          <label class="wide">Sadece bu kişiler kullanabilir <small>(isteğe bağlı · her satıra bir e-posta ya da telefon; boş bırakırsan herkes kullanabilir)</small><textarea name="allow" rows="4" placeholder="ornek@mail.com&#10;0555 123 45 67"></textarea></label>
           <label class="wide">Not (yalnızca sen görürsün)<input name="note" maxlength="120" placeholder="ör. Stage Pass üyeleri"></label>
           <fieldset class="wide"><legend>Geçerli programlar <small>(hiçbiri seçilmezse tümü)</small></legend><div id="codeprogs" class="codeprogs"></div></fieldset>
           <div class="wide"><button class="btn solid" type="submit">Kodu kaydet</button> <button class="btn ghost" type="button" id="codegen">Rastgele kod üret</button> <span id="codemsg" class="codemsg"></span></div>
@@ -890,13 +891,13 @@ def admin_page():
     const pt = id => (CPROGS.find(p => p.id === id) || {title: id}).title;
     $('codelist').innerHTML = CODES.map(c => `<div class="capc codec${c.active ? '' : ' off'}">
       <div class="caph"><b class="cc">${esc(c.code)}</b><span class="cst ${c.active ? 'open' : 'closed'}">${c.active ? 'Aktif' : 'Kapalı'}</span></div>
-      <p class="capn"><b>${c.type === 'amount' ? esc(c.value) + ' TL' : '%' + esc(c.value)} indirim</b> · ${c.programs && c.programs.length ? c.programs.map(pt).map(esc).join(', ') : 'Tüm programlar'}${c.from || c.until ? ' · ' + (c.from ? day(c.from) : '…') + ' – ' + (c.until ? day(c.until) : '…') : ''}<br>Kullanım: <b>${c.uses || 0}${c.maxUses ? ' / ' + c.maxUses : ''}</b>${c.onePerPerson ? ' · kişi başı 1 kez' : ''}${c.note ? ' · ' + esc(c.note) : ''}</p>
+      <p class="capn"><b>${c.type === 'amount' ? esc(c.value) + ' TL' : '%' + esc(c.value)} indirim</b> · ${c.programs && c.programs.length ? c.programs.map(pt).map(esc).join(', ') : 'Tüm programlar'}${c.from || c.until ? ' · ' + (c.from ? day(c.from) : '…') + ' – ' + (c.until ? day(c.until) : '…') : ''}<br>Kullanım: <b>${c.uses || 0}${c.maxUses ? ' / ' + c.maxUses : ''}</b>${c.onePerPerson ? ' · kişi başı 1 kez' : ''}${c.allowCount ? ' · <b>kişiye özel: ' + c.allowCount + ' kişi</b>' : ''}${c.note ? ' · ' + esc(c.note) : ''}</p>
       <div class="capf"><button class="btn ghost" data-cact="edit" data-code="${esc(c.code)}">Düzenle</button><button class="btn ghost" data-cact="toggle" data-code="${esc(c.code)}">${c.active ? 'Kapat' : 'Aç'}</button><button class="btn ghost" data-cact="copy" data-code="${esc(c.code)}">Kopyala</button><button class="btn ghost" data-cact="delete" data-code="${esc(c.code)}">Sil</button></div></div>`).join('') || '<p>Henüz kod yok.</p>';
   }
   $('codegen').addEventListener('click', () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let k = ''; for (let i = 0; i < 8; i++) k += A[Math.floor(Math.random() * A.length)]; $('codef').code.value = 'NO-' + k; });
   $('codef').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target, b = f.querySelector('button[type=submit]');
-    const body = {code: f.code.value, type: f.type.value, value: f.value.value, from: f.from.value, until: f.until.value, maxUses: f.maxUses.value, onePerPerson: f.onePerPerson.checked, note: f.note.value,
+    const body = {code: f.code.value, type: f.type.value, value: f.value.value, from: f.from.value, until: f.until.value, maxUses: f.maxUses.value, onePerPerson: f.onePerPerson.checked, note: f.note.value, allow: f.allow.value,
       programs: [...$('codeprogs').querySelectorAll('input:checked')].map(i => i.value), isNew: !f.dataset.edit};
     if (body.type === 'percent' && +body.value > 99) { $('codemsg').textContent = 'Yüzde en fazla 99 olabilir.'; return; }
     b.disabled = true;
@@ -909,7 +910,7 @@ def admin_page():
   $('codelist').addEventListener('click', async e => {
     const b = e.target.closest('[data-cact]'); if (!b) return; const code = b.dataset.code, act = b.dataset.cact;
     if (act === 'copy') { try { await navigator.clipboard.writeText(code); b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Kopyala', 1500); } catch {} return; }
-    if (act === 'edit') { const c = CODES.find(x => x.code === code), f = $('codef'); if (!c) return; f.dataset.edit = '1'; f.code.value = c.code; f.code.readOnly = true; f.type.value = c.type; f.value.value = c.value; f.from.value = c.from || ''; f.until.value = c.until || ''; f.maxUses.value = c.maxUses || ''; f.onePerPerson.checked = !!c.onePerPerson; f.note.value = c.note || '';
+    if (act === 'edit') { const c = CODES.find(x => x.code === code), f = $('codef'); if (!c) return; f.dataset.edit = '1'; f.code.value = c.code; f.code.readOnly = true; f.type.value = c.type; f.value.value = c.value; f.from.value = c.from || ''; f.until.value = c.until || ''; f.maxUses.value = c.maxUses || ''; f.onePerPerson.checked = !!c.onePerPerson; f.note.value = c.note || ''; f.allow.value = (c.allow || []).join('\n');
       $('codeprogs').querySelectorAll('input').forEach(i => i.checked = (c.programs || []).includes(i.value)); f.scrollIntoView({behavior:'smooth', block:'start'}); return; }
     if (act === 'delete' && !confirm(code + ' kodu silinsin mi? Kullanım geçmişi de silinir. Sadece kapatmak istersen "Kapat"ı kullan.')) return;
     const r = await api('/api/admin/codes', {method:'POST', body: JSON.stringify({code, action: act})}).catch(() => null);
@@ -931,6 +932,7 @@ def admin_page():
     css = ADMIN_CSS + """
 .codef{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;align-items:end;border:1.5px solid #000;border-radius:16px;padding:18px;margin:0 0 18px;background:#fff}
 .codef label{display:grid;gap:4px;font-size:12px;font-weight:800;color:#555}
+.codef textarea{font:600 14px Urbanist,system-ui,sans-serif;padding:8px 10px;border:1.5px solid #bbb;border-radius:10px;resize:vertical}
 .codef input:not([type=checkbox]),.codef select{font:600 15px Urbanist,system-ui,sans-serif;padding:8px 10px;border:1.5px solid #bbb;border-radius:10px;min-width:0}
 .codef .wide{grid-column:1/-1}.codef fieldset{border:0;padding:0;margin:0}.codef legend{font-size:12px;font-weight:800;color:#555;margin-bottom:6px}
 .codef .chk,.codeprogs .chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:#000}

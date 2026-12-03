@@ -11,7 +11,8 @@ export default async (req) => {
   const program = findProgram(app ? app.programId : clean(b.program, 60));
   if (!program) return json(400, { ok: false, reason: 'program' });
   const email = app ? app.email : clean(b.email, 120).toLowerCase();
-  const r = await evaluate(b.code, program, email || null);
+  const phone = app ? app.phone : clean(b.phone, 25);
+  const r = await evaluate(b.code, program, email || null, phone || null);
   if (!r.ok) await new Promise((res) => setTimeout(res, 600)); // kod tahminini yavaşlat
   return json(200, r.ok ? { ok: true, code: r.code, discount: r.discount, total: r.total, label: r.label, price: program.price } : r);
 };

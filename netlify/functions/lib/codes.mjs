@@ -5,10 +5,14 @@ import { getStore } from '@netlify/blobs';
 export const codes = () => getStore({ name: 'discount-codes', consistency: 'strong' });
 export const norm = (c) => String(c ?? '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
 const r2 = (n) => Math.round(n * 100) / 100;
+// Kişiye özel kodlar: liste e-posta ya da telefon içerebilir. Telefonlar son 10 haneyle karşılaştırılır.
+const ph = (v) => String(v || '').replace(/\D/g, '').slice(-10);
+export const parseList = (raw) => [...new Set(String(raw || '').split(/[\n,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean).map((x) => (x.includes('@') ? x : ph(x))).filter((x) => x.length >= 7))].slice(0, 3000);
+const listed = (c, email, phone) => (c.allow || []).some((x) => (x.includes('@') ? x === String(email || '').toLowerCase() : ph(phone) && x === ph(phone)));
 
 // Sonuç: { ok:true, code, discount, total, label } ya da { ok:false, reason }
-// reason: invalid | inactive | expired | not_started | used_up | program | used_by_you | min_total
-export async function evaluate(raw, program, email) {
+// reason: invalid | inactive | expired | not_started | used_up | program | used_by_you | min_total | need_contact | not_listed
+export async function evaluate(raw, program, email, phone) {
   const code = norm(raw);
   if (code.length < 3) return { ok: false, reason: 'invalid' };
   const c = await codes().get(code, { type: 'json' });
@@ -19,6 +23,10 @@ export async function evaluate(raw, program, email) {
   if (c.until && now > new Date(c.until + 'T23:59:59+03:00').getTime()) return { ok: false, reason: 'expired' };
   if (c.maxUses && (c.uses || 0) >= c.maxUses) return { ok: false, reason: 'used_up' };
   if (Array.isArray(c.programs) && c.programs.length && !c.programs.includes(program.id)) return { ok: false, reason: 'program' };
+  if (Array.isArray(c.allow) && c.allow.length) {
+    if (!email && !phone) return { ok: false, reason: 'need_contact' };
+    if (!listed(c, email, phone)) return { ok: false, reason: 'not_listed' };
+  }
   if (c.onePerPerson && email && (c.usedBy || []).includes(String(email).toLowerCase())) return { ok: false, reason: 'used_by_you' };
   const price = program.price;
   let discount = c.type === 'amount' ? Number(c.value) : price * Number(c.value) / 100;

@@ -62,7 +62,7 @@ export default async (req) => {
   // İndirim kodu: sunucuda yeniden doğrulanır; geçersizse ödeme başlamaz, kullanıcı uyarılır.
   let disc = null;
   if (b.code) {
-    disc = await evaluate(b.code, program, email);
+    disc = await evaluate(b.code, program, email, phone);
     if (!disc.ok) return json(400, { error: 'code', reason: disc.reason });
   }
   const base = disc ? disc.total : program.price;
