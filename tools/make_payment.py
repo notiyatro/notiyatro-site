@@ -542,7 +542,7 @@ GFORM = 'https://docs.google.com/forms/d/14PzXPCxvlBrst-hDBj_JiiL5kZgiGx2zQC-7AH
 def apply_page(lang):
     x = A[lang]; root = '../' if lang == 'tr' else '../../'
     lang_href = '../en/apply/' if lang == 'tr' else '../../basvuru/'
-    progs = [p for p in CAT if p.get('open', True)]
+    progs = [p for p in CAT if p.get('open', True) and p.get('type') != 'uyelik']  # üyelik kartları başvurusuz, doğrudan satın alınır
     opts = ''.join(f'<label class="pchk"><input type="checkbox" name="prog" value="{p["id"]}"><span><b>{p["title"][lang]}</b><small>{p["date"][lang]}</small></span></label>' for p in progs)
     lv = ''.join(f'<option value="{l[:2]}">{l}</option>' for l in x['levels'])
     body = f"""<section class="band" aria-labelledby="h-ap">

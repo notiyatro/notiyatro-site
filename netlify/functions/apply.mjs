@@ -21,7 +21,8 @@ export default async (req) => {
   };
   const lang = b.lang === 'en' ? 'en' : 'tr';
   const err = (k) => json(400, { error: k });
-  if (!progs.length || progs.some((p) => !p || p.open === false)) return err('program');
+  // Üyelik kartları başvuru gerektirmez (doğrudan ödeme sayfasından alınır)
+  if (!progs.length || progs.some((p) => !p || p.open === false || p.type === 'uyelik')) return err('program');
   const st = await computeStatus().catch(() => ({}));
   if (progs.some((p) => ['full', 'closed'].includes(st[p.id]?.state))) return err('full');
   if (f.name.length < 3) return err('name');
