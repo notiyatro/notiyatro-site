@@ -194,7 +194,7 @@ KVKK = f'''
 
 # ISL Community Üyelik Sözleşmesi — Serkan Ortaç'ın gönderdiği "ISL-Community-Sozlesme" PDF'inden.
 # Online satış için: üye bilgileri ödeme sayfasından gelir, imza/onay kutuları yerine elektronik onay kullanılır.
-# Üçüncü kartın adı sitedeki gibi "Premium Pass" (PDF'te "Prime Pass").
+# Üçüncü kartın adı sitedeki gibi "Premium Pass" (PDF'te "Prime Pass"). Saatler: Start 50, Stage 100 (Serkan, 3 Ara 2026).
 MEMBER_END = '31.08.2027'
 def membership(m=None):
     """m verilirse (e-posta kopyası) üye bilgileri doldurulur; verilmezse sitedeki genel metin."""
@@ -226,11 +226,11 @@ def membership(m=None):
 <p>1.4. Üyelik kartı, yalnızca adına düzenlenen Üye tarafından kullanılabilir. Kartın başka bir kişiye devredilmesi, satılması veya üçüncü bir kişi tarafından kullanılması Organizasyonun yazılı onayı olmaksızın mümkün değildir.</p>
 <h2>2. Üyelik türleri ve hakları</h2>
 <p><b>2.1. Start Pass</b><br>Start Pass, International Stage Lab. dünyasına ilk adımını atmak ve sezon boyunca ISL’nin uluslararası programlarından yararlanmak isteyen kişiler için oluşturulmuştur. Start Pass sahibi Üye;</p>
-<ul><li>a) Sezon içerisinde 5 (beş) uluslararası atölyeye katılım hakkına,</li><li>b) Söz konusu atölyeler kapsamında toplam 60 (altmış) saatlik atölye katılım hakkına,</li><li>c) Sezon içerisinde 1 (bir) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>d) Sezon içerisinde gerçekleştirilecek ISL kamplarından birinde %25 ek indirim hakkına,</li><li>e) ISL Community Kit alma hakkına sahiptir.</li></ul>
-<p>Start Pass kapsamında tanımlanan 5 (beş) atölye ve 60 (altmış) saatlik toplam süre sınırı birlikte uygulanır. Üyenin 5 (beş) atölyeye katılması veya toplam 60 (altmış) saatlik katılım hakkını doldurması halinde, diğer sınır henüz tamamlanmamış olsa dahi üyelik kapsamında ücretsiz atölye katılım hakkı sona erer.</p>
+<ul><li>a) Sezon içerisinde 5 (beş) uluslararası atölyeye katılım hakkına,</li><li>b) Söz konusu atölyeler kapsamında toplam 50 (elli) saatlik atölye katılım hakkına,</li><li>c) Sezon içerisinde 1 (bir) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>d) Sezon içerisinde gerçekleştirilecek ISL kamplarından birinde %25 ek indirim hakkına,</li><li>e) ISL Community Kit alma hakkına sahiptir.</li></ul>
+<p>Start Pass kapsamında tanımlanan 5 (beş) atölye ve 50 (elli) saatlik toplam süre sınırı birlikte uygulanır. Üyenin 5 (beş) atölyeye katılması veya toplam 50 (elli) saatlik katılım hakkını doldurması halinde, diğer sınır henüz tamamlanmamış olsa dahi üyelik kapsamında ücretsiz atölye katılım hakkı sona erer.</p>
 <p><b>2.2. Stage Pass</b><br>Stage Pass, ISL dünyasında daha kapsamlı ve düzenli şekilde yer almak isteyen kişiler için oluşturulmuştur. Stage Pass sahibi Üye;</p>
-<ul><li>a) Sezon içerisinde 10 (on) uluslararası atölyeye katılım hakkına,</li><li>b) Söz konusu atölyeler kapsamında toplam 120 (yüz yirmi) saatlik atölye katılım hakkına,</li><li>c) Sezon içerisinde 2 (iki) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>d) Sezon içerisinde gerçekleştirilecek ISL kamplarından birinde %50 ek indirim hakkına,</li><li>e) ISL Community Kit alma hakkına sahiptir.</li></ul>
-<p>Stage Pass kapsamında tanımlanan 10 (on) atölye ve 120 (yüz yirmi) saatlik toplam süre sınırı birlikte uygulanır. Üyenin 10 (on) atölyeye katılması veya toplam 120 (yüz yirmi) saatlik katılım hakkını doldurması halinde, diğer sınır henüz tamamlanmamış olsa dahi üyelik kapsamında ücretsiz atölye katılım hakkı sona erer.</p>
+<ul><li>a) Sezon içerisinde 10 (on) uluslararası atölyeye katılım hakkına,</li><li>b) Söz konusu atölyeler kapsamında toplam 100 (yüz) saatlik atölye katılım hakkına,</li><li>c) Sezon içerisinde 2 (iki) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>d) Sezon içerisinde gerçekleştirilecek ISL kamplarından birinde %50 ek indirim hakkına,</li><li>e) ISL Community Kit alma hakkına sahiptir.</li></ul>
+<p>Stage Pass kapsamında tanımlanan 10 (on) atölye ve 100 (yüz) saatlik toplam süre sınırı birlikte uygulanır. Üyenin 10 (on) atölyeye katılması veya toplam 100 (yüz) saatlik katılım hakkını doldurması halinde, diğer sınır henüz tamamlanmamış olsa dahi üyelik kapsamında ücretsiz atölye katılım hakkı sona erer.</p>
 <p><b>2.3. Premium Pass</b><br>Premium Pass, International Stage Lab.’ın atölye, kamp ve sahne deneyiminin tamamına erişmek isteyen kişiler için oluşturulmuştur. Premium Pass sahibi Üye;</p>
 <ul><li>a) Sezon içerisinde ISL tarafından düzenlenen tüm uluslararası atölyelere katılım hakkına,</li><li>b) Sezon içerisinde 5 (beş) tiyatro oyunu için 2 (iki) kişilik bilet hakkına,</li><li>c) Sezon içerisinde gerçekleştirilecek ISL kamplarından birine ücretsiz katılım hakkına,</li><li>d) ISL Community Kit alma hakkına sahiptir.</li></ul>
 <p>Premium Pass kapsamında atölye katılımı, üyelik dönemi içerisinde ISL tarafından ilan edilen uluslararası atölyelerle sınırlıdır. Atölyelerin kontenjan, kayıt ve program koşulları ayrıca uygulanır.</p>
