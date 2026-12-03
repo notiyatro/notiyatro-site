@@ -2,12 +2,7 @@
 // Hash doğrulanır, sipariş durumu güncellenir, kullanıcı sonuç sayfasına yönlendirilir.
 import { config as tosla, verifyCallbackHash } from './lib/tosla.mjs';
 import { orders } from './lib/store.mjs';
-import { apps } from './lib/apps.mjs';
-import { customerMail } from './lib/shopmail.mjs';
-import { sendMail } from './lib/mail.mjs';
-import { T } from './lib/templates.mjs';
-import { markUsed } from './lib/codes.mjs';
-import { memberMail, memberAdminMail } from './lib/membermail.mjs';
+import { afterPaid } from './lib/paid.mjs';
 
 async function readBody(req) {
   const type = req.headers.get('content-type') || '';
@@ -51,24 +46,7 @@ export default async (req) => {
       updatedAt: new Date().toISOString(),
     });
   }
-  if (paid && order.code && order.status !== 'paid') await markUsed(order.code, order.email).catch((e) => console.error('code use', e));
-  if (paid && order.type === 'uyelik' && order.status !== 'paid') {
-    await sendMail(order.email, memberMail(order)).catch((e) => console.error('member mail', e));
-    await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', memberAdminMail(order)).catch((e) => console.error('member admin mail', e));
-  }
-  if (paid && order.appId) {
-    const a = await apps().get(order.appId, { type: 'json' });
-    if (a && a.status !== 'paid') {
-      const now = new Date().toISOString();
-      await apps().setJSON(a.id, { ...a, status: 'paid', paidAt: now, paidBy: 'card', orderId, history: [...(a.history || []), { at: now, status: 'paid', by: 'card' }] });
-      await sendMail(a.email, T.paid(a));
-    }
-  }
-  if (paid && order.type === 'shop' && order.status !== 'paid') {
-    const list = (order.items || []).map((i) => `${i.qty}× ${i.name}${i.size ? ' (' + i.size + ')' : ''}`).join('<br>');
-    await sendMail(order.email, customerMail('paid', order));
-    await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', { subject: `Hediye siparişi: kartla ödendi ${orderId} · ${order.amount} TL`, html: `<p>${list}</p><p>${order.name} · ${order.email} · ${order.phone}<br>${order.delivery === 'pickup' ? 'Atölyede elden teslim' : 'Kargo (' + (order.delivery === 'ist' ? 'İstanbul içi' : 'şehir dışı') + ', ' + order.shipping + ' TL): ' + order.address + ', ' + order.city}</p>` });
-  }
+  if (paid && order.status !== 'paid') await afterPaid({ ...order, status: 'paid' }).catch((e) => console.error('afterPaid', orderId, e));
   if (!hashOk) console.error('callback hash mismatch', orderId);
   return go(lang, paid || order.status === 'paid' ? 'ok' : 'fail', orderId, order.programId);
 };

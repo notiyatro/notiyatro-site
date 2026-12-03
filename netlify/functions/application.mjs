@@ -34,7 +34,7 @@ export default async (req) => {
       const r = prog ? await evaluate(b.code, prog, a.email, a.phone, a.name) : { ok: false, reason: 'program' };
       if (!r.ok) return json(400, { error: 'code', reason: r.reason });
       a.code = r.code; a.discount = r.discount; a.amountDue = Math.round(r.total * 0.95 * 100) / 100;
-      await markUsed(r.code, a.email);
+      await markUsed(r.code, a.email, r.discount);
     }
     a.status = 'payment_reported'; a.reportedAt = new Date().toISOString();
     a.history = [...(a.history || []), { at: a.reportedAt, status: 'payment_reported' }];

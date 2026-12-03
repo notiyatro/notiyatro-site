@@ -55,7 +55,7 @@ function load(l) {
 }
 
 const data = {}; for (const l of LANGS) data[l] = load(l);
-const ids = data.tr.R.season.map(s => s.id).filter(Boolean);
+const ids = data.tr.R.season.filter(s => !s.soon).map(s => s.id).filter(Boolean);
 let n = 0;
 for (const l of LANGS) {
   const { html, js, R, out } = data[l];

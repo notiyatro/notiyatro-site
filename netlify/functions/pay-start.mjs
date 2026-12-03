@@ -7,6 +7,7 @@ import { orders } from './lib/store.mjs';
 import { byToken } from './lib/apps.mjs';
 import { evaluate } from './lib/codes.mjs';
 import { MEMBERSHIP } from './lib/contracts.mjs';
+import { afterPaid } from './lib/paid.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -68,6 +69,21 @@ export default async (req) => {
   const base = disc ? disc.total : program.price;
   const total = Math.round(base * (1 + rate / 100) * 100) / 100;
 
+  const record = (orderId, extra) => ({
+    orderId, programId: program.id, program: program.title.tr, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
+    type: program.type || 'atolye', member, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
+  });
+
+  // Hediye çeki fiyatın tamamını karşılıyorsa kart gerekmez: kayıt doğrudan "ödendi" olur.
+  if (total === 0 && disc && disc.gift) {
+    const orderId = `NG${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    const o = record(orderId, { installment: 1, instRate: 0, status: 'paid', paidBy: 'gift', updatedAt: new Date().toISOString() });
+    await orders().setJSON(orderId, o);
+    await afterPaid(o).catch((e) => console.error('afterPaid gift', orderId, e));
+    const path = lang === 'en' ? '/en/payment/result/' : '/odeme/sonuc/';
+    return json(200, { orderId, free: true, redirect: `${path}?${new URLSearchParams({ status: 'ok', order: orderId, p: program.id })}` });
+  }
+
   let c;
   try { c = tosla(); } catch { return json(503, { error: 'not_configured' }); }
 
@@ -86,10 +102,7 @@ export default async (req) => {
     return json(502, { error: 'gateway', message: res.Message || '' });
   }
 
-  await orders().setJSON(orderId, {
-    orderId, programId: program.id, program: program.title.tr, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
-    type: program.type || 'atolye', member, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, status: 'pending', env: c.env, createdAt: new Date().toISOString(),
-  });
+  await orders().setJSON(orderId, record(orderId, { status: 'pending', env: c.env }));
 
   return json(200, { orderId, sessionId: res.ThreeDSessionId, gateway: `${c.base}/ProcessCardForm` });
 };

@@ -67,7 +67,8 @@ T = {
    secure='Kart bilgilerin NO Tiyatro\'nun sunucularına iletilmez. Ödeme, Akbank iştiraki AKÖde\'nin Tosla İşim altyapısında 3D Secure ile alınır.',
    notfound='Bu program için online ödeme açık değil.', notfound2='Kayıt için WhatsApp\'tan yazabilirsin.',
    wa='WhatsApp\'tan yaz', back='Tüm atölyeler', backhref='atolyeler/',
-   dc=dict(q='İndirim kodun var mı?', ph='KOD', lbl='İndirim kodu', apply='Uygula', rm='Kaldır', ok='{c} kodu uygulandı', line='İndirim', checking='Kontrol ediliyor…',
+   free_btn='Kaydı tamamla', free_note='Hediye çekin bu programın tamamını karşılıyor; kart bilgisi gerekmiyor.',
+   dc=dict(q='İndirim kodun ya da hediye çekin var mı?', ph='KOD', lbl='İndirim kodu', apply='Uygula', rm='Kaldır', ok='{c} kodu uygulandı', line='İndirim', checking='Kontrol ediliyor…',
      e=dict(invalid='Bu kod geçerli değil.', inactive='Bu kod şu an kullanılamıyor.', expired='Bu kodun süresi dolmuş.', not_started='Bu kod henüz kullanıma açılmadı.', used_up='Bu kodun kullanım hakkı dolmuş.', program='Bu kod bu programda geçerli değil.', used_by_you='Bu kodu daha önce kullanmışsın.', min_total='Bu kod bu programa uygulanamıyor.', need_contact='Bu kod kişiye özel. Önce adını soyadını yaz, sonra kodu uygula.', not_listed='Bu kod yalnızca katılımcı listesindeki kişiler için geçerli. Adını soyadını atölye kaydındaki gibi yazdığından emin ol.', network='Kod kontrol edilemedi, tekrar dene.')),
    err=dict(idno='Geçerli bir T.C. kimlik ya da pasaport numarası yaz.', address='Açık adresini yaz.', guardian='Yasal temsilcinin adını ve soyadını yaz.', name='Adını ve soyadını yaz.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.',
             holder='Kart üzerindeki ismi yaz.', cardno='Kart numarası geçersiz görünüyor.', exp='Son kullanma tarihini AA/YY olarak yaz.',
@@ -99,7 +100,8 @@ T = {
    secure='Your card details never reach NO Tiyatro’s servers. The payment is taken with 3D Secure on Tosla İşim, run by AKÖde, a subsidiary of Akbank.',
    notfound='Online payment is not open for this programme.', notfound2='Message us on WhatsApp to register.',
    wa='Message us on WhatsApp', back='All workshops', backhref='workshops/',
-   dc=dict(q='Have a discount code?', ph='CODE', lbl='Discount code', apply='Apply', rm='Remove', ok='Code {c} applied', line='Discount', checking='Checking…',
+   free_btn='Complete registration', free_note='Your gift voucher covers the full price of this programme; no card details are needed.',
+   dc=dict(q='Have a discount code or gift voucher?', ph='CODE', lbl='Discount code', apply='Apply', rm='Remove', ok='Code {c} applied', line='Discount', checking='Checking…',
      e=dict(invalid='This code is not valid.', inactive='This code cannot be used right now.', expired='This code has expired.', not_started='This code is not active yet.', used_up='This code has reached its usage limit.', program='This code is not valid for this programme.', used_by_you='You have already used this code.', min_total='This code cannot be applied to this programme.', need_contact='This code is personal. Enter your full name first, then apply the code.', not_listed='This code is only valid for people on the participant list. Make sure your full name matches your workshop registration.', network='The code could not be checked. Please try again.')),
    err=dict(idno='Please enter a valid Turkish ID or passport number.', address='Please enter your full address.', guardian='Please enter your parent or guardian’s full name.', name='Please enter your full name.', email='Please enter a valid email address.', phone='Please enter your phone number.',
             holder='Please enter the name on the card.', cardno='This card number doesn’t look right.', exp='Enter the expiry date as MM/YY.',
@@ -131,6 +133,7 @@ CSS = '''
 .fgrid .full{grid-column:1/-1}
 .fld label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
 .fld input,.fld select{width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid #bdbdbd;border-radius:12px;padding:0 14px;font:600 16px Urbanist,system-ui,sans-serif;background:#fff;color:#000}
+.fld textarea{width:100%;box-sizing:border-box;min-height:96px;border:1.5px solid #bdbdbd;border-radius:12px;padding:12px 14px;font:600 16px Urbanist,system-ui,sans-serif;background:#fff;color:#000;resize:vertical}.fld textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}
 .fld input:focus,.fld select:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}
 .fld input[aria-invalid=true]{border-color:var(--red)}
 .fld .msg{color:var(--red);font-size:13px;font-weight:700;margin-top:5px;min-height:0}
@@ -187,6 +190,7 @@ CSS = '''
 .drow input{flex:1;min-width:0;font:700 15px Urbanist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:1.5px solid #000;border-radius:12px;background:#fff}
 .drow input:disabled{background:#e7f4ea;border-color:#16632b;color:#16632b}
 .drow .btn{padding:10px 16px;font-size:14px}
+.freenote{background:#FFE42B;border-radius:14px;padding:14px 16px;font-weight:700;margin:0 0 18px}
 .dmsg{font-size:13px;font-weight:700;margin:8px 0 0;min-height:0}.dmsg:empty{display:none}.dmsg.ok{color:#16632b}.dmsg.no{color:var(--red)}
 .tot .old{color:#888;font-weight:600;font-size:.7em}.tot .old:empty{display:none}
 @media(max-width:900px){.pay-wrap{grid-template-columns:1fr;gap:28px}.pay-sum{position:static}}
@@ -295,7 +299,8 @@ def pay_page(lang):
             <div class="fld full" id="m-guard-w" hidden><label for="m-guard-i">{x["guardian"]}</label><input id="m-guard-i" autocomplete="off" maxlength="100"><div class="msg" id="m-guardian"></div></div>
           </div>
         </fieldset>
-        <fieldset>
+        <p class="freenote" id="free-note" hidden>{x["free_note"]}</p>
+        <fieldset id="card-fs">
           <legend>{x["card"]}</legend>
           <div class="fgrid">
             <div class="fld full"><label for="c-holder">{x["holder"]}</label><input id="c-holder" autocomplete="cc-name" required><div class="msg" id="m-holder"></div></div>
@@ -345,7 +350,8 @@ def pay_page(lang):
     $('s-total').textContent = fmt(F, CUR); $('s-old').textContent = (CODE || METHOD === 'bank') && F !== BASE ? fmt(BASE, CUR) : ''; vatLine();
     $('s-line').textContent = METHOD === 'bank' ? T.pm.bank_disc + ': −' + fmt(r2(TOTAL - F), CUR) : (n > 1 ? (r ? T.pm.inst_fee.replace('{r}', r) + ': +' + fmt(r2(F - TOTAL), CUR) + ' · ' : '') + T.pm.inst_line.replace('{n}', n).replace('{m}', fmt(r2(F / n), CUR)) : '');
     if ($('b-amt').textContent) $('b-amt').textContent = fmt(r2(TOTAL * 0.95), CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
-    if (p && !$('pay-form').hidden) $('paybtn').textContent = LANG === 'tr' ? fmt(F, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(F, CUR);
+    const FREE = !!p && METHOD !== 'bank' && F === 0; $('card-fs').hidden = FREE; $('free-note').hidden = !FREE; if (FREE) { $('inst-wrap').hidden = true; $('s-line').textContent = ''; } else if (p && p.max > 1 && METHOD !== 'bank') $('inst-wrap').hidden = false;
+    if (p && !$('pay-form').hidden) $('paybtn').textContent = FREE ? T.free_btn : LANG === 'tr' ? fmt(F, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(F, CUR);
   };
   const dmsg = (t, ok) => { $('d-msg').textContent = t || ''; $('d-msg').className = 'dmsg' + (ok ? ' ok' : t ? ' no' : ''); };
   const clearCode = () => { CODE = null; TOTAL = BASE; $('d-apply').textContent = T.dc.apply; $('d-in').disabled = false; $('d-in').value = ''; dmsg(''); showTotal(); };
@@ -479,12 +485,15 @@ def pay_page(lang):
       }
       const mem = MEM ? {idno: $('m-idno-i').value.replace(/\s+/g, '').toUpperCase(), address: $('m-addr-i').value.trim(), minor: $('m-minor').checked, guardian: $('m-guard-i').value.trim()} : null;
       if (MEM) { if (!idOk(mem.idno)) errs.idno = T.err.idno; if (mem.address.length < 10) errs.address = T.err.address; if (mem.minor && mem.guardian.length < 3) errs.guardian = T.err.guardian; }
+      const FREE = FINAL() === 0;
+      if (!FREE) {
       if (v.holder.length < 3) errs.holder = T.err.holder;
       if (v.cardno.length < 13 || v.cardno.length > 19 || !luhn(v.cardno)) errs.cardno = T.err.cardno;
       const m = /^(\\d{2})\\/(\\d{2})$/.exec(v.exp);
       if (!m || +m[1] < 1 || +m[1] > 12) errs.exp = T.err.exp;
       else { const now = new Date(), y = 2000 + +m[2]; if (y < now.getFullYear() || (y === now.getFullYear() && +m[1] < now.getMonth() + 1)) errs.exp = T.err.expired; }
       if (!/^\\d{3,4}$/.test(v.cvv)) errs.cvv = T.err.cvv;
+      }
       if (!READ) errs.consent = T.ct_need; else if (!$('f-consent').checked) errs.consent = T.err.consent;
       ['name','email','phone','idno','address','guardian','holder','cardno','exp','cvv','consent'].forEach(k => setErr(k, errs[k]));
       const first = Object.keys(errs)[0];
@@ -496,6 +505,7 @@ def pay_page(lang):
           body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined})});
         const d = await r.json().catch(() => ({error: r.status === 404 ? 'not_configured' : 'gateway'}));
         if (d.error === 'code') { btn.disabled = false; codeFail(d.reason); showTotal(); return; }
+        if (r.ok && d.free && d.redirect) { location.href = d.redirect; return; }
         if (!r.ok || !d.sessionId) throw new Error(d.error || 'gateway');
         // Kart bilgileri doğrudan Tosla'ya gönderilir.
         const f = document.createElement('form'); f.method = 'POST'; f.action = d.gateway; f.style.display = 'none';
@@ -510,7 +520,7 @@ def pay_page(lang):
     addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; showTotal(); } });
   }
 }
-</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], pm=dict(bank_disc=x['bank_disc'], inst_fee=x['inst_fee'], inst_line=x['inst_line'], o1=x['inst_opt1'], on=x['inst_optn'], free=x['inst_free'], plus=x['inst_plus']), dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
+</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], free_btn=x['free_btn'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], pm=dict(bank_disc=x['bank_disc'], inst_fee=x['inst_fee'], inst_line=x['inst_line'], o1=x['inst_opt1'], on=x['inst_optn'], free=x['inst_free'], plus=x['inst_plus']), dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
     return shell(lang, prefix, lang_href, x['title'], CSS, body, js, noindex=True)
 
 
@@ -660,12 +670,14 @@ R = {
    fail_h='Ödeme tamamlanamadı.', fail_p='Kartından ücret çekilmedi. Kart bilgilerini kontrol edip tekrar deneyebilir ya da WhatsApp\'tan bize yazabilirsin.',
    err_h='Ödemenin sonucunu doğrulayamadık.', err_p='Kartından çekim yapıldıysa merak etme, kontrol edip sana dönüş yapacağız. Sipariş numaranla WhatsApp\'tan yazabilirsin.',
    shop_h='Ödemen alındı, siparişin hazırlanıyor.', shop_p='Teşekkürler! Sipariş özetini e-postana gönderdik. Kargo ya da teslim bilgisi için seninle iletişime geçeceğiz.', shop_b='Hediyelere dön',
+   gift_h='Ödemen alındı, hediye çekin hazır.', gift_p='Teşekkürler! Hediye çekini ve kodunu e-postana gönderdik; alıcının e-postasını yazdıysan çek ona da gitti. Birkaç dakika içinde gelmezse gereksiz klasörüne bak ya da sipariş numaranla bize yaz.', gift_b='Bir hediye daha gönder', gifth='../../hediye/',
    ord='Sipariş no', home='Ana sayfaya dön', ws='Tüm atölyeler', wsh='atolyeler/', retry='Tekrar dene', wa='WhatsApp\'tan yaz'),
  'en': dict(title='Payment result — NO Tiyatro',
    ok_h='Payment received — you’re registered.', ok_p='Thank you! We’ll send your registration details and the programme information by email and WhatsApp. If anything comes up, message us with your order number.',
    fail_h='The payment didn’t go through.', fail_p='Your card was not charged. Check your card details and try again, or message us on WhatsApp.',
    err_h='We couldn’t confirm the payment result.', err_p='If your card was charged, don’t worry — we’ll check and get back to you. Message us on WhatsApp with your order number.',
    shop_h='Payment received — your order is being prepared.', shop_p='Thank you! We’ve emailed you an order summary and will contact you about delivery or collection.', shop_b='Back to gifts',
+   gift_h='Payment received — your gift voucher is ready.', gift_p='Thank you! We’ve emailed you the voucher and its code; if you entered the recipient’s email, it has gone to them too. If nothing arrives within a few minutes, check your spam folder or message us with your order number.', gift_b='Send another gift', gifth='../../gift/',
    ord='Order no', home='Back to home', ws='All workshops', wsh='workshops/', retry='Try again', wa='Message us on WhatsApp'),
 }
 
@@ -682,13 +694,14 @@ def result_page(lang):
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const k = st === 'ok' ? 'ok' : st === 'fail' ? 'fail' : 'err', shop = /^SH/.test(ord);
   if (shop && k === 'ok') { X.ok_h = X.shop_h; X.ok_p = X.shop_p; X.ws = X.shop_b; X.wsh = '#hediyeler'; }
+  const gift = /^GF/.test(ord); if (gift && k === 'ok') { X.ok_h = X.gift_h; X.ok_p = X.gift_p; }
   const icon = k === 'ok' ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>'
                           : '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 7v6M12 17h.01"/></svg>';
   const wa = 'https://wa.me/905304808292?text=' + encodeURIComponent((X.ord + ': ' + (ord || '-')));
   document.getElementById('res').innerHTML = `<div class="ic ${k === 'ok' ? 'ok' : 'no'}">${icon}</div><h1>${esc(X[k + '_h'])}</h1><p class="lede" style="margin:14px 0 18px">${esc(X[k + '_p'])}</p>`
     + (ord ? `<p class="ord">${esc(X.ord)}: ${esc(ord)}</p><br>` : '')
-    + (k === 'fail' && prog ? `<a class="btn solid" href="../?p=${encodeURIComponent(prog)}">${esc(X.retry)}</a>` : '')
-    + (k === 'ok' ? `<a class="btn solid" href="%s">${esc(X.home)}</a><a class="btn ghost" href="%s${X.wsh}">${esc(X.ws)}</a>`
+    + (k === 'fail' && (prog || gift) ? `<a class="btn solid" href="${gift ? X.gifth : '../?p=' + encodeURIComponent(prog)}">${esc(X.retry)}</a>` : '')
+    + (k === 'ok' ? `<a class="btn solid" href="%s">${esc(X.home)}</a>` + (gift ? `<a class="btn ghost" href="${X.gifth}">${esc(X.gift_b)}</a>` : `<a class="btn ghost" href="%s${X.wsh}">${esc(X.ws)}</a>`)
                   : `<a class="btn ${k === 'fail' ? 'ghost' : 'solid'}" href="${wa}" target="_blank" rel="noopener">${esc(X.wa)}</a>`);
 }
 </script>''' % (json.dumps(x, ensure_ascii=False), '../../' if lang == 'tr' else '../../', '../../')
@@ -891,7 +904,7 @@ def admin_page():
     const pt = id => (CPROGS.find(p => p.id === id) || {title: id}).title;
     $('codelist').innerHTML = CODES.map(c => `<div class="capc codec${c.active ? '' : ' off'}">
       <div class="caph"><b class="cc">${esc(c.code)}</b><span class="cst ${c.active ? 'open' : 'closed'}">${c.active ? 'Aktif' : 'Kapalı'}</span></div>
-      <p class="capn"><b>${c.type === 'amount' ? esc(c.value) + ' TL' : '%' + esc(c.value)} indirim</b> · ${c.programs && c.programs.length ? c.programs.map(pt).map(esc).join(', ') : 'Tüm programlar'}${c.from || c.until ? ' · ' + (c.from ? day(c.from) : '…') + ' – ' + (c.until ? day(c.until) : '…') : ''}<br>Kullanım: <b>${c.uses || 0}${c.maxUses ? ' / ' + c.maxUses : ''}</b>${c.onePerPerson ? ' · kişi başı 1 kez' : ''}${c.allowCount ? ' · <b>kişiye özel: ' + c.allowCount + ' kişi</b>' : ''}${c.note ? ' · ' + esc(c.note) : ''}</p>
+      <p class="capn"><b>${c.type === 'gift' ? 'Hediye çeki · bakiye ' + esc(c.balance) + ' / ' + esc(c.value) + ' TL' : (c.type === 'amount' ? esc(c.value) + ' TL' : '%' + esc(c.value)) + ' indirim'}</b> · ${c.programs && c.programs.length ? c.programs.map(pt).map(esc).join(', ') : 'Tüm programlar'}${c.from || c.until ? ' · ' + (c.from ? day(c.from) : '…') + ' – ' + (c.until ? day(c.until) : '…') : ''}<br>Kullanım: <b>${c.uses || 0}${c.maxUses ? ' / ' + c.maxUses : ''}</b>${c.onePerPerson ? ' · kişi başı 1 kez' : ''}${c.allowCount ? ' · <b>kişiye özel: ' + c.allowCount + ' kişi</b>' : ''}${c.note ? ' · ' + esc(c.note) : ''}</p>
       <div class="capf"><button class="btn ghost" data-cact="edit" data-code="${esc(c.code)}">Düzenle</button><button class="btn ghost" data-cact="toggle" data-code="${esc(c.code)}">${c.active ? 'Kapat' : 'Aç'}</button><button class="btn ghost" data-cact="copy" data-code="${esc(c.code)}">Kopyala</button><button class="btn ghost" data-cact="delete" data-code="${esc(c.code)}">Sil</button></div></div>`).join('') || '<p>Henüz kod yok.</p>';
   }
   $('codegen').addEventListener('click', () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let k = ''; for (let i = 0; i < 8; i++) k += A[Math.floor(Math.random() * A.length)]; $('codef').code.value = 'NO-' + k; });
@@ -1003,6 +1016,11 @@ out = {
   'basvuru/index.html': apply_page('tr'),
   'en/apply/index.html': apply_page('en'),
 }
+from gift_page import gift_page as _gp
+_ns = re.search(r'<symbol id="nstar" viewBox="([^"]+)"[^>]*>(.*?)</symbol>', open(f'{ROOT}/index.html').read(), re.S)
+_nstar = f'<svg viewBox="{_ns.group(1)}" aria-hidden="true">{_ns.group(2)}</svg>'
+out['hediye/index.html'] = _gp('tr', shell, CSS, LOCK, _nstar)
+out['en/gift/index.html'] = _gp('en', shell, CSS, LOCK, _nstar)
 for k in LEGAL: out[f'yasal/{k}/index.html'] = legal_page(k)
 _items = ''.join(f'<li><a href="{k}/">{v[0]}</a></li>' for k, v in LEGAL.items())
 out['yasal/index.html'] = shell('tr', '../', '../en/', 'Sözleşmeler ve yasal metinler — NO Tiyatro', LEGAL_CSS + '.lg-list{list-style:none;padding:0;display:grid;gap:10px;margin:26px 0}.lg-list a{display:block;border:1.5px solid #000;border-radius:16px;padding:18px 20px;font-size:18px;text-decoration:none}.lg-list a:hover{background:#F6F4EA}',

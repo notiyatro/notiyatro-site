@@ -489,6 +489,7 @@ main{overflow-x:clip}
 .fgrid .full{grid-column:1/-1}
 .fld label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
 .fld input,.fld select{width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid #bdbdbd;border-radius:12px;padding:0 14px;font:600 16px Urbanist,system-ui,sans-serif;background:#fff;color:#000}
+.fld textarea{width:100%;box-sizing:border-box;min-height:96px;border:1.5px solid #bdbdbd;border-radius:12px;padding:12px 14px;font:600 16px Urbanist,system-ui,sans-serif;background:#fff;color:#000;resize:vertical}.fld textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}
 .fld input:focus,.fld select:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}
 .fld input[aria-invalid=true]{border-color:var(--red)}
 .fld .msg{color:var(--red);font-size:13px;font-weight:700;margin-top:5px;min-height:0}
@@ -545,6 +546,7 @@ main{overflow-x:clip}
 .drow input{flex:1;min-width:0;font:700 15px Urbanist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:1.5px solid #000;border-radius:12px;background:#fff}
 .drow input:disabled{background:#e7f4ea;border-color:#16632b;color:#16632b}
 .drow .btn{padding:10px 16px;font-size:14px}
+.freenote{background:#FFE42B;border-radius:14px;padding:14px 16px;font-weight:700;margin:0 0 18px}
 .dmsg{font-size:13px;font-weight:700;margin:8px 0 0;min-height:0}.dmsg:empty{display:none}.dmsg.ok{color:#16632b}.dmsg.no{color:var(--red)}
 .tot .old{color:#888;font-weight:600;font-size:.7em}.tot .old:empty{display:none}
 @media(max-width:900px){.pay-wrap{grid-template-columns:1fr;gap:28px}.pay-sum{position:static}}
@@ -568,13 +570,19 @@ main{overflow-x:clip}
       <a href="../../#oyunlar">Productions</a>
       <a href="../../#pass">Membership</a>
       <a href="../../#danismanlik">Study abroad</a>
-      <a href="../../#sertifika">Certificate check</a>
+      <a href="../../#sertifika">Certificate check</a><a class="ftsup" href="/en/support/">Support us</a><a class="ftgift" href="/en/gift/">Gift a workshop</a>
       <a href="../../#iletisim">Contact</a>
     </nav>
     <div class="portals">
       <a class="btn ghost" href="../../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
+    
+    
+    
+    
+    
     
     
     
@@ -757,7 +765,7 @@ main{overflow-x:clip}
         <a href="../../#hediyeler">Gifts</a>
         <a href="../../#danismanlik">Study abroad</a>
         <a href="../../#partner">Vajra Theatre</a>
-        <a href="../../#sertifika">Certificate check</a>
+        <a href="../../#sertifika">Certificate check</a><a class="ftsup" href="/en/support/">Support us</a><a class="ftgift" href="/en/gift/">Gift a workshop</a>
       </div>
       <div class="fsoc">
         <h4>Follow</h4>
@@ -788,17 +796,18 @@ main{overflow-x:clip}
 <script>{const h=document.getElementById('top'),m=document.getElementById('menu');m&&m.addEventListener('click',()=>{const o=h.classList.toggle('open');m.setAttribute('aria-expanded',o)})}</script>
 <script>
 {
-  const X = {"title": "Payment result — NO Tiyatro", "ok_h": "Payment received — you’re registered.", "ok_p": "Thank you! We’ll send your registration details and the programme information by email and WhatsApp. If anything comes up, message us with your order number.", "fail_h": "The payment didn’t go through.", "fail_p": "Your card was not charged. Check your card details and try again, or message us on WhatsApp.", "err_h": "We couldn’t confirm the payment result.", "err_p": "If your card was charged, don’t worry — we’ll check and get back to you. Message us on WhatsApp with your order number.", "shop_h": "Payment received — your order is being prepared.", "shop_p": "Thank you! We’ve emailed you an order summary and will contact you about delivery or collection.", "shop_b": "Back to gifts", "ord": "Order no", "home": "Back to home", "ws": "All workshops", "wsh": "workshops/", "retry": "Try again", "wa": "Message us on WhatsApp"}, q = new URLSearchParams(location.search), st = q.get('status'), ord = (q.get('order') || '').replace(/[^A-Za-z0-9-]/g, ''), prog = (q.get('p') || '').replace(/[^a-z0-9-]/g, '');
+  const X = {"title": "Payment result — NO Tiyatro", "ok_h": "Payment received — you’re registered.", "ok_p": "Thank you! We’ll send your registration details and the programme information by email and WhatsApp. If anything comes up, message us with your order number.", "fail_h": "The payment didn’t go through.", "fail_p": "Your card was not charged. Check your card details and try again, or message us on WhatsApp.", "err_h": "We couldn’t confirm the payment result.", "err_p": "If your card was charged, don’t worry — we’ll check and get back to you. Message us on WhatsApp with your order number.", "shop_h": "Payment received — your order is being prepared.", "shop_p": "Thank you! We’ve emailed you an order summary and will contact you about delivery or collection.", "shop_b": "Back to gifts", "gift_h": "Payment received — your gift voucher is ready.", "gift_p": "Thank you! We’ve emailed you the voucher and its code; if you entered the recipient’s email, it has gone to them too. If nothing arrives within a few minutes, check your spam folder or message us with your order number.", "gift_b": "Send another gift", "gifth": "../../gift/", "ord": "Order no", "home": "Back to home", "ws": "All workshops", "wsh": "workshops/", "retry": "Try again", "wa": "Message us on WhatsApp"}, q = new URLSearchParams(location.search), st = q.get('status'), ord = (q.get('order') || '').replace(/[^A-Za-z0-9-]/g, ''), prog = (q.get('p') || '').replace(/[^a-z0-9-]/g, '');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const k = st === 'ok' ? 'ok' : st === 'fail' ? 'fail' : 'err', shop = /^SH/.test(ord);
   if (shop && k === 'ok') { X.ok_h = X.shop_h; X.ok_p = X.shop_p; X.ws = X.shop_b; X.wsh = '#hediyeler'; }
+  const gift = /^GF/.test(ord); if (gift && k === 'ok') { X.ok_h = X.gift_h; X.ok_p = X.gift_p; }
   const icon = k === 'ok' ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>'
                           : '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 7v6M12 17h.01"/></svg>';
   const wa = 'https://wa.me/905304808292?text=' + encodeURIComponent((X.ord + ': ' + (ord || '-')));
   document.getElementById('res').innerHTML = `<div class="ic ${k === 'ok' ? 'ok' : 'no'}">${icon}</div><h1>${esc(X[k + '_h'])}</h1><p class="lede" style="margin:14px 0 18px">${esc(X[k + '_p'])}</p>`
     + (ord ? `<p class="ord">${esc(X.ord)}: ${esc(ord)}</p><br>` : '')
-    + (k === 'fail' && prog ? `<a class="btn solid" href="../?p=${encodeURIComponent(prog)}">${esc(X.retry)}</a>` : '')
-    + (k === 'ok' ? `<a class="btn solid" href="../../">${esc(X.home)}</a><a class="btn ghost" href="../../${X.wsh}">${esc(X.ws)}</a>`
+    + (k === 'fail' && (prog || gift) ? `<a class="btn solid" href="${gift ? X.gifth : '../?p=' + encodeURIComponent(prog)}">${esc(X.retry)}</a>` : '')
+    + (k === 'ok' ? `<a class="btn solid" href="../../">${esc(X.home)}</a>` + (gift ? `<a class="btn ghost" href="${X.gifth}">${esc(X.gift_b)}</a>` : `<a class="btn ghost" href="../../${X.wsh}">${esc(X.ws)}</a>`)
                   : `<a class="btn ${k === 'fail' ? 'ghost' : 'solid'}" href="${wa}" target="_blank" rel="noopener">${esc(X.wa)}</a>`);
 }
 </script>

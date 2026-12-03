@@ -97,7 +97,7 @@ def build(lang, kind):
     # active nav
     header=header.replace(f'<a href="../{x["slug"]}/">',f'<a href="../{x["slug"]}/" aria-current="page">',1)
     imgp='../img/' if lang=='tr' else '../../img/'
-    data=[dict(pid=it.get('pid',''),s=it['s'],type=it['type'],d=it['d_'+lang],t=it['t_'+lang],pl=it['place_'+lang],tags=it['tags_'+lang],p=it['p_'+lang],tut=it['tut'],img=it['img'],gal=it.get('gal',[]),f=it.get('f',False)) for it in items]
+    data=[dict(pid=it.get('pid',''),s=it['s'],type=it['type'],d=it['d_'+lang],t=it['t_'+lang],pl=it['place_'+lang],tags=it['tags_'+lang],p=it['p_'+lang],tut=it['tut'],img=it['img'],gal=it.get('gal',[]),f=it.get('f',False),**({'soon':it['soon_'+lang]} if it.get('soon_'+lang) else {})) for it in items]
     css='''
 .whero{padding-bottom:12px}
 .tabs{display:flex;gap:6px;border-bottom:2px solid #000;margin-top:34px;flex-wrap:wrap}
@@ -156,11 +156,11 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
     const G=w.img?[w.img,...(w.gal||[])]:[];const img=w.img?`<div class="wimg${{G.length>1?' wgal':''}}"${{G.length>1?` role="button" tabindex="0" aria-label="${{esc(T.photos)}}: ${{esc(w.t)}}" data-g="${{G.join('|')}}"`:''}}><img src="${{IMG}}${{w.img}}.jpg" alt="${{esc(w.t)}}" loading="lazy">${{G.length>1?`<span class="gcount"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm8 3.5A4.5 4.5 0 1 0 12 17.5 4.5 4.5 0 0 0 12 8.5Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>${{G.length}}</span>`:''}}</div>`
       :`<div class="wimg ph"><img src="${{IMG}}isl-logo.png" alt=""><span>${{esc(T.ph)}}</span></div>`;
     const x=w.s==='up'&&w.pid?ST[w.pid]:null;
-    const stb=x?`<span class="stb ${{x.state}}">${{esc(x.state==='few'&&x.left?SL.left.replace('{{n}}',x.left):SL[x.state])}}</span>`:'';
+    const stb=w.soon?`<span class="stb closed">${{esc(w.soon)}}</span>`:x?`<span class="stb ${{x.state}}">${{esc(x.state==='few'&&x.left?SL.left.replace('{{n}}',x.left):SL[x.state])}}</span>`:'';
     const tags=`<div class="wtags">${{stb}}${{w.tags.map((g,i)=>`<span class="tag${{(w.f&&i===1)||['Resmî İş Birliği','Official partnership','Offizielle Partnerschaft','Официальное партнёрство','Partenariat officiel','Colaboración oficial','Partnership ufficiale','Επίσημη συνεργασία'].includes(g)?' f':''}}${{i===0&&w.type==='kamp'?(/summer/.test(w.pid||'')?' camp y':' camp'):''}}">${{esc(g)}}</span>`).join('')}}</div>`;
     const msg={json.dumps(lang)}==='tr'?w.t+T.regmsg:"I'd like to register for "+w.t;
-    const btn=w.s!=='up'?'':x&&(x.state==='full'||x.state==='closed')?`<span class="btn solid dis" aria-disabled="true">${{esc(SL[x.state])}}</span>`:`<a class="btn solid" href="{'../basvuru/' if lang=='tr' else '../apply/'}?p=${{w.pid}}">${{esc(x&&x.state==='pre'?SL.prebtn:T.reg)}}</a>`;
-    const info=w.s==='up'&&w.pid?`<a class="btn ghost" href="../program/${{w.pid}}/">${{esc(T.info)}}</a>`:'';
+    const btn=w.s!=='up'?'':w.soon?`<span class="btn solid dis" aria-disabled="true">${{esc(T.reg)}}</span>`:x&&(x.state==='full'||x.state==='closed')?`<span class="btn solid dis" aria-disabled="true">${{esc(SL[x.state])}}</span>`:`<a class="btn solid" href="{'../basvuru/' if lang=='tr' else '../apply/'}?p=${{w.pid}}">${{esc(x&&x.state==='pre'?SL.prebtn:T.reg)}}</a>`;
+    const info=w.soon?`<span class="btn ghost dis" aria-disabled="true">${{esc(T.info)}}</span>`:w.s==='up'&&w.pid?`<a class="btn ghost" href="../program/${{w.pid}}/">${{esc(T.info)}}</a>`:'';
     return `<article class="wcard">${{img}}${{tags}}<div class="when">${{esc(w.d)}}</div>${{w.pl?`<div class="pl">${{esc(w.pl)}}</div>`:''}}<h3>${{esc(w.t)}}</h3>${{w.p?`<p>${{esc(w.p)}}</p>`:''}}${{w.tut?`<p class="tut"><b>${{esc(T.tut)}}:</b> ${{esc(w.tut)}}</p>`:''}}${{(info||btn)?`<div class="wacts">${{info}}${{btn}}</div>`:''}}</article>`;
   }};
   const render=()=>{{

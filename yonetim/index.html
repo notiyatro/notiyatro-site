@@ -489,6 +489,7 @@ main{overflow-x:clip}
 .fgrid .full{grid-column:1/-1}
 .fld label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
 .fld input,.fld select{width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid #bdbdbd;border-radius:12px;padding:0 14px;font:600 16px Urbanist,system-ui,sans-serif;background:#fff;color:#000}
+.fld textarea{width:100%;box-sizing:border-box;min-height:96px;border:1.5px solid #bdbdbd;border-radius:12px;padding:12px 14px;font:600 16px Urbanist,system-ui,sans-serif;background:#fff;color:#000;resize:vertical}.fld textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}
 .fld input:focus,.fld select:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}
 .fld input[aria-invalid=true]{border-color:var(--red)}
 .fld .msg{color:var(--red);font-size:13px;font-weight:700;margin-top:5px;min-height:0}
@@ -545,6 +546,7 @@ main{overflow-x:clip}
 .drow input{flex:1;min-width:0;font:700 15px Urbanist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:1.5px solid #000;border-radius:12px;background:#fff}
 .drow input:disabled{background:#e7f4ea;border-color:#16632b;color:#16632b}
 .drow .btn{padding:10px 16px;font-size:14px}
+.freenote{background:#FFE42B;border-radius:14px;padding:14px 16px;font-weight:700;margin:0 0 18px}
 .dmsg{font-size:13px;font-weight:700;margin:8px 0 0;min-height:0}.dmsg:empty{display:none}.dmsg.ok{color:#16632b}.dmsg.no{color:var(--red)}
 .tot .old{color:#888;font-weight:600;font-size:.7em}.tot .old:empty{display:none}
 @media(max-width:900px){.pay-wrap{grid-template-columns:1fr;gap:28px}.pay-sum{position:static}}
@@ -621,13 +623,19 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
       <a href="../#oyunlar">Prodüksiyonlar</a>
       <a href="../#pass">Üyelik Programı</a>
       <a href="../#danismanlik">Yurt Dışı Eğitim</a>
-      <a href="../#sertifika">Sertifika doğrulama</a>
+      <a href="../#sertifika">Sertifika doğrulama</a><a class="ftsup" href="/destek/">Bizi destekleyin</a><a class="ftgift" href="/hediye/">Bir atölye hediye et</a>
       <a href="../#iletisim">İletişim</a>
     </nav>
     <div class="portals">
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
+    
+    
+    
+    
+    
     
     
     
@@ -864,7 +872,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
         <a href="../#hediyeler">Hediyeler</a>
         <a href="../#danismanlik">Yurt Dışı Eğitim</a>
         <a href="../#partner">Vajra Theatre</a>
-        <a href="../#sertifika">Sertifika doğrulama</a>
+        <a href="../#sertifika">Sertifika doğrulama</a><a class="ftsup" href="/destek/">Bizi destekleyin</a><a class="ftgift" href="/hediye/">Bir atölye hediye et</a>
       </div>
       <div class="fsoc">
         <h4>Takip et</h4>
@@ -1014,7 +1022,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
     const pt = id => (CPROGS.find(p => p.id === id) || {title: id}).title;
     $('codelist').innerHTML = CODES.map(c => `<div class="capc codec${c.active ? '' : ' off'}">
       <div class="caph"><b class="cc">${esc(c.code)}</b><span class="cst ${c.active ? 'open' : 'closed'}">${c.active ? 'Aktif' : 'Kapalı'}</span></div>
-      <p class="capn"><b>${c.type === 'amount' ? esc(c.value) + ' TL' : '%' + esc(c.value)} indirim</b> · ${c.programs && c.programs.length ? c.programs.map(pt).map(esc).join(', ') : 'Tüm programlar'}${c.from || c.until ? ' · ' + (c.from ? day(c.from) : '…') + ' – ' + (c.until ? day(c.until) : '…') : ''}<br>Kullanım: <b>${c.uses || 0}${c.maxUses ? ' / ' + c.maxUses : ''}</b>${c.onePerPerson ? ' · kişi başı 1 kez' : ''}${c.allowCount ? ' · <b>kişiye özel: ' + c.allowCount + ' kişi</b>' : ''}${c.note ? ' · ' + esc(c.note) : ''}</p>
+      <p class="capn"><b>${c.type === 'gift' ? 'Hediye çeki · bakiye ' + esc(c.balance) + ' / ' + esc(c.value) + ' TL' : (c.type === 'amount' ? esc(c.value) + ' TL' : '%' + esc(c.value)) + ' indirim'}</b> · ${c.programs && c.programs.length ? c.programs.map(pt).map(esc).join(', ') : 'Tüm programlar'}${c.from || c.until ? ' · ' + (c.from ? day(c.from) : '…') + ' – ' + (c.until ? day(c.until) : '…') : ''}<br>Kullanım: <b>${c.uses || 0}${c.maxUses ? ' / ' + c.maxUses : ''}</b>${c.onePerPerson ? ' · kişi başı 1 kez' : ''}${c.allowCount ? ' · <b>kişiye özel: ' + c.allowCount + ' kişi</b>' : ''}${c.note ? ' · ' + esc(c.note) : ''}</p>
       <div class="capf"><button class="btn ghost" data-cact="edit" data-code="${esc(c.code)}">Düzenle</button><button class="btn ghost" data-cact="toggle" data-code="${esc(c.code)}">${c.active ? 'Kapat' : 'Aç'}</button><button class="btn ghost" data-cact="copy" data-code="${esc(c.code)}">Kopyala</button><button class="btn ghost" data-cact="delete" data-code="${esc(c.code)}">Sil</button></div></div>`).join('') || '<p>Henüz kod yok.</p>';
   }
   $('codegen').addEventListener('click', () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let k = ''; for (let i = 0; i < 8; i++) k += A[Math.floor(Math.random() * A.length)]; $('codef').code.value = 'NO-' + k; });

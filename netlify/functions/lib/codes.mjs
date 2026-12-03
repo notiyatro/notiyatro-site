@@ -32,6 +32,13 @@ export async function evaluate(raw, program, email, phone, name) {
   }
   if (c.onePerPerson && email && (c.usedBy || []).includes(String(email).toLowerCase())) return { ok: false, reason: 'used_by_you' };
   const price = program.price;
+  // Hediye çeki: bakiyesi kadar düşer; programın tamamını karşılayabilir (toplam 0 TL olabilir).
+  if (c.type === 'gift') {
+    const bal = r2(Number(c.balance) || 0);
+    if (bal <= 0) return { ok: false, reason: 'used_up' };
+    const discount = r2(Math.min(bal, price));
+    return { ok: true, code, discount, total: r2(price - discount), gift: true, balance: bal, label: `${bal} TL` };
+  }
   let discount = c.type === 'amount' ? Number(c.value) : price * Number(c.value) / 100;
   discount = r2(Math.min(discount, price));
   const total = r2(price - discount);
@@ -40,11 +47,28 @@ export async function evaluate(raw, program, email, phone, name) {
 }
 
 // Ödeme tamamlandığında (kart) ya da havale bildiriminde kullanım sayısını artırır.
-export async function markUsed(code, email) {
+// Hediye çekinde kullanılan tutar (amount) bakiyeden düşülür.
+export async function markUsed(code, email, amount) {
   code = norm(code); if (!code) return;
   const s = codes(); const c = await s.get(code, { type: 'json' }); if (!c) return;
   c.uses = (c.uses || 0) + 1;
+  if (c.type === 'gift') c.balance = Math.max(0, r2((Number(c.balance) || 0) - (Number(amount) || 0)));
   if (email) c.usedBy = [...new Set([...(c.usedBy || []), String(email).toLowerCase()])].slice(-2000);
   c.lastUsedAt = new Date().toISOString();
   await s.setJSON(code, c);
+}
+
+// Hediye çeki üretimi (ödeme tamamlanınca). Kod: HEDIYE-XXXXXX, 12 ay geçerli, tek kod birden çok kez bakiyesi bitene kadar kullanılabilir.
+export async function createGift(o) {
+  const s = codes(); const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code;
+  for (let i = 0; i < 8; i++) {
+    const rnd = crypto.getRandomValues(new Uint8Array(6));
+    code = 'HEDIYE-' + [...rnd].map((x) => A[x % A.length]).join('');
+    if (!(await s.get(code))) break;
+  }
+  const until = new Date(Date.now() + 365 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+  await s.setJSON(code, { code, type: 'gift', value: o.amount, balance: o.amount, active: true, from: null, until, maxUses: 0, onePerPerson: false, programs: [], allow: [], uses: 0, usedBy: [],
+    note: `Hediye çeki · ${o.name} → ${o.gift?.to || '-'}`, gift: { orderId: o.orderId, buyer: o.name, buyerEmail: o.email, to: o.gift?.to || '', toEmail: o.gift?.toEmail || '' }, createdAt: new Date().toISOString() });
+  return { code, until };
 }
