@@ -9,14 +9,14 @@ def url(g,l):
     return tr if l=='tr' else f'/{l}/{g}/'
 T={
 'home':{
- 'tr':('NO Tiyatro — Uluslararası Tiyatro Atölyeleri ve Kampları | İstanbul','2017’den beri RADA, LAMDA, Royal Central, Shakespeare’s Globe ve Frantic Assembly eğitmenleriyle İstanbul’da uluslararası oyunculuk ve tiyatro atölyeleri, kamplar ve International Stage Lab.'),
- 'en':('NO Tiyatro — International Theatre Workshops & Camps | Istanbul','Since 2017: international acting and theatre workshops, camps and International Stage Lab. in Istanbul with tutors from RADA, LAMDA, Royal Central, Shakespeare’s Globe and Frantic Assembly.'),
- 'de':('NO Tiyatro — Internationale Theater-Workshops & Camps | Istanbul','Seit 2017: internationale Schauspiel- und Theaterworkshops, Camps und International Stage Lab. in Istanbul mit Dozierenden von RADA, LAMDA, Royal Central, Shakespeare’s Globe und Frantic Assembly.'),
- 'ru':('NO Tiyatro — международные театральные мастер-классы и лагеря | Стамбул','С 2017 года: международные мастер-классы по актёрскому мастерству, театральные лагеря и International Stage Lab. в Стамбуле с педагогами RADA, LAMDA, Royal Central, Shakespeare’s Globe и Frantic Assembly.'),
- 'fr':('NO Tiyatro — Ateliers et stages internationaux de théâtre | Istanbul','Depuis 2017 : ateliers internationaux de jeu et de théâtre, stages et International Stage Lab. à Istanbul avec des intervenants de RADA, LAMDA, Royal Central, Shakespeare’s Globe et Frantic Assembly.'),
- 'es':('NO Tiyatro — Talleres y campamentos internacionales de teatro | Estambul','Desde 2017: talleres internacionales de interpretación y teatro, campamentos e International Stage Lab. en Estambul con profesores de RADA, LAMDA, Royal Central, Shakespeare’s Globe y Frantic Assembly.'),
- 'it':('NO Tiyatro — Workshop e campi internazionali di teatro | Istanbul','Dal 2017: workshop internazionali di recitazione e teatro, campi e International Stage Lab. a Istanbul con docenti di RADA, LAMDA, Royal Central, Shakespeare’s Globe e Frantic Assembly.'),
- 'el':('NO Tiyatro — Διεθνή εργαστήρια και κατασκηνώσεις θεάτρου | Κωνσταντινούπολη','Από το 2017: διεθνή εργαστήρια υποκριτικής και θεάτρου, κατασκηνώσεις και International Stage Lab. στην Κωνσταντινούπολη με διδάσκοντες από RADA, LAMDA, Royal Central, Shakespeare’s Globe και Frantic Assembly.')},
+ 'tr':('NO Tiyatro — Özel Sanat Kulübü','Atölyeler, kamplar ve prodüksiyonlar. 2017’den beri RADA, LAMDA, Royal Central, Shakespeare’s Globe ve Frantic Assembly eğitmenleriyle İstanbul’da uluslararası oyunculuk ve tiyatro atölyeleri, kamplar ve International Stage Lab.'),
+ 'en':('NO Tiyatro — Private Arts Club','Workshops, camps and productions. Since 2017: international acting and theatre workshops, camps and International Stage Lab. in Istanbul with tutors from RADA, LAMDA, Royal Central, Shakespeare’s Globe and Frantic Assembly.'),
+ 'de':('NO Tiyatro — Privater Kunstclub','Workshops, Camps und Produktionen. Seit 2017: internationale Schauspiel- und Theaterworkshops, Camps und International Stage Lab. in Istanbul mit Dozierenden von RADA, LAMDA, Royal Central, Shakespeare’s Globe und Frantic Assembly.'),
+ 'ru':('NO Tiyatro — частный клуб искусств','Мастер-классы, лагеря и постановки. С 2017 года: международные мастер-классы по актёрскому мастерству, театральные лагеря и International Stage Lab. в Стамбуле с педагогами RADA, LAMDA, Royal Central, Shakespeare’s Globe и Frantic Assembly.'),
+ 'fr':('NO Tiyatro — Club d’arts privé','Ateliers, stages et productions. Depuis 2017 : ateliers internationaux de jeu et de théâtre, stages et International Stage Lab. à Istanbul avec des intervenants de RADA, LAMDA, Royal Central, Shakespeare’s Globe et Frantic Assembly.'),
+ 'es':('NO Tiyatro — Club privado de artes','Talleres, campamentos y producciones. Desde 2017: talleres internacionales de interpretación y teatro, campamentos e International Stage Lab. en Estambul con profesores de RADA, LAMDA, Royal Central, Shakespeare’s Globe y Frantic Assembly.'),
+ 'it':('NO Tiyatro — Club privato d’arte','Workshop, campi e produzioni. Dal 2017: workshop internazionali di recitazione e teatro, campi e International Stage Lab. a Istanbul con docenti di RADA, LAMDA, Royal Central, Shakespeare’s Globe e Frantic Assembly.'),
+ 'el':('NO Tiyatro — Ιδιωτική Λέσχη Τεχνών','Εργαστήρια, κατασκηνώσεις και παραγωγές. Από το 2017: διεθνή εργαστήρια υποκριτικής και θεάτρου, κατασκηνώσεις και International Stage Lab. στην Κωνσταντινούπολη με διδάσκοντες από RADA, LAMDA, Royal Central, Shakespeare’s Globe και Frantic Assembly.')},
 'workshops':{
  'tr':('Oyunculuk ve Tiyatro Atölyeleri — NO Tiyatro','RADA, LAMDA, Royal Central ve Frantic Assembly eğitmenleriyle İstanbul’da sıradaki ve geçmiş uluslararası oyunculuk, fiziksel tiyatro ve ses atölyeleri. Tarihler, ücretler ve başvuru.'),
  'en':('Acting & Theatre Workshops — NO Tiyatro','Upcoming and past international acting, physical theatre and voice workshops in Istanbul with tutors from RADA, LAMDA, Royal Central and Frantic Assembly. Dates, fees and applications.'),
@@ -37,6 +37,7 @@ T={
  'el':('Διεθνείς κατασκηνώσεις θεάτρου — NO Tiyatro','International Stage Camp: οικιστικές κατασκηνώσεις υποκριτικής και θεάτρου στη φύση της Τουρκίας με διεθνείς διδάσκοντες. Χειμερινές και καλοκαιρινές εκδόσεις, κόστος και αιτήσεις.')},
 }
 NOINDEX=['yonetim','odeme','en/payment']
+WEBSITE={"@context":"https://schema.org","@type":"WebSite","name":"NO Tiyatro","alternateName":["NO","NO — Özel Sanat Kulübü","notiyatro"],"url":B+"/"}
 ORG={"@context":"https://schema.org","@type":"PerformingArtsTheater","name":"NO Tiyatro","alternateName":["NO Theatre","notiyatro"],"url":B+"/","logo":B+"/img/icon-512.png","image":B+"/img/og.jpg","foundingDate":"2017","legalName":"NO Yapım ve Organizasyon Limited Şirketi","address":{"@type":"PostalAddress","streetAddress":"Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5","addressLocality":"Beyoğlu","addressRegion":"İstanbul","addressCountry":"TR"},"sameAs":["https://www.instagram.com/notiyatro/"]}
 def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
 def head_block(g,l):
@@ -46,7 +47,7 @@ def head_block(g,l):
     h.append(f'<link rel="alternate" hreflang="x-default" href="{B+url(g,"en")}">')
     h+=['<meta property="og:type" content="website">','<meta property="og:site_name" content="NO Tiyatro">',f'<meta property="og:title" content="{t}">',f'<meta property="og:description" content="{d}">',f'<meta property="og:url" content="{u}">',f'<meta property="og:image" content="{B}/img/og.jpg">',f'<meta property="og:locale" content="{LOC[l]}">','<meta name="twitter:card" content="summary_large_image">']
     if g=='home': h.append('<meta name="google-site-verification" content="fZKrwklzg0ekoGaotFFNFeYJ6wz2b6-S5sfIWJVeofY">')
-    if g=='home': h.append('<script type="application/ld+json">'+json.dumps(ORG,ensure_ascii=False)+'</script>')
+    if g=='home': h.append('<script type="application/ld+json">'+json.dumps(ORG,ensure_ascii=False)+'</script>'); h.append('<script type="application/ld+json">'+json.dumps(WEBSITE,ensure_ascii=False)+'</script>')
     return '<!--seo-->'+''.join(h)+'<!--/seo-->'
 n=0
 for g in T:
