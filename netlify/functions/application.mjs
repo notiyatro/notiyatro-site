@@ -2,6 +2,8 @@
 import { byToken, apps, program, json, siteUrl } from './lib/apps.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
+import { evaluate, markUsed } from './lib/codes.mjs';
+import { findProgram } from './lib/catalog.mjs';
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -24,6 +26,14 @@ export default async (req) => {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
     const a = await byToken(b.b);
     if (!a || a.status !== 'approved') return json(a ? 200 : 404, { status: a?.status || 'not_found' });
+    // Havale + indirim kodu: kod yeniden doğrulanır, indirimli tutar başvuruya yazılır.
+    if (b.code) {
+      const prog = findProgram(a.programId);
+      const r = prog ? await evaluate(b.code, prog, a.email) : { ok: false, reason: 'program' };
+      if (!r.ok) return json(400, { error: 'code', reason: r.reason });
+      a.code = r.code; a.discount = r.discount; a.amountDue = r.total;
+      await markUsed(r.code, a.email);
+    }
     a.status = 'payment_reported'; a.reportedAt = new Date().toISOString();
     a.history = [...(a.history || []), { at: a.reportedAt, status: 'payment_reported' }];
     await apps().setJSON(a.id, a);

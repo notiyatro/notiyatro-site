@@ -5,6 +5,7 @@ import { config as tosla, post, signed, CURRENCY, timeSpan } from './lib/tosla.m
 import { findProgram } from './lib/catalog.mjs';
 import { orders } from './lib/store.mjs';
 import { byToken } from './lib/apps.mjs';
+import { evaluate } from './lib/codes.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -30,6 +31,14 @@ export default async (req) => {
   if (phone.replace(/\D/g, '').length < 7) return json(400, { error: 'phone' });
   if (b.consent !== true) return json(400, { error: 'consent' });
 
+  // İndirim kodu: sunucuda yeniden doğrulanır; geçersizse ödeme başlamaz, kullanıcı uyarılır.
+  let disc = null;
+  if (b.code) {
+    disc = await evaluate(b.code, program, email);
+    if (!disc.ok) return json(400, { error: 'code', reason: disc.reason });
+  }
+  const total = disc ? disc.total : program.price;
+
   let c;
   try { c = tosla(); } catch { return json(503, { error: 'not_configured' }); }
 
@@ -38,7 +47,7 @@ export default async (req) => {
   const res = await post(c, 'threeDPayment', signed(c, {
     callbackUrl: `${origin}/api/pay-callback`,
     orderId,
-    amount: Math.round(program.price * 100),
+    amount: Math.round(total * 100),
     currency: CURRENCY[program.currency] || CURRENCY.TRY,
     installmentCount: installment > 1 ? installment : 0,
   })).catch((e) => ({ Code: -1, Message: String(e) }));
@@ -49,7 +58,7 @@ export default async (req) => {
   }
 
   await orders().setJSON(orderId, {
-    orderId, programId: program.id, program: program.title.tr, amount: program.price, currency: program.currency,
+    orderId, programId: program.id, program: program.title.tr, amount: total, listPrice: program.price, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
     installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, status: 'pending', env: c.env, createdAt: new Date().toISOString(),
   });
 

@@ -6,6 +6,7 @@ import { apps } from './lib/apps.mjs';
 import { customerMail } from './lib/shopmail.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
+import { markUsed } from './lib/codes.mjs';
 
 async function readBody(req) {
   const type = req.headers.get('content-type') || '';
@@ -49,6 +50,7 @@ export default async (req) => {
       updatedAt: new Date().toISOString(),
     });
   }
+  if (paid && order.code && order.status !== 'paid') await markUsed(order.code, order.email).catch((e) => console.error('code use', e));
   if (paid && order.appId) {
     const a = await apps().get(order.appId, { type: 'json' });
     if (a && a.status !== 'paid') {

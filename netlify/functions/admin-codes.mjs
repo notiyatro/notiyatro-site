@@ -1,0 +1,39 @@
+// Panel: indirim kodları — listele, oluştur/güncelle, aç/kapat, sil.
+import { authorized, json, clean } from './lib/apps.mjs';
+import { codes, norm } from './lib/codes.mjs';
+import data from '../../data/programs.json' with { type: 'json' };
+
+const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
+
+export default async (req) => {
+  if (!authorized(req)) { await new Promise((r) => setTimeout(r, 800)); return json(401, { error: 'unauthorized' }); }
+  const s = codes();
+  if (req.method === 'POST') {
+    let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
+    const code = norm(b.code);
+    if (code.length < 3) return json(400, { error: 'code' });
+    const old = await s.get(code, { type: 'json' });
+    if (b.action === 'delete') { await s.delete(code); }
+    else if (b.action === 'toggle') { if (!old) return json(404, { error: 'not_found' }); old.active = !old.active; await s.setJSON(code, old); }
+    else {
+      if (b.isNew && old) return json(409, { error: 'exists' });
+      const type = b.type === 'amount' ? 'amount' : 'percent';
+      const value = Number(b.value);
+      if (!(value > 0) || (type === 'percent' && value > 99)) return json(400, { error: 'value' });
+      const ids = new Set(data.programs.map((p) => p.id));
+      await s.setJSON(code, {
+        ...(old || { uses: 0, usedBy: [], createdAt: new Date().toISOString() }), code, type, value,
+        programs: (Array.isArray(b.programs) ? b.programs : []).filter((x) => ids.has(x)),
+        from: day(b.from), until: day(b.until),
+        maxUses: Math.max(0, Math.min(100000, parseInt(b.maxUses, 10) || 0)),
+        onePerPerson: b.onePerPerson === true, active: b.active !== false, note: clean(b.note, 120),
+      });
+    }
+  }
+  const { blobs } = await s.list();
+  const list = (await Promise.all(blobs.map((x) => s.get(x.key, { type: 'json' })))).filter(Boolean)
+    .map(({ usedBy, ...c }) => ({ ...c, people: (usedBy || []).length }))
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  return json(200, { codes: list, programs: data.programs.filter((p) => typeof p.price === 'number' && p.price > 0).map((p) => ({ id: p.id, title: p.title.tr })) });
+};
+export const config = { path: '/api/admin/codes' };

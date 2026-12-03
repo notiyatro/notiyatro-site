@@ -63,6 +63,8 @@ T = {
    secure='Kart bilgilerin NO Tiyatro\'nun sunucularına iletilmez. Ödeme, Akbank iştiraki AKÖde\'nin Tosla İşim altyapısında 3D Secure ile alınır.',
    notfound='Bu program için online ödeme açık değil.', notfound2='Kayıt için WhatsApp\'tan yazabilirsin.',
    wa='WhatsApp\'tan yaz', back='Tüm atölyeler', backhref='atolyeler/',
+   dc=dict(q='İndirim kodun var mı?', ph='KOD', lbl='İndirim kodu', apply='Uygula', rm='Kaldır', ok='{c} kodu uygulandı', line='İndirim', checking='Kontrol ediliyor…',
+     e=dict(invalid='Bu kod geçerli değil.', inactive='Bu kod şu an kullanılamıyor.', expired='Bu kodun süresi dolmuş.', not_started='Bu kod henüz kullanıma açılmadı.', used_up='Bu kodun kullanım hakkı dolmuş.', program='Bu kod bu programda geçerli değil.', used_by_you='Bu kodu daha önce kullanmışsın.', min_total='Bu kod bu programa uygulanamıyor.', network='Kod kontrol edilemedi, tekrar dene.')),
    err=dict(name='Adını ve soyadını yaz.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.',
             holder='Kart üzerindeki ismi yaz.', cardno='Kart numarası geçersiz görünüyor.', exp='Son kullanma tarihini AA/YY olarak yaz.',
             expired='Kartın son kullanma tarihi geçmiş.', cvv='CVV 3 ya da 4 haneli olmalı.', consent='Devam etmek için sözleşmeleri onaylaman gerekiyor.',
@@ -89,6 +91,8 @@ T = {
    secure='Your card details never reach NO Tiyatro’s servers. The payment is taken with 3D Secure on Tosla İşim, run by AKÖde, a subsidiary of Akbank.',
    notfound='Online payment is not open for this programme.', notfound2='Message us on WhatsApp to register.',
    wa='Message us on WhatsApp', back='All workshops', backhref='workshops/',
+   dc=dict(q='Have a discount code?', ph='CODE', lbl='Discount code', apply='Apply', rm='Remove', ok='Code {c} applied', line='Discount', checking='Checking…',
+     e=dict(invalid='This code is not valid.', inactive='This code cannot be used right now.', expired='This code has expired.', not_started='This code is not active yet.', used_up='This code has reached its usage limit.', program='This code is not valid for this programme.', used_by_you='You have already used this code.', min_total='This code cannot be applied to this programme.', network='The code could not be checked. Please try again.')),
    err=dict(name='Please enter your full name.', email='Please enter a valid email address.', phone='Please enter your phone number.',
             holder='Please enter the name on the card.', cardno='This card number doesn’t look right.', exp='Enter the expiry date as MM/YY.',
             expired='This card has expired.', cvv='CVV must be 3 or 4 digits.', consent='Please accept the agreements to continue.',
@@ -162,6 +166,14 @@ CSS = '''
 .res .ok{background:#e7f4ea;color:#16632b}.res .no{background:#fde9e6;color:var(--red)}
 .res .ord{font-weight:800;background:#F6F4EA;border-radius:12px;padding:12px 16px;display:inline-block;margin:6px 0 16px}
 .res .btn{margin:10px 10px 0 0}
+.dcode{margin:16px 0 0}
+.dlink{appearance:none;background:none;border:0;padding:0;font:700 14px Urbanist,system-ui,sans-serif;text-decoration:underline;cursor:pointer;color:inherit}
+.drow{display:flex;gap:8px;margin-top:10px}
+.drow input{flex:1;min-width:0;font:700 15px Urbanist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:1.5px solid #000;border-radius:12px;background:#fff}
+.drow input:disabled{background:#e7f4ea;border-color:#16632b;color:#16632b}
+.drow .btn{padding:10px 16px;font-size:14px}
+.dmsg{font-size:13px;font-weight:700;margin:8px 0 0;min-height:0}.dmsg:empty{display:none}.dmsg.ok{color:#16632b}.dmsg.no{color:var(--red)}
+.tot .old{color:#888;font-weight:600;font-size:.7em}.tot .old:empty{display:none}
 @media(max-width:900px){.pay-wrap{grid-template-columns:1fr;gap:28px}.pay-sum{position:static}}
 @media(max-width:480px){.fgrid{grid-template-columns:1fr 1fr}.fgrid .half-m{grid-column:1/-1}.pay-sum{padding:20px}}
 '''
@@ -203,7 +215,12 @@ def pay_page(lang):
           <label for="inst">{x["inst"]}</label>
           <select id="inst"></select>
         </div>
-        <div class="tot"><span>{x["total"]}</span><b id="s-total"></b></div>
+        <div class="dcode" id="dcode" hidden>
+          <button type="button" class="dlink" id="d-open" aria-expanded="false">{x["dc"]["q"]}</button>
+          <div class="drow" id="d-row" hidden><input id="d-in" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="{x["dc"]["ph"]}" aria-label="{x["dc"]["lbl"]}"><button type="button" class="btn ghost" id="d-apply">{x["dc"]["apply"]}</button></div>
+          <p class="dmsg" id="d-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="tot"><span>{x["total"]}</span><b><s id="s-old" class="old"></s> <span id="s-total"></span></b></div>
         <p class="vatl" id="s-vat"></p>
         <p class="refund" id="s-refund"></p>
         <p class="sec">{LOCK}<span>{x["secure"]}</span></p>
@@ -281,7 +298,33 @@ def pay_page(lang):
     $('s-refund').textContent = ok ? T.refund_ok.replace('{d}', ds) : T.refund_no.replace('{n}', DAYS);
     $('s-refund').classList.toggle('no', !ok);
   };
-  let APP = null, READ = false;
+  let APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';
+  const vatLine = () => { if (VATR) { const net = TOTAL / (1 + VATR / 100); $('s-vat').textContent = T.vat.replace('{net}', fmt(Math.round(net * 100) / 100, CUR)).replace('{r}', VATR).replace('{v}', fmt(Math.round((TOTAL - net) * 100) / 100, CUR)); } };
+  const showTotal = () => {
+    $('s-total').textContent = fmt(TOTAL, CUR); $('s-old').textContent = CODE ? fmt(BASE, CUR) : ''; vatLine();
+    if ($('b-amt').textContent) $('b-amt').textContent = fmt(TOTAL, CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
+    if (p && !$('pay-form').hidden) $('paybtn').textContent = LANG === 'tr' ? fmt(TOTAL, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(TOTAL, CUR);
+  };
+  const dmsg = (t, ok) => { $('d-msg').textContent = t || ''; $('d-msg').className = 'dmsg' + (ok ? ' ok' : t ? ' no' : ''); };
+  const clearCode = () => { CODE = null; TOTAL = BASE; $('d-apply').textContent = T.dc.apply; $('d-in').disabled = false; $('d-in').value = ''; dmsg(''); showTotal(); };
+  const initCode = (prog, base, cur, vat) => {
+    BASE = TOTAL = base; CUR = cur || 'TRY'; VATR = vat || null; $('dcode').hidden = false;
+    $('d-open').addEventListener('click', () => { const o = $('d-row').hidden; $('d-row').hidden = !o; $('d-open').setAttribute('aria-expanded', o); if (o) $('d-in').focus(); });
+    $('d-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('d-apply').click(); } });
+    $('d-apply').addEventListener('click', async () => {
+      if (CODE) { clearCode(); return; }
+      const code = $('d-in').value.trim(); if (!code) { $('d-in').focus(); return; }
+      $('d-apply').disabled = true; dmsg(T.dc.checking);
+      let r = null;
+      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, code, email: BT ? undefined : $('f-email').value.trim()})}); r = await res.json(); } catch {}
+      $('d-apply').disabled = false;
+      if (!r) { dmsg(T.dc.e.network); return; }
+      if (!r.ok) { dmsg(T.dc.e[r.reason] || T.dc.e.invalid); return; }
+      CODE = r.code; TOTAL = r.total; $('d-in').value = r.code; $('d-in').disabled = true; $('d-apply').textContent = T.dc.rm;
+      dmsg(T.dc.ok.replace('{c}', r.code) + ' · −' + fmt(r.discount, CUR), true); showTotal();
+    });
+  };
+  const codeFail = reason => { clearCode(); $('d-row').hidden = false; dmsg(T.dc.e[reason] || T.dc.e.invalid); $('d-in').focus(); };
   const gate = (prog) => {
     const CT = prog && prog.type === 'kamp' ? 'kamp' : 'atolye';
     $('ctbox').innerHTML = $('ct-' + CT).innerHTML;
@@ -310,6 +353,7 @@ def pay_page(lang):
       $('s-total').textContent = amt; refundLine(prog);
       if (typeof d.price === 'number' && d.net) $('s-vat').textContent = T.vat.replace('{net}', fmt(d.net, d.currency)).replace('{r}', d.vat).replace('{v}', fmt(d.price - d.net, d.currency));
       $('b-hello').textContent = T.hello.replace('{n}', d.name.split(' ')[0]);
+      if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null);
       $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
       if (d.iban) {
         $('b-name').textContent = d.ibanName; $('b-iban').textContent = d.iban.replace(/\\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
@@ -329,7 +373,7 @@ def pay_page(lang):
         if (!READ) { $('m-bconsent').textContent = T.ct_need; $('ctbox').focus(); return; }
         if (!$('b-consent').checked) { $('m-bconsent').textContent = T.bconsent; $('b-consent').focus(); return; }
         $('b-done').disabled = true;
-        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT})}); const j = await r.json(); setState(j.status || 'payment_reported'); }
+        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } setState(j.status || 'payment_reported'); }
         catch { $('b-done').disabled = false; }
       });
       if (d.card && d.status === 'approved' && typeof prog.price === 'number') { p = prog; $('card-h').hidden = false; $('you-fs').hidden = true; CARD(); }
@@ -341,13 +385,15 @@ def pay_page(lang):
   } else {
     $('pay-wrap').hidden = false;
     $('s-title').textContent = p.t; $('s-date').textContent = p.d; $('s-total').textContent = fmt(p.price, p.cur);
+    initCode(p, p.price, p.cur, null);
     refundLine(p);
     $('pay-form').insertBefore($('ctwrap'), $('f-consent').closest('label')); gate(p);
     CARD();
   }
   function CARD() {
     legal($('consent-t'), p);
-    $('paybtn').textContent = LANG === 'tr' ? fmt(p.price, p.cur) + ' ' + T.pay : T.pay + ' ' + fmt(p.price, p.cur);
+    if (TOTAL == null) { BASE = TOTAL = p.price; CUR = p.cur; }
+    $('paybtn').textContent = LANG === 'tr' ? fmt(TOTAL, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(TOTAL, CUR);
     if (p.max > 1) {
       $('inst-wrap').hidden = false;
       $('inst').innerHTML = Array.from({length: p.max}, (_, i) => i + 1).map(n => `<option value="${n}">${n === 1 ? T.single : n + ' ' + T.x}</option>`).join('');
@@ -362,7 +408,7 @@ def pay_page(lang):
     Object.entries(fields).forEach(([k, id]) => $(id).addEventListener('input', () => setErr(k, '')));
     $('f-consent').addEventListener('change', () => setErr('consent', ''));
     const showAlert = msg => { const a = $('alert'); a.textContent = msg; a.hidden = !msg; if (msg) a.scrollIntoView({block:'center', behavior:'smooth'}); };
-    const form = $('pay-form'), btn = $('paybtn'), label = btn.textContent;
+    const form = $('pay-form'), btn = $('paybtn');
     form.addEventListener('submit', async e => {
       e.preventDefault(); showAlert('');
       const v = {name:$('f-name').value.trim(), email:$('f-email').value.trim(), phone:$('f-phone').value.trim(), holder:$('c-holder').value.trim(),
@@ -387,8 +433,9 @@ def pay_page(lang):
       try {
         // Kart bilgileri bu isteğe EKLENMEZ; yalnızca kişi ve program bilgisi gider.
         const r = await fetch('/api/pay-start', {method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1)})});
+          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined})});
         const d = await r.json().catch(() => ({error: r.status === 404 ? 'not_configured' : 'gateway'}));
+        if (d.error === 'code') { btn.disabled = false; codeFail(d.reason); showTotal(); return; }
         if (!r.ok || !d.sessionId) throw new Error(d.error || 'gateway');
         // Kart bilgileri doğrudan Tosla'ya gönderilir.
         const f = document.createElement('form'); f.method = 'POST'; f.action = d.gateway; f.style.display = 'none';
@@ -397,13 +444,13 @@ def pay_page(lang):
         document.body.appendChild(f); f.submit();
       } catch (err) {
         const k = err && err.message in T.err ? err.message : (err instanceof TypeError ? 'network' : 'gateway');
-        showAlert(T.err[k]); btn.disabled = false; btn.textContent = label;
+        showAlert(T.err[k]); btn.disabled = false; showTotal();
       }
     });
-    addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; btn.textContent = label; } });
+    addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; showTotal(); } });
   }
 }
-</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no']), ensure_ascii=False), lang)
+</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], dc=x['dc']), ensure_ascii=False), lang)
     return shell(lang, prefix, lang_href, x['title'], CSS, body, js, noindex=True)
 
 
@@ -619,6 +666,7 @@ def admin_page():
         <button class="tab" role="tab" data-v="apps" aria-selected="true">Başvurular <span class="n" id="n-apps"></span></button>
         <button class="tab" role="tab" data-v="orders" aria-selected="false">Kartlı ödemeler · Hediyeler <span class="n" id="n-orders"></span></button>
         <button class="tab" role="tab" data-v="cap" aria-selected="false">Kontenjan</button>
+        <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
       </div>
       <div id="v-apps">
         <div class="adm-bar">
@@ -635,6 +683,22 @@ def admin_page():
       <div id="v-cap" hidden>
         <p class="caphelp">Sitedeki etiket kendiliğinden değişir: ödenen + onaylanıp ödeme bekleyen başvurular ve buraya yazdığın "site dışı kayıt" sayısı kontenjandan düşülür. Kalan yer kontenjanın %20'sinin altına inince <b>Son yerler</b>, hiç yer kalmayınca <b>Kontenjan doldu</b> yazar ve başvuru formu o program için kapanır. İstersen durumu elle de sabitleyebilirsin.</p>
         <div id="caplist" class="caplist"></div>
+      </div>
+      <div id="v-codes" hidden>
+        <p class="caphelp">Ödeme sayfasındaki "İndirim kodun var mı?" alanında kullanılır. İndirim sunucuda hesaplanır; kartla ödemede tutar Tosla'ya indirimli gider, havalede beklenen tutar sana gelen bildirim e-postasında yazar. Kullanım, ödeme tamamlanınca (havalede bildirimle) sayılır.</p>
+        <form class="codef" id="codef">
+          <label>Kod<input name="code" required maxlength="24" placeholder="YENIYIL27" autocomplete="off" style="text-transform:uppercase"></label>
+          <label>İndirim türü<select name="type"><option value="percent">Yüzde (%)</option><option value="amount">Tutar (TL)</option></select></label>
+          <label>Değer<input name="value" type="number" min="1" step="any" required placeholder="15"></label>
+          <label>Başlangıç<input name="from" type="date"></label>
+          <label>Bitiş<input name="until" type="date"></label>
+          <label>Toplam kullanım limiti<input name="maxUses" type="number" min="0" placeholder="0 = sınırsız"></label>
+          <label class="chk"><input name="onePerPerson" type="checkbox"> Kişi başı 1 kez</label>
+          <label class="wide">Not (yalnızca sen görürsün)<input name="note" maxlength="120" placeholder="ör. Stage Pass üyeleri"></label>
+          <fieldset class="wide"><legend>Geçerli programlar <small>(hiçbiri seçilmezse tümü)</small></legend><div id="codeprogs" class="codeprogs"></div></fieldset>
+          <div class="wide"><button class="btn solid" type="submit">Kodu kaydet</button> <button class="btn ghost" type="button" id="codegen">Rastgele kod üret</button> <span id="codemsg" class="codemsg"></span></div>
+        </form>
+        <div id="codelist" class="caplist"></div>
       </div>
       <div id="v-orders" hidden>
         <div class="adm-stats" id="stats"></div>
@@ -690,6 +754,7 @@ def admin_page():
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
     const info = [['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], ['E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ['Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
+      .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL · beklenen ${o.amountDue} TL` : '']])
       .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd></div>`).join('');
     const hist = (o.history || []).map(h => `${dt(h.at)} · ${AST[h.status] || h.status}${h.by === 'card' ? ' (kartla)' : ''}`).join('<br>');
     return `<details class="acard"${o.status === 'pending' ? ' open' : ''}><summary><span class="st ${o.status}">${AST[o.status] || o.status}</span><b>${esc(o.name)}</b><span class="ap">${esc(o.program)}</span><span class="ad">${dt(o.createdAt)} · ${esc(o.id)}</span></summary>
@@ -706,7 +771,7 @@ def admin_page():
     const paid = ORDERS.filter(o => o.status === 'paid'); const sums = {}; paid.forEach(o => { sums[o.currency] = (sums[o.currency] || 0) + o.amount; });
     $('n-orders').textContent = ORDERS.length || '';
     $('stats').innerHTML = `<div><b>${paid.length}</b>kartla ödenen</div>` + Object.entries(sums).map(([c, v]) => `<div><b>${money(v, c)}</b>tahsilat</div>`).join('');
-    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span></td></tr>`).join('') || '<tr><td colspan="8">Kartlı ödeme yok.</td></tr>';
+    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span></td></tr>`).join('') || '<tr><td colspan="8">Kartlı ödeme yok.</td></tr>';
   }
   $('alist').addEventListener('click', async e => {
     const cvb = e.target.closest('[data-cv]');
@@ -734,7 +799,7 @@ def admin_page():
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders'; $('v-cap').hidden = t.dataset.v !== 'cap'; if (t.dataset.v === 'cap') loadCap();
+    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders'; $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes();
   }));
   const CST = {open:'Kayıtlar devam ediyor', few:'Son yerler', full:'Kontenjan doldu', closed:'Kayıtlar kapandı'};
   const MODE = {auto:'Otomatik', pre:'Ön kayıt açık', open:'Kayıtlar devam ediyor', few:'Son yerler', full:'Kontenjan doldu', closed:'Kayıtlar kapandı'};
@@ -754,6 +819,40 @@ def admin_page():
     if (!r || !r.ok) { alert('Kaydedilemedi.'); b.disabled = false; b.textContent = 'Kaydet'; return; }
     loadCap(await r.json());
   });
+  let CPROGS = [], CODES = [];
+  const day = s => s ? s.split('-').reverse().join('.') : '';
+  async function loadCodes(d) {
+    if (!d) { const r = await api('/api/admin/codes').catch(() => null); if (!r || !r.ok) { $('codelist').innerHTML = '<p>Yüklenemedi.</p>'; return; } d = await r.json(); }
+    CPROGS = d.programs; CODES = d.codes;
+    if (!$('codeprogs').children.length) $('codeprogs').innerHTML = CPROGS.map(p => `<label class="chk"><input type="checkbox" value="${esc(p.id)}"> ${esc(p.title)}</label>`).join('');
+    const pt = id => (CPROGS.find(p => p.id === id) || {title: id}).title;
+    $('codelist').innerHTML = CODES.map(c => `<div class="capc codec${c.active ? '' : ' off'}">
+      <div class="caph"><b class="cc">${esc(c.code)}</b><span class="cst ${c.active ? 'open' : 'closed'}">${c.active ? 'Aktif' : 'Kapalı'}</span></div>
+      <p class="capn"><b>${c.type === 'amount' ? esc(c.value) + ' TL' : '%' + esc(c.value)} indirim</b> · ${c.programs && c.programs.length ? c.programs.map(pt).map(esc).join(', ') : 'Tüm programlar'}${c.from || c.until ? ' · ' + (c.from ? day(c.from) : '…') + ' – ' + (c.until ? day(c.until) : '…') : ''}<br>Kullanım: <b>${c.uses || 0}${c.maxUses ? ' / ' + c.maxUses : ''}</b>${c.onePerPerson ? ' · kişi başı 1 kez' : ''}${c.note ? ' · ' + esc(c.note) : ''}</p>
+      <div class="capf"><button class="btn ghost" data-cact="edit" data-code="${esc(c.code)}">Düzenle</button><button class="btn ghost" data-cact="toggle" data-code="${esc(c.code)}">${c.active ? 'Kapat' : 'Aç'}</button><button class="btn ghost" data-cact="copy" data-code="${esc(c.code)}">Kopyala</button><button class="btn ghost" data-cact="delete" data-code="${esc(c.code)}">Sil</button></div></div>`).join('') || '<p>Henüz kod yok.</p>';
+  }
+  $('codegen').addEventListener('click', () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let k = ''; for (let i = 0; i < 8; i++) k += A[Math.floor(Math.random() * A.length)]; $('codef').code.value = 'NO-' + k; });
+  $('codef').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target, b = f.querySelector('button[type=submit]');
+    const body = {code: f.code.value, type: f.type.value, value: f.value.value, from: f.from.value, until: f.until.value, maxUses: f.maxUses.value, onePerPerson: f.onePerPerson.checked, note: f.note.value,
+      programs: [...$('codeprogs').querySelectorAll('input:checked')].map(i => i.value), isNew: !f.dataset.edit};
+    if (body.type === 'percent' && +body.value > 99) { $('codemsg').textContent = 'Yüzde en fazla 99 olabilir.'; return; }
+    b.disabled = true;
+    const r = await api('/api/admin/codes', {method:'POST', body: JSON.stringify(body)}).catch(() => null);
+    b.disabled = false;
+    if (!r || !r.ok) { const j = r ? await r.json().catch(() => ({})) : {}; $('codemsg').textContent = j.error === 'exists' ? 'Bu kod zaten var. Düzenlemek için listeden "Düzenle"ye bas.' : 'Kaydedilemedi.'; return; }
+    f.reset(); delete f.dataset.edit; f.code.readOnly = false; $('codeprogs').querySelectorAll('input').forEach(i => i.checked = false);
+    $('codemsg').textContent = 'Kaydedildi.'; setTimeout(() => $('codemsg').textContent = '', 2500); loadCodes(await r.json());
+  });
+  $('codelist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-cact]'); if (!b) return; const code = b.dataset.code, act = b.dataset.cact;
+    if (act === 'copy') { try { await navigator.clipboard.writeText(code); b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Kopyala', 1500); } catch {} return; }
+    if (act === 'edit') { const c = CODES.find(x => x.code === code), f = $('codef'); if (!c) return; f.dataset.edit = '1'; f.code.value = c.code; f.code.readOnly = true; f.type.value = c.type; f.value.value = c.value; f.from.value = c.from || ''; f.until.value = c.until || ''; f.maxUses.value = c.maxUses || ''; f.onePerPerson.checked = !!c.onePerPerson; f.note.value = c.note || '';
+      $('codeprogs').querySelectorAll('input').forEach(i => i.checked = (c.programs || []).includes(i.value)); f.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if (act === 'delete' && !confirm(code + ' kodu silinsin mi? Kullanım geçmişi de silinir. Sadece kapatmak istersen "Kapat"ı kullan.')) return;
+    const r = await api('/api/admin/codes', {method:'POST', body: JSON.stringify({code, action: act})}).catch(() => null);
+    if (!r || !r.ok) { alert('İşlem yapılamadı.'); return; } loadCodes(await r.json());
+  });
   $('login').addEventListener('submit', e => { e.preventDefault(); pw = $('pw').value; try { sessionStorage.setItem('no_adm', pw); } catch {} $('lerr').hidden = true; load(); });
   ['ast', 'apr'].forEach(id => $(id).addEventListener('change', renderApps)); $('aq').addEventListener('input', renderApps);
   $('reload').addEventListener('click', load);
@@ -768,6 +867,14 @@ def admin_page():
 }
 </script>"""
     css = ADMIN_CSS + """
+.codef{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;align-items:end;border:1.5px solid #000;border-radius:16px;padding:18px;margin:0 0 18px;background:#fff}
+.codef label{display:grid;gap:4px;font-size:12px;font-weight:800;color:#555}
+.codef input:not([type=checkbox]),.codef select{font:600 15px Urbanist,system-ui,sans-serif;padding:8px 10px;border:1.5px solid #bbb;border-radius:10px;min-width:0}
+.codef .wide{grid-column:1/-1}.codef fieldset{border:0;padding:0;margin:0}.codef legend{font-size:12px;font-weight:800;color:#555;margin-bottom:6px}
+.codef .chk,.codeprogs .chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:#000}
+.codeprogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
+.codemsg{font-size:13px;font-weight:700;margin-left:8px}
+.codec .cc{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.05em}.codec.off{opacity:.6}
 .caphelp{font-size:14px;color:#444;line-height:1.55;max-width:760px;margin:18px 0}
 .caplist{display:grid;gap:12px}
 .capc{border:1.5px solid #ddd;border-radius:14px;padding:16px 18px;background:#fff}
