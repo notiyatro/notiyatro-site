@@ -214,6 +214,8 @@ def footer():
     for f in ROOT.rglob('*.html'):
         if 'node_modules' in f.parts or 'yonetim' in f.parts: continue
         s = f.read_text(); t = rx.sub(lambda m: m.group(1) + f'<a class="ftsup" href="{url(CERT[m.group(2)])}">{C[CERT[m.group(2)]]["title"]}</a><a class="ftgift" href="{gift(CERT[m.group(2)])}">{C[CERT[m.group(2)]]["cta2"]}</a>', s)
+        # Üst menüde yalnızca "Bizi destekleyin" kalır; hediye çeki "Hediyeler" açılır menüsünde.
+        t = re.sub(r'<nav class="main".*?</nav>', lambda m: re.sub(r'<a class="ftgift"[^>]*>[^<]*</a>', '', m.group(0)), t, flags=re.S)
         if t != s: f.write_text(t); n += 1
     return n
 
