@@ -130,7 +130,7 @@
    },
    "price": 48000,
    "currency": "TRY",
-   "maxInstallment": 4,
+   "maxInstallment": 12,
    "type": "uyelik",
    "start": null,
    "priceText": {
@@ -154,7 +154,7 @@
    },
    "price": 90000,
    "currency": "TRY",
-   "maxInstallment": 4,
+   "maxInstallment": 12,
    "type": "uyelik",
    "start": null,
    "priceText": {
@@ -178,7 +178,7 @@
    },
    "price": 120000,
    "currency": "TRY",
-   "maxInstallment": 4,
+   "maxInstallment": 12,
    "type": "uyelik",
    "start": null,
    "priceText": {

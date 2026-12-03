@@ -213,7 +213,7 @@ def pay_page(lang):
         CT_ATOLYE = _fx(_lc.body(lang, 'atolye-sozlesmesi') + _ep)
         CT_KAMP = _fx(_lc.body(lang, 'kamp-sozlesmesi') + _ep)
         CT_UYELIK = _fx(_lc.body(lang, 'uyelik-sozlesmesi'))
-    cat = [dict(id=p['id'], t=p['title'][lang], d=p['date'][lang], price=p['price'], cur=p['currency'], max=(p.get('maxInstallment', 1) if p.get('type') == 'uyelik' else 12), type=p.get('type', 'atolye'), start=p.get('start')) for p in CAT]
+    cat = [dict(id=p['id'], t=p['title'][lang], d=p['date'][lang], price=p['price'], cur=p['currency'], max=12, type=p.get('type', 'atolye'), start=p.get('start')) for p in CAT]
     body = f'''<section class="band" aria-labelledby="h-pay">
   <div class="wrap">
     <p class="kick2">{x["kick"]}</p>
@@ -335,7 +335,7 @@ def pay_page(lang):
   let METHOD = null;
   const r2 = n => Math.round(n * 100) / 100;
   const RATES = [0, 0, 0, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
-  const RATE = n => (!p || p.type === 'uyelik') ? 0 : (RATES[n] || 0);
+  const RATE = n => p ? (RATES[n] || 0) : 0;
   const instN = () => +(($('inst') && $('inst').value) || 1);
   const FINAL = () => METHOD === 'bank' ? r2(TOTAL * 0.95) : r2(TOTAL * (1 + RATE(instN()) / 100));
   let APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';
