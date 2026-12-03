@@ -112,7 +112,7 @@ if(!seen())setTimeout(open,1200)})();</script>'''
             f'<button class="bgx" type="button" aria-label="{c["close"]}">×</button>{head}'
             f'<h3>{c["h"]}</h3><p>{c["p"]}</p><small>{c["note"]}</small>'
             f'<div class="bga"><a class="s" href="{pre(l)}#sezon">{c["cta"]}</a>'
-            f'<a class="g" href="https://wa.me/{WA}?text={quote(c["wamsg"])}" target="_blank" rel="noopener">{c["wa"]}</a></div>'
+            f'</div>'
             f'</div></div>{js}')
 
 def pages(l):
