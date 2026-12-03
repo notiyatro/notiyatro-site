@@ -80,7 +80,7 @@ T = {
    summary='Programme', total='Total', inst='Instalments', single='Single payment', x='instalments',
    you='Your details', name='Full name', email='Email', phone='Phone (WhatsApp)',
    card='Card details', holder='Name on card', cardno='Card number', exp='Expiry (MM/YY)', cvv='CVV',
-   consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>. <small>(Documents in Turkish.)</small>',
+   consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    cn=dict(atolye='Workshop Participation Agreement', kamp='Camp Participation Agreement'),
    mkt='<b>Optional:</b> I consent to receiving information about future workshops and camps and to my data being processed for that purpose.',
    minor='If you are under 18, registration requires a parent or guardian’s consent; we will contact you after payment for their details.',
@@ -100,7 +100,7 @@ T = {
    bank_note='Please use the reference above, including your application number, for your transfer. Once the payment reaches our account, we will confirm your place and let you know.', qr='Turkish bank customers can also scan this code in their mobile banking app.', qr_alt='Akbank payment QR code',
    bank_done='I have made the payment', bank_reported='We have received your payment notice. Once it reaches our account, we will confirm your place and let you know.',
    bank_paid='Your payment is confirmed and you are registered. See you soon!', card_h='or pay by card', badlink='This payment link is invalid, or your application has not been approved yet.',
-   noiban='Bank details will appear here shortly. In the meantime, message us on WhatsApp.', vat='Includes {net} + {r}% VAT ({v})', vat_in='VAT included', ct_h='Participation agreement', ct_need='Please scroll to the end of the agreement to be able to accept it.', ct_done='You have read the whole agreement and can now accept it.', ct_note='The agreement is in Turkish, the governing language of the contract.', bconsent='Please accept the agreement to continue.'),
+   noiban='Bank details will appear here shortly. In the meantime, message us on WhatsApp.', vat='Includes {net} + {r}% VAT ({v})', vat_in='VAT included', ct_h='Participation agreement', ct_need='Please scroll to the end of the agreement to be able to accept it.', ct_done='You have read the whole agreement and can now accept it.', ct_note='The English text is provided for information; the Turkish version is legally binding.', bconsent='Please accept the agreement to continue.'),
 }
 
 CSS = '''
@@ -175,8 +175,15 @@ def pay_page(lang):
     lang_href = '../en/payment/' if lang == 'tr' else '../../odeme/'
     from legal_text import contract as _ct, PREINFO as _pre
     def _fix(h): return h.replace('href="../', 'href="' + root + 'yasal/').replace('<a ', '<a target="_blank" ')
-    CT_ATOLYE = _fix(_ct('atolye') + '<h2>Ön Bilgilendirme Formu</h2>' + _pre)
-    CT_KAMP = _fix(_ct('kamp') + '<h2>Ön Bilgilendirme Formu</h2>' + _pre)
+    if lang == 'tr':
+        CT_ATOLYE = _fix(_ct('atolye') + '<h2>Ön Bilgilendirme Formu</h2>' + _pre)
+        CT_KAMP = _fix(_ct('kamp') + '<h2>Ön Bilgilendirme Formu</h2>' + _pre)
+    else:
+        from legal_i18n import core as _lc
+        def _fx(h): return h.replace('href="../', 'href="' + root + lang + '/legal/').replace('<a ', '<a target="_blank" ')
+        _ep = '<h2>' + _lc.mod(lang).TITLES['on-bilgilendirme'] + '</h2>' + _lc.body(lang, 'on-bilgilendirme')
+        CT_ATOLYE = _fx(_lc.body(lang, 'atolye-sozlesmesi') + _ep)
+        CT_KAMP = _fx(_lc.body(lang, 'kamp-sozlesmesi') + _ep)
     cat = [dict(id=p['id'], t=p['title'][lang], d=p['date'][lang], price=p['price'], cur=p['currency'], max=p.get('maxInstallment', 1), type=p.get('type', 'atolye'), start=p.get('start')) for p in CAT]
     body = f'''<section class="band" aria-labelledby="h-pay">
   <div class="wrap">
@@ -416,7 +423,7 @@ A = {
    lede='We will review your application and get back to you as soon as possible. Once approved, your payment link will arrive by email and WhatsApp.',
    prog='Programmes you are applying for', prog_hint='You can choose more than one; each is reviewed separately.', name='Full name', birth='Date of birth', email='Email', phone='Phone (WhatsApp)', ig='Instagram username', opt='optional', city='City you live in',
    eng='Your English level', student='Are you currently a student?', yes='Yes', no='No', school='School / department you attend or graduated from', last='Training programmes or workshops you have attended', cv='CV', cv_hint='PDF or Word, up to 4 MB.', cv_btn='Choose file', cv_none='No file chosen', cv_up='Uploading…', cv_ok='Uploaded', cv_rm='Remove', why='Why do you want to join this programme?',
-   kvkk='I agree to my personal data being processed to assess my application, as described in the <a href="{r}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a> <small>(in Turkish)</small>.',
+   kvkk='I agree to my personal data being processed to assess my application, as described in the <a href="{r}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    mkt='<b>Optional:</b> I would like to receive information about future workshops and camps.', send='Submit application', sending='Sending…',
    ok_h='We have received your application.', ok_p='Thank you, {n}! We will review your application and get back to you by email and WhatsApp soon.', dup_s='already applied',
    dup_p='You have already applied for this programme (application no: {id}). We will let you know the outcome by email and WhatsApp.',

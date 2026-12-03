@@ -1,0 +1,175 @@
+SELLER_L = ('Raison sociale','Adresse','Centre des impôts / n°','N° MERSİS','E-mail','Téléphone / WhatsApp')
+ADDR = 'Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, Istanbul, Turquie'
+UI = dict(kick='NO Tiyatro · Mentions légales', index_title='Contrats et textes juridiques',
+ index_intro='Contrats de prestation de services à distance pour les inscriptions aux ateliers et aux camps sur notiyatro.com, contrat de vente à distance pour les commandes de produits de la rubrique Cadeaux, formulaires d’information préalable, conditions d’annulation, de rétractation et de remboursement, et textes relatifs à la protection des données personnelles.',
+ updated='Dernière mise à jour : 3 décembre 2026',
+ note='Cette traduction est fournie à titre informatif. Seul le texte turc fait foi ; en cas de divergence, la <a href="/yasal/">version turque</a> prévaut.',
+ nav='Textes juridiques', ev={'atolye':'l’atelier','kamp':'le camp'}, Ev={'atolye':'à l’atelier','kamp':'au camp'})
+TITLES = {'atolye-sozlesmesi':'Contrat de participation à l’atelier','kamp-sozlesmesi':'Contrat de participation au camp','on-bilgilendirme':'Formulaire d’information préalable','mesafeli-satis-sozlesmesi':'Contrat de vente à distance (produits)','urun-on-bilgilendirme':'Information préalable pour la vente de produits','kvkk':'Avis de confidentialité (KVKK)'}
+CONTRACT = '''
+<p class="lg-meta">Contrat de prestation de services à distance · Délai de remboursement en cas d’annulation à votre initiative : <b>jusqu’à 45 jours avant le programme</b></p>
+<p>Les programmes International Stage Lab. organisés par No Yapım ve Organizasyon Limited Şirketi sont des programmes de formation et d’échange visant à encourager le partage culturel et artistique entre artistes internationaux et participants. Le présent contrat fixe les droits et obligations liés à la participation au programme auquel le participant s’est inscrit.</p>
+<p>Le présent Contrat de participation {Ev}, texte d’information et de consentement explicite (le « Contrat »), est conclu entre le participant et No Yapım ve Organizasyon Limited Şirketi (l’« Organisation »), qui organise l’événement. En remplissant le formulaire d’inscription et de paiement sur notiyatro.com et en approuvant ce texte par voie électronique, le participant déclare avoir lu, compris et accepté les conditions ci-dessous.</p>
+<h2>Organisation</h2>
+{SELLER}
+<h2>Participant</h2>
+<p>Les nom, adresse e-mail et numéro de téléphone du participant, ainsi que le nom, les dates et le prix du programme choisi, sont les informations saisies par le participant et affichées sur la page de paiement de notiyatro.com. Ces informations font partie intégrante du Contrat.</p>
+<h2>1. Objet</h2>
+<p>Le présent Contrat a pour objet de fixer les droits, obligations et conditions relatifs à la participation au programme dont le nom et les dates figurent sur la page de paiement.</p>
+<h2>2. Conditions générales de participation</h2>
+<p>2.1. Le participant s’engage à respecter, pendant toute la durée de l’événement, les règles et la discipline de travail fixées par l’Organisation ainsi que les consignes des intervenants.</p>
+<p>2.2. Si le participant adopte un comportement qui nuit à la sécurité des autres participants, à l’ambiance de travail ou au bon déroulement de l’événement, l’Organisation se réserve le droit de mettre fin à sa participation sans aucune obligation d’indemnisation.</p>
+<p>2.3. Le participant s’engage à ne pas adopter, pendant l’événement, de comportement portant atteinte aux droits de tiers ou à caractère discriminatoire, agressif ou illicite.</p>
+<h2>3. Modification, report et annulation du programme</h2>
+<p>3.1. L’Organisation se réserve le droit de modifier la date de l’événement, de le reporter, de le passer en format en ligne ou de l’annuler pour des raisons telles que l’état de santé de l’intervenant, des problèmes de transport, des procédures de visa, des catastrophes naturelles, une guerre, des épidémies, une pandémie, des grèves, des décisions des autorités, des pannes techniques, la force majeure ou toute autre raison similaire échappant à son contrôle raisonnable.</p>
+<p>3.2. Dans ces cas, la responsabilité de l’Organisation est limitée au prix de participation payé par le participant.</p>
+<p>3.3. Le participant reconnaît que l’Organisation n’est pas responsable des frais, dommages ou pertes liés aux billets d’avion, à l’hébergement, aux transferts, aux visas, aux assurances, à la location de voiture ou aux services achetés auprès de tiers.</p>
+<p>3.4. L’Organisation peut, si elle le juge nécessaire, modifier l’intervenant, le contenu du programme, les horaires ou le lieu de l’événement.</p>
+<h2>4. Prix et conditions de remboursement</h2>
+<p>4.0. Le programme est un événement organisé à des dates fixes, à places limitées, pour lequel le lieu, les intervenants et (le cas échéant) l’hébergement sont réservés à l’avance au nom du participant. Par conséquent, en vertu de l’article 15, paragraphe 1, point g) du Règlement sur les contrats à distance, le participant ne dispose pas du droit de rétractation de 14 jours. Les droits d’annulation et de remboursement du participant sont fixés au présent article ; allant au-delà du droit légal de rétractation, ils permettent un remboursement sans condition jusqu’à 45 jours avant le programme.</p>
+<p>4.1. Si le participant annule son inscription de sa propre initiative :</p>
+<ul><li>Pour toute annulation effectuée 45 jours ou plus avant la date de début de l’événement, l’intégralité du prix payé est remboursée.</li>
+<li>Pour toute annulation effectuée moins de 45 jours avant la date de début de l’événement, aucun remboursement n’est effectué.</li>
+<li>Pour un participant qui s’inscrit moins de 45 jours avant la date de début de l’événement, aucun droit à remboursement ne naît dès la confirmation de l’inscription. Le participant reconnaît, déclare et s’engage à avoir procédé à son inscription dans ce délai, à avoir été clairement informé avant le paiement qu’aucun remboursement ne serait effectué, et à avoir finalisé son inscription en connaissance et en acceptation de cette condition.</li></ul>
+<p>4.1.1. Le participant qui finalise son inscription en payant le prix de participation déclare avoir lu, compris et accepté l’ensemble des conditions d’annulation et de remboursement du présent article ; la finalisation de l’inscription vaut acceptation de ces conditions.</p>
+<p>4.1.2. L’inscription est définitive dès le paiement d’une partie du prix (acompte ou paiement échelonné compris). Si un participant inscrit avec un paiement partiel annule moins de 45 jours avant l’événement ou n’y participe pas, la somme versée n’est pas remboursée. Si les frais non annulables engagés par l’Organisation au nom du participant (hébergement, repas, intervenants, lieu et frais similaires) dépassent la somme versée, l’Organisation se réserve le droit d’en réclamer l’excédent justifié. Le fait de ne pas réclamer le solde restant ou ces frais ne vaut pas renonciation à ces droits, sauf déclaration écrite expresse de l’Organisation envoyée depuis <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>.</p>
+<p>4.2. Au participant qui annule de sa propre initiative moins de 45 jours avant l’événement, l’Organisation propose les solutions suivantes, dans cet ordre :</p>
+<ul><li><b>Cession :</b> le participant peut céder sa place à une autre personne, à condition de le notifier par écrit au plus tard 3 jours avant le début de l’événement et que le cessionnaire satisfasse à l’examen de candidature et d’éligibilité de l’Organisation. En cas de cession, l’Organisation n’effectue aucun remboursement ; le règlement financier relève du cédant et du cessionnaire.</li>
+<li><b>Liste d’attente :</b> si la place libérée est pourvue aux mêmes conditions avant le début de l’événement depuis la liste d’attente de l’Organisation ou par une nouvelle inscription, la somme versée, le cas échéant, est remboursée sous 14 jours, déduction faite des frais de l’établissement de paiement et de la banque.</li>
+<li><b>Avoir :</b> si la place ne peut être ni cédée ni pourvue, un avoir égal à la somme versée est émis. L’avoir est utilisable dans les 12 mois suivant son émission pour les ateliers et stages organisés par l’Organisation ; il n’est ni convertible en espèces ni cessible à des tiers.</li></ul>
+<p>4.2.1. Le fait de proposer ces solutions ou de faire une offre à titre commercial ne vaut pas reconnaissance par l’Organisation d’une obligation de remboursement. Si le participant n’accepte pas l’offre, les droits de l’Organisation découlant du présent contrat sont réservés.</p>
+<p>4.3. Si le participant ne peut pas assister à l’événement ou l’interrompt pour cause de maladie, d’accident, d’accompagnement d’un membre de sa famille, d’empêchement de voyage ou pour toute autre raison personnelle, aucun remboursement ne peut être demandé. L’Organisation peut, à sa seule discrétion, accorder un avoir utilisable pour un autre événement ou reporter l’inscription.</p>
+<p>4.4. La présentation d’un certificat médical, d’un document ou de pièces similaires concernant des raisons personnelles n’oblige pas l’Organisation à procéder à un remboursement.</p>
+<p>4.4.1. Les cas énumérés à l’article 4.3 sont des empêchements personnels liés au participant ou à ses proches et ne relèvent pas de la force majeure prévue à l’article 7. Lorsque l’Organisation est prête à exécuter sa prestation, le risque lié à l’utilisation du service incombe au participant.</p>
+<p>4.4.2. Il est recommandé au participant de souscrire, lors de l’inscription, une assurance annulation de voyage ou d’événement pour se couvrir contre le risque d’annulation pour raisons personnelles.</p>
+<p>4.5. <b>Annulation par l’Organisation :</b> si l’événement est annulé par l’Organisation ou ne peut avoir lieu du tout pour cause de force majeure, la totalité de la somme versée est remboursée sous 14 jours ou convertie en avoir, au choix du participant. En cas de report, le participant qui notifie par écrit qu’il ne peut pas participer à la nouvelle date est remboursé de la somme versée.</p>
+<p>4.6. Les demandes d’annulation sont adressées par écrit à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>. Les remboursements sont effectués sur la carte utilisée pour le paiement via l’infrastructure Tosla İşim (AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş.) ; le délai d’apparition sur la carte dépend de la banque émettrice.</p>
+<h2>5. Santé et responsabilité personnelle</h2>
+<p>5.1. Le participant déclare n’avoir aucun problème de santé physique ou psychologique l’empêchant de participer à l’événement.</p>
+<p>5.2. Le participant reconnaît que le travail physique effectué pendant {ev} relève de sa propre responsabilité. Il reconnaît que l’Organisation n’engage aucune responsabilité civile ou pénale pour les problèmes de santé, blessures ou aggravations de troubles existants pouvant survenir pendant l’événement.</p>
+<p>5.3. Le participant est tenu de souscrire une assurance santé s’il le juge nécessaire.</p>
+<h2>6. Autorisation d’utilisation des photos et enregistrements</h2>
+<p>6.1. Le participant accepte que les photos, enregistrements audio et vidéo réalisés pendant l’événement soient utilisés, sans limitation de durée, sur les réseaux sociaux, les sites internet, les supports promotionnels imprimés et numériques, dans les relations presse et les archives.</p>
+<p>6.2. Le participant s’engage à ne réclamer à l’Organisation aucune rémunération, redevance ou autre droit au titre de cette utilisation.</p>
+<h2>7. Force majeure</h2>
+<p>Les catastrophes naturelles, incendies, épidémies, guerres, actes de terrorisme, obstacles au transport, décisions des autorités, grèves, problèmes d’infrastructure internet et de communication et toute situation similaire échappant au contrôle des parties sont considérés comme des cas de force majeure. Dans ce cas, les obligations de l’Organisation sont suspendues et le participant ne peut réclamer aucun dommage indirect, manque à gagner ou frais supplémentaire. La maladie, l’accident, l’hospitalisation ou le besoin d’accompagnement du participant ou de ses proches, les contraintes professionnelles, scolaires ou de voyage et les situations personnelles similaires ne constituent pas un cas de force majeure pour le participant.</p>
+<h2>8. Protection des données personnelles</h2>
+<p>Les informations relatives au traitement des données personnelles figurent dans l’<a href="../kvkk/">Avis de confidentialité (KVKK)</a>.</p>
+<h2>9. Consentement explicite</h2>
+<p>Le consentement explicite au traitement des données personnelles à des fins d’annonce, d’information et de promotion, ainsi qu’à l’information sur les événements futurs, est recueilli sur la page de paiement au moyen d’une case distincte et facultative. Le refus de ce consentement n’a aucune incidence sur l’inscription et la participation ; le consentement donné peut être retiré à tout moment en écrivant à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>.</p>
+<h2>10. Droit applicable et juridiction compétente</h2>
+<p>Le droit turc s’applique aux litiges découlant du présent Contrat. Sous réserve des règles de compétence impératives du droit de la consommation, les tribunaux et bureaux d’exécution d’Istanbul Centre (Çağlayan) sont compétents.</p>
+<h2>11. Notifications</h2>
+<p>Les notifications entre les parties relatives à l’annulation, au remboursement, à la cession et aux questions similaires se font par écrit. Les déclarations, engagements et renonciations engageant l’Organisation ne peuvent être faits que par écrit depuis <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> ; les échanges sur WhatsApp et autres messageries instantanées n’ont qu’une valeur informative. L’adresse e-mail et le numéro de téléphone indiqués par le participant lors de l’inscription valent adresse de notification.</p>
+<h2>12. Approbation et acceptation</h2>
+<p>En cochant la case de la page de paiement, le participant déclare avoir lu, compris et accepté le présent Contrat de participation {Ev} et le <a href="../on-bilgilendirme/">Formulaire d’information préalable</a>. L’inscription des participants de moins de 18 ans se fait avec l’accord de leur représentant légal ; l’Organisation demande séparément les nom et prénom du représentant légal.</p>
+'''
+PREINFO = '''
+<p class="lg-meta">Informations à lire avant la conclusion à distance du contrat de participation</p>
+<h2>1. Prestataire</h2>
+{SELLER}
+<h2>2. Objet et caractéristiques essentielles du service</h2>
+<p>Le service consiste en la participation à un programme d’atelier ou de camp organisé dans le cadre de NO Tiyatro / International Stage Lab. Le nom, les dates, le lieu et les intervenants du programme figurent sur la page du programme et sur la page de paiement.</p>
+<h2>3. Prix total et paiement</h2>
+<p>Le prix de participation est indiqué sur la page de paiement sous forme de montant total toutes taxes comprises. Le paiement s’effectue par carte de crédit ou de débit, avec vérification 3D Secure, via l’infrastructure de TPE virtuel Tosla İşim d’AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Les données de carte ne sont ni consultées ni conservées par NO Yapım ve Organizasyon Ltd. Şti. Pour les programmes proposant un paiement échelonné, le nombre d’échéances est choisi sur la page de paiement.</p>
+<h2>4. Exécution du service</h2>
+<p>Le service est exécuté aux dates et au lieu annoncés (ou dans un format en ligne annoncé par l’Organisation). La confirmation d’inscription et les informations sur le programme sont envoyées à l’adresse e-mail et/ou au numéro de téléphone fournis par le participant.</p>
+<h2 id="iptal">5. Conditions d’annulation et de remboursement</h2>
+<ul>
+<li><b>Ateliers et camps :</b> pour toute annulation 45 jours ou plus avant le début du programme, le montant payé est intégralement remboursé ; pour toute annulation moins de 45 jours avant, aucun remboursement n’est effectué. Les inscriptions effectuées moins de 45 jours avant le début n’ouvrent droit à aucun remboursement.</li>
+<li><b>Droit de rétractation :</b> les programmes étant des événements à dates fixes et à places limitées, il n’existe pas de droit de rétractation de 14 jours en vertu de l’article 15, paragraphe 1, point g) du Règlement sur les contrats à distance.</li>
+<li><b>En cas d’annulation tardive :</b> la place peut être cédée à une autre personne ; si elle est pourvue depuis la liste d’attente, la somme versée est remboursée ; à défaut, elle est convertie en avoir valable 12 mois.</li>
+<li><b>Raisons personnelles :</b> la maladie, le besoin d’accompagnement et les situations personnelles similaires du participant ou de ses proches ne constituent pas un cas de force majeure et n’ouvrent pas droit à remboursement. Les mêmes conditions s’appliquent aux inscriptions avec paiement partiel.</li>
+<li><b>En cas d’annulation par l’Organisation,</b> la totalité de la somme versée est remboursée ou, si le participant le préfère, convertie en avoir.</li>
+</ul>
+<p>Le participant qui finalise son inscription en payant est réputé avoir lu et accepté les conditions d’annulation et de remboursement.</p>
+<p>Pour le détail, et pour les modifications, reports et annulations du fait de l’Organisation, voir le <a href="../atolye-sozlesmesi/">Contrat de participation à l’atelier</a> et le <a href="../kamp-sozlesmesi/">Contrat de participation au camp</a>. Les demandes d’annulation sont adressées par écrit à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>. Les dispositions de la loi n° 6502 sur la protection des consommateurs et du règlement sur les contrats à distance relatives au droit de rétractation sont réservées.</p>
+<h2>6. Réclamations et recours</h2>
+<p>Pour vos demandes et réclamations, écrivez à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>. Les consommateurs peuvent saisir les commissions d’arbitrage des consommateurs ou les tribunaux de la consommation dans les limites monétaires fixées par la réglementation.</p>
+'''
+PRODUCT_PREINFO = '''
+<p class="lg-meta">Informations fournies à l’acheteur avant la conclusion du contrat pour les commandes de produits passées dans la rubrique Cadeaux de notiyatro.com (conformément à la loi n° 6502 sur la protection des consommateurs et au règlement sur les contrats à distance)</p>
+<h2>1. Vendeur</h2>
+{SELLER}
+<h2>2. Caractéristiques essentielles du produit</h2>
+<p>Le nom, les caractéristiques essentielles, la taille/quantité et le prix unitaire des produits commandés figurent dans la rubrique Cadeaux de notiyatro.com et dans le récapitulatif de commande. Les visuels sont non contractuels ; les couleurs peuvent varier selon les réglages de l’écran.</p>
+<h2>3. Prix, livraison et paiement</h2>
+<ul>
+<li>Les prix des produits incluent la TVA ; les frais de livraison ne sont pas inclus et sont indiqués séparément dans le récapitulatif de commande.</li>
+<li>Frais de livraison : <b>120 TL à Istanbul</b>, <b>190 TL hors Istanbul (dans toute la Turquie)</b>. Aucun frais de livraison pour une remise en main propre lors d’un atelier.</li>
+<li>Le montant total à payer (prix des produits + livraison, taxes comprises) est affiché avant la confirmation du paiement.</li>
+<li>Le paiement s’effectue par carte de crédit ou de débit, avec vérification 3D Secure, via l’infrastructure de TPE virtuel Tosla İşim d’AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Les données de carte ne sont ni consultées ni conservées par le vendeur. Pour les commandes passées lorsque le paiement par carte n’est pas disponible, le mode de paiement est convenu séparément avec l’acheteur ; aucun produit n’est expédié avant réception du paiement.</li>
+</ul>
+<h2>4. Livraison</h2>
+<ul>
+<li>Les produits sont généralement remis au transporteur dans les 5 jours ouvrés suivant la confirmation du paiement. La livraison ne dépasse pas le délai légal maximal de 30 jours ; si une commande ne peut être livrée dans ce délai, l’acheteur en est informé et peut résilier le contrat et récupérer l’intégralité du montant payé.</li>
+<li>Le produit est expédié par <b>Yurtiçi Kargo</b> à l’adresse indiquée lors de la commande ; le numéro de suivi est envoyé à l’adresse e-mail de l’acheteur. La livraison n’est effectuée qu’en Turquie.</li>
+<li>En cas de remise en main propre, le produit est remis le jour et au lieu de l’atelier communiqués à l’acheteur.</li>
+<li>L’acheteur doit vérifier le colis à la livraison ; les colis endommagés ou abîmés doivent être acceptés uniquement après établissement d’un constat par le livreur, ou refusés. Sans constat, il peut être plus difficile de prouver que le dommage est dû au transport ; cela ne supprime pas les droits de l’acheteur au titre des produits défectueux.</li>
+</ul>
+<h2 id="cayma">5. Droit de rétractation</h2>
+<ul>
+<li>L’acheteur dispose d’un délai de <b>14 jours</b> à compter de la réception du produit pour se rétracter, sans avoir à motiver sa décision ni à payer de pénalité. Pour les commandes livrées en plusieurs fois, le délai court à compter de la réception du dernier produit.</li>
+<li>La rétractation est notifiée avant l’expiration du délai par e-mail à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> ou par écrit à l’adresse de retour ci-dessous, en indiquant le nom, le numéro de commande et les produits retournés.</li>
+<li>L’acheteur doit renvoyer le produit, avec sa facture et (le cas échéant) son emballage, à l’adresse de retour dans les <b>10 jours</b> suivant la notification de rétractation.</li>
+<li><b>Adresse de retour :</b> {RETURN_ADDR}</li>
+<li><b>Transporteur partenaire pour les retours : Yurtiçi Kargo.</b> Si le produit est déposé dans une agence Yurtiçi Kargo avec le code de retour envoyé par e-mail par le vendeur, aucun frais de retour n’est facturé à l’acheteur. Si l’acheteur utilise un autre transporteur, les frais de retour sont à sa charge.</li>
+<li>Dans les <b>14 jours</b> suivant la réception de la rétractation, le vendeur rembourse l’ensemble des sommes perçues, y compris les frais de livraison initiaux, par le moyen de paiement utilisé et sans frais pour l’acheteur. Le vendeur peut différer le remboursement jusqu’à réception du produit ou jusqu’à ce que l’acheteur prouve l’avoir expédié. Le délai d’apparition sur la carte dépend de la banque émettrice.</li>
+<li>L’acheteur est responsable des modifications et détériorations du produit résultant d’une utilisation au-delà d’un usage normal pendant le délai de rétractation.</li>
+</ul>
+<h2>6. Exceptions au droit de rétractation</h2>
+<p>Conformément à l’article 15 du règlement sur les contrats à distance, le droit de rétractation ne s’applique pas aux produits confectionnés selon les souhaits ou besoins personnels de l’acheteur (impression d’un nom, création personnalisée, etc.), ni aux produits dont l’emballage a été ouvert après la livraison et dont le retour n’est pas possible pour des raisons d’hygiène ou de protection de la santé. Ces produits sont signalés sur la page produit.</p>
+<h2>7. Produits défectueux et garantie</h2>
+<p>Si le produit livré est défectueux, l’acheteur peut, conformément à l’article 11 de la loi n° 6502, choisir de résoudre le contrat, d’obtenir une réduction du prix proportionnelle au défaut, une réparation gratuite ou le remplacement par un produit conforme. Les frais de retour des produits défectueux sont à la charge du vendeur. Le vendeur répond des défauts dans les délais légaux. Les signalements sont adressés à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>, si possible avec une photo du défaut.</p>
+<h2>8. Facture et conservation du contrat</h2>
+<p>La facture est émise électroniquement (e-archive) et envoyée à l’adresse e-mail de l’acheteur. Le récapitulatif de commande et les présents textes sont envoyés par e-mail et restent consultables à tout moment sur notiyatro.com/yasal.</p>
+<h2>9. Réclamations et litiges</h2>
+<p>Pour vos demandes et réclamations, contactez <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> ou la ligne WhatsApp +90 530 480 82 92. Dans les limites monétaires fixées chaque année par le ministère du Commerce, l’acheteur peut saisir la commission d’arbitrage des consommateurs de son lieu de résidence ou du lieu de la transaction, et au-delà de ces limites, le tribunal de la consommation. Les demandes peuvent aussi être déposées via e-Devlet sur TÜBİS (Système d’information des consommateurs).</p>
+'''
+SALES_CONTRACT = '''
+<p class="lg-meta">Contrat de vente à distance · Commandes de produits · Délai de rétractation : <b>14 jours à compter de la livraison</b></p>
+<h2>1. Parties</h2>
+<p><b>Vendeur :</b></p>
+{SELLER}
+<p><b>Acheteur :</b> la personne qui saisit ses nom, adresse e-mail, numéro de téléphone et adresse de livraison dans le formulaire de commande de la rubrique Cadeaux de notiyatro.com. Ces informations et le récapitulatif de commande (produits, quantité, taille, prix unitaires, frais de livraison et montant total) font partie intégrante du présent contrat.</p>
+<h2>2. Objet</h2>
+<p>Le présent contrat a pour objet de fixer les droits et obligations des parties, conformément à la loi n° 6502 sur la protection des consommateurs et au règlement sur les contrats à distance, pour la vente et la livraison des produits commandés en ligne par l’acheteur sur notiyatro.com.</p>
+<h2>3. Conclusion du contrat</h2>
+<p>Le contrat est conclu lorsque l’acheteur finalise la commande en cochant la case du formulaire et que le paiement est confirmé. L’acheteur reconnaît avoir lu, avant la conclusion du contrat, l’<a href="../urun-on-bilgilendirme/">Information préalable pour la vente de produits</a> et avoir été informé de l’identité du vendeur, des caractéristiques essentielles des produits, du prix total TTC, des frais de livraison, des modalités de paiement et de livraison et du droit de rétractation.</p>
+<h2>4. Prix et paiement</h2>
+<p>Les prix des produits incluent la TVA. Les frais de livraison s’élèvent à 120 TL pour Istanbul et 190 TL hors Istanbul et sont indiqués séparément dans le récapitulatif ; aucun frais pour une remise en main propre lors d’un atelier. Le paiement s’effectue par carte de crédit ou de débit via l’infrastructure de TPE virtuel Tosla İşim. Si la banque de la carte refuse ou annule ultérieurement le paiement, l’obligation de livraison du vendeur prend fin.</p>
+<h2>5. Livraison</h2>
+<p>5.1. Les produits sont généralement remis au transporteur dans les 5 jours ouvrés suivant la confirmation du paiement ; la livraison ne dépasse pas le délai légal maximal de 30 jours. Si le vendeur constate que le produit ne peut être livré, il en informe l’acheteur et, à sa demande, rembourse toutes les sommes perçues sous 14 jours.</p>
+<p>5.2. Le produit est livré par Yurtiçi Kargo à l’adresse indiquée par l’acheteur ou à la personne qu’il désigne. Le vendeur n’est pas responsable des retards dus à une adresse erronée ou incomplète ; les frais de livraison supplémentaires qui en résultent sont à la charge de l’acheteur.</p>
+<p>5.3. Le vendeur est responsable des pertes et dommages survenus jusqu’à la remise du produit au transporteur. L’acheteur doit accepter les colis apparemment endommagés uniquement après établissement d’un constat par le livreur.</p>
+<h2>6. Droit de rétractation</h2>
+<p>6.1. L’acheteur peut se rétracter dans les 14 jours suivant la réception du produit, sans motif ni pénalité. La rétractation est notifiée par écrit à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> ou à l’adresse de retour.</p>
+<p>6.2. L’acheteur renvoie le produit, avec sa facture et son emballage, dans les 10 jours suivant la notification à : <b>{RETURN_ADDR}</b>.</p>
+<p>6.3. Le transporteur partenaire du vendeur pour les retours est <b>Yurtiçi Kargo</b>. Pour les retours effectués via Yurtiçi Kargo avec le code envoyé par e-mail par le vendeur, aucun frais de retour n’est facturé ; si l’acheteur utilise un autre transporteur, les frais sont à sa charge.</p>
+<p>6.4. Dans les 14 jours suivant la réception de la rétractation, le vendeur rembourse l’intégralité des sommes perçues, frais de livraison initiaux compris, sur la carte ou par le moyen de paiement utilisé. Il peut différer le remboursement jusqu’à réception du produit ou preuve de son expédition.</p>
+<p>6.5. Le droit de rétractation ne s’applique pas aux produits personnalisés selon les souhaits de l’acheteur, ni aux produits dont l’emballage a été ouvert après la livraison et dont le retour n’est pas possible pour des raisons d’hygiène ou de santé.</p>
+<h2>7. Produits défectueux</h2>
+<p>En cas de livraison d’un produit défectueux, l’acheteur peut exercer les droits prévus à l’article 11 de la loi n° 6502 (résolution du contrat, réduction du prix, réparation gratuite, remplacement par un produit conforme). Les frais de retour des produits défectueux sont à la charge du vendeur.</p>
+<h2>8. Données personnelles</h2>
+<p>Les données personnelles de l’acheteur sont traitées aux fins décrites dans l’<a href="../kvkk/">Avis de confidentialité (KVKK)</a> et communiquées au transporteur pour la livraison.</p>
+<h2>9. Litiges</h2>
+<p>Le droit turc s’applique aux litiges découlant du présent contrat. Les commissions d’arbitrage des consommateurs sont compétentes dans les limites monétaires fixées par le ministère du Commerce, et les tribunaux de la consommation au-delà. L’acheteur peut saisir l’instance de son lieu de résidence.</p>
+<h2>10. Entrée en vigueur</h2>
+<p>Avant de finaliser sa commande, l’acheteur déclare, en cochant la case du formulaire, avoir lu, compris et accepté l’ensemble des dispositions du présent contrat. Le contrat entre en vigueur à la confirmation de la commande ; une copie est envoyée par e-mail à l’acheteur avec le récapitulatif de commande.</p>
+'''
+KVKK = '''
+<p class="lg-meta">Texte d’information au titre de la loi turque n° 6698 sur la protection des données personnelles (KVKK)</p>
+<h2>Responsable du traitement</h2>
+{SELLER}
+<h2>Données personnelles traitées</h2>
+<ul><li>Nom et prénom, numéro de téléphone, adresse e-mail</li><li>Données de facturation et, pour les commandes de produits, adresse de livraison</li><li>Programme choisi, montant et statut du paiement (hors données de carte)</li><li>Enregistrements visuels et sonores réalisés pendant l’événement</li><li>Informations de participation</li></ul>
+<p>Le numéro de carte, la date d’expiration et le code de sécurité ne sont pas traités par NO Yapım ve Organizasyon Ltd. Şti. ; ces données sont transmises directement à l’établissement de paiement.</p>
+<h2>Finalités du traitement</h2>
+<ul><li>Organisation de l’événement et enregistrement de l’inscription</li><li>Communication avec le participant</li><li>Encaissement, remboursements et facturation</li><li>Préparation, expédition et livraison des commandes de cadeaux</li><li>Respect des obligations légales</li><li>Avec consentement explicite, information sur les événements futurs</li></ul>
+<h2>Transferts</h2>
+<p>Les données personnelles peuvent être transmises, dans la limite des finalités ci-dessus, à AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. (Tosla İşim) pour les paiements, aux transporteurs pour la livraison des commandes, aux prestataires comptables et de facturation électronique, à l’hébergeur du site et du système d’inscription, et aux autorités publiques compétentes lorsque la loi l’exige.</p>
+<h2>Mode de collecte et base juridique</h2>
+<p>Les données sont collectées électroniquement via le formulaire d’inscription et de paiement de notiyatro.com, par e-mail et via WhatsApp. Bases juridiques : conclusion et exécution du contrat (KVKK art. 5/2-c), obligation légale (art. 5/2-ç), intérêt légitime (art. 5/2-f) et, à des fins de promotion et d’information, consentement explicite (art. 5/1).</p>
+<h2>Vos droits</h2>
+<p>Conformément à l’article 11 de la KVKK, vous avez le droit de savoir si vos données sont traitées, de demander des informations, d’en demander la rectification ou la suppression, de connaître les tiers destinataires et de vous opposer au traitement. Adressez vos demandes par écrit à <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> ou à l’adresse ci-dessus.</p>
+'''

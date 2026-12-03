@@ -70,7 +70,7 @@ for g in T:
     for l in L:
         alts=''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{B+url(g,x)}"/>' for x in L)
         xs.append(f'<url><loc>{B+url(g,l)}</loc><lastmod>{today}</lastmod>{alts}<xhtml:link rel="alternate" hreflang="x-default" href="{B+url(g,"en")}"/><priority>{"1.0" if g=="home" else "0.8"}</priority></url>')
-for lg in ['yasal/','yasal/kvkk/','yasal/on-bilgilendirme/','yasal/mesafeli-satis-sozlesmesi/','yasal/urun-on-bilgilendirme/','yasal/atolye-sozlesmesi/','yasal/kamp-sozlesmesi/']:
+for lg in [f"{x}/legal/{y}" for x in ["en","de","ru","fr","es","it","el"] for y in [""]+["kvkk/","on-bilgilendirme/","mesafeli-satis-sozlesmesi/","urun-on-bilgilendirme/","atolye-sozlesmesi/","kamp-sozlesmesi/"]]+['yasal/','yasal/kvkk/','yasal/on-bilgilendirme/','yasal/mesafeli-satis-sozlesmesi/','yasal/urun-on-bilgilendirme/','yasal/atolye-sozlesmesi/','yasal/kamp-sozlesmesi/']:
     xs.append(f'<url><loc>{B}/{lg}</loc><lastmod>{today}</lastmod><priority>0.3</priority></url>')
 xs.append('</urlset>'); (ROOT/'sitemap.xml').write_text('\n'.join(xs)+'\n')
 (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /yonetim/\nDisallow: /odeme/\nDisallow: /en/payment/\nDisallow: /api/\n\nSitemap: {B}/sitemap.xml\n')
