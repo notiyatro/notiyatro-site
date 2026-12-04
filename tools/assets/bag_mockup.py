@@ -5,7 +5,9 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter, map_coordinates
 
 S = 2000                     # çıktı boyutu
-CM = 26                      # piksel / cm
+CM = 23                      # piksel / cm
+SP = int(11.5 * CM)          # sap uçları arası yarı mesafe
+HH = 2.45                    # sap yüksekliği / SP
 rng = np.random.default_rng(11)
 
 def noise(shape, sigma, amp):
@@ -22,7 +24,7 @@ def canvas_texture(h, w):
 def build(design_path, out_sm, out_lg):
     W, H = 35 * CM, 40 * CM                      # 910 × 1040 ön panel
     G = 10 * CM                                  # körük derinliği
-    x0, y0 = (S - W) // 2 + 30, 640              # panel sol üst
+    x0, y0 = (S - W) // 2 + 30, 860              # panel sol üst
     img = np.zeros((S, S, 3), np.float32)
 
     # --- zemin: sıcak krem, yumuşak vinyet
@@ -46,7 +48,7 @@ def build(design_path, out_sm, out_lg):
         return gaussian_filter(np.array(m), blur)
 
     tex = canvas_texture(S, S)
-    folds = noise((S, S), 60, 1) + noise((S, S), 18, .35) + gaussian_filter(np.repeat(rng.standard_normal((1, S)), S, 0), (0, 45)) * 7 * np.clip(1 - (yy - 640) / 1400, .2, 1)
+    folds = noise((S, S), 60, 1) + noise((S, S), 18, .35) + gaussian_filter(np.repeat(rng.standard_normal((1, S)), S, 0), (0, 45)) * 7 * np.clip(1 - (yy - 860) / 1200, .2, 1)
     black = np.array([24, 24, 26], np.float32)
 
     # --- arka sap (öndekinin arkasında, biraz kaydırılmış)
@@ -69,7 +71,7 @@ def build(design_path, out_sm, out_lg):
         colr *= ((light + .10 * tex) * shade * (1 - .35 * ribs))[..., None]
         return a, colr
 
-    hb_a, hb_c = handle(x0 + W / 2 + 40, y0 + 10, 226, 3 * CM, black, .72)
+    hb_a, hb_c = handle(x0 + W / 2 + 36, y0 + 10, SP - 6, 3 * CM, black, .72, HH * .97)
     img = img * (1 - hb_a[..., None]) + hb_c * hb_a[..., None]
 
     # --- iç kısım (ağız açıklığından görünen arka panel içi)
@@ -126,11 +128,11 @@ def build(design_path, out_sm, out_lg):
     img *= (0.82 + .18 * edge)[..., None] * front[..., None] + (1 - front[..., None])
 
     # --- ön sap
-    hf_a, hf_c = handle(x0 + W / 2, y0 + 30, 236, 3 * CM, black, 1.0)
+    hf_a, hf_c = handle(x0 + W / 2, y0 + 30, SP, 3 * CM, black, 1.0, HH)
     # sap uçları panelin üstüne dikili (kare + çarpı dikiş)
     img = img * (1 - hf_a[..., None]) + hf_c * hf_a[..., None]
     st = Image.new('F', (S, S), 0); d = ImageDraw.Draw(st)
-    for cx in (x0 + W / 2 - 236, x0 + W / 2 + 236):
+    for cx in (x0 + W / 2 - SP, x0 + W / 2 + SP):
         a, b = cx - 3 * CM / 2 + 6, y0 + 8
         d.rectangle([a, b, a + 3 * CM - 12, b + 3 * CM - 12], outline=1, width=3)
         d.line([a, b, a + 3 * CM - 12, b + 3 * CM - 12], fill=1, width=3)
