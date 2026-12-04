@@ -16,11 +16,11 @@ function getTransport() {
   return transport;
 }
 
-export async function sendMail(to, { subject, text, html }) {
+export async function sendMail(to, { subject, text, html, replyTo }) {
   if (!to || !mailReady()) return false;
   const from = process.env.SMTP_USER || 'hello@notiyatro.com';
   try {
-    const info = await getTransport().sendMail({ from: `NO Tiyatro <${from}>`, to, replyTo: from, subject, text, html });
+    const info = await getTransport().sendMail({ from: `NO Tiyatro <${from}>`, to, replyTo: replyTo || from, subject, text, html });
     if (process.env.MAIL_TEST) console.log('[mail]', to, '|', subject);
     return !!info;
   } catch (e) {

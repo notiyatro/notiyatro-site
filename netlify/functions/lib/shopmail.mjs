@@ -140,3 +140,68 @@ ${sec(esc(t.delivery))}
     `${t.rights} ${SITE}/yasal/urun-on-bilgilendirme/`, `${t.help} ${WA}`, '', t.bye, 'NO', '', 'NO · hello@notiyatro.com · WhatsApp ' + WA, 'notiyatro.com'].join('\n');
   return { subject: `NO · ${t['subj_' + kind].replace('{id}', o.orderId)}`, html, text };
 }
+
+// Ekibe giden yeni sipariş bildirimi (Türkçe, iç kullanım).
+// kind: 'received' (ödeme bekliyor) | 'paid' (kartla ödendi)
+const waLink = (p) => {
+  let d = String(p || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('0')) d = '90' + d.slice(1);
+  if (d.length === 10 && d.startsWith('5')) d = '90' + d;
+  return d.length >= 10 ? `https://wa.me/${d}` : '';
+};
+export function adminMail(kind, o) {
+  const paid = kind === 'paid';
+  const items = o.items || [];
+  const qty = items.reduce((s, i) => s + i.qty, 0);
+  const subtotal = o.subtotal ?? items.reduce((s, i) => s + i.line, 0);
+  const ship = o.shipping ?? 0;
+  const first = String(o.name || '').trim().split(/\s+/)[0] || '';
+  const when = new Date(o.createdAt || Date.now()).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const delivTxt = o.delivery === 'pickup' ? 'Atölyede elden teslim' : (o.delivery === 'ist' ? 'Kargo · İstanbul içi' : 'Kargo · Şehir dışı');
+  const badge = paid ? ['#1B7E73', 'KARTLA ÖDENDİ'] : ['#E4452F', 'ÖDEME BEKLİYOR'];
+  const wa = waLink(o.phone);
+  const waMsg = encodeURIComponent(`Merhaba ${first}, NO Hediyeler siparişin (${o.orderId}) bize ulaştı. ` + (paid ? 'Ödemen alındı, siparişini hazırlıyoruz.' : 'Ödeme ve teslimat için sana yazıyoruz.'));
+  const row = (l, r, b) => `<tr><td style="padding:10px 0;border-bottom:1px solid #eee;${b ? 'font-weight:800;font-size:18px;border-bottom:0;' : ''}">${l}</td><td align="right" style="padding:10px 0;border-bottom:1px solid #eee;white-space:nowrap;${b ? 'font-weight:800;font-size:18px;border-bottom:0;' : ''}">${r}</td></tr>`;
+  const lines = items.map((i) => row(`<b>${i.qty} ×</b> ${esc(i.name)}${i.size ? ` <span style="display:inline-block;background:#f4f2ea;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700">${esc(i.size)}</span>` : ''}<br><span style="font-size:12px;color:#888">Birim ${tl(i.price ?? i.line / i.qty)}</span>`, tl(i.line))).join('');
+  const sec = (t) => `<p style="margin:28px 0 10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4452F">${t}</p>`;
+  const btn = (href, label, bg, fg) => `<a href="${href}" style="display:inline-block;background:${bg};color:${fg};text-decoration:none;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;margin:0 6px 8px 0">${label}</a>`;
+  const steps = paid
+    ? ['Ürünleri paketle', o.delivery === 'pickup' ? 'Elden teslim günü ve yerini müşteriye bildir' : 'Yurtiçi Kargo’ya ver ve takip numarasını müşteriye ilet', 'Panelde siparişi “gönderildi” olarak işaretle']
+    : ['Müşteriye WhatsApp’tan ya da e-postayla ulaş', 'Ödeme linkini (Tosla) gönder, ödemeyi teyit et', o.delivery === 'pickup' ? 'Elden teslim günü ve yerini bildir' : 'Ödeme sonrası 5 iş günü içinde kargoya ver'];
+  const html = `<!doctype html><html lang="tr"><body style="margin:0;background:#f4f2ea;font-family:Helvetica,Arial,sans-serif;color:#111">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ea;padding:28px 12px"><tr><td align="center">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden">
+<tr><td style="background:#000;padding:22px 28px"><table width="100%" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE}/img/mail-logo.png" width="150" alt="NO Tiyatro" style="display:block;border:0;width:150px;height:auto"></td><td align="right" style="color:#D9D4B3;font-size:12px;font-weight:700;letter-spacing:.12em">HEDİYELER · YENİ SİPARİŞ</td></tr></table></td></tr>
+<tr><td style="background:#E4452F;padding:30px 28px;color:#fff">
+<p style="margin:0 0 10px"><span style="display:inline-block;background:#fff;color:${badge[0]};font-size:12px;font-weight:800;letter-spacing:.1em;padding:5px 12px;border-radius:999px">${badge[1]}</span></p>
+<p style="margin:0;font-size:15px;opacity:.9">${esc(o.name)} · ${qty} ürün</p>
+<p style="margin:4px 0 0;font-size:44px;line-height:1.1;font-weight:800">${tl(o.amount)}</p>
+<p style="margin:10px 0 0;font-size:13px;opacity:.85">Sipariş no <b>${esc(o.orderId)}</b> · ${esc(when)}</p>
+</td></tr>
+<tr><td style="padding:8px 28px 28px;font-size:15px;line-height:1.55">
+${sec('Ürünler')}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px">${lines}${row('Ara toplam', tl(subtotal))}${row('Kargo', ship ? tl(ship) : 'Ücretsiz')}${row('Toplam', tl(o.amount), true)}</table>
+${sec('Müşteri')}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ea;border-radius:12px"><tr><td style="padding:16px 18px;font-size:15px;line-height:1.7">
+<b style="font-size:17px">${esc(o.name)}</b><br>
+<a href="mailto:${esc(o.email)}" style="color:#111">${esc(o.email)}</a><br>
+<a href="tel:${esc(String(o.phone || '').replace(/[^\d+]/g, ''))}" style="color:#111">${esc(o.phone)}</a>${o.lang && o.lang !== 'tr' ? `<br><span style="font-size:13px;color:#666">Site dili: ${esc(o.lang.toUpperCase())}</span>` : ''}
+</td></tr></table>
+<p style="margin:14px 0 0">${wa ? btn(`${wa}?text=${waMsg}`, 'WhatsApp’tan yaz', '#25D366', '#fff') : ''}${btn(`mailto:${esc(o.email)}?subject=${encodeURIComponent('NO Hediyeler · ' + o.orderId)}`, 'E-posta gönder', '#000', '#fff')}</p>
+${sec('Teslimat')}
+<p style="margin:0"><b>${delivTxt}</b>${o.delivery === 'pickup' ? '' : `<br>${esc(o.name)}<br>${esc(o.address)}<br>${esc(o.city)}`}</p>
+${sec('Sıradaki adımlar')}
+<table role="presentation" cellpadding="0" cellspacing="0">${steps.map((s, n) => `<tr><td valign="top" style="padding:0 12px 10px 0"><span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#000;color:#D9D4B3;font-size:13px;font-weight:800">${n + 1}</span></td><td style="padding:2px 0 10px">${esc(s)}</td></tr>`).join('')}</table>
+<p style="margin:20px 0 0">${btn(`${SITE}/yonetim/`, 'Yönetim panelini aç →', '#D9D4B3', '#000')}</p>
+</td></tr>
+<tr><td style="padding:16px 28px;border-top:1px solid #eee;font-size:12px;color:#888">Bu e-posta notiyatro.com’da verilen bir sipariş için otomatik gönderildi. Müşteriye ayrıca sipariş onayı e-postası gitti.</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = [`${paid ? 'KARTLA ÖDENDİ' : 'ÖDEME BEKLİYOR'} · ${o.orderId}`, `${o.name} · ${tl(o.amount)} · ${when}`, '',
+    ...items.map((i) => `${i.qty} × ${i.name}${i.size ? ' · ' + i.size : ''} — ${tl(i.line)}`),
+    `Ara toplam: ${tl(subtotal)}`, `Kargo: ${ship ? tl(ship) : 'Ücretsiz'}`, `Toplam: ${tl(o.amount)}`, '',
+    `Müşteri: ${o.name} · ${o.email} · ${o.phone}`, `Teslimat: ${delivTxt}${o.delivery === 'pickup' ? '' : ` — ${o.address}, ${o.city}`}`, '',
+    ...steps.map((s, n) => `${n + 1}. ${s}`), '', `${SITE}/yonetim/`].join('\n');
+  const subject = `${paid ? '✅ Ödendi' : '🛍️ Yeni sipariş'} · ${o.name} · ${tl(o.amount)} · ${o.orderId}`;
+  return { subject, html, text, replyTo: o.email };
+}

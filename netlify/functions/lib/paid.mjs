@@ -1,7 +1,7 @@
 // Ödeme tamamlandığında yapılacak işler (kart callback'i ve hediye çekiyle 0 TL'lik kayıtlar ortak kullanır).
 import { orders } from './store.mjs';
 import { apps } from './apps.mjs';
-import { customerMail } from './shopmail.mjs';
+import { customerMail, adminMail } from './shopmail.mjs';
 import { sendMail } from './mail.mjs';
 import { T } from './templates.mjs';
 import { markUsed, createGift } from './codes.mjs';
@@ -26,9 +26,8 @@ export async function afterPaid(order) {
     }
   }
   if (order.type === 'shop') {
-    const list = (order.items || []).map((i) => `${i.qty}× ${i.name}${i.size ? ' (' + i.size + ')' : ''}`).join('<br>');
     await sendMail(order.email, customerMail('paid', order)).catch(() => {});
-    await sendMail(ADMIN(), { subject: `Hediye siparişi: kartla ödendi ${orderId} · ${order.amount} TL`, html: `<p>${list}</p><p>${order.name} · ${order.email} · ${order.phone}<br>${order.delivery === 'pickup' ? 'Atölyede elden teslim' : 'Kargo (' + (order.delivery === 'ist' ? 'İstanbul içi' : 'şehir dışı') + ', ' + order.shipping + ' TL): ' + order.address + ', ' + order.city}</p>` }).catch(() => {});
+    await sendMail(ADMIN(), adminMail('paid', order)).catch(() => {});
   }
   if (order.type === 'gift' && !order.giftCode) {
     const { code, until } = await createGift(order);
