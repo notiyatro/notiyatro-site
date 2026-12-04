@@ -1,5 +1,4 @@
-# Ana sayfa ekleri (8 dil): Socialbrands rozeti (hero'nun üstü) ve kayan sahne haberleri şeridi (menünün altı).
-# Haberler /api/news'ten gelir (The Stage başlıkları, DeepL çevirisi). Idempotent.
+# Ana sayfa eki (8 dil): Socialbrands 2025 soğuk damga rozeti (hero'nun üstü). Idempotent; eski haber şeridini de temizler.
 import re
 from pathlib import Path
 ROOT = Path('/home/claude/notiyatro')
@@ -15,48 +14,45 @@ BADGE = {
  'it': 'La pagina Instagram di arte e cultura n. 1 in Turchia, secondo i dati Socialbrands 2025',
  'el': 'Η Νο 1 σελίδα τέχνης και πολιτισμού στο Instagram στην Τουρκία, σύμφωνα με τα στοιχεία της Socialbrands 2025',
 }
-TICK = {
- 'tr': ('Sahne Haberleri', 'Kaynak'), 'en': ('Stage News', 'Source'), 'de': ('Bühnennews', 'Quelle'),
- 'ru': ('Новости сцены', 'Источник'), 'fr': ('Actualités de la scène', 'Source'), 'es': ('Noticias de escena', 'Fuente'),
- 'it': ('Notizie dal palcoscenico', 'Fonte'), 'el': ('Νέα της σκηνής', 'Πηγή'),
+SEAL = {
+ 'tr': ('SOCIALBRANDS 2025 · KÜLTÜR-SANAT · INSTAGRAM · ', 'TÜRKİYE'),
+ 'en': ('SOCIALBRANDS 2025 · ARTS & CULTURE · INSTAGRAM · ', 'TÜRKİYE'),
+ 'de': ('SOCIALBRANDS 2025 · KUNST & KULTUR · INSTAGRAM · ', 'TÜRKEI'),
+ 'ru': ('SOCIALBRANDS 2025 · КУЛЬТУРА И ИСКУССТВО · INSTAGRAM · ', 'ТУРЦИЯ'),
+ 'fr': ('SOCIALBRANDS 2025 · ARTS ET CULTURE · INSTAGRAM · ', 'TURQUIE'),
+ 'es': ('SOCIALBRANDS 2025 · ARTE Y CULTURA · INSTAGRAM · ', 'TURQUÍA'),
+ 'it': ('SOCIALBRANDS 2025 · ARTE E CULTURA · INSTAGRAM · ', 'TURCHIA'),
+ 'el': ('SOCIALBRANDS 2025 · ΤΕΧΝΗ & ΠΟΛΙΤΙΣΜΟΣ · INSTAGRAM · ', 'ΤΟΥΡΚΙΑ'),
 }
+SCALLOP = 'M156.00,80.00 150.78,85.57 155.06,91.89 149.04,96.57 152.28,103.49 145.60,107.17 147.72,114.50 140.54,117.10 141.49,124.67 133.99,126.11 133.74,133.74 126.11,133.99 124.67,141.49 117.10,140.54 114.50,147.72 107.17,145.60 103.49,152.28 96.57,149.04 91.89,155.06 85.57,150.78 80.00,156.00 74.43,150.78 68.11,155.06 63.43,149.04 56.51,152.28 52.83,145.60 45.50,147.72 42.90,140.54 35.33,141.49 33.89,133.99 26.26,133.74 26.01,126.11 18.51,124.67 19.46,117.10 12.28,114.50 14.40,107.17 7.72,103.49 10.96,96.57 4.94,91.89 9.22,85.57 4.00,80.00 9.22,74.43 4.94,68.11 10.96,63.43 7.72,56.51 14.40,52.83 12.28,45.50 19.46,42.90 18.51,35.33 26.01,33.89 26.26,26.26 33.89,26.01 35.33,18.51 42.90,19.46 45.50,12.28 52.83,14.40 56.51,7.72 63.43,10.96 68.11,4.94 74.43,9.22 80.00,4.00 85.57,9.22 91.89,4.94 96.57,10.96 103.49,7.72 107.17,14.40 114.50,12.28 117.10,19.46 124.67,18.51 126.11,26.01 133.74,26.26 133.99,33.89 141.49,35.33 140.54,42.90 147.72,45.50 145.60,52.83 152.28,56.51 149.04,63.43 155.06,68.11 150.78,74.43Z'
 IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>'
 
 CSS = '''<style id="hx-css">
-.igbadge{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:8px 16px 8px 8px;border-radius:999px;background:#000;color:#E0DBBA;text-decoration:none;font-size:14px;line-height:1.35;max-width:100%}
-.igbadge b{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#E4452F;color:#fff;font-size:15px;font-weight:900}
-.igbadge svg{flex:none;width:18px;height:18px}
-.igbadge:hover{background:#1a1a1a}
-.nticker{display:flex;align-items:stretch;background:#000;color:#E0DBBA;font-size:14px;border-bottom:1px solid #222;overflow:hidden}
-.nticker[hidden]{display:none}
-.nticker .ntl{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:#E4452F;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.nticker .ntv{position:relative;flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.nticker .ntr{display:flex;width:max-content;animation:ntscroll var(--d,60s) linear infinite}
-.nticker:hover .ntr,.nticker:focus-within .ntr{animation-play-state:paused}
-.nticker a{display:flex;align-items:center;gap:10px;padding:10px 22px;color:#E0DBBA;text-decoration:none;white-space:nowrap}
-.nticker a:hover{color:#fff}
-.nticker a::before{content:"";width:6px;height:6px;border-radius:50%;background:#E4452F;flex:none}
-.nticker .nts{flex:none;display:flex;align-items:center;padding:0 14px;color:#8d8875;font-size:12px;white-space:nowrap}
-@keyframes ntscroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.nticker .ntr{animation:none}.nticker .ntv{overflow-x:auto}}
-@media (max-width:600px){.nticker .nts{display:none}.igbadge{font-size:13px}}
+.igseal{display:flex;align-items:center;gap:18px;margin:0 0 22px;color:#5c5640;text-decoration:none;max-width:560px}
+.igseal svg{flex:none;width:118px;height:118px;transform:rotate(-9deg);filter:drop-shadow(1px 2px 2px rgba(0,0,0,.18));transition:transform .3s}
+.igseal:hover svg{transform:rotate(0)}
+.igseal span{font-size:14.5px;line-height:1.45;color:#3a3628}
+.igseal span b{display:block;font-size:13px;letter-spacing:.02em;color:#E4452F;margin-bottom:2px}
+@media (max-width:600px){.igseal svg{width:96px;height:96px}.igseal span{font-size:13px}}
 </style>'''
 
-def ticker(l):
-    lab, src = TICK[l]
-    js = '''<script id="hx-js">(function(){var el=document.getElementById('nticker');if(!el)return;var L='%s';
-fetch('/api/news').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.items||!d.items.length)return;
-var row=el.querySelector('.ntr'),h='';d.items.forEach(function(i){var t=(i[L]||i.en||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]});
-if(t)h+='<a href="'+encodeURI(i.url)+'" target="_blank" rel="noopener">'+t+'</a>'});if(!h)return;
-row.innerHTML=h+h.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');el.hidden=false;
-requestAnimationFrame(function(){row.style.setProperty('--d',Math.max(30,row.scrollWidth/2/60)+'s')})}).catch(function(){})})();</script>''' % l
-    return (f'<div class="nticker" id="nticker" hidden aria-label="{lab}"><span class="ntl">{lab}</span>'
-            f'<div class="ntv"><div class="ntr"></div></div><span class="nts">{src}: The Stage</span></div>{js}')
-
 def badge(l):
-    return f'<a class="igbadge" href="https://www.instagram.com/notiyatro/" target="_blank" rel="noopener"><b>#1</b>{IG}<span>{BADGE[l]}</span></a>'
+    ring, mid = SEAL[l]
+    uid = f'sr{l}'
+    svg = (f'<svg viewBox="0 0 160 160" role="img" aria-label="#1 · {ring.strip(" ·")}">'
+           f'<defs><radialGradient id="{uid}g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#F6F2DE"/><stop offset="1" stop-color="#D9D1AC"/></radialGradient>'
+           f'<filter id="{uid}e"><feDropShadow dx="-.6" dy="-.6" stdDeviation=".3" flood-color="#fff" flood-opacity=".9"/><feDropShadow dx=".7" dy=".9" stdDeviation=".4" flood-color="#6d6646" flood-opacity=".55"/></filter>'
+           f'<path id="{uid}p" d="M80,80 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>'
+           f'<path d="{SCALLOP}" fill="url(#{uid}g)"/>'
+           f'<g filter="url(#{uid}e)" fill="none" stroke="#B3AA82"><circle cx="80" cy="80" r="64" stroke-width="1.6"/><circle cx="80" cy="80" r="41" stroke-width="1.2"/></g>'
+           f'<g filter="url(#{uid}e)" fill="#8C845F" font-family="Urbanist,system-ui,sans-serif">'
+           f'<text font-size="9.6" font-weight="800" letter-spacing=".4"><textPath href="#{uid}p" textLength="{2*3.14159*52:.1f}" lengthAdjust="spacing">{ring}</textPath></text>'
+           f'<text x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="#E4452F">#1</text>'
+           f'<text x="80" y="104" text-anchor="middle" font-size="8.6" font-weight="800" letter-spacing="1.2">{mid}</text></g></svg>')
+    return (f'<a class="igseal" href="https://www.instagram.com/notiyatro/" target="_blank" rel="noopener">{svg}'
+            f'<span><b>@notiyatro</b>{BADGE[l]}</span></a>')
 
-RX = re.compile(r'<style id="hx-css">.*?</style>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="igbadge".*?</a>', re.S)
+RX = re.compile(r'<style id="hx-css">.*?</style>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="ig(?:badge|seal)".*?</svg>.*?</a>', re.S)
 
 def main():
     n = 0
@@ -64,7 +60,6 @@ def main():
         f = ROOT / 'index.html' if l == 'tr' else ROOT / l / 'index.html'
         s = RX.sub('', f.read_text())
         s = s.replace('</head>', CSS + '</head>', 1)
-        s = s.replace('</header>', '</header>\n' + ticker(l), 1)
         s = s.replace('<p class="kick">', badge(l) + '<p class="kick">', 1)
         f.write_text(s); n += 1
     print('home extras', n)
