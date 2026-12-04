@@ -34,9 +34,10 @@
    "active": true
   }
  ],
- "_kargo": "shipping: kargo ücretleri (TL, KDV dahil). ist = İstanbul içi, out = şehir dışı. Atölyede elden teslim ücretsiz.",
+ "_kargo": "shipping: kargo ücretleri (TL, KDV dahil). ist = İstanbul içi, out = şehir dışı, free_over = bu tutar ve üzeri ara toplamda kargo ücretsiz. Atölyede elden teslim ücretsiz.",
  "shipping": {
   "ist": 120,
-  "out": 190
+  "out": 190,
+  "free_over": 990
  }
 }

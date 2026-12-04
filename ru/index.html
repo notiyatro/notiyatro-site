@@ -450,6 +450,7 @@ main{overflow-x:clip}
 .sph{display:flex;justify-content:space-between;align-items:center}.sph h3{margin:0;font-size:24px}
 .sx{border:0;background:none;font-size:32px;line-height:1;cursor:pointer}
 .slist{margin:14px 0}
+.sfree{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:#f3efd8;color:#5c5640;font-size:13.5px;font-weight:600}.sfree.ok{background:#e5f4e4;color:#1f6b2a}
 .sline{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
 .sline img{width:56px;height:56px;border-radius:10px}
 .sline b{display:block;font-size:14px}.sline small{color:#666}
@@ -535,6 +536,7 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
       <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
@@ -881,7 +883,7 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
         <p class="shopk">Дизайн NO Tiyatro</p>
         <h2 id="h-shop">Подарки</h2>
         <p class="lede">Незабываемые реплики со сцены — от Чехова и Шекспира до Беккета — в авторских коллажах NO Tiyatro.</p>
-        <ul class="shopinfo"><li>с НДС</li><li>Доставка по Стамбулу 120 TL</li><li>Доставка за пределы Стамбула 190 TL</li><li>Бесплатно при получении на мастер-классе</li></ul>
+        <ul class="shopinfo"><li>с НДС</li><li>Доставка по Стамбулу 120 TL</li><li>Доставка за пределы Стамбула 190 TL</li><li>Бесплатная доставка при заказе от 990 TL</li><li>Бесплатно при получении на мастер-классе</li></ul>
       </div>
       <button type="button" class="btn ghost scart" aria-label="Открыть корзину"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><span>Корзина</span><span class="scount">0</span></button>
     </div>
@@ -928,7 +930,7 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
       <div class="sph"><h3 id="h-cart">Корзина</h3><button type="button" class="sx" data-close aria-label="Закрыть">×</button></div>
       <div class="slist" id="slist"></div>
       <p class="sempty" id="sempty">Корзина пуста.</p>
-      <div class="ssub2" id="ssub2"><div><span>Подытог</span><b id="ssubt">0 TL</b></div><div><span>Доставка</span><b id="sship">0 TL</b></div></div>
+      <div class="ssub2" id="ssub2"><div><span>Подытог</span><b id="ssubt">0 TL</b></div><div><span>Доставка</span><b id="sship">0 TL</b></div></div><p id="sfree" class="sfree" hidden></p>
       <div class="stotal" id="stotal"><span><span>Итого</span> <small>с НДС</small></span><b id="ssum">0 TL</b></div>
       <form class="sform" id="sform" novalidate>
         <label><span>Имя и фамилия</span><input name="name" autocomplete="name" required></label>
@@ -1090,15 +1092,15 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
     bts.forEach(b=>b.addEventListener('click',()=>set(box.hidden)));
     const go=()=>{const m=/^#pass-(start|stage|prem|all)$/.exec(location.hash);if(!m)return;set(true);if(m[1]!=='all'){const c=document.getElementById('pass-'+m[1]);setTimeout(()=>{c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('mhl');setTimeout(()=>c.classList.remove('mhl'),1800)},280)}};go();addEventListener('hashchange',go);})();
   (()=>{const sec=document.getElementById('hediyeler');if(!sec)return;const dr=document.getElementById('sdrawer'),list=document.getElementById('slist'),cnt=sec.querySelector('.scount'),sum=document.getElementById('ssum'),form=document.getElementById('sform'),err=document.getElementById('serr'),done=document.getElementById('sdone'),empty=document.getElementById('sempty'),tot=document.getElementById('stotal');
-    const ST={err:'Заполните все поля и примите условия.',fail:'Что-то пошло не так. Попробуйте ещё раз.',wait:'Обработка…',added:'Добавлено',rm:'Удалить',dec:'Уменьшить',inc:'Увеличить',go:'Перейти в корзину',needcard:'Введите данные карты, чтобы завершить оплату.',mail:'Пожалуйста, введите действительный адрес электронной почты.',tel:'Пожалуйста, введите действительный номер телефона.',addr:'Пожалуйста, укажите полный адрес (улица, дом, район).',cardbad:'Проверьте данные карты: номер, срок действия или CVV указаны неверно.'};
+    const ST={err:'Заполните все поля и примите условия.',fail:'Что-то пошло не так. Попробуйте ещё раз.',wait:'Обработка…',added:'Добавлено',rm:'Удалить',dec:'Уменьшить',inc:'Увеличить',go:'Перейти в корзину',needcard:'Введите данные карты, чтобы завершить оплату.',mail:'Пожалуйста, введите действительный адрес электронной почты.',tel:'Пожалуйста, введите действительный номер телефона.',addr:'Пожалуйста, укажите полный адрес (улица, дом, район).',cardbad:'Проверьте данные карты: номер, срок действия или CVV указаны неверно.',free:'Бесплатно',freeleft:'До бесплатной доставки осталось:',freeok:'Бесплатная доставка при заказе от 990 TL!'};
     const info=id=>{const c=sec.querySelector(`.pcard[data-id="${id}"]`);return{name:c.querySelector('h3').textContent,img:c.querySelector('img').getAttribute('src'),price:+c.dataset.price}};
     let cart=[];try{cart=JSON.parse(localStorage.getItem('no-cart')||'[]').filter(x=>sec.querySelector(`.pcard[data-id="${x.id}"]`))}catch(_){cart=[]}
     const save=()=>{try{localStorage.setItem('no-cart',JSON.stringify(cart))}catch(_){}dispatchEvent(new Event('cart'))};
     const tl=n=>n.toLocaleString('tr-TR')+' TL';
-    const SHIP={ist:120,out:190,pickup:0};const fee=()=>SHIP[(form.querySelector('[name=delivery]:checked')||{}).value]||0;
+    const FREE=990,SHIP={ist:120,out:190,pickup:0};const dv=()=>(form.querySelector('[name=delivery]:checked')||{}).value;const fee=s=>s>=FREE?0:(SHIP[dv()]||0);
     const render=()=>{const n=cart.reduce((a,x)=>a+x.qty,0);cnt.textContent=n;empty.hidden=!!cart.length;tot.hidden=!cart.length;form.hidden=!cart.length;
       list.innerHTML=cart.map((x,k)=>{const p=info(x.id);return `<div class="sline"><img src="${p.img}" alt=""><div><b>${esc(p.name)}${x.size?' · '+esc(x.size):''}</b><small>${tl(p.price)}</small><div class="sqty"><button type="button" data-q="${k}" data-d="-1" aria-label="-">−</button><span>${x.qty}</span><button type="button" data-q="${k}" data-d="1" aria-label="+">+</button><button type="button" class="srm" data-r="${k}">${esc(ST.rm)}</button></div></div><b>${tl(p.price*x.qty)}</b></div>`}).join('');
-      const sub=cart.reduce((a,x)=>a+info(x.id).price*x.qty,0);document.getElementById('ssubt').textContent=tl(sub);document.getElementById('sship').textContent=tl(fee());document.getElementById('ssub2').hidden=!cart.length;sum.textContent=tl(sub+fee());save();if(typeof cards==='function')cards()};
+      const sub=cart.reduce((a,x)=>a+info(x.id).price*x.qty,0);const f=fee(sub),fr=document.getElementById('sfree');document.getElementById('ssubt').textContent=tl(sub);document.getElementById('sship').textContent=(f===0&&SHIP[dv()])?ST.free:tl(f);document.getElementById('ssub2').hidden=!cart.length;if(fr){fr.hidden=!cart.length||dv()==='pickup';fr.textContent=sub>=FREE?ST.freeok:ST.freeleft+' '+tl(FREE-sub);fr.classList.toggle('ok',sub>=FREE)}sum.textContent=tl(sub+f);save();if(typeof cards==='function')cards()};
     const open=()=>{done.hidden=true;render();dr.hidden=false;document.body.style.overflow='hidden'};const close=()=>{dr.hidden=true;document.body.style.overflow=''};
     const key=c=>{const sel=c.querySelector('select');return{id:c.dataset.id,size:sel?sel.value:''}};
     const bump=(c,d)=>{const k=key(c),i=cart.findIndex(x=>x.id===k.id&&x.size===k.size);if(i<0){if(d>0)cart.push({...k,qty:1})}else{cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);else cart[i].qty=Math.min(10,cart[i].qty)}render()};

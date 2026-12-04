@@ -62,7 +62,7 @@ T=[
 ('aria-label="Yarayla Alay Eder Çanta"','aria-label="“He Jests at Scars” Tote Bag"'),
 ('aria-label="Godot’yu Beklerken Çanta"','aria-label="Waiting for Godot Tote Bag"'),
 ('aria-label="Yakından bak"','aria-label="Close-up view"'),('>Yakınlaştırmak için görsele tıkla<','>Click the image to zoom in<'),('<span>Çanta</span>','<span>Bag</span>'),('<span>Tasarım</span>','<span>Design</span>'),
-("'Bir azalt'","'Decrease'"),("'Bir artır'","'Increase'"),("'Sepete git'","'Go to cart'"),
+("'Bir azalt'","'Decrease'"),("'Bir artır'","'Increase'"),("'Sepete git'","'Go to cart'"),("'Ücretsiz'","'Free'"),("'Ücretsiz kargo için kalan:'","'Left for free shipping:'"),("'990 TL üzeri siparişlerde kargo ücretsiz!'","'Free shipping on orders of 990 TL or more!'"),('>990 TL ve üzeri siparişlerde kargo ücretsiz<','>Free shipping on orders of 990 TL or more<'),
 ('>NO Tiyatro tasarımları<','>NO Tiyatro designs<'),
 ('>Çehov’dan Shakespeare’e, Beckett’ten sahnenin unutulmaz replikleri; NO Tiyatro’nun kendi kolaj tasarımlarıyla.<','>Unforgettable lines from the stage, from Chekhov and Shakespeare to Beckett, in NO Tiyatro’s own collage designs.<'),
 ('>KDV dahil<','>VAT included<'),

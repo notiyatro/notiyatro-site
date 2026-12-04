@@ -27,13 +27,15 @@ export default async (req) => {
   if (!items.length) return json(400, { error: 'empty' });
   const name = clean(b.name, 100), email = clean(b.email, 120).toLowerCase(), phone = clean(b.phone, 25);
   const delivery = ['ist', 'out', 'pickup'].includes(b.delivery) ? b.delivery : 'out';
-  const shipFee = delivery === 'pickup' ? 0 : (data.shipping?.[delivery] ?? 0);
   const address = clean(b.address, 300), city = clean(b.city, 80);
   const lang = /^(tr|en|de|ru|fr|es|it|el)$/.test(b.lang) ? b.lang : 'tr';
   if (name.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || phone.replace(/\D/g, '').length < 7) return json(400, { error: 'fields' });
   if (delivery !== 'pickup' && (address.length < 8 || city.length < 2)) return json(400, { error: 'fields' });
   if (b.consent !== true) return json(400, { error: 'consent' });
-  const subtotal = items.reduce((s, i) => s + i.line, 0), total = subtotal + shipFee;
+  const subtotal = items.reduce((s, i) => s + i.line, 0);
+  const freeOver = data.shipping?.free_over ?? Infinity;
+  const shipFee = delivery === 'pickup' || subtotal >= freeOver ? 0 : (data.shipping?.[delivery] ?? 0);
+  const total = subtotal + shipFee;
   const orderId = `SH${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const summary = items.map((i) => `${i.qty}× ${i.name}${i.size ? ' (' + i.size + ')' : ''}`).join(', ');
   const base = { orderId, type: 'shop', program: `Hediyeler: ${summary} · ${delivery === 'pickup' ? 'Elden teslim' : (delivery === 'ist' ? 'Kargo İstanbul içi: ' : 'Kargo şehir dışı: ') + address + ', ' + city}`, items, subtotal, shipping: shipFee, amount: total, currency: 'TRY', installment: 1, name, email, phone, delivery, address, city, lang, createdAt: new Date().toISOString() };
