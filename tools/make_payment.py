@@ -781,6 +781,7 @@ def admin_page():
       <div id="v-subs" hidden>
         <p class="caphelp">Yalnızca izin vermiş kişiler: sitedeki bülten formundan kaydolup e-postasını onaylayanlar, başvuru formunda bilgilendirme izni verenler ve ödeme sırasında izin kutusunu işaretleyenler. Abonelikten çıkanlar otomatik düşer. CSV'yi bülten aracına (Brevo, Mailchimp vb.) ve İYS'ye yükleyebilirsin.</p>
         <div class="adm-bar"><button class="btn solid" id="soct" type="button">EmailOctopus’a aktar</button><button class="btn ghost" id="scsv" type="button">Bülten listesini indir (CSV)</button><span id="soctmsg" class="codemsg"></span></div>
+        <div class="adm-invite" style="margin:18px 0;padding:16px;border:1px dashed #DC7781;border-radius:12px"><b>Tek seferlik izin maili</b><p class="caphelp" style="margin:6px 0 10px">Claude'un hazırladığı alıcı listesini (CSV: email,ad) seç ve gönder. Her adrese yalnızca bir kez gider; zaten abone olanlar atlanır.</p><input type="file" id="invfile" accept=".csv,text/csv"> <button class="btn solid" id="invsend" type="button" disabled>İzin mailini gönder</button> <span id="invmsg" class="codemsg"></span></div>
         <div class="adm-stats" id="sstats"></div>
         <div class="tblw"><table class="adm"><thead><tr><th>E-posta</th><th>Ad</th><th>Dil</th><th>Kaynak</th><th>İzin tarihi</th></tr></thead><tbody id="srows"></tbody></table></div>
       </div>
@@ -927,6 +928,25 @@ def admin_page():
         msg.textContent = `${tot.added} yeni kişi eklendi · ${tot.exists} zaten listede` + (tot.errors ? ` · ${tot.errors} hata` : '');
       }
     } finally { btn.disabled = false; }
+  });
+  let INV = [];
+  $('invfile').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const lines = (await f.text()).replace(/^\ufeff/, '').split(/\r?\n/).filter(Boolean);
+    INV = lines.slice(1).map(l => { const c = l.split(','); return {email: (c[0] || '').trim(), name: (c[1] || '').trim()}; }).filter(x => x.email.includes('@'));
+    $('invmsg').textContent = INV.length + ' kişi hazır.'; $('invsend').disabled = !INV.length;
+  });
+  $('invsend').addEventListener('click', async () => {
+    if (!confirm(INV.length + ' kişiye izin maili gönderilsin mi?')) return;
+    const btn = $('invsend'), msg = $('invmsg'); btn.disabled = true; const t = {sent: 0, skipped: 0, invalid: 0, failed: 0};
+    for (let i = 0; i < INV.length; i += 8) {
+      const r = await api('/api/admin/invite', {method: 'POST', body: JSON.stringify({recipients: INV.slice(i, i + 8)})}).catch(() => null);
+      const d = r ? await r.json().catch(() => ({})) : {};
+      if (!r || !r.ok) { msg.textContent = d.error === 'mail_not_configured' ? 'E-posta ayarı yok (SMTP).' : 'Gönderim durdu, tekrar basabilirsin; gidenlere yeniden gitmez.'; btn.disabled = false; return; }
+      for (const k in t) t[k] += d[k] || 0;
+      msg.textContent = `Gönderildi: ${t.sent} · atlandı: ${t.skipped}` + (t.failed ? ` · hata: ${t.failed}` : '') + ` (${Math.min(i + 8, INV.length)}/${INV.length})`;
+    }
+    msg.textContent += ' · Bitti.';
   });
   $('scsv').addEventListener('click', () => {
     const csv = ['email;ad;dil;kaynak;izin_tarihi'].concat(SUBS.map(x => [x.email, x.name, x.lang, x.sources.join(', '), x.consentAt].map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';'))).join('\r\n');

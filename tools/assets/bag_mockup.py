@@ -20,7 +20,7 @@ def canvas_texture(h, w):
     t = .55 * weave + .45 * (grain / np.abs(grain).max() * .5 + .5)
     return (t - t.mean())
 
-def build(design_path, out_sm, out_lg):
+def build(design_path, out_sm, out_lg, bgcol=(233, 227, 205), raw=None, flat=False):
     W, H = 35 * CM, 40 * CM                      # 910 × 1040 ön panel
     G = 10 * CM                                  # körük derinliği
     x0, y0 = (S - W) // 2 + 30, 900              # panel sol üst
@@ -29,9 +29,9 @@ def build(design_path, out_sm, out_lg):
     # --- zemin: sıcak krem, yumuşak vinyet
     yy, xx = np.mgrid[0:S, 0:S]
     r = np.hypot((xx - S * .48) / S, (yy - S * .45) / S)
-    base = np.array([233, 227, 205], np.float32)
-    img[:] = base * (1.04 - .28 * r[..., None] ** 1.6)
-    img += noise((S, S), 3, 3)[..., None]
+    base = np.array(bgcol, np.float32)
+    img[:] = base if flat else base * (1.04 - .28 * r[..., None] ** 1.6)
+    if not flat: img += noise((S, S), 3, 3)[..., None]
 
     # --- gölge (çantanın altı ve sağı)
     sh = np.zeros((S, S), np.float32)
@@ -155,6 +155,8 @@ def build(design_path, out_sm, out_lg):
     img = img * (1 - .5 * stv[..., None]) + np.array([70, 70, 72]) * .5 * stv[..., None]
 
     out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    if raw:
+        out.save(raw); return
     out = out.crop((150, 150, S - 150, S - 150))          # 1700 kare
     out.save(out_lg, quality=90, optimize=True, progressive=True)
     out.resize((800, 800), Image.LANCZOS).save(out_sm, quality=86, optimize=True, progressive=True)
