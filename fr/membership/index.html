@@ -540,7 +540,28 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 .pgcta h2{margin:0;font-size:clamp(24px,3vw,36px)}
 .pglb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:4vw}.pglb[hidden]{display:none}
 .pglb img{max-width:100%;max-height:100%;border-radius:8px}.pglb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer}
-@media(max-width:820px){#prog .season .info{grid-template-columns:1fr;padding:20px 18px}#prog .season .ifacts{grid-template-columns:1fr}.pghead{grid-template-columns:1fr}.pgacts .btn{flex:1 1 100%}.pgcta .btn{width:100%;justify-content:center}}</style><style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}h1,h2,h3{font-family:"Trim Web",Urbanist,"Gilroy",system-ui,sans-serif;font-weight:700}:lang(ru) :is(h1,h2,h3),:lang(el) :is(h1,h2,h3){font-family:inherit;font-weight:900}</style></head>
+@media(max-width:820px){#prog .season .info{grid-template-columns:1fr;padding:20px 18px}#prog .season .ifacts{grid-template-columns:1fr}.pghead{grid-template-columns:1fr}.pgacts .btn{flex:1 1 100%}.pgcta .btn{width:100%;justify-content:center}}</style><style id="nl-css">
+#bulten{background:#0b0b0b;color:#E0DBBA;padding:clamp(44px,6vw,80px) max(5vw,18px);border-top:1px solid #222}
+#bulten .nlw{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+#bulten .nlk{color:#DC7781;font-weight:800;margin:0 0 10px}
+#bulten h2{color:#E0DBBA;font-size:clamp(32px,4vw,52px);line-height:1.02;margin:0 0 14px}
+#bulten .nlp{color:rgba(224,219,186,.82);margin:0;font-size:17px;line-height:1.55;max-width:520px}
+#bulten form{display:flex;flex-direction:column;gap:12px}
+#bulten .nlr{display:flex;gap:10px}
+#bulten input[type=email]{flex:1;min-width:0;min-height:54px;border-radius:999px;border:1.5px solid rgba(224,219,186,.45);background:transparent;color:#fff;padding:0 22px;font:600 16px Urbanist,system-ui,sans-serif}
+#bulten input[type=email]::placeholder{color:rgba(224,219,186,.55)}
+#bulten input[type=email]:focus{outline:2px solid #E4452F;outline-offset:2px}
+#bulten button{min-height:54px;border-radius:999px;border:0;background:#E4452F;color:#fff;font:800 16px Urbanist,system-ui,sans-serif;padding:0 28px;cursor:pointer}
+#bulten button:hover{background:#fff;color:#000}
+#bulten button[disabled]{opacity:.6;cursor:wait}
+#bulten .nlc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:rgba(224,219,186,.75)}
+#bulten .nlc input{margin-top:3px;accent-color:#E4452F;flex:none;width:18px;height:18px}
+#bulten .nlc a{color:#E0DBBA}
+#bulten .nlm{min-height:20px;font-size:14px;font-weight:700;margin:0}
+#bulten .nlm.ok{color:#8fd9a8}#bulten .nlm.bad{color:#ff9a8a}
+#bulten .nlhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:820px){#bulten .nlw{grid-template-columns:1fr}#bulten .nlr{flex-direction:column}}
+</style><style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}h1,h2,h3{font-family:"Trim Web",Urbanist,"Gilroy",system-ui,sans-serif;font-weight:700}:lang(ru) :is(h1,h2,h3),:lang(el) :is(h1,h2,h3){font-family:inherit;font-weight:900}</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -567,6 +588,7 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
       <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
@@ -818,7 +840,7 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 </div></section>
 </main>
 
-<footer class="band" id="iletisim">
+<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Newsletter</p><h2 id="nl-h">Soyez les premiers informés des nouveaux ateliers</h2><p class="nlp">Ateliers, stages et productions, avant l’ouverture des inscriptions. Deux e-mails par mois au maximum.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" required><button type="submit">S’inscrire</button></div><label class="nlc"><input type="checkbox" name="consent"><span>J’accepte que NO Yapım ve Organizasyon Ltd. Şti. m’envoie par e-mail des actualités sur ses ateliers, stages et événements. J’ai lu la <a href="/fr/legal/kvkk/">notice de confidentialité</a>. Je peux me désinscrire à tout moment en un clic.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Presque terminé ! Nous vous avons envoyé un e-mail de confirmation ; cliquez sur le bouton qu’il contient pour finaliser votre inscription.", "err_e": "Veuillez saisir une adresse e-mail valide.", "err_c": "Veuillez cocher la case de consentement.", "err": "L’inscription n’a pas abouti. Réessayez dans un instant.", "q_ok": "Votre inscription est confirmée. Bienvenue ! 🎭", "q_out": "Vous êtes désinscrit(e). Nous ne vous écrirons plus.", "q_err": "Ce lien est invalide ou a expiré."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked)return say(M.err_c);b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
   <div class="wrap">
     <div class="foot">
       <div>

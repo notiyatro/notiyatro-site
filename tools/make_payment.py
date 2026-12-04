@@ -21,7 +21,7 @@ def shell(lang, prefix, lang_href, title, css, body, js, noindex=False):
     from langnorm import norm
     src = norm(open(f'{ROOT}/index.html' if lang == 'tr' else f'{ROOT}/en/index.html').read(), lang)
     head = src[:src.index('</head>')]
-    head = re.sub(r'<style id="(?:bgpop|hx|trim)-css">.*?</style>', '', head, flags=re.S)  # ana sayfa ekleri ödeme/yönetim sayfalarına taşınmasın
+    head = re.sub(r'<style id="(?:bgpop|hx|trim|nl)-css">.*?</style>', '', head, flags=re.S)  # ana sayfa ekleri ödeme/yönetim sayfalarına taşınmasın
     head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head)
     head = re.sub(r'<link rel="alternate"[^>]*>', '', head)
     head = re.sub(r'<link rel="canonical"[^>]*>', '', head)
@@ -743,6 +743,7 @@ def admin_page():
         <button class="tab" role="tab" data-v="orders" aria-selected="false">Kartlı ödemeler · Hediyeler <span class="n" id="n-orders"></span></button>
         <button class="tab" role="tab" data-v="cap" aria-selected="false">Kontenjan</button>
         <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
+        <button class="tab" role="tab" data-v="subs" aria-selected="false">Bülten listesi <span class="n" id="n-subs"></span></button>
       </div>
       <div id="v-apps">
         <div class="adm-bar">
@@ -777,6 +778,12 @@ def admin_page():
         </form>
         <div id="codelist" class="caplist"></div>
       </div>
+      <div id="v-subs" hidden>
+        <p class="caphelp">Yalnızca izin vermiş kişiler: sitedeki bülten formundan kaydolup e-postasını onaylayanlar, başvuru formunda bilgilendirme izni verenler ve ödeme sırasında izin kutusunu işaretleyenler. Abonelikten çıkanlar otomatik düşer. CSV'yi bülten aracına (Brevo, Mailchimp vb.) ve İYS'ye yükleyebilirsin.</p>
+        <div class="adm-bar"><button class="btn solid" id="scsv" type="button">Bülten listesini indir (CSV)</button></div>
+        <div class="adm-stats" id="sstats"></div>
+        <div class="tblw"><table class="adm"><thead><tr><th>E-posta</th><th>Ad</th><th>Dil</th><th>Kaynak</th><th>İzin tarihi</th></tr></thead><tbody id="srows"></tbody></table></div>
+      </div>
       <div id="v-orders" hidden>
         <div class="adm-stats" id="stats"></div>
         <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Sipariş no</th><th>Program</th><th>Ad soyad</th><th>E-posta</th><th>Telefon</th><th>Tutar</th><th>Durum</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -804,7 +811,7 @@ def admin_page():
     if (!ra || !ra.ok) {
       try { sessionStorage.removeItem('no_adm'); } catch {}
       $('panel').hidden = true; $('login').hidden = false;
-      if (pw) { $('lerr').textContent = ra && ra.status === 401 ? 'Şifre yanlış.' : 'Sunucuya ulaşılamadı.'; $('lerr').hidden = false; }
+      if (pw) { $('lerr').textContent = ra && ra.status === 401 ? 'Şifre yanlış.' : ra && ra.status === 429 ? 'Çok fazla hatalı deneme. 15 dakika sonra tekrar dene.' : 'Sunucuya ulaşılamadı.'; $('lerr').hidden = false; }
       return;
     }
     const a = await ra.json(); APPS = a.applications || []; MAIL = a.mail;
@@ -877,7 +884,7 @@ def admin_page():
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders'; $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes();
+    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders'; $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
   }));
   const CST = {open:'Kayıtlar devam ediyor', few:'Son yerler', full:'Kontenjan doldu', closed:'Kayıtlar kapandı'};
   const MODE = {auto:'Otomatik', pre:'Ön kayıt açık', open:'Kayıtlar devam ediyor', few:'Son yerler', full:'Kontenjan doldu', closed:'Kayıtlar kapandı'};
@@ -899,6 +906,18 @@ def admin_page():
   });
   let CPROGS = [], CODES = [];
   const day = s => s ? s.split('-').reverse().join('.') : '';
+  let SUBS = [];
+  async function loadSubs() {
+    const r = await api('/api/admin/subscribers').catch(() => null);
+    if (!r || !r.ok) { $('srows').innerHTML = '<tr><td colspan="5">Yüklenemedi.</td></tr>'; return; }
+    const d = await r.json(); SUBS = d.list || []; $('n-subs').textContent = SUBS.length;
+    $('sstats').innerHTML = `<div><b>${d.stats.total}</b>gönderime hazır kişi</div><div><b>${d.stats.confirmed}</b>bülten formundan onaylı</div><div><b>${d.stats.pending}</b>onay bekleyen</div><div><b>${d.stats.unsubscribed}</b>abonelikten çıkan</div>`;
+    $('srows').innerHTML = SUBS.map(x => `<tr><td>${esc(x.email)}</td><td>${esc(x.name)}</td><td>${esc((x.lang || '').toUpperCase())}</td><td>${esc(x.sources.join(', '))}</td><td>${esc(x.consentAt ? dt(x.consentAt) : '')}</td></tr>`).join('') || '<tr><td colspan="5">Henüz kimse yok.</td></tr>';
+  }
+  $('scsv').addEventListener('click', () => {
+    const csv = ['email;ad;dil;kaynak;izin_tarihi'].concat(SUBS.map(x => [x.email, x.name, x.lang, x.sources.join(', '), x.consentAt].map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';'))).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'})); a.download = 'notiyatro-bulten-listesi.csv'; a.click();
+  });
   async function loadCodes(d) {
     if (!d) { const r = await api('/api/admin/codes').catch(() => null); if (!r || !r.ok) { $('codelist').innerHTML = '<p>Yüklenemedi.</p>'; return; } d = await r.json(); }
     CPROGS = d.programs; CODES = d.codes;
