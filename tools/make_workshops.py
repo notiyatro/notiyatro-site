@@ -76,7 +76,8 @@ def build(lang, kind):
     x=dict(L[lang]); x.update(L[lang][kind])
     head=src[:src.index('</head>')]
     head=re.sub(r'<title>.*?</title>',f'<title>{x["title"]}</title>',head)
-    head=re.sub(r'<link rel="alternate".*?\n','',head)
+    head=re.sub(r'<link rel="alternate"[^>]*>','',head)
+    head=re.sub(r'<style id="(?:bgpop|hx)-css">.*?</style>','',head,flags=re.S)
     defs=part(src,'<svg width="0" height="0"','</svg>\n</svg>') if False else None
     i=src.index('<svg width="0" height="0"'); j=src.index('</defs>',i); j=src.index('</svg>',j)+6; defs=src[i:j]
     header=part(src,'<header id="top">','</header>')
