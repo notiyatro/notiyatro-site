@@ -587,8 +587,11 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
 .capf label{display:grid;gap:4px;font-size:12px;font-weight:800;color:#555}
 .capf input,.capf select{font:600 15px Urbanist,system-ui,sans-serif;padding:8px 10px;border:1.5px solid #bbb;border-radius:10px;min-width:0;width:130px}
 .capf select{width:auto}
-.adm-tabs{display:flex;gap:6px;border-bottom:2px solid #000;margin:28px 0 0}
-.adm-tabs .tab{appearance:none;background:none;border:0;font:800 17px Urbanist,system-ui,sans-serif;padding:12px 16px;cursor:pointer;color:#666;border-bottom:4px solid transparent;margin-bottom:-2px}
+.adm-tabs{display:flex;gap:6px;border-bottom:2px solid #000;margin:28px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.adm-tabs::-webkit-scrollbar{display:none}
+.langs{display:none!important}
+@media(max-width:700px){.adm-tabs{flex-wrap:wrap;overflow:visible;gap:2px 0}.adm-tabs .tab{font-size:15px;padding:9px 11px}}
+.adm-tabs .tab{flex:0 0 auto;white-space:nowrap;line-height:1.2;appearance:none;background:none;border:0;font:800 17px Urbanist,system-ui,sans-serif;padding:12px 16px;cursor:pointer;color:#666;border-bottom:4px solid transparent;margin-bottom:-2px}
 .adm-tabs .tab[aria-selected=true]{color:#000;border-bottom-color:var(--red)}
 .adm-tabs .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
 .adm-tabs .n:empty{display:none}
@@ -631,6 +634,8 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
+    
     
     
     
