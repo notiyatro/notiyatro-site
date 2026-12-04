@@ -603,7 +603,7 @@ main{overflow-x:clip}
 #gform fieldset{counter-increment:gs;border:1.5px solid #e2dfcf;border-radius:22px;padding:24px 26px 10px;margin:0 0 18px;background:#fff}
 #gform legend{display:flex;align-items:center;gap:12px;font:700 24px "Trim Web",Urbanist,system-ui,sans-serif;padding:0 8px;margin-left:-8px}
 #gform legend::before{content:counter(gs);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#000;color:#E0DBBA;font:800 16px Urbanist,system-ui,sans-serif}
-.gamt{border-radius:999px;transition:background .15s,color .15s,border-color .15s}
+.gamt{border-radius:999px;white-space:nowrap;font-size:16px;transition:background .15s,color .15s,border-color .15s}@media(max-width:1180px){.gamts{grid-template-columns:repeat(2,1fr)}}
 .gamt:hover{border-color:#E4452F}
 .gamt[aria-checked="true"]{background:#E4452F;border-color:#E4452F;color:#fff}
 #gform .paybtn{background:#E4452F;border-color:#E4452F;color:#fff}
@@ -637,6 +637,7 @@ main{overflow-x:clip}
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
