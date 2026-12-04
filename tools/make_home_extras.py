@@ -70,9 +70,7 @@ def badge(l):
     return (f'<a class="igseal" href="https://www.instagram.com/notiyatro/" target="_blank" rel="noopener">{svg}'
             f'<span><b>@notiyatro</b>{BADGE[l]}</span></a>')
 
-TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}
-h1,h2,h3{font-family:"Trim Web",Urbanist,"Gilroy",system-ui,sans-serif;font-weight:700}
-:lang(ru) :is(h1,h2,h3),:lang(el) :is(h1,h2,h3){font-family:inherit;font-weight:900}</style>"""
+TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}h1,h2,h3{font-family:"Trim Web",Urbanist,"Gilroy",system-ui,sans-serif;font-weight:700}:lang(ru) :is(h1,h2,h3),:lang(el) :is(h1,h2,h3){font-family:inherit;font-weight:900}</style>"""
 H1 = {'tr': 'Sahnede, perdede ve hayatın İçinde.'}
 TRX = re.compile(r'<style id="trim-css">.*?</style>', re.S)
 
