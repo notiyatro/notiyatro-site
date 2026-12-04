@@ -16,7 +16,7 @@ T=[
 ('<a href="#iletisim">İletişim</a>','<a href="#iletisim">Contact</a>'),
 ('>Menü</button>','>Menu</button>'),
 ('Tiyatro · Atölye · Yapım · Eğitim Danışmanlığı','Theatre · Workshops · Production · Education Consulting'),
-('Sahnede, perdede ve hayatın içinde.','On stage, on screen and in life.'),
+('Sahnede, Perdede ve Hayatın İçinde.','On stage, on screen and in life.'),
 ("2017'den bu yana NO Tiyatro, uluslararası drama okullarının ve sanatçılarının eğitmenleriyle atölyeler, kamplar ve yaz okulları düzenliyor; yapım şirketimiz NO Yapım ile tiyatro ve film prodüksiyonlarına imza atıyor. İstanbul'dan Avrupa'ya uzanan sezon programında sana uygun bir yer var.", 'Since 2017, NO Tiyatro has run workshops, camps and summer schools with tutors from international drama schools and artists, and through our production company NO Yapım we produce theatre and film. There is a place for you in a season that reaches from Istanbul to Europe.'),
 ('>Atölyeleri keşfet<','>Explore workshops<'),
 (">Kampları keşfet<",'>Explore camps<'),

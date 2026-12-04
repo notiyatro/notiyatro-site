@@ -28,7 +28,6 @@ SCALLOP = 'M156.00,80.00 150.78,85.57 155.06,91.89 149.04,96.57 152.28,103.49 14
 IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>'
 
 CSS = '''<style id="hx-css">
-section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
 #sezon{padding-top:clamp(28px,3.5vw,52px)}
 .igseal{display:flex;align-items:center;gap:18px;margin:0 0 22px;color:#5c5640;text-decoration:none;max-width:560px}
 .igseal svg{flex:none;width:118px;height:118px;transform:rotate(-9deg);filter:drop-shadow(1px 2px 2px rgba(0,0,0,.18));transition:transform .3s}
@@ -36,6 +35,23 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
 .igseal span{font-size:14.5px;line-height:1.45;color:#3a3628}
 .igseal span b{display:block;font-size:13px;letter-spacing:.02em;color:#E4452F;margin-bottom:2px}
 @media (max-width:600px){.igseal svg{width:96px;height:96px}.igseal span{font-size:13px}}
+/* sinematik koyu hero */
+section[aria-labelledby="h-hero"]{position:relative;isolation:isolate;background:#0b0b0b;color:#E0DBBA;padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(40px,6vw,96px);overflow:hidden}
+section[aria-labelledby="h-hero"]::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/s-isc-winter-2026.jpg) center 35%/cover no-repeat;filter:grayscale(.35) contrast(1.05);transform:scale(1.04)}
+section[aria-labelledby="h-hero"]::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,8,.96) 0%,rgba(8,8,8,.86) 42%,rgba(8,8,8,.55) 100%),linear-gradient(0deg,rgba(8,8,8,.9),rgba(8,8,8,0) 45%)}
+section[aria-labelledby="h-hero"] .hero{padding-top:0}
+section[aria-labelledby="h-hero"] h1{color:#E0DBBA;font-size:clamp(46px,7vw,104px);line-height:1;letter-spacing:-.01em}
+section[aria-labelledby="h-hero"] .kick{color:#DC7781}
+section[aria-labelledby="h-hero"] .lede{color:rgba(224,219,186,.82)}
+section[aria-labelledby="h-hero"] .btn.solid{background:#E4452F;border-color:#E4452F;color:#fff}
+section[aria-labelledby="h-hero"] .btn.solid:hover{background:transparent;color:#E0DBBA;border-color:#E0DBBA}
+section[aria-labelledby="h-hero"] .btn.ghost{color:#E0DBBA;border-color:rgba(224,219,186,.6)}
+section[aria-labelledby="h-hero"] .btn.ghost:hover{background:#E0DBBA;color:#000;border-color:#E0DBBA}
+section[aria-labelledby="h-hero"] .track{box-shadow:0 40px 80px -30px rgba(0,0,0,.9);outline:1px solid rgba(224,219,186,.14)}
+section[aria-labelledby="h-hero"] .igseal span{color:rgba(224,219,186,.85)}
+section[aria-labelledby="h-hero"] .igseal span b{color:#DC7781}
+section[aria-labelledby="h-hero"] .igseal svg{filter:drop-shadow(2px 6px 10px rgba(0,0,0,.55))}
+section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224,219,186,.5)}
 </style>'''
 
 def badge(l):
@@ -54,6 +70,12 @@ def badge(l):
     return (f'<a class="igseal" href="https://www.instagram.com/notiyatro/" target="_blank" rel="noopener">{svg}'
             f'<span><b>@notiyatro</b>{BADGE[l]}</span></a>')
 
+TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}
+h1,h2,h3{font-family:"Trim Web",Urbanist,"Gilroy",system-ui,sans-serif;font-weight:700}
+:lang(ru) :is(h1,h2,h3),:lang(el) :is(h1,h2,h3){font-family:inherit;font-weight:900}</style>"""
+H1 = {'tr': 'Sahnede, Perdede ve Hayatın İçinde.', 'en': 'On Stage, On Screen and In Life.'}
+TRX = re.compile(r'<style id="trim-css">.*?</style>', re.S)
+
 RX = re.compile(r'<style id="hx-css">.*?</style>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="ig(?:badge|seal)".*?</svg>.*?</a>', re.S)
 
 def main():
@@ -63,8 +85,17 @@ def main():
         s = RX.sub('', f.read_text())
         s = s.replace('</head>', CSS + '</head>', 1)
         s = s.replace('<p class="kick">', badge(l) + '<p class="kick">', 1)
+        if l in H1: s = re.sub(r'(<h1 id="h-hero">)[^<]*', lambda m: m.group(1) + H1[l], s, count=1)
         f.write_text(s); n += 1
-    print('home extras', n)
+    m = 0
+    for f in ROOT.rglob('index.html'):
+        if any(p in f.parts for p in ('node_modules', 'tools', '.git')): continue
+        t = f.read_text()
+        if '</head>' not in t: continue
+        u = TRX.sub('', t).replace('</head>', TRIM + '</head>', 1)
+        if u != t: f.write_text(u)
+        m += 1
+    print('home extras', n, '· trim', m)
 
 if __name__ == '__main__':
     main()
