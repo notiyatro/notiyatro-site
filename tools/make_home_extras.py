@@ -28,6 +28,8 @@ SCALLOP = 'M156.00,80.00 150.78,85.57 155.06,91.89 149.04,96.57 152.28,103.49 14
 IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>'
 
 CSS = '''<style id="hx-css">
+section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
+#sezon{padding-top:clamp(28px,3.5vw,52px)}
 .igseal{display:flex;align-items:center;gap:18px;margin:0 0 22px;color:#5c5640;text-decoration:none;max-width:560px}
 .igseal svg{flex:none;width:118px;height:118px;transform:rotate(-9deg);filter:drop-shadow(1px 2px 2px rgba(0,0,0,.18));transition:transform .3s}
 .igseal:hover svg{transform:rotate(0)}
