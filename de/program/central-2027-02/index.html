@@ -557,7 +557,8 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 #bulten .nlc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#2a1c1e}
 #bulten .nlc input{margin-top:3px;accent-color:#000;flex:none;width:18px;height:18px}
 #bulten .nlc a{color:#000;font-weight:700}
-#bulten .nlm{min-height:20px;font-size:14px;font-weight:800;margin:0}
+#bulten .nlm{min-height:20px;font-size:15px;font-weight:800;margin:0}#bulten .nlm:not(:empty){background:#fff;border-radius:14px;padding:12px 16px}
+#bulten .nlc.need{outline:3px solid #000;outline-offset:6px;border-radius:6px;animation:nlsh .35s}@keyframes nlsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #bulten .nlm.ok{color:#0b3d22}#bulten .nlm.bad{color:#6b0f04}
 #bulten .nlhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:820px){#bulten .nlw{grid-template-columns:1fr}#bulten .nlr{flex-direction:column}}
@@ -574,18 +575,18 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 
 <header id="top">
   <div class="bar">
-    <a class="logo" href="./" aria-label="NO Tiyatro Startseite"><svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a>
+    <a class="logo" href="/de/" aria-label="NO Tiyatro Startseite"><svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a>
     <nav class="main" aria-label="Hauptmenü">
-      <a href="workshops/">Workshops</a>
-      <a href="camps/">Camps</a>
-      <a href="#oyunlar">Produktionen</a>
-      <a href="#pass">Mitgliedschaft</a>
+      <a href="/de/workshops/">Workshops</a>
+      <a href="/de/camps/">Camps</a>
+      <a href="/de/#oyunlar">Produktionen</a>
+      <a href="/de/#pass">Mitgliedschaft</a>
       <a href="/de/study-abroad/">Studium im Ausland</a>
-      <a href="#sertifika">Zertifikatsprüfung</a><a class="ftsup" href="/de/support/">Unterstützen Sie uns</a>
+      <a href="/de/#sertifika">Zertifikatsprüfung</a><a class="ftsup" href="/de/support/">Unterstützen Sie uns</a>
       <a href="#iletisim">Kontakt</a>
     </nav>
     <div class="portals">
-      <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
+      <a class="btn ghost" href="/de/#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
     
@@ -784,7 +785,8 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
     
     
     
-    <div class="hright"><details class="hshopd"><summary class="hshop">Geschenke</summary><div class="hshopm"><a href="/de/#hediyeler">Geschenkartikel</a><a href="/en/gift/">Einen Workshop verschenken</a></div></details><a class="hcart" id="hcart" href="/de/#sepet" aria-label="Warenkorb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">DE</summary><div class="langm"><a href="/" hreflang="tr" lang="tr">Türkçe</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
+    
+    <div class="hright"><details class="hshopd"><summary class="hshop">Geschenke</summary><div class="hshopm"><a href="/de/#hediyeler">Geschenkartikel</a><a href="/en/gift/">Einen Workshop verschenken</a></div></details><a class="hcart" id="hcart" href="/de/#sepet" aria-label="Warenkorb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">DE</summary><div class="langm"><a href="/" hreflang="tr" lang="tr">Türkçe</a><a href="/en/program/central-2027-02/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menü</button>
   </div>
 </header>
@@ -819,11 +821,11 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 </section>
 </main>
 
-<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Newsletter</p><h2 id="nl-h">Erfahre als Erste:r von neuen Workshops!</h2><p class="nlp">Workshops, Camps und Produktionen – noch bevor die Anmeldung öffnet. Höchstens vier E-Mails im Monat.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Deine E-Mail-Adresse" aria-label="Deine E-Mail-Adresse" required><button type="submit">Anmelden</button></div><label class="nlc"><input type="checkbox" name="consent"><span>Ich willige ein, dass mir NO Yapım ve Organizasyon Ltd. Şti. Neuigkeiten zu Workshops, Camps und Veranstaltungen per E-Mail sendet. Ich habe die <a href="/de/legal/kvkk/">Datenschutzhinweise</a> gelesen. Ich kann mich jederzeit mit einem Klick abmelden.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Fast geschafft! Wir haben dir eine Bestätigungs-E-Mail geschickt; klicke auf den Button darin, um die Anmeldung abzuschließen.", "err_e": "Bitte gib eine gültige E-Mail-Adresse ein.", "err_c": "Bitte setze das Häkchen bei der Einwilligung.", "err": "Die Anmeldung hat gerade nicht geklappt. Bitte versuche es gleich noch einmal.", "q_ok": "Deine Anmeldung ist bestätigt. Willkommen! 🎭", "q_out": "Du hast dich abgemeldet. Wir schreiben dir nicht mehr.", "q_err": "Dieser Link ist ungültig oder abgelaufen."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked)return say(M.err_c);b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
+<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Newsletter</p><h2 id="nl-h">Erfahre als Erste:r von neuen Workshops!</h2><p class="nlp">Workshops, Camps und Produktionen – noch bevor die Anmeldung öffnet. Höchstens vier E-Mails im Monat.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Deine E-Mail-Adresse" aria-label="Deine E-Mail-Adresse" required><button type="submit">Anmelden</button></div><label class="nlc"><input type="checkbox" name="consent"><span>Ich willige ein, dass mir NO Yapım ve Organizasyon Ltd. Şti. Neuigkeiten zu Workshops, Camps und Veranstaltungen per E-Mail sendet. Ich habe die <a href="/de/legal/kvkk/">Datenschutzhinweise</a> gelesen. Ich kann mich jederzeit mit einem Klick abmelden.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Fast geschafft! Wir haben dir eine Bestätigungs-E-Mail geschickt; klicke auf den Button darin, um die Anmeldung abzuschließen.", "err_e": "Bitte gib eine gültige E-Mail-Adresse ein.", "err_c": "Bitte setze das Häkchen bei der Einwilligung.", "err": "Die Anmeldung hat gerade nicht geklappt. Bitte versuche es gleich noch einmal.", "q_ok": "Deine Anmeldung ist bestätigt. Willkommen! 🎭", "q_out": "Du hast dich abgemeldet. Wir schreiben dir nicht mehr.", "q_err": "Dieser Link ist ungültig oder abgelaufen."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.consent.addEventListener("change",()=>f.querySelector(".nlc").classList.remove("need"));f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked){const c=f.querySelector(".nlc");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");f.consent.focus();return say(M.err_c)}b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="./" style="margin-bottom:18px" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
+        <a class="logo" href="/de/" style="margin-bottom:18px" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
         <p>Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, 3. Etage, Wohnung 5, Beyoğlu, Istanbul, Türkei</p>
       </div>
       <div>
@@ -833,14 +835,14 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
       </div>
       <div>
         <h4>Entdecken</h4>
-        <a href="workshops/">Workshops</a>
-        <a href="camps/">Camps</a>
-        <a href="#oyunlar">Produktionen</a>
-        <a href="#pass">Mitgliedschaft</a>
-        <a href="#hediyeler">Geschenke</a>
+        <a href="/de/workshops/">Workshops</a>
+        <a href="/de/camps/">Camps</a>
+        <a href="/de/#oyunlar">Produktionen</a>
+        <a href="/de/#pass">Mitgliedschaft</a>
+        <a href="/de/#hediyeler">Geschenke</a>
         <a href="/de/study-abroad/">Studium im Ausland</a>
-        <a href="#partner">Vajra Theatre</a>
-        <a href="#sertifika">Zertifikatsprüfung</a><a class="ftsup" href="/de/support/">Unterstützen Sie uns</a><a class="ftgift" href="/en/gift/">Einen Workshop verschenken</a>
+        <a href="/de/#partner">Vajra Theatre</a>
+        <a href="/de/#sertifika">Zertifikatsprüfung</a><a class="ftsup" href="/de/support/">Unterstützen Sie uns</a><a class="ftgift" href="/en/gift/">Einen Workshop verschenken</a>
       </div>
       <div class="fsoc">
         <h4>Folgen</h4>
@@ -864,7 +866,7 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
     </div>
     <div class="legal">
       <span>© 2026 NO Yapım ve Organizasyon Limited Şirketi</span>
-      <span><a href="../" hreflang="tr" lang="tr">Türkçe</a> · notiyatro.com</span>
+      <span><a href="/" hreflang="tr" lang="tr">Türkçe</a> · notiyatro.com</span>
     </div>
   </div>
 <div class="paylogos" id="paylogos"><span class="pl visa" aria-label="Visa"><svg viewBox="0 0 64 22" aria-hidden="true"><text x="32" y="17" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#1A1F71" letter-spacing="1">VISA</text></svg></span><span class="pl mc" aria-label="Mastercard"><svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="#EB001B"/><circle cx="25" cy="12" r="10" fill="#F79E1B"/><path d="M20 3.3a10 10 0 0 1 0 17.4a10 10 0 0 1 0-17.4z" fill="#FF5F00"/></svg></span><span class="pl troy" aria-label="Troy"><svg viewBox="0 0 60 22" aria-hidden="true"><text x="30" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="#00264D">tr<tspan fill="#00B6C8">o</tspan>y</text></svg></span><small>Sichere Zahlung · 3D Secure</small></div></footer>

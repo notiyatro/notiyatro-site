@@ -557,7 +557,8 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 #bulten .nlc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#2a1c1e}
 #bulten .nlc input{margin-top:3px;accent-color:#000;flex:none;width:18px;height:18px}
 #bulten .nlc a{color:#000;font-weight:700}
-#bulten .nlm{min-height:20px;font-size:14px;font-weight:800;margin:0}
+#bulten .nlm{min-height:20px;font-size:15px;font-weight:800;margin:0}#bulten .nlm:not(:empty){background:#fff;border-radius:14px;padding:12px 16px}
+#bulten .nlc.need{outline:3px solid #000;outline-offset:6px;border-radius:6px;animation:nlsh .35s}@keyframes nlsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #bulten .nlm.ok{color:#0b3d22}#bulten .nlm.bad{color:#6b0f04}
 #bulten .nlhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:820px){#bulten .nlw{grid-template-columns:1fr}#bulten .nlr{flex-direction:column}}
@@ -574,18 +575,18 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 
 <header id="top">
   <div class="bar">
-    <a class="logo" href="./" aria-label="NO Tiyatro — главная"><svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a>
+    <a class="logo" href="/ru/" aria-label="NO Tiyatro — главная"><svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a>
     <nav class="main" aria-label="Главное меню">
-      <a href="workshops/">Мастер-классы</a>
-      <a href="camps/">Лагеря</a>
-      <a href="#oyunlar">Постановки</a>
-      <a href="#pass">Членство</a>
+      <a href="/ru/workshops/">Мастер-классы</a>
+      <a href="/ru/camps/">Лагеря</a>
+      <a href="/ru/#oyunlar">Постановки</a>
+      <a href="/ru/#pass">Членство</a>
       <a href="/ru/study-abroad/">Учёба за рубежом</a>
-      <a href="#sertifika">Проверка сертификата</a><a class="ftsup" href="/ru/support/">Поддержите нас</a>
+      <a href="/ru/#sertifika">Проверка сертификата</a><a class="ftsup" href="/ru/support/">Поддержите нас</a>
       <a href="#iletisim">Контакты</a>
     </nav>
     <div class="portals">
-      <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
+      <a class="btn ghost" href="/ru/#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
     
@@ -784,7 +785,8 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
     
     
     
-    <div class="hright"><details class="hshopd"><summary class="hshop">Подарки</summary><div class="hshopm"><a href="/ru/#hediyeler">Сувенирная продукция</a><a href="/en/gift/">Подарить мастер-класс</a></div></details><a class="hcart" id="hcart" href="/ru/#sepet" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">RU</summary><div class="langm"><a href="/" hreflang="tr" lang="tr">Türkçe</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/ru/" hreflang="ru" lang="ru" aria-current="page">Русский</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
+    
+    <div class="hright"><details class="hshopd"><summary class="hshop">Подарки</summary><div class="hshopm"><a href="/ru/#hediyeler">Сувенирная продукция</a><a href="/en/gift/">Подарить мастер-класс</a></div></details><a class="hcart" id="hcart" href="/ru/#sepet" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">RU</summary><div class="langm"><a href="/" hreflang="tr" lang="tr">Türkçe</a><a href="/en/program/frantic-2027-03/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/ru/" hreflang="ru" lang="ru" aria-current="page">Русский</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Меню</button>
   </div>
 </header>
@@ -819,11 +821,11 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 </section>
 </main>
 
-<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Рассылка</p><h2 id="nl-h">Узнавайте о новых мастер-классах первыми!</h2><p class="nlp">Мастер-классы, лагеря и постановки — ещё до открытия регистрации. Не более четырёх писем в месяц.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required><button type="submit">Подписаться</button></div><label class="nlc"><input type="checkbox" name="consent"><span>Я согласен(на) получать от NO Yapım ve Organizasyon Ltd. Şti. письма о мастер-классах, лагерях и событиях. Я ознакомился(ась) с <a href="/ru/legal/kvkk/">уведомлением о конфиденциальности</a>. Отписаться можно в любой момент одним кликом.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Почти готово! Мы отправили вам письмо для подтверждения; нажмите кнопку в нём, чтобы завершить подписку.", "err_e": "Введите корректный адрес e-mail.", "err_c": "Отметьте согласие, чтобы продолжить.", "err": "Сейчас не удалось оформить подписку. Попробуйте чуть позже.", "q_ok": "Подписка подтверждена. Добро пожаловать! 🎭", "q_out": "Вы отписались. Мы больше не будем вам писать.", "q_err": "Ссылка недействительна или устарела."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked)return say(M.err_c);b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
+<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Рассылка</p><h2 id="nl-h">Узнавайте о новых мастер-классах первыми!</h2><p class="nlp">Мастер-классы, лагеря и постановки — ещё до открытия регистрации. Не более четырёх писем в месяц.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required><button type="submit">Подписаться</button></div><label class="nlc"><input type="checkbox" name="consent"><span>Я согласен(на) получать от NO Yapım ve Organizasyon Ltd. Şti. письма о мастер-классах, лагерях и событиях. Я ознакомился(ась) с <a href="/ru/legal/kvkk/">уведомлением о конфиденциальности</a>. Отписаться можно в любой момент одним кликом.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Почти готово! Мы отправили вам письмо для подтверждения; нажмите кнопку в нём, чтобы завершить подписку.", "err_e": "Введите корректный адрес e-mail.", "err_c": "Отметьте согласие, чтобы продолжить.", "err": "Сейчас не удалось оформить подписку. Попробуйте чуть позже.", "q_ok": "Подписка подтверждена. Добро пожаловать! 🎭", "q_out": "Вы отписались. Мы больше не будем вам писать.", "q_err": "Ссылка недействительна или устарела."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.consent.addEventListener("change",()=>f.querySelector(".nlc").classList.remove("need"));f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked){const c=f.querySelector(".nlc");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");f.consent.focus();return say(M.err_c)}b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="./" style="margin-bottom:18px" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
+        <a class="logo" href="/ru/" style="margin-bottom:18px" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
         <p>Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, 3-й этаж, кв. 5, Бейоглу, Стамбул, Турция</p>
       </div>
       <div>
@@ -833,14 +835,14 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
       </div>
       <div>
         <h4>Разделы</h4>
-        <a href="workshops/">Мастер-классы</a>
-        <a href="camps/">Лагеря</a>
-        <a href="#oyunlar">Постановки</a>
-        <a href="#pass">Членство</a>
-        <a href="#hediyeler">Подарки</a>
+        <a href="/ru/workshops/">Мастер-классы</a>
+        <a href="/ru/camps/">Лагеря</a>
+        <a href="/ru/#oyunlar">Постановки</a>
+        <a href="/ru/#pass">Членство</a>
+        <a href="/ru/#hediyeler">Подарки</a>
         <a href="/ru/study-abroad/">Учёба за рубежом</a>
-        <a href="#partner">Vajra Theatre</a>
-        <a href="#sertifika">Проверка сертификата</a><a class="ftsup" href="/ru/support/">Поддержите нас</a><a class="ftgift" href="/en/gift/">Подарить мастер-класс</a>
+        <a href="/ru/#partner">Vajra Theatre</a>
+        <a href="/ru/#sertifika">Проверка сертификата</a><a class="ftsup" href="/ru/support/">Поддержите нас</a><a class="ftgift" href="/en/gift/">Подарить мастер-класс</a>
       </div>
       <div class="fsoc">
         <h4>Мы в соцсетях</h4>
@@ -864,7 +866,7 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
     </div>
     <div class="legal">
       <span>© 2026 NO Yapım ve Organizasyon Limited Şirketi</span>
-      <span><a href="../" hreflang="tr" lang="tr">Türkçe</a> · notiyatro.com</span>
+      <span><a href="/" hreflang="tr" lang="tr">Türkçe</a> · notiyatro.com</span>
     </div>
   </div>
 <div class="paylogos" id="paylogos"><span class="pl visa" aria-label="Visa"><svg viewBox="0 0 64 22" aria-hidden="true"><text x="32" y="17" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#1A1F71" letter-spacing="1">VISA</text></svg></span><span class="pl mc" aria-label="Mastercard"><svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="15" cy="12" r="10" fill="#EB001B"/><circle cx="25" cy="12" r="10" fill="#F79E1B"/><path d="M20 3.3a10 10 0 0 1 0 17.4a10 10 0 0 1 0-17.4z" fill="#FF5F00"/></svg></span><span class="pl troy" aria-label="Troy"><svg viewBox="0 0 60 22" aria-hidden="true"><text x="30" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="#00264D">tr<tspan fill="#00B6C8">o</tspan>y</text></svg></span><small>Безопасная оплата · 3D Secure</small></div></footer>

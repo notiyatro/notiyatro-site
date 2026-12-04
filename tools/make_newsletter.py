@@ -57,7 +57,8 @@ CSS = '''<style id="nl-css">
 #bulten .nlc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#2a1c1e}
 #bulten .nlc input{margin-top:3px;accent-color:#000;flex:none;width:18px;height:18px}
 #bulten .nlc a{color:#000;font-weight:700}
-#bulten .nlm{min-height:20px;font-size:14px;font-weight:800;margin:0}
+#bulten .nlm{min-height:20px;font-size:15px;font-weight:800;margin:0}#bulten .nlm:not(:empty){background:#fff;border-radius:14px;padding:12px 16px}
+#bulten .nlc.need{outline:3px solid #000;outline-offset:6px;border-radius:6px;animation:nlsh .35s}@keyframes nlsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #bulten .nlm.ok{color:#0b3d22}#bulten .nlm.bad{color:#6b0f04}
 #bulten .nlhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:820px){#bulten .nlw{grid-template-columns:1fr}#bulten .nlr{flex-direction:column}}
@@ -70,8 +71,8 @@ def band(l):
           __import__('json').dumps({k: t[k] for k in ('ok', 'err_e', 'err_c', 'err', 'q_ok', 'q_out', 'q_err')}, ensure_ascii=False) +
           ';const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};'
           'const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}'
-          'f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();'
-          'if(!/^[^\\s@,;]+@[^\\s@,;]+\\.[^\\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked)return say(M.err_c);'
+          'f.consent.addEventListener("change",()=>f.querySelector(".nlc").classList.remove("need"));f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();'
+          'if(!/^[^\\s@,;]+@[^\\s@,;]+\\.[^\\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked){const c=f.querySelector(".nlc");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");f.consent.focus();return say(M.err_c)}'
           'b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});'
           'if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script>')
     return (f'<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">{t["k"]}</p><h2 id="nl-h">{t["h"]}</h2><p class="nlp">{t["p"]}</p></div>'

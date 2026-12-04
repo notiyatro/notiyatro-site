@@ -16,5 +16,6 @@ python3 make_abroad.py
 python3 make_legal.py
 python3 make_popup.py
 python3 make_newsletter.py
+python3 fix_links.py
 python3 make_home_extras.py
 python3 check_site.py

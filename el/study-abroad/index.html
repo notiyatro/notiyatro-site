@@ -557,7 +557,8 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 #bulten .nlc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#2a1c1e}
 #bulten .nlc input{margin-top:3px;accent-color:#000;flex:none;width:18px;height:18px}
 #bulten .nlc a{color:#000;font-weight:700}
-#bulten .nlm{min-height:20px;font-size:14px;font-weight:800;margin:0}
+#bulten .nlm{min-height:20px;font-size:15px;font-weight:800;margin:0}#bulten .nlm:not(:empty){background:#fff;border-radius:14px;padding:12px 16px}
+#bulten .nlc.need{outline:3px solid #000;outline-offset:6px;border-radius:6px;animation:nlsh .35s}@keyframes nlsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #bulten .nlm.ok{color:#0b3d22}#bulten .nlm.bad{color:#6b0f04}
 #bulten .nlhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:820px){#bulten .nlw{grid-template-columns:1fr}#bulten .nlr{flex-direction:column}}
@@ -574,18 +575,18 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 
 <header id="top">
   <div class="bar">
-    <a class="logo" href="./" aria-label="Αρχική NO Tiyatro"><svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a>
+    <a class="logo" href="/el/" aria-label="Αρχική NO Tiyatro"><svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a>
     <nav class="main" aria-label="Κύριο μενού">
-      <a href="workshops/">Εργαστήρια</a>
-      <a href="camps/">Κατασκηνώσεις</a>
-      <a href="#oyunlar">Παραγωγές</a>
-      <a href="#pass">Συνδρομή</a>
+      <a href="/el/workshops/">Εργαστήρια</a>
+      <a href="/el/camps/">Κατασκηνώσεις</a>
+      <a href="/el/#oyunlar">Παραγωγές</a>
+      <a href="/el/#pass">Συνδρομή</a>
       <a href="/el/study-abroad/">Σπουδές στο εξωτερικό</a>
-      <a href="#sertifika">Έλεγχος πιστοποιητικού</a><a class="ftsup" href="/el/support/">Στηρίξτε μας</a>
+      <a href="/el/#sertifika">Έλεγχος πιστοποιητικού</a><a class="ftsup" href="/el/support/">Στηρίξτε μας</a>
       <a href="#iletisim">Επικοινωνία</a>
     </nav>
     <div class="portals">
-      <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
+      <a class="btn ghost" href="/el/#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
     
@@ -784,7 +785,8 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
     
     
     
-    <div class="hright"><details class="hshopd"><summary class="hshop">Δώρα</summary><div class="hshopm"><a href="/el/#hediyeler">Αναμνηστικά προϊόντα</a><a href="/en/gift/">Χάρισε ένα εργαστήριο</a></div></details><a class="hcart" id="hcart" href="/el/#sepet" aria-label="Καλάθι"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">EL</summary><div class="langm"><a href="/el/study-abroad/" hreflang="tr" lang="tr">Türkçe</a><a href="/el/study-abroad/" hreflang="en" lang="en">English</a><a href="/el/study-abroad/" hreflang="de" lang="de">Deutsch</a><a href="/el/study-abroad/" hreflang="ru" lang="ru">Русский</a><a href="/el/study-abroad/" hreflang="fr" lang="fr">Français</a><a href="/el/study-abroad/" hreflang="es" lang="es">Español</a><a href="/el/study-abroad/" hreflang="it" lang="it">Italiano</a><a href="/el/study-abroad/" hreflang="el" lang="el" aria-current="page">Ελληνικά</a></div></details></div>
+    
+    <div class="hright"><details class="hshopd"><summary class="hshop">Δώρα</summary><div class="hshopm"><a href="/el/#hediyeler">Αναμνηστικά προϊόντα</a><a href="/en/gift/">Χάρισε ένα εργαστήριο</a></div></details><a class="hcart" id="hcart" href="/el/#sepet" aria-label="Καλάθι"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">EL</summary><div class="langm"><a href="/el/study-abroad/" hreflang="tr" lang="tr">Türkçe</a><a href="/en/study-abroad/" hreflang="en" lang="en">English</a><a href="/el/study-abroad/" hreflang="de" lang="de">Deutsch</a><a href="/el/study-abroad/" hreflang="ru" lang="ru">Русский</a><a href="/el/study-abroad/" hreflang="fr" lang="fr">Français</a><a href="/el/study-abroad/" hreflang="es" lang="es">Español</a><a href="/el/study-abroad/" hreflang="it" lang="it">Italiano</a><a href="/el/study-abroad/" hreflang="el" lang="el" aria-current="page">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Μενού</button>
   </div>
 </header>
@@ -812,11 +814,11 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
 <section class="band"><div class="wrap"><div class="abcta"><h2>Ας κάνουμε το πρώτο βήμα</h2><p>Συμπλήρωσε τη φόρμα και θα επικοινωνήσουμε μαζί σου για μια δωρεάν πρώτη συνάντηση.</p><div class="pgacts"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfNNVYPylC7s8v0mPJeAHNdQw6gm1ks9F2ckbszx1mcAOL-LA/viewform" target="_blank" rel="noopener">Συμπλήρωσε την προκαταρκτική φόρμα (στα τουρκικά)</a><a class="btn ghost" href="https://wa.me/905304808292" target="_blank" rel="noopener">Γράψε μας στο WhatsApp</a></div><p class="abnote">Το NO δεν είναι επίσημος εκπρόσωπος των σχολών που αναφέρονται. Τα ονόματα αναφέρονται μόνο ενημερωτικά.</p></div></div></section>
 </main>
 
-<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Newsletter</p><h2 id="nl-h">Μάθε πρώτος για τα νέα εργαστήρια!</h2><p class="nlp">Εργαστήρια, κατασκηνώσεις και παραγωγές, πριν ανοίξουν οι εγγραφές. Το πολύ τέσσερα email τον μήνα.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Το email σου" aria-label="Το email σου" required><button type="submit">Εγγραφή</button></div><label class="nlc"><input type="checkbox" name="consent"><span>Συμφωνώ να λαμβάνω από τη NO Yapım ve Organizasyon Ltd. Şti. email με νέα για εργαστήρια, κατασκηνώσεις και εκδηλώσεις. Διάβασα την <a href="/el/legal/kvkk/">ενημέρωση απορρήτου</a>. Μπορώ να διαγραφώ οποτεδήποτε με ένα κλικ.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Σχεδόν έτοιμο! Σου στείλαμε email επιβεβαίωσης· πάτησε το κουμπί μέσα για να ολοκληρώσεις την εγγραφή.", "err_e": "Γράψε ένα έγκυρο email.", "err_c": "Τσέκαρε τη συγκατάθεση για να συνεχίσεις.", "err": "Δεν ήταν δυνατή η εγγραφή τώρα. Δοκίμασε ξανά σε λίγο.", "q_ok": "Η εγγραφή σου επιβεβαιώθηκε. Καλώς ήρθες! 🎭", "q_out": "Διαγράφηκες. Δεν θα σου ξαναστείλουμε email.", "q_err": "Ο σύνδεσμος δεν είναι έγκυρος ή έχει λήξει."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked)return say(M.err_c);b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
+<section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Newsletter</p><h2 id="nl-h">Μάθε πρώτος για τα νέα εργαστήρια!</h2><p class="nlp">Εργαστήρια, κατασκηνώσεις και παραγωγές, πριν ανοίξουν οι εγγραφές. Το πολύ τέσσερα email τον μήνα.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Το email σου" aria-label="Το email σου" required><button type="submit">Εγγραφή</button></div><label class="nlc"><input type="checkbox" name="consent"><span>Συμφωνώ να λαμβάνω από τη NO Yapım ve Organizasyon Ltd. Şti. email με νέα για εργαστήρια, κατασκηνώσεις και εκδηλώσεις. Διάβασα την <a href="/el/legal/kvkk/">ενημέρωση απορρήτου</a>. Μπορώ να διαγραφώ οποτεδήποτε με ένα κλικ.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Σχεδόν έτοιμο! Σου στείλαμε email επιβεβαίωσης· πάτησε το κουμπί μέσα για να ολοκληρώσεις την εγγραφή.", "err_e": "Γράψε ένα έγκυρο email.", "err_c": "Τσέκαρε τη συγκατάθεση για να συνεχίσεις.", "err": "Δεν ήταν δυνατή η εγγραφή τώρα. Δοκίμασε ξανά σε λίγο.", "q_ok": "Η εγγραφή σου επιβεβαιώθηκε. Καλώς ήρθες! 🎭", "q_out": "Διαγράφηκες. Δεν θα σου ξαναστείλουμε email.", "q_err": "Ο σύνδεσμος δεν είναι έγκυρος ή έχει λήξει."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.consent.addEventListener("change",()=>f.querySelector(".nlc").classList.remove("need"));f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked){const c=f.querySelector(".nlc");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");f.consent.focus();return say(M.err_c)}b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="./" style="margin-bottom:18px" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
+        <a class="logo" href="/el/" style="margin-bottom:18px" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
         <p>Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, 3ος όροφος, διαμ. 5, Beyoğlu, Κωνσταντινούπολη, Τουρκία</p>
       </div>
       <div>
@@ -826,14 +828,14 @@ section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224
       </div>
       <div>
         <h4>Εξερευνήστε</h4>
-        <a href="workshops/">Εργαστήρια</a>
-        <a href="camps/">Κατασκηνώσεις</a>
-        <a href="#oyunlar">Παραγωγές</a>
-        <a href="#pass">Συνδρομή</a>
-        <a href="#hediyeler">Δώρα</a>
+        <a href="/el/workshops/">Εργαστήρια</a>
+        <a href="/el/camps/">Κατασκηνώσεις</a>
+        <a href="/el/#oyunlar">Παραγωγές</a>
+        <a href="/el/#pass">Συνδρομή</a>
+        <a href="/el/#hediyeler">Δώρα</a>
         <a href="/el/study-abroad/">Σπουδές στο εξωτερικό</a>
-        <a href="#partner">Vajra Theatre</a>
-        <a href="#sertifika">Έλεγχος πιστοποιητικού</a><a class="ftsup" href="/el/support/">Στηρίξτε μας</a><a class="ftgift" href="/en/gift/">Χάρισε ένα εργαστήριο</a>
+        <a href="/el/#partner">Vajra Theatre</a>
+        <a href="/el/#sertifika">Έλεγχος πιστοποιητικού</a><a class="ftsup" href="/el/support/">Στηρίξτε μας</a><a class="ftgift" href="/en/gift/">Χάρισε ένα εργαστήριο</a>
       </div>
       <div class="fsoc">
         <h4>Ακολουθήστε μας</h4>

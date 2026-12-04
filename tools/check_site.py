@@ -23,6 +23,16 @@ def main():
         if {'tools', 'node_modules', '.git'} & set(f.parts): continue
         d = str(f.parent.relative_to(ROOT)); pages.append('/' if d == '.' else f'/{d}/')
     problems, broken = {}, set()
+    # Statik iç bağlantı kontrolü: href ile gösterilen sayfa/dosya gerçekten var mı?
+    import re
+    from urllib.parse import urljoin
+    for u in pages:
+        f = ROOT / u.lstrip('/') / 'index.html'
+        for h in set(re.findall(r'<a [^>]*href="([^"#?]*)(?:[#?][^"]*)?"', f.read_text())):
+            if not h or h.startswith(('http', 'mailto:', 'tel:', '//', 'javascript')) or '${' in h: continue
+            a = urljoin('https://x' + u, h)[9:]; t = ROOT / a.lstrip('/')
+            if not ((t / 'index.html').exists() if a.endswith('/') else (t.exists() or (t / 'index.html').exists())):
+                broken.add(f'{a} (bağlantı, {u})')
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path='/usr/bin/google-chrome')
         ctx = b.new_context(); ctx.add_init_script("try{sessionStorage.setItem('bgpop-seen','1')}catch(e){}")
