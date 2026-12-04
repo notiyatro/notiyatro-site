@@ -34,7 +34,7 @@ export async function evaluate(raw, program, email, phone, name) {
   const price = program.price;
   // Hediye çeki: bakiyesi kadar düşer; programın tamamını karşılayabilir (toplam 0 TL olabilir).
   if (c.type === 'gift') {
-    const bal = r2(Number(c.balance) || 0);
+    const bal = available(c);
     if (bal <= 0) return { ok: false, reason: 'used_up' };
     const discount = r2(Math.min(bal, price));
     return { ok: true, code, discount, total: r2(price - discount), gift: true, balance: bal, label: `${bal} TL` };
@@ -46,16 +46,51 @@ export async function evaluate(raw, program, email, phone, name) {
   return { ok: true, code, discount, total, label: c.type === 'amount' ? `${c.value} TL` : `%${c.value}` };
 }
 
+// Hediye çeki bakiyesi aynı anda iki ödemede harcanmasın diye ödeme başlarken bakiye 30 dakikalığına
+// "ayrılır" (hold). Ödeme onaylanınca ayrılan tutar bakiyeden düşer, başarısız olursa ayrılan tutar serbest kalır.
+// Süresi dolan ayırmalar kendiliğinden geçersiz olur. Yazmalar koşullu (etag) yapılır, çakışmada yeniden denenir.
+const HOLD_MS = 30 * 60 * 1000;
+const liveHolds = (c, except) => (c.holds || []).filter((h) => Date.now() - new Date(h.at).getTime() < HOLD_MS && h.orderId !== except);
+export const available = (c, except) => r2((Number(c.balance) || 0) - liveHolds(c, except).reduce((a, h) => a + (Number(h.amount) || 0), 0));
+
+async function update(code, fn) {
+  const s = codes();
+  for (let i = 0; i < 6; i++) {
+    const r = await s.getWithMetadata(code, { type: 'json' });
+    if (!r || !r.data) return false;
+    const next = fn(r.data);
+    if (next === false) return false;
+    const w = await s.setJSON(code, next, r.etag ? { onlyIfMatch: r.etag } : {});
+    if (!w || w.modified !== false) return true;
+    await new Promise((res) => setTimeout(res, 40 + Math.random() * 120));
+  }
+  return false;
+}
+
+export async function holdGift(raw, orderId, amount) {
+  const code = norm(raw);
+  return update(code, (c) => {
+    if (c.type !== 'gift') return c;
+    if (available(c, orderId) < amount) return false;
+    return { ...c, holds: [...liveHolds(c, orderId), { orderId, amount: r2(amount), at: new Date().toISOString() }] };
+  });
+}
+
+export async function releaseGift(raw, orderId) {
+  const code = norm(raw); if (!code) return;
+  await update(code, (c) => (c.type === 'gift' ? { ...c, holds: liveHolds(c, orderId) } : false));
+}
+
 // Ödeme tamamlandığında (kart) ya da havale bildiriminde kullanım sayısını artırır.
-// Hediye çekinde kullanılan tutar (amount) bakiyeden düşülür.
-export async function markUsed(code, email, amount) {
-  code = norm(code); if (!code) return;
-  const s = codes(); const c = await s.get(code, { type: 'json' }); if (!c) return;
-  c.uses = (c.uses || 0) + 1;
-  if (c.type === 'gift') c.balance = Math.max(0, r2((Number(c.balance) || 0) - (Number(amount) || 0)));
-  if (email) c.usedBy = [...new Set([...(c.usedBy || []), String(email).toLowerCase()])].slice(-2000);
-  c.lastUsedAt = new Date().toISOString();
-  await s.setJSON(code, c);
+// Hediye çekinde kullanılan tutar (amount) bakiyeden düşülür ve varsa o siparişin ayırması kaldırılır.
+export async function markUsed(raw, email, amount, orderId) {
+  const code = norm(raw); if (!code) return;
+  await update(code, (c) => {
+    const n = { ...c, uses: (c.uses || 0) + 1, lastUsedAt: new Date().toISOString() };
+    if (c.type === 'gift') { n.balance = Math.max(0, r2((Number(c.balance) || 0) - (Number(amount) || 0))); n.holds = liveHolds(c, orderId); }
+    if (email) n.usedBy = [...new Set([...(c.usedBy || []), String(email).toLowerCase()])].slice(-2000);
+    return n;
+  });
 }
 
 // Hediye çeki üretimi (ödeme tamamlanınca). Kod: HEDIYE-XXXXXX, 12 ay geçerli, tek kod birden çok kez bakiyesi bitene kadar kullanılabilir.

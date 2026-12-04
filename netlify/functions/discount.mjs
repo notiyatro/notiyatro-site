@@ -2,8 +2,10 @@
 import { evaluate } from './lib/codes.mjs';
 import { findProgram } from './lib/catalog.mjs';
 import { byToken, json, clean } from './lib/apps.mjs';
+import { limit } from './lib/guard.mjs';
 
 export default async (req) => {
+  const limited = await limit(req, 'code', 30, 600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   const app = b.b ? await byToken(String(b.b)) : null;

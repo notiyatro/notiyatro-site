@@ -1,12 +1,12 @@
 // Panel: indirim kodları — listele, oluştur/güncelle, aç/kapat, sil.
-import { authorized, json, clean } from './lib/apps.mjs';
+import { adminGate, json, clean } from './lib/apps.mjs';
 import { codes, norm, parseList } from './lib/codes.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
 
 const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
 
 export default async (req) => {
-  if (!authorized(req)) { await new Promise((r) => setTimeout(r, 800)); return json(401, { error: 'unauthorized' }); }
+  const denied = await adminGate(req); if (denied) return denied;
   const s = codes();
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }

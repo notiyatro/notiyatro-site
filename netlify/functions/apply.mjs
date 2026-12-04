@@ -4,10 +4,12 @@ import { computeStatus } from './lib/status.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
 import { timeSpan } from './lib/tosla.mjs';
+import { limit } from './lib/guard.mjs';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export default async (req) => {
+  const limited = await limit(req, 'apply', 10, 3600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   // Bot tuzağı: gizli alan doluysa başvuru yine kaydedilir ama "şüpheli" işaretlenir (tarayıcı otomatik doldurması gerçek başvuruları düşürmesin).

@@ -1,6 +1,7 @@
 // Başvurular: "applications" deposu (anahtar = başvuru no), "app-tokens" (ödeme linki jetonu -> başvuru no)
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
+import { adminLocked, adminFailed, tooMany } from './guard.mjs';
 import data from '../../../data/programs.json' with { type: 'json' };
 
 export const apps = () => getStore({ name: 'applications', consistency: 'strong' });
@@ -17,6 +18,15 @@ export function authorized(req) {
   const a = crypto.createHash('sha256').update(want).digest();
   const b = crypto.createHash('sha256').update(got).digest();
   return crypto.timingSafeEqual(a, b);
+}
+
+// Yönetim uçları için kapı: kilitliyse 429, şifre yanlışsa 401 (ve hatalı deneme sayılır), doğruysa null.
+export async function adminGate(req) {
+  if (await adminLocked(req)) return tooMany();
+  if (authorized(req)) return null;
+  await adminFailed(req);
+  await new Promise((r) => setTimeout(r, 800));
+  return json(401, { error: 'unauthorized' });
 }
 
 export async function byToken(t) {

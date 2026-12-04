@@ -4,6 +4,7 @@ import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
 import { evaluate, markUsed } from './lib/codes.mjs';
 import { findProgram } from './lib/catalog.mjs';
+import { limit } from './lib/guard.mjs';
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -23,6 +24,7 @@ export default async (req) => {
     });
   }
   if (req.method === 'POST') {
+    const limited = await limit(req, 'report', 10, 3600); if (limited) return limited;
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
     const a = await byToken(b.b);
     if (!a || a.status !== 'approved') return json(a ? 200 : 404, { status: a?.status || 'not_found' });

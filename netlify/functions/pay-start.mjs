@@ -5,14 +5,16 @@ import { config as tosla, post, signed, CURRENCY, timeSpan } from './lib/tosla.m
 import { findProgram } from './lib/catalog.mjs';
 import { orders } from './lib/store.mjs';
 import { byToken } from './lib/apps.mjs';
-import { evaluate } from './lib/codes.mjs';
+import { evaluate, holdGift, releaseGift } from './lib/codes.mjs';
 import { MEMBERSHIP } from './lib/contracts.mjs';
 import { afterPaid } from './lib/paid.mjs';
+import { limit } from './lib/guard.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
 
 export default async (req) => {
+  const limited = await limit(req, 'pay', 20, 3600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b;
   try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
@@ -77,6 +79,7 @@ export default async (req) => {
   // Hediye çeki fiyatın tamamını karşılıyorsa kart gerekmez: kayıt doğrudan "ödendi" olur.
   if (total === 0 && disc && disc.gift) {
     const orderId = `NG${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    if (!(await holdGift(disc.code, orderId, disc.discount))) return json(400, { error: 'code', reason: 'used_up' });
     const o = record(orderId, { installment: 1, instRate: 0, status: 'paid', paidBy: 'gift', updatedAt: new Date().toISOString() });
     await orders().setJSON(orderId, o);
     await afterPaid(o).catch((e) => console.error('afterPaid gift', orderId, e));
@@ -88,6 +91,8 @@ export default async (req) => {
   try { c = tosla(); } catch { return json(503, { error: 'not_configured' }); }
 
   const orderId = `NO${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  // Hediye çeki kısmi kullanımda: bakiye bu ödeme için ayrılır (aynı çek aynı anda başka ödemede harcanamaz).
+  if (disc && disc.gift && !(await holdGift(disc.code, orderId, disc.discount))) return json(400, { error: 'code', reason: 'used_up' });
   const origin = process.env.URL || new URL(req.url).origin;
   const res = await post(c, 'threeDPayment', signed(c, {
     callbackUrl: `${origin}/api/pay-callback`,
@@ -98,6 +103,7 @@ export default async (req) => {
   })).catch((e) => ({ Code: -1, Message: String(e) }));
 
   if (res.Code !== 0 || !res.ThreeDSessionId) {
+    if (disc && disc.gift) await releaseGift(disc.code, orderId).catch(() => {});
     console.error('threeDPayment failed', orderId, res.Code, res.Message);
     return json(502, { error: 'gateway', message: res.Message || '' });
   }

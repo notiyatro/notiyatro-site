@@ -2,6 +2,7 @@
 // (kart formu tarayıcıdan doğrudan Tosla'ya gider). Kod, ödeme onaylanınca pay-callback içinde üretilir.
 import { config as tosla, post, signed, CURRENCY, timeSpan } from './lib/tosla.mjs';
 import { orders } from './lib/store.mjs';
+import { limit } from './lib/guard.mjs';
 
 const json = (s, b) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -9,6 +10,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN = 1000, MAX = 150000;
 
 export default async (req) => {
+  const limited = await limit(req, 'gift', 10, 3600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   const amount = Math.round(Number(b.amount));

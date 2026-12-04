@@ -1,11 +1,11 @@
 // Yönetim paneli: başvuruları listele, onayla/reddet/ödendi işaretle
-import { apps, tokens, newToken, authorized, json, payLink, clean } from './lib/apps.mjs';
+import { apps, tokens, newToken, adminGate, json, payLink, clean } from './lib/apps.mjs';
 import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 
 
 export default async (req) => {
-  if (!authorized(req)) { await new Promise((r) => setTimeout(r, 800)); return json(401, { error: 'unauthorized' }); }
+  const denied = await adminGate(req); if (denied) return denied;
   const store = apps();
   if (req.method === 'GET') {
     const { blobs } = await store.list();

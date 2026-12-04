@@ -2,6 +2,7 @@
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { json } from './lib/apps.mjs';
+import { limit } from './lib/guard.mjs';
 
 const MAX = 4 * 1024 * 1024;
 const TYPES = [
@@ -11,6 +12,7 @@ const TYPES = [
 ];
 
 export default async (req) => {
+  const limited = await limit(req, 'cv', 10, 3600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   const len = Number(req.headers.get('content-length') || 0);
   if (len > MAX) return json(413, { error: 'too_big' });

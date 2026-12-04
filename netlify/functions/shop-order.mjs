@@ -6,6 +6,7 @@ import { orders } from './lib/store.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { customerMail, adminMail } from './lib/shopmail.mjs';
 import data from '../../data/products.json' with { type: 'json' };
+import { limit } from './lib/guard.mjs';
 
 const json = (s, b) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -13,6 +14,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const tl = (n) => `${n.toLocaleString('tr-TR')} TL`;
 
 export default async (req) => {
+  const limited = await limit(req, 'shop', 10, 3600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   const cat = Object.fromEntries(data.products.filter((p) => p.active).map((p) => [p.id, p]));

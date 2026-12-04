@@ -12,7 +12,7 @@ const ADMIN = () => process.env.ADMIN_EMAIL || 'hello@notiyatro.com';
 
 export async function afterPaid(order) {
   const orderId = order.orderId;
-  if (order.code) await markUsed(order.code, order.email, order.discount).catch((e) => console.error('code use', e));
+  if (order.code) await markUsed(order.code, order.email, order.discount, order.orderId).catch((e) => console.error('code use', e));
   if (order.type === 'uyelik') {
     await sendMail(order.email, memberMail(order)).catch((e) => console.error('member mail', e));
     await sendMail(ADMIN(), memberAdminMail(order)).catch((e) => console.error('member admin mail', e));

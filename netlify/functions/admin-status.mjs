@@ -1,10 +1,10 @@
 // Panel: kontenjan ayarları (kapasite, site dışı kayıt sayısı, durum modu)
-import { authorized, json, clean } from './lib/apps.mjs';
+import { adminGate, json, clean } from './lib/apps.mjs';
 import { computeStatus, readCfg, settings, MODES } from './lib/status.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
 
 export default async (req) => {
-  if (!authorized(req)) { await new Promise((r) => setTimeout(r, 800)); return json(401, { error: 'unauthorized' }); }
+  const denied = await adminGate(req); if (denied) return denied;
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
     const id = clean(b.id, 60);

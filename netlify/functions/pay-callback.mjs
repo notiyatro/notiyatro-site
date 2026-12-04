@@ -3,6 +3,7 @@
 import { config as tosla, verifyCallbackHash } from './lib/tosla.mjs';
 import { orders } from './lib/store.mjs';
 import { afterPaid } from './lib/paid.mjs';
+import { releaseGift } from './lib/codes.mjs';
 
 async function readBody(req) {
   const type = req.headers.get('content-type') || '';
@@ -46,6 +47,8 @@ export default async (req) => {
       updatedAt: new Date().toISOString(),
     });
   }
+  // Başarısız ödemede hediye çeki için ayrılan bakiye serbest bırakılır.
+  if (!paid && order.status !== 'paid' && order.code) await releaseGift(order.code, orderId).catch(() => {});
   if (paid && order.status !== 'paid') await afterPaid({ ...order, status: 'paid' }).catch((e) => console.error('afterPaid', orderId, e));
   if (!hashOk) console.error('callback hash mismatch', orderId);
   return go(lang, paid || order.status === 'paid' ? 'ok' : 'fail', orderId, order.programId);
