@@ -21,6 +21,7 @@ def shell(lang, prefix, lang_href, title, css, body, js, noindex=False):
     from langnorm import norm
     src = norm(open(f'{ROOT}/index.html' if lang == 'tr' else f'{ROOT}/en/index.html').read(), lang)
     head = src[:src.index('</head>')]
+    head = re.sub(r'<style id="(?:bgpop|hx)-css">.*?</style>', '', head, flags=re.S)  # ana sayfa ekleri ödeme/yönetim sayfalarına taşınmasın
     head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head)
     head = re.sub(r'<link rel="alternate".*?\n', '', head)
     head = re.sub(r'<link rel="canonical".*?\n', '', head)
