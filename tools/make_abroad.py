@@ -1,6 +1,8 @@
 # Yurt dışında drama eğitimi sayfası: /yurt-disi-egitim/ (TR) ve /{lang}/study-abroad/ (7 dil).
 # Fiyat içermez. build.sh'ta make_support.py'den sonra çalışır; ayrıca sitedeki tüm "#danismanlik" bağlantılarını bu sayfaya çevirir.
-import re, pathlib
+import re, pathlib, sys
+sys.path.insert(0, '/home/claude/build/i18n')
+from abroad_v2 import V2
 ROOT = pathlib.Path('/home/claude/notiyatro'); B = 'https://notiyatro.com'
 LANGS = ['tr', 'en', 'de', 'ru', 'fr', 'es', 'it', 'el']
 def pre(l): return '/' if l == 'tr' else f'/{l}/'
@@ -160,13 +162,13 @@ CSS = ('<style id="ab-css">.abgrid{display:grid;grid-template-columns:repeat(3,1
   '.abtl{list-style:none;margin:0;padding:0;border-left:2px solid #000}.abtl li{position:relative;padding:0 0 22px 26px}.abtl li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:#FFE42B;border:2px solid #000}.abtl b{display:block;font:800 15px Urbanist,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}'
   '.abap{line-height:1.65;padding-left:20px;max-width:900px}.abap li{margin:8px 0}.abss{background:#000;color:#E0DBBA;border-radius:24px;padding:36px}.abss h2{color:#E0DBBA;margin:0 0 12px}.abss p{color:#fff;margin:0;max-width:860px;line-height:1.6}'
   '.abfaq details{border-bottom:1.5px solid #ddd;padding:16px 0}.abfaq summary{font-weight:800;font-size:18px;cursor:pointer}.abfaq p{margin:10px 0 0;line-height:1.6;max-width:860px}.abnote{font-size:13px;color:#666;margin-top:18px}'
-  '.abcta{background:#FFE42B;border-radius:24px;padding:40px}.abcta h2{margin:0 0 10px}.abcta p{margin:0 0 22px}'
+  '.abcard .abn{font-weight:900;color:#E4452F;font-size:15px;letter-spacing:.06em}.abss .btn.abws{background:#E0DBBA;color:#000;border-color:#E0DBBA}.abss .btn.abws:hover{background:transparent;color:#E0DBBA}.abcta{background:#D9D4B3;border-radius:24px;padding:40px}.abcta h2{margin:0 0 10px}.abcta p{margin:0 0 22px}'
   '@media(max-width:900px){.abgrid,.abgrid.four,.absteps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.abgrid,.abgrid.four,.absteps{grid-template-columns:1fr}}</style>')
 
 def build():
     n = 0
     for lg in LANGS:
-        c = C[lg]
+        c = C[lg]; v = V2[lg]
         T = ROOT / ('program/isc-winter-2027/index.html' if lg == 'tr' else f'{lg}/program/isc-winter-2027/index.html')
         s = T.read_text(); a = s.index('<main'); b = s.index('</main>') + 7
         acts = f'<a class="btn solid" href="{FORM}" target="_blank" rel="noopener">{c["form"]}</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">{c["wa"]}</a>'
@@ -179,20 +181,16 @@ def build():
     <div class="pgtxt">
       <div class="pgtags"><span class="tag">{c["tag"]}</span></div>
       <h1>{c["h1"]}</h1>
-      <p class="pglead">{c["lead"]}</p>
+      <p class="pglead">{v["lead"]}</p>
       <div class="pgacts">{acts}</div>
     </div>
   </div>
 </div></section>
-<section class="band"><div class="wrap"><h2 style="margin:0 0 22px">{c["who_h"]}</h2><div class="abgrid">{cards(c["who"])}</div></div></section>
-<section class="band"><div class="wrap"><h2 style="margin:0 0 22px">{c["prog_h"]}</h2><div class="abgrid four">{cards(c["prog"])}</div><p style="margin:18px 0 0">{c["prog_p"]}</p></div></section>
-<section class="band"><div class="wrap"><h2 style="margin:0 0 22px">{c["how_h"]}</h2><ol class="absteps">{"".join(f"<li><b>{t}</b>{p}</li>" for t, p in c["how"])}</ol></div></section>
-<section class="band"><div class="wrap"><h2 style="margin:0 0 22px">{c["pk_h"]}</h2><div class="abgrid four">{"".join(f'<div class="abcard"><span class="dur">{d}</span><h3>{t}</h3><p>{p}</p></div>' for t, d, p in c["pk"])}</div><p style="margin:18px 0 0;font-weight:700">{c["pk_p"]}</p></div></section>
-<section class="band"><div class="wrap"><h2 style="margin:0 0 10px">{c["tl_h"]}</h2><p style="margin:0 0 24px">{c["tl_p"]}</p><ol class="abtl">{"".join(f"<li><b>{t}</b>{p}</li>" for t, p in c["tl"])}</ol></div></section>
-<section class="band"><div class="wrap"><h2 style="margin:0 0 12px">{c["ap_h"]}</h2><ul class="abap">{"".join(f"<li>{x}</li>" for x in c["ap"])}</ul></div></section>
-<section class="band"><div class="wrap"><div class="abss"><h2>{c["ss_h"]}</h2><p>{c["ss_p"]}</p></div></div></section>
-<section class="band"><div class="wrap abfaq"><h2 style="margin:0 0 10px">{c["faq_h"]}</h2>{"".join(f"<details><summary>{q}</summary><p>{a_}</p></details>" for q, a_ in c["faq"])}</div></section>
-<section class="band"><div class="wrap"><div class="abcta"><h2>{c["cta_h"]}</h2><p>{c["cta_p"]}</p><div class="pgacts">{acts}</div><p class="abnote">{c["note"]}</p></div></div></section>
+<section class="band"><div class="wrap"><h2 style="margin:0 0 22px">{v["off_h"]}</h2><div class="abgrid">{"".join(f'<div class="abcard"><span class="abn">{i+1:02d}</span><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(v["off"]))}</div></div></section>
+<section class="band"><div class="wrap"><h2 style="margin:0 0 22px">{v["st_h"]}</h2><ol class="absteps">{"".join(f"<li><b>{t}</b>{p}</li>" for t, p in v["st"])}</ol></div></section>
+<section class="band"><div class="wrap"><div class="abss"><h2>{v["ws_h"]}</h2><p>{v["ws_p"]}</p><p style="margin-top:22px"><a class="btn abws" href="{'/atolyeler/' if lg == 'tr' else f'/{lg}/workshops/'}">{v["ws_btn"]}</a></p></div></div></section>
+<section class="band"><div class="wrap abfaq"><h2 style="margin:0 0 10px">{c["faq_h"]}</h2>{"".join(f"<details><summary>{q}</summary><p>{a_}</p></details>" for q, a_ in v["faq"])}</div></section>
+<section class="band"><div class="wrap"><div class="abcta"><h2>{v["cta_h"]}</h2><p>{v["cta_p"]}</p><div class="pgacts">{acts}</div><p class="abnote">{c["note"]}</p></div></div></section>
 </main>'''
         s = s[:a] + main + s[b:]
         s = re.sub(r'<title>.*?</title>', f'<title>{c["title"]} — NO Tiyatro</title>', s, count=1)
