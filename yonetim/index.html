@@ -590,6 +590,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
 .adm-tabs{display:flex;gap:6px;border-bottom:2px solid #000;margin:28px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .adm-tabs::-webkit-scrollbar{display:none}
 .langs{display:none!important}
+.btn.del{color:#b3261e;border-color:#e3b0ab}.btn.del:hover{background:#fdecea}.adm td .btn.del{padding:6px 14px;font-size:13px;white-space:nowrap}
 @media(max-width:700px){.adm-tabs{flex-wrap:wrap;overflow:visible;gap:2px 0}.adm-tabs .tab{font-size:15px;padding:9px 11px}}
 .adm-tabs .tab{flex:0 0 auto;white-space:nowrap;line-height:1.2;appearance:none;background:none;border:0;font:800 17px Urbanist,system-ui,sans-serif;padding:12px 16px;cursor:pointer;color:#666;border-bottom:4px solid transparent;margin-bottom:-2px}
 .adm-tabs .tab[aria-selected=true]{color:#000;border-bottom-color:var(--red)}
@@ -634,6 +635,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
@@ -899,7 +901,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
       </div>
       <div id="v-orders" hidden>
         <div class="adm-stats" id="stats"></div>
-        <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Sipariş no</th><th>Program</th><th>Ad soyad</th><th>E-posta</th><th>Telefon</th><th>Tutar</th><th>Durum</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Sipariş no</th><th>Program</th><th>Ad soyad</th><th>E-posta</th><th>Telefon</th><th>Tutar</th><th>Durum</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
         <p style="font-size:13px;color:#666;margin-top:14px">Kartla yapılan ödemelerin banka tarafındaki kesin kaydı Tosla İşim panelindedir. İptal ve iadeyi oradan yaparsın.</p>
       </div>
     </div>
@@ -1001,6 +1003,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
     if (o.payLink && o.status !== 'paid' && o.status !== 'rejected') acts.push(`<a class="btn ghost" href="${waLink(o)}" target="_blank" rel="noopener">Ödeme linkini WhatsApp'tan gönder</a>`, `<button class="btn ghost" data-copy="${esc(o.payLink)}">Linki kopyala</button>`);
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
+    acts.push(`<button class="btn ghost del" data-del="${esc(o.id)}">Sil</button>`);
     const info = [['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], ['E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ['Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
       .concat([['Uyarı', o.suspect ? 'Otomatik bot kontrolüne takıldı (gizli alan dolu ya da çok hızlı gönderim). Gerçek biri olabilir, kontrol et.' : '']])
       .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL` : ''], ['Beklenen havale tutarı', o.amountDue ? `${o.amountDue} TL (%5 havale indirimi dahil)` : '']])
@@ -1020,8 +1023,18 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
     const paid = ORDERS.filter(o => o.status === 'paid'); const sums = {}; paid.forEach(o => { sums[o.currency] = (sums[o.currency] || 0) + o.amount; });
     $('n-orders').textContent = ORDERS.length || '';
     $('stats').innerHTML = `<div><b>${paid.length}</b>kartla ödenen</div>` + Object.entries(sums).map(([c, v]) => `<div><b>${money(v, c)}</b>tahsilat</div>`).join('');
-    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}${o.member ? `<br><small>Kimlik: ${esc(o.member.idno)} · ${esc(o.member.address)}${o.member.guardian ? ' · Veli: ' + esc(o.member.guardian) : ''}</small>` : ''}${o.acceptance ? `<br><small>Sözleşme onayı: ${esc(dt(o.acceptance.at))} · IP ${esc(o.acceptance.ip || '-')}</small>` : ''}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span></td></tr>`).join('') || '<tr><td colspan="8">Kartlı ödeme yok.</td></tr>';
+    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}${o.member ? `<br><small>Kimlik: ${esc(o.member.idno)} · ${esc(o.member.address)}${o.member.guardian ? ' · Veli: ' + esc(o.member.guardian) : ''}</small>` : ''}${o.acceptance ? `<br><small>Sözleşme onayı: ${esc(dt(o.acceptance.at))} · IP ${esc(o.acceptance.ip || '-')}</small>` : ''}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span></td><td><button class="btn ghost del" data-odel="${esc(o.orderId)}">Sil</button></td></tr>`).join('') || '<tr><td colspan="9">Kartlı ödeme yok.</td></tr>';
   }
+  $('rows').addEventListener('click', async e => {
+    const del = e.target.closest('[data-odel]'); if (!del) return;
+    const o = ORDERS.find(x => x.orderId === del.dataset.odel); if (!o) return;
+    const extra = o.type === 'gift' && o.giftCode ? `\nBu siparişin ürettiği ${o.giftCode} hediye kodu kullanılmadıysa silinir, kullanıldıysa kapatılır.` : '';
+    if (!confirm(`${o.orderId} · ${o.name} · ${money(o.amount, o.currency)} kaydı kalıcı olarak silinsin mi?\n\nKullanılan indirim kodu geri alınır; bağlı başvuru varsa "Onaylandı"ya döner.${extra}\nBu yalnızca sitedeki kaydı siler: gerçek bir kart çekimi varsa iadeyi Tosla İşim panelinden yapmalısın. Bu işlem geri alınamaz.`)) return;
+    del.disabled = true;
+    const r = await api('/api/admin/orders', {method:'POST', body: JSON.stringify({id: o.orderId, action: 'delete', confirm: true})}).catch(() => null);
+    if (!r || (!r.ok && r.status !== 404)) { alert('Silinemedi, tekrar dene.'); del.disabled = false; return; }
+    load();
+  });
   $('alist').addEventListener('click', async e => {
     const cvb = e.target.closest('[data-cv]');
     if (cvb) {
@@ -1032,6 +1045,18 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
     }
     const cp = e.target.closest('[data-copy]');
     if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = 'Kopyalandı'; setTimeout(() => cp.textContent = 'Linki kopyala', 1500); } catch {} return; }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const o = APPS.find(x => x.id === del.dataset.del); if (!o) return;
+      if (!confirm(`${o.name} · ${o.program} başvurusu kalıcı olarak silinsin mi?\n\nBağlı kartlı ödeme kaydı, ödeme linki ve CV de silinir; kullanılan indirim kodu geri alınır, kontenjan açılır. Kişiye e-posta gitmez. Bu işlem geri alınamaz.`)) return;
+      del.disabled = true;
+      const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: o.id, action: 'delete', confirm: true})}).catch(() => null);
+      const d = r ? await r.json().catch(() => ({})) : {};
+      if (!r || !r.ok) { alert(r && r.status === 404 ? 'Bu başvuru zaten silinmiş.' : 'Silinemedi, tekrar dene.'); del.disabled = false; if (r && r.status === 404) { APPS = APPS.filter(x => x.id !== o.id); renderApps(); } return; }
+      APPS = APPS.filter(x => x.id !== o.id); renderApps();
+      if ((d.done || []).some(t => t.startsWith('ödeme'))) load();
+      return;
+    }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
     if (act === 'reject' && !confirm(MAIL ? 'Başvuru reddedilecek ve kişiye nazik bir bilgilendirme e-postası gidecek. Devam edilsin mi?' : 'Bu başvuruyu reddetmek istediğine emin misin?')) return;

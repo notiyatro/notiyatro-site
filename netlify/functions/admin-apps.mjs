@@ -2,6 +2,7 @@
 import { apps, tokens, newToken, adminGate, json, payLink, clean } from './lib/apps.mjs';
 import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
+import { removeApp } from './lib/remove.mjs';
 
 
 export default async (req) => {
@@ -15,6 +16,11 @@ export default async (req) => {
   }
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
+    if (b.action === 'delete') {
+      if (b.confirm !== true) return json(400, { error: 'confirm' });
+      const r = await removeApp(clean(b.id, 40));
+      return json(r.ok ? 200 : 404, r);
+    }
     const a = await store.get(clean(b.id, 40), { type: 'json' });
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
