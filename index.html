@@ -293,7 +293,7 @@ main{overflow-x:clip}
 .season .itut{position:relative;border-radius:14px}
 .season .iteam .itut img{aspect-ratio:3/4}
 .itut.ph{aspect-ratio:3/4;background:#151515;overflow:hidden;display:block}.itut.ph i{position:absolute;inset:0 0 30% 0;display:grid;place-items:center;font:900 64px/1 Urbanist,sans-serif;font-style:normal;color:#F3EFD8;letter-spacing:-2px}
-.ivid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:18px 0}.ivid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ivid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:18px 0}.ivid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}button.ytl{display:block;width:100%;border:0;padding:0;cursor:pointer;background:#000 radial-gradient(circle at 50% 45%,#2a2a2a,#000 70%)}.ytp{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:#E4452F;transition:transform .2s}.ytp::after{content:"";position:absolute;left:31px;top:16px;border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff}button.ytl:hover .ytp,button.ytl:focus-visible .ytp{transform:scale(1.08)}.ytn{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#D9D4B3;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .season .itut span{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 11px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;text-align:left;font-size:11.5px;line-height:1.3;letter-spacing:.02em}
 .season .itut span b{display:block;font-size:15px;font-weight:800;letter-spacing:0;margin-bottom:2px}
 .season .iabout h5{letter-spacing:.04em}
@@ -536,6 +536,7 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
       <a class="btn ghost" href="#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
@@ -1071,7 +1072,7 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
         <a class="btn solid" data-ap="${s.id}" href="${APPLY}?p=${s.id}">${esc(L.apply)}</a>`}
       </div>
       <div class="info" id="inf${n}" hidden>
-        ${i.about ? `<div class="iabout"><h4>${esc(L.about)}</h4>${String(i.about).split('\n\n').map(x => x.startsWith('## ') ? `<h5>${md(x.slice(3))}</h5>` : x.startsWith('- ') ? `<ul>${x.split('\n').map(l => `<li>${md(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${md(x)}</p>`).join('')}${i.video ? `<div class="ivid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(i.video)}?rel=0" title="${esc(i.vt || '')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ''}${!i.galright && (i.gallery || []).length ? `<div class="igal">${i.gallery.map(([f, a]) => `<button type="button" class="igimg" data-full="img/p/${f}.jpg" aria-label="${esc(a)}"><img src="img/p/${f}-t.jpg" alt="${esc(a)}" loading="lazy" width="480" height="360"></button>`).join('')}</div>` : ''}</div>` : ''}
+        ${i.about ? `<div class="iabout"><h4>${esc(L.about)}</h4>${String(i.about).split('\n\n').map(x => x.startsWith('## ') ? `<h5>${md(x.slice(3))}</h5>` : x.startsWith('- ') ? `<ul>${x.split('\n').map(l => `<li>${md(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${md(x)}</p>`).join('')}${i.video ? `<button type="button" class="ivid ytl" data-v="${esc(i.video)}" aria-label="▶ ${esc(i.vt || 'YouTube')}"><span class="ytp" aria-hidden="true"></span><span class="ytn" aria-hidden="true">YouTube</span></button>` : ''}${!i.galright && (i.gallery || []).length ? `<div class="igal">${i.gallery.map(([f, a]) => `<button type="button" class="igimg" data-full="img/p/${f}.jpg" aria-label="${esc(a)}"><img src="img/p/${f}-t.jpg" alt="${esc(a)}" loading="lazy" width="480" height="360"></button>`).join('')}</div>` : ''}</div>` : ''}
         <div class="iside">${(i.tutors || []).length ? `<div class="iteam">${i.tutors.map(([f, n, r]) => f ? `<button type="button" class="igimg itut" data-full="img/p/${f}.jpg" aria-label="${esc(n)}"><img src="img/p/${f}.jpg" alt="${esc(n)}" loading="lazy" width="600" height="800"><span><b>${esc(n)}</b>${esc(r)}</span></button>` : `<div class="itut ph"><i aria-hidden="true">${esc(n.replace(/^Dr\.? /, '').split(' ').map(w => w[0]).join(''))}</i><span><b>${esc(n)}</b>${esc(r)}</span></div>`).join('')}</div>` : ''}<dl class="ifacts">${rows}</dl>${i.galright && (i.gallery || []).length ? `<div class="igal side">${i.gallery.map(([f, a]) => `<button type="button" class="igimg" data-full="img/p/${f}.jpg" aria-label="${esc(a)}"><img src="img/p/${f}-t.jpg" alt="${esc(a)}" loading="lazy" width="480" height="360"></button>`).join('')}</div>` : ''}</div>
         ${full ? '' : `<p class="isoon">${esc(L.soon)}</p>`}
       </div>
@@ -1136,7 +1137,9 @@ section[aria-labelledby="h-hero"]{padding-bottom:clamp(24px,3vw,44px)}
   const lbx = document.createElement('div'); lbx.className = 'lbx'; lbx.hidden = true; lbx.innerHTML = '<img alt="">'; document.body.appendChild(lbx);
   lbx.addEventListener('click', () => { lbx.hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') lbx.hidden = true; });
+  const ytPlay = (y) => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(y.dataset.v) + '?rel=0&autoplay=1'; f.title = y.getAttribute('aria-label').replace(/^▶ /, ''); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; const d = document.createElement('div'); d.className = 'ivid'; d.appendChild(f); y.replaceWith(d); };
   document.getElementById('list').addEventListener('click', e => {
+    const y = e.target.closest('.ytl'); if (y) { ytPlay(y); return; }
     const g = e.target.closest('.igimg');
     if (g) { const im = lbx.querySelector('img'); im.src = g.dataset.full; im.alt = g.getAttribute('aria-label'); lbx.hidden = false; return; }
     const b = e.target.closest('.infobtn'); if (!b) return;
