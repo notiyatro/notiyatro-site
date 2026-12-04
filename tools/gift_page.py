@@ -59,17 +59,67 @@ GCSS = '''
 .gnote{font-size:13px;color:#555;margin:14px 0 0}
 .sumtag{font:800 13px Urbanist,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#666;margin:24px 0 8px}
 @media(max-width:900px){.gwrap{grid-template-columns:1fr}.gcard{position:static;order:-1}.gamts{grid-template-columns:repeat(2,1fr)}}
+/* yeni tasarım */
+.ghero{position:relative;isolation:isolate;background:#0b0b0b;color:#E0DBBA;overflow:hidden;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,88px)}
+.ghero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/s-lamda-2026.jpg) center 40%/cover no-repeat;filter:grayscale(.4)}
+.ghero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,8,.97) 0%,rgba(8,8,8,.88) 50%,rgba(8,8,8,.6) 100%)}
+.ghgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ghero .kick2{color:#DC7781}
+.ghero h1{color:#E0DBBA;font-size:clamp(44px,6.4vw,92px);line-height:1;margin:0 0 18px}
+.ghero .lede{color:rgba(224,219,186,.84);max-width:640px;margin:0}
+.gchips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
+.gchips li{border:1.5px solid rgba(224,219,186,.45);color:#E0DBBA;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.gchips li::before{content:"✦";color:#E4452F;margin-right:8px}
+.gdemo{position:relative;padding:30px 10px}
+.gdemo::before{content:"";position:absolute;inset:44px 30px 10px 40px;background:#DC7781;border-radius:18px;transform:rotate(7deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.gdemo .gcard{position:relative;transform:rotate(-4deg);box-shadow:0 40px 80px -24px rgba(0,0,0,.9);--notch:#0b0b0b}
+.gbody{padding-top:clamp(36px,5vw,64px)}
+/* bilet görünümlü çek */
+.gcard{--notch:#fff;position:relative;background:#E0DBBA;color:#111;border-radius:18px;padding:26px 120px 24px 26px;min-height:240px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.gcard::after{content:"NO TİYATRO";position:absolute;top:0;right:0;bottom:0;width:88px;background:#E4452F;color:#fff;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font:700 22px "Trim Web",Urbanist,system-ui,sans-serif;letter-spacing:.24em;border-left:3px dashed #E0DBBA}
+.gcard::before{content:"";position:absolute;top:0;bottom:0;right:76px;width:26px;z-index:1;background:radial-gradient(circle at 50% 0,var(--notch) 12px,transparent 12.5px),radial-gradient(circle at 50% 100%,var(--notch) 12px,transparent 12.5px)}
+.gcard .k{color:#5c5640}.gcard .k svg{color:#111}
+.gcard .amt{white-space:nowrap;font:700 clamp(40px,5vw,60px) "Trim Web",Urbanist,system-ui,sans-serif;color:#111;margin:14px 0 4px;line-height:1}
+.gcard .who{color:#3a3628}.gcard .who b{color:#111}
+.gcard .m{color:#111}
+.gcard .code{color:#E4452F}
+.gcard .v{color:#5c5640;opacity:1}
+.gside{position:sticky;top:96px}
+.gside .gcard{position:relative;top:auto}
+/* adım adım form */
+#gform{counter-reset:gs}
+#gform fieldset{counter-increment:gs;border:1.5px solid #e2dfcf;border-radius:22px;padding:24px 26px 10px;margin:0 0 18px;background:#fff}
+#gform legend{display:flex;align-items:center;gap:12px;font:700 24px "Trim Web",Urbanist,system-ui,sans-serif;padding:0 8px;margin-left:-8px}
+#gform legend::before{content:counter(gs);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#000;color:#E0DBBA;font:800 16px Urbanist,system-ui,sans-serif}
+.gamt{border-radius:999px;transition:background .15s,color .15s,border-color .15s}
+.gamt:hover{border-color:#E4452F}
+.gamt[aria-checked="true"]{background:#E4452F;border-color:#E4452F;color:#fff}
+#gform .paybtn{background:#E4452F;border-color:#E4452F;color:#fff}
+#gform .paybtn:hover{background:#000;border-color:#000}
+@media(max-width:900px){.ghgrid{grid-template-columns:1fr}.gdemo{max-width:420px;margin:0 auto;padding:10px}.gside{position:static}}
+@media(max-width:520px){.gcard{padding-right:96px}.gcard::after{width:66px;font-size:17px}.gcard::before{right:54px}.gdemo{max-width:330px;padding:6px 18px 24px}.gdemo::before{inset:24px 24px 18px 34px}.gcard .amt{font-size:40px;white-space:nowrap}.ghero{padding-bottom:56px}}
+
 '''
 
 def gift_page(lang, shell, CSS, LOCK, nstar):
     x = G[lang]; r = x['root'] if lang == 'tr' else '../'
     lt = lambda n: f"{n:,}".replace(',', '.') + ' TL'
     amts = ''.join(f'<button type="button" class="gamt" role="radio" aria-checked="{"true" if a == 5000 else "false"}" data-a="{a}">{lt(a)}</button>' for a in PRESETS)
-    body = f'''<section class="band" aria-labelledby="h-gift">
+    body = f'''<section class="band ghero" aria-labelledby="h-gift">
+  <div class="wrap ghgrid">
+    <div>
+      <p class="kick2">{x["kick"]}</p>
+      <h1 id="h-gift">{x["h1"]}</h1>
+      <p class="lede">{x["lede"]}</p>
+      <ul class="gchips">{"".join(f'<li>{c.strip()}</li>' for c in (x["valid"].split("·") + [x["prev_code"]]))}</ul>
+    </div>
+    <div class="gdemo" aria-hidden="true">
+      <div class="gcard gfake"><div class="k"><span>NO Tiyatro · {x["kick"]}</span>{nstar}</div><div class="amt">{lt(5000)}</div><div class="code">HEDIYE-••••••</div><div class="v">{x["valid"]}</div></div>
+    </div>
+  </div>
+</section>
+<section class="band gbody" aria-label="{x["h1"]}">
   <div class="wrap">
-    <p class="kick2">{x["kick"]}</p>
-    <h1 id="h-gift">{x["h1"]}</h1>
-    <p class="lede" style="max-width:760px">{x["lede"]}</p>
     <div class="gwrap">
       <form class="pay-form" id="gform" novalidate>
         <p class="pay-alert" id="alert" role="alert" hidden></p>
@@ -112,7 +162,7 @@ def gift_page(lang, shell, CSS, LOCK, nstar):
         <button class="btn paybtn" id="paybtn" type="submit"></button>
         <p class="sec" style="margin-top:14px">{LOCK}<span>{x["secure"]}</span></p>
       </form>
-      <aside>
+      <aside class="gside">
         <p class="sumtag">{x["prev"]}</p>
         <div class="gcard" aria-live="polite">
           <div class="k"><span>NO Tiyatro · {x["kick"]}</span>{nstar}</div>
