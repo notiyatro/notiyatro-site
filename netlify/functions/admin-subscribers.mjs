@@ -5,6 +5,7 @@
 import { getStore } from '@netlify/blobs';
 import { adminGate, json, apps } from './lib/apps.mjs';
 import { orders } from './lib/store.mjs';
+import { octopusReady, octopusAdd } from './lib/octopus.mjs';
 
 const all = async (store) => {
   const { blobs } = await store.list();
@@ -27,7 +28,19 @@ export default async (req) => {
   applications.filter((a) => a.marketing === true).forEach((a) => add(a.email, a.name, a.lang, 'başvuru formu', a.createdAt));
   ords.filter((o) => o.marketing === true && (o.status === 'paid' || o.type === 'shop')).forEach((o) => add(o.email, o.name, o.lang, o.type === 'gift' ? 'hediye çeki' : o.type === 'shop' ? 'mağaza' : 'ödeme', o.createdAt));
   const list = [...map.values()].sort((a, b) => String(b.consentAt).localeCompare(String(a.consentAt)));
-  return json(200, {
+  // EmailOctopus'a aktar: yalnızca orada olmayanlar eklenir; süre sınırı için parça parça (offset ile devam).
+  if (req.method === 'POST') {
+    if (!octopusReady()) return json(400, { error: 'octopus_not_configured' });
+    let b = {}; try { b = await req.json(); } catch {}
+    const start = Math.max(0, parseInt(b.offset, 10) || 0), t0 = Date.now(), res = { added: 0, exists: 0, errors: 0 };
+    let i = start;
+    for (; i < list.length && Date.now() - t0 < 7000; i += 5) {
+      const r = await Promise.all(list.slice(i, i + 5).map((x) => octopusAdd(x.email, x.name, x.lang, x.sources)));
+      r.forEach((x) => { if (x === 'added') res.added++; else if (x === 'exists') res.exists++; else res.errors++; });
+    }
+    return json(200, { ...res, next: i < list.length ? i : null, total: list.length });
+  }
+  return json(200, { octopus: octopusReady(),
     list,
     stats: { total: list.length, confirmed: subs.filter((s) => s.status === 'confirmed').length, pending: subs.filter((s) => s.status === 'pending').length, unsubscribed: out.size },
   });

@@ -780,7 +780,7 @@ def admin_page():
       </div>
       <div id="v-subs" hidden>
         <p class="caphelp">Yalnızca izin vermiş kişiler: sitedeki bülten formundan kaydolup e-postasını onaylayanlar, başvuru formunda bilgilendirme izni verenler ve ödeme sırasında izin kutusunu işaretleyenler. Abonelikten çıkanlar otomatik düşer. CSV'yi bülten aracına (Brevo, Mailchimp vb.) ve İYS'ye yükleyebilirsin.</p>
-        <div class="adm-bar"><button class="btn solid" id="scsv" type="button">Bülten listesini indir (CSV)</button></div>
+        <div class="adm-bar"><button class="btn solid" id="soct" type="button">EmailOctopus’a aktar</button><button class="btn ghost" id="scsv" type="button">Bülten listesini indir (CSV)</button><span id="soctmsg" class="codemsg"></span></div>
         <div class="adm-stats" id="sstats"></div>
         <div class="tblw"><table class="adm"><thead><tr><th>E-posta</th><th>Ad</th><th>Dil</th><th>Kaynak</th><th>İzin tarihi</th></tr></thead><tbody id="srows"></tbody></table></div>
       </div>
@@ -911,9 +911,23 @@ def admin_page():
     const r = await api('/api/admin/subscribers').catch(() => null);
     if (!r || !r.ok) { $('srows').innerHTML = '<tr><td colspan="5">Yüklenemedi.</td></tr>'; return; }
     const d = await r.json(); SUBS = d.list || []; $('n-subs').textContent = SUBS.length;
+    if (!d.octopus) $('soctmsg').textContent = 'EmailOctopus bağlı değil: Netlify’da EMAILOCTOPUS_API_KEY ve EMAILOCTOPUS_LIST_ID girilmeli.';
     $('sstats').innerHTML = `<div><b>${d.stats.total}</b>gönderime hazır kişi</div><div><b>${d.stats.confirmed}</b>bülten formundan onaylı</div><div><b>${d.stats.pending}</b>onay bekleyen</div><div><b>${d.stats.unsubscribed}</b>abonelikten çıkan</div>`;
     $('srows').innerHTML = SUBS.map(x => `<tr><td>${esc(x.email)}</td><td>${esc(x.name)}</td><td>${esc((x.lang || '').toUpperCase())}</td><td>${esc(x.sources.join(', '))}</td><td>${esc(x.consentAt ? dt(x.consentAt) : '')}</td></tr>`).join('') || '<tr><td colspan="5">Henüz kimse yok.</td></tr>';
   }
+  $('soct').addEventListener('click', async () => {
+    const btn = $('soct'), msg = $('soctmsg'); btn.disabled = true; let off = 0, tot = {added: 0, exists: 0, errors: 0};
+    try {
+      while (off !== null) {
+        msg.textContent = 'Aktarılıyor…';
+        const r = await api('/api/admin/subscribers', {method: 'POST', body: JSON.stringify({offset: off})});
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { msg.textContent = d.error === 'octopus_not_configured' ? 'EmailOctopus bağlı değil: Netlify’da EMAILOCTOPUS_API_KEY ve EMAILOCTOPUS_LIST_ID girilmeli.' : 'Aktarım başarısız.'; break; }
+        tot.added += d.added; tot.exists += d.exists; tot.errors += d.errors; off = d.next;
+        msg.textContent = `${tot.added} yeni kişi eklendi · ${tot.exists} zaten listede` + (tot.errors ? ` · ${tot.errors} hata` : '');
+      }
+    } finally { btn.disabled = false; }
+  });
   $('scsv').addEventListener('click', () => {
     const csv = ['email;ad;dil;kaynak;izin_tarihi'].concat(SUBS.map(x => [x.email, x.name, x.lang, x.sources.join(', '), x.consentAt].map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';'))).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'})); a.download = 'notiyatro-bulten-listesi.csv'; a.click();
