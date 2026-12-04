@@ -5,9 +5,8 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter, map_coordinates
 
 S = 2000                     # çıktı boyutu
-CM = 23                      # piksel / cm
-SP = int(11.5 * CM)          # sap uçları arası yarı mesafe
-HH = 2.45                    # sap yüksekliği / SP
+CM = 21                      # piksel / cm
+PEAK = int(31 * CM)          # sap tepesinin çanta ağzından yüksekliği (70 cm sap, tepede birleşir)
 rng = np.random.default_rng(11)
 
 def noise(shape, sigma, amp):
@@ -24,7 +23,7 @@ def canvas_texture(h, w):
 def build(design_path, out_sm, out_lg):
     W, H = 35 * CM, 40 * CM                      # 910 × 1040 ön panel
     G = 10 * CM                                  # körük derinliği
-    x0, y0 = (S - W) // 2 + 30, 860              # panel sol üst
+    x0, y0 = (S - W) // 2 + 30, 900              # panel sol üst
     img = np.zeros((S, S, 3), np.float32)
 
     # --- zemin: sıcak krem, yumuşak vinyet
@@ -48,30 +47,41 @@ def build(design_path, out_sm, out_lg):
         return gaussian_filter(np.array(m), blur)
 
     tex = canvas_texture(S, S)
-    folds = noise((S, S), 60, 1) + noise((S, S), 18, .35) + gaussian_filter(np.repeat(rng.standard_normal((1, S)), S, 0), (0, 45)) * 7 * np.clip(1 - (yy - 860) / 1200, .2, 1)
+    folds = noise((S, S), 60, 1) + noise((S, S), 18, .35) + gaussian_filter(np.repeat(rng.standard_normal((1, S)), S, 0), (0, 45)) * 7 * np.clip(1 - (yy - 900) / 1100, .2, 1)
     black = np.array([24, 24, 26], np.float32)
 
     # --- arka sap (öndekinin arkasında, biraz kaydırılmış)
-    def handle(cx, top, spread, width, col, shade, height=1.7):
-        t = np.linspace(0, np.pi, 160)
-        cxs, cys = cx - spread * np.cos(t), top - spread * height * np.sin(t)
+    def strap(ax, ay, pxp, pyp, width, bow):
+        t = np.linspace(0, 1, 120)
+        mx, my = (ax + pxp) / 2 + bow, (ay + pyp) / 2
+        cxs = (1 - t) ** 2 * ax + 2 * (1 - t) * t * mx + t ** 2 * pxp
+        cys = (1 - t) ** 2 * ay + 2 * (1 - t) * t * my + t ** 2 * pyp
+        wv = width * (1 - .45 * t ** 1.5)
         dxs, dys = np.gradient(cxs), np.gradient(cys)
         n = np.hypot(dxs, dys); nx, ny = -dys / n, dxs / n
-        outer = list(zip(cxs + nx * width / 2, cys + ny * width / 2))
-        inner = list(zip(cxs - nx * width / 2, cys - ny * width / 2))[::-1]
-        m = Image.new('F', (S, S), 0); ImageDraw.Draw(m).polygon(outer + inner, fill=1)
+        outer = list(zip(cxs + nx * wv / 2, cys + ny * wv / 2))
+        inner = list(zip(cxs - nx * wv / 2, cys - ny * wv / 2))[::-1]
+        return outer + inner, (cxs, cys, nx, ny, wv)
+
+    def handle(a1, a2, ay, pxp, pyp, width, col, shade):
+        m = Image.new('F', (S, S), 0); d = ImageDraw.Draw(m)
+        ribs = Image.new('F', (S, S), 0); dr = ImageDraw.Draw(ribs)
+        for ax, bow in ((a1, -40), (a2, 40)):
+            poly, (cxs, cys, nx, ny, wv) = strap(ax, ay, pxp, pyp, width, bow)
+            d.polygon(poly, fill=1)
+            for off in (-.28, .28):
+                dr.line(list(zip(cxs + nx * wv * off, cys + ny * wv * off)), fill=1, width=2)
+        r = width * .32
+        d.ellipse([pxp - r, pyp - r * 1.3, pxp + r, pyp + r], fill=1)
         a = gaussian_filter(np.array(m), .9)
-        ribs = Image.new('F', (S, S), 0); d = ImageDraw.Draw(ribs)
-        for off in (-.3, 0, .3):
-            pts = list(zip(cxs + nx * width * off, cys + ny * width * off))
-            d.line(pts, fill=1, width=2)
         ribs = gaussian_filter(np.array(ribs), .8)
         colr = np.ones((S, S, 3), np.float32) * col
-        light = np.clip(1.08 - .3 * (yy - (top - spread * height)) / (spread * height * 1.2), .75, 1.1)
-        colr *= ((light + .10 * tex) * shade * (1 - .35 * ribs))[..., None]
+        light = np.clip(.95 + .15 * (xx - pxp) / -300, .75, 1.1)
+        colr *= ((light + .10 * tex) * shade * (1 - .3 * ribs))[..., None]
         return a, colr
 
-    hb_a, hb_c = handle(x0 + W / 2 + 36, y0 + 10, SP - 6, 3 * CM, black, .72, HH * .97)
+    PX, PY = x0 + W * .52, y0 - PEAK
+    hb_a, hb_c = handle(x0 + W * .30, x0 + W * .66, y0 + 6, PX + 6, PY + 8, 3 * CM, black, .66)
     img = img * (1 - hb_a[..., None]) + hb_c * hb_a[..., None]
 
     # --- iç kısım (ağız açıklığından görünen arka panel içi)
@@ -128,11 +138,11 @@ def build(design_path, out_sm, out_lg):
     img *= (0.82 + .18 * edge)[..., None] * front[..., None] + (1 - front[..., None])
 
     # --- ön sap
-    hf_a, hf_c = handle(x0 + W / 2, y0 + 30, SP, 3 * CM, black, 1.0, HH)
+    hf_a, hf_c = handle(x0 + W * .24, x0 + W * .80, y0 + 3 * CM, PX, PY, 3 * CM, black, 1.0)
     # sap uçları panelin üstüne dikili (kare + çarpı dikiş)
     img = img * (1 - hf_a[..., None]) + hf_c * hf_a[..., None]
     st = Image.new('F', (S, S), 0); d = ImageDraw.Draw(st)
-    for cx in (x0 + W / 2 - SP, x0 + W / 2 + SP):
+    for cx in (x0 + W * .24, x0 + W * .80):
         a, b = cx - 3 * CM / 2 + 6, y0 + 8
         d.rectangle([a, b, a + 3 * CM - 12, b + 3 * CM - 12], outline=1, width=3)
         d.line([a, b, a + 3 * CM - 12, b + 3 * CM - 12], fill=1, width=3)
