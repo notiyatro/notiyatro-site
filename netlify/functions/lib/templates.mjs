@@ -15,7 +15,7 @@ ${button ? `<p style="margin:24px 0"><a href="${esc(button.href)}" style="displa
 </td></tr>
 <tr><td style="padding:18px 28px;border-top:1px solid #eee;font-size:13px;color:#666"><b style="color:#111">NO Tiyatro &amp; Vajra Theatre</b><br>International Stage Lab.<br>hello@notiyatro.com · WhatsApp ${WA}<br>Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, İstanbul</td></tr>
 </table></td></tr></table></body></html>`;
-  const strip = (s) => s.replace(/<[^>]+>/g, '');
+  const strip = (s) => s.replace(/<\/td>\s*<td[^>]*>/g, ': ').replace(/<\/tr>/g, '\n').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
   const text = paras.map(strip).join('\n\n') + (button ? `\n\n${button.label}: ${button.href}` : '') + `\n\nNO Tiyatro & Vajra Theatre · International Stage Lab.\nhello@notiyatro.com · WhatsApp ${WA}`;
   return { html, text };
 }
@@ -41,6 +41,22 @@ export const T = {
     return a.lang === 'en'
       ? { subject: `Your registration is confirmed · ${a.program}`, ...wrap('en', [`Hi ${esc(first(a.name))},`, `We have received your payment and your place on <b>${esc(a.program)}</b> is confirmed.`, 'Before the programme starts, we will send you the schedule, venue details and everything you need to know by email and WhatsApp.', 'See you soon,<br>NO Tiyatro &amp; Vajra Theatre'], null) }
       : { subject: `Kaydın kesinleşti · ${a.program}`, ...wrap('tr', [`Merhaba ${esc(first(a.name))},`, `Ödemen bize ulaştı; <b>${esc(a.program)}</b> kaydın kesinleşti.`, 'Program başlamadan önce program akışını, mekân bilgilerini ve bilmen gereken her şeyi e-posta ve WhatsApp üzerinden paylaşacağız.', 'Görüşmek üzere,<br>NO Tiyatro &amp; Vajra Theatre'], null) };
+  },
+  // Kart / hediye çekiyle program ödemesi: sipariş bilgileriyle kayıt onayı (makbuz)
+  receipt(o) {
+    const en = o.lang === 'en';
+    const tl = (n) => `${Number(n || 0).toLocaleString(en ? 'en-GB' : 'tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${o.currency && o.currency !== 'TRY' ? o.currency : 'TL'}`;
+    const when = new Date(o.createdAt || o.updatedAt || Date.now()).toLocaleString(en ? 'en-GB' : 'tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'long', timeStyle: 'short' });
+    const L = en
+      ? { no: 'Order no', prog: 'Programme', name: 'Name', date: 'Payment date', method: 'Payment', card: o.installment > 1 ? `Card · ${o.installment} instalments` : 'Card', gift: 'Gift voucher', code: 'Discount', total: 'Amount paid' }
+      : { no: 'Sipariş no', prog: 'Program', name: 'Ad soyad', date: 'Ödeme tarihi', method: 'Ödeme', card: o.installment > 1 ? `Kart · ${o.installment} taksit` : 'Kart', gift: 'Hediye çeki', code: 'İndirim', total: 'Ödenen tutar' };
+    const rows = [[L.no, `<b>${esc(o.orderId)}</b>`], [L.prog, esc(o.program)], [L.name, esc(o.name)], [L.date, esc(when)], [L.method, o.paidBy === 'gift' || Number(o.amount) === 0 ? L.gift : L.card]]
+      .concat(o.code ? [[L.code, `${esc(o.code)} · −${tl(o.discount)}`]] : [])
+      .concat([[L.total, `<b>${tl(o.amount)}</b>`]]);
+    const table = `<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:15px;background:#f8f7f2;border-radius:12px">${rows.map(([k, v], i) => `<tr><td style="padding:10px 14px;color:#666;${i ? 'border-top:1px solid #ebe8de;' : ''}white-space:nowrap">${k}</td><td style="padding:10px 14px;text-align:right;${i ? 'border-top:1px solid #ebe8de;' : ''}">${v}</td></tr>`).join('')}</table>`;
+    return en
+      ? { subject: `Payment received, registration confirmed · ${o.program} · ${o.orderId}`, ...wrap('en', [`Hi ${esc(first(o.name))},`, `We have received your payment and your place on <b>${esc(o.program)}</b> is confirmed.`, table, 'Before the programme starts, we will send you the schedule, venue details and everything you need to know by email and WhatsApp. Please keep your order number for any questions.', 'See you soon,<br>NO Tiyatro &amp; Vajra Theatre'], null) }
+      : { subject: `Ödemen alındı, kaydın kesinleşti · ${o.program} · ${o.orderId}`, ...wrap('tr', [`Merhaba ${esc(first(o.name))},`, `Ödemen bize ulaştı; <b>${esc(o.program)}</b> kaydın kesinleşti.`, table, 'Program başlamadan önce program akışını, mekân bilgilerini ve bilmen gereken her şeyi e-posta ve WhatsApp üzerinden paylaşacağız. Bir sorun olursa sipariş numaranla bize yazabilirsin.', 'Görüşmek üzere,<br>NO Tiyatro &amp; Vajra Theatre'], null) };
   },
   adminNew(a, list, url) {
     const t = `${a.name} (${a.email}, ${a.phone}) başvurdu:\n${list.map((x) => `- ${x.program} (${x.id})`).join('\n')}\n\nPanel: ${url}/yonetim/`;

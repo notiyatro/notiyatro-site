@@ -22,7 +22,7 @@ export async function afterPaid(order) {
     if (a && a.status !== 'paid') {
       const now = new Date().toISOString(), by = order.amount > 0 ? 'card' : 'gift';
       await apps().setJSON(a.id, { ...a, status: 'paid', paidAt: now, paidBy: by, orderId, history: [...(a.history || []), { at: now, status: 'paid', by }] });
-      await sendMail(a.email, T.paid(a)).catch((e) => console.error('paid mail', e));
+      await sendMail(a.email, T.receipt({ ...order, lang: order.lang || a.lang, program: order.program || a.program, name: order.name || a.name })).catch((e) => console.error('paid mail', e));
     }
   }
   if (order.type === 'shop') {
@@ -40,7 +40,8 @@ export async function afterPaid(order) {
     await sendMail(ADMIN(), giftAdminMail(o)).catch(() => {});
   }
   if (order.type !== 'shop' && order.type !== 'gift' && !order.appId && order.type !== 'uyelik') {
-    // Doğrudan program ödemesi: yönetime kısa bilgi
+    // Doğrudan program ödemesi: müşteriye sipariş bilgili onay, yönetime kısa bilgi
+    await sendMail(order.email, T.receipt(order)).catch((e) => console.error('receipt mail', e));
     await sendMail(ADMIN(), { subject: `Ödeme alındı: ${order.program} · ${order.name} · ${order.amount} TL`, html: `<p>${order.name} · ${order.email} · ${order.phone}<br>Program: ${order.program}<br>Tutar: ${order.amount} TL${order.code ? ' (kod ' + order.code + ', −' + order.discount + ' TL)' : ''}<br>Sipariş: ${orderId}</p>` }).catch(() => {});
   }
 }
