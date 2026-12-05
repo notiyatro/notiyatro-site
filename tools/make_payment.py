@@ -181,7 +181,7 @@ CSS = '''
 .res .btn{margin:10px 10px 0 0}
 .paym[hidden],.paycol .hello[hidden]{display:none}
 .paym{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}.pm-h{grid-column:1/-1;font-weight:800;margin:0}
-.pmb{appearance:none;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;display:grid;gap:3px}
+.pmb{appearance:none;-webkit-appearance:none;color:#111;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;display:grid;gap:3px}
 .pmb b{font-size:17px}.pmb small{font-size:13px;color:#555;font-weight:700}.pmb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
 .pinfo{font-size:13px;font-weight:700;color:#555;margin:6px 0 0;text-align:right}.pinfo:empty{display:none}
 .memnote{font-size:13px;color:#555;margin:-4px 0 14px}
@@ -253,7 +253,7 @@ def pay_page(lang):
       <p class="hello" id="b-hello" hidden></p>
       <div class="paym" id="paym" hidden role="radiogroup" aria-labelledby="pm-h">
         <p class="pm-h" id="pm-h">{x["pm_h"]}</p>
-        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>{x["pm_card"]}</b><small>{x["pm_card_s"]}</small></button>
+        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>{x["pm_card"]}</b></button>
         <button type="button" class="pmb" role="radio" aria-checked="false" data-m="bank"><b>{x["pm_bank"]}</b><small>{x["pm_bank_s"]}</small></button>
       </div>
       <div id="bank" class="bank" hidden>

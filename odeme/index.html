@@ -536,7 +536,7 @@ main{overflow-x:clip}
 .res .btn{margin:10px 10px 0 0}
 .paym[hidden],.paycol .hello[hidden]{display:none}
 .paym{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}.pm-h{grid-column:1/-1;font-weight:800;margin:0}
-.pmb{appearance:none;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;display:grid;gap:3px}
+.pmb{appearance:none;-webkit-appearance:none;color:#111;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;display:grid;gap:3px}
 .pmb b{font-size:17px}.pmb small{font-size:13px;color:#555;font-weight:700}.pmb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
 .pinfo{font-size:13px;font-weight:700;color:#555;margin:6px 0 0;text-align:right}.pinfo:empty{display:none}
 .memnote{font-size:13px;color:#555;margin:-4px 0 14px}
@@ -782,6 +782,7 @@ main{overflow-x:clip}
     
     
     
+    
     <div class="hright"><details class="hshopd"><summary class="hshop">Hediyeler</summary><div class="hshopm"><a href="/#hediyeler">Hediyelik ürünler</a><a href="/hediye/">Bir atölye hediye et</a></div></details><a class="hcart" id="hcart" href="/#sepet" aria-label="Sepet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">TR</summary><div class="langm"><a href="/odeme/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="/en/payment/" hreflang="en" lang="en">English</a><a href="/en/payment/" hreflang="de" lang="de">Deutsch</a><a href="/en/payment/" hreflang="ru" lang="ru">Русский</a><a href="/en/payment/" hreflang="fr" lang="fr">Français</a><a href="/en/payment/" hreflang="es" lang="es">Español</a><a href="/en/payment/" hreflang="it" lang="it">Italiano</a><a href="/en/payment/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menü</button>
   </div>
@@ -820,7 +821,7 @@ main{overflow-x:clip}
       <p class="hello" id="b-hello" hidden></p>
       <div class="paym" id="paym" hidden role="radiogroup" aria-labelledby="pm-h">
         <p class="pm-h" id="pm-h">Nasıl ödemek istersin?</p>
-        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>Kredi kartı</b><small>2 taksite kadar vade farksız</small></button>
+        <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>Kredi kartı</b></button>
         <button type="button" class="pmb" role="radio" aria-checked="false" data-m="bank"><b>Havale / EFT</b><small>%5 indirimli</small></button>
       </div>
       <div id="bank" class="bank" hidden>
