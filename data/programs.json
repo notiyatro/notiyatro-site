@@ -84,18 +84,18 @@
     "tr": "20–21 Mart 2027 · İstanbul",
     "en": "20–21 March 2027 · Istanbul"
    },
-   "price": 12000,
+   "price": 10800,
    "currency": "TRY",
    "maxInstallment": 1,
    "type": "atolye",
    "start": "2027-03-20",
    "priceText": {
-    "tr": "10.000 TL + KDV",
-    "en": "10,000 TL + VAT"
+    "tr": "9.000 TL + KDV",
+    "en": "9,000 TL + VAT"
    },
    "open": true,
    "capacity": 30,
-   "net": 10000,
+   "net": 9000,
    "vat": 20
   },
   {
