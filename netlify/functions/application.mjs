@@ -1,9 +1,9 @@
 // Onaylanan başvurunun ödeme sayfası için bilgi + "ödemeyi yaptım" bildirimi
-import { byToken, apps, program, json, siteUrl } from './lib/apps.mjs';
+import { byToken, apps, program, json, siteUrl, findPartnerApp, syncPartnerApp } from './lib/apps.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
 import { evaluate, markUsed } from './lib/codes.mjs';
-import { findProgram } from './lib/catalog.mjs';
+import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs';
 import { limit } from './lib/guard.mjs';
 
 export default async (req) => {
@@ -16,7 +16,7 @@ export default async (req) => {
     return json(200, {
       id: a.id, name: a.name, status: a.status, programId: a.programId,
       title: p.title || { tr: a.program, en: a.program }, date: p.date || null, priceText: p.priceText || null,
-      price: typeof p.price === 'number' ? p.price : null, net: p.net ?? null, vat: p.vat ?? null, currency: p.currency || 'TRY',
+      price: typeof p.price === 'number' ? p.price : null, pair: typeof p.pair === 'number' ? p.pair : null, pairNet: p.pairNet ?? null, net: p.net ?? null, vat: p.vat ?? null, currency: p.currency || 'TRY',
       // Banka bilgileri: Netlify ortam değişkeniyle değiştirilebilir, yoksa aşağıdaki şirket hesabı kullanılır.
       iban: process.env.IBAN || 'TR32 0004 6001 9888 8000 1427 30', ibanName: process.env.IBAN_NAME || 'NO YAPIM VE ORGANİZASYON LTD. ŞTİ.', bank: process.env.IBAN_BANK || 'Akbank',
       desc: process.env.IBAN_DESC || 'Atölye Eğitim ve Organizasyon Hizmet Bedeli',
@@ -29,18 +29,29 @@ export default async (req) => {
     const a = await byToken(b.b);
     if (!a || a.status !== 'approved') return json(a ? 200 : 404, { status: a?.status || 'not_found' });
     // Havale + indirim kodu: kod yeniden doğrulanır, indirimli tutar başvuruya yazılır.
-    const progB = findProgram(a.programId);
+    const single = findProgram(a.programId);
+    const progB = b.pair === true ? pairOf(single) : single;
+    if (b.pair === true) {
+      if (!progB) return json(400, { error: 'pair' });
+      const pe = String((b.partner && b.partner.email) || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) return json(400, { error: 'p_email' });
+      if (pe === String(a.email).toLowerCase()) return json(400, { error: 'p_same' });
+      const f = await findPartnerApp(a.programId, pe, a.id); if (f.error) return json(400, { error: f.error });
+      a.pair = true; a.partner = { name: f.app.name, email: f.app.email, phone: f.app.phone, appId: f.app.id }; a.partnerAppId = f.app.id; a.seats = 1; a.program = `${(single.title && single.title.tr) || a.program} · ${PAIR_LABEL.tr}`;
+    }
     if (progB) { a.amountDue = Math.round(progB.price * 0.95 * 100) / 100; a.bankDiscount = 5; }
     if (b.code) {
       const prog = progB;
       const r = prog ? await evaluate(b.code, prog, a.email, a.phone, a.name) : { ok: false, reason: 'program' };
       if (!r.ok) return json(400, { error: 'code', reason: r.reason });
+      if (b.pair === true && !r.gift) return json(400, { error: 'code', reason: 'pair' });
       a.code = r.code; a.discount = r.discount; a.amountDue = Math.round(r.total * 0.95 * 100) / 100;
       await markUsed(r.code, a.email, r.discount);
     }
     a.status = 'payment_reported'; a.reportedAt = new Date().toISOString();
     a.history = [...(a.history || []), { at: a.reportedAt, status: 'payment_reported' }];
     await apps().setJSON(a.id, a);
+    if (a.partnerAppId) await syncPartnerApp(a.partnerAppId, { status: 'payment_reported', reportedAt: a.reportedAt, pair: true, pairWith: a.id, program: a.program }, `Birlikte Gel · ${a.name} ödedi`);
     await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', T.adminReported(a, siteUrl(req)));
     return json(200, { status: a.status });
   }

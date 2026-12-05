@@ -19,8 +19,9 @@ export async function computeStatus() {
     const c = cfg[p.id] || {};
     const cap = Number(c.capacity ?? p.capacity) || 0;
     const mine = list.filter((a) => a.programId === p.id);
-    const paid = mine.filter((a) => a.status === 'paid').length;
-    const held = mine.filter((a) => HOLD.includes(a.status) && a.status !== 'paid').length;
+    const seats = (a) => (a.seats === 2 ? 2 : 1); // Birlikte Gel kaydı iki kişilik yer tutar
+    const paid = mine.filter((a) => a.status === 'paid').reduce((n, a) => n + seats(a), 0);
+    const held = mine.filter((a) => HOLD.includes(a.status) && a.status !== 'paid').reduce((n, a) => n + seats(a), 0);
     const offline = Math.max(0, Number(c.offline) || 0);
     const taken = paid + held + offline;
     const left = cap ? Math.max(0, cap - taken) : null;

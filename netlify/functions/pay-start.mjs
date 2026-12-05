@@ -2,9 +2,9 @@
 // tarayıcıya ThreeDSessionId döner. Kart bilgisi bu fonksiyona hiç gelmez;
 // tarayıcı kart formunu doğrudan Tosla'ya gönderir.
 import { config as tosla, post, signed, CURRENCY, timeSpan } from './lib/tosla.mjs';
-import { findProgram } from './lib/catalog.mjs';
+import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs';
 import { orders } from './lib/store.mjs';
-import { byToken } from './lib/apps.mjs';
+import { byToken, findPartnerApp } from './lib/apps.mjs';
 import { evaluate, holdGift, releaseGift } from './lib/codes.mjs';
 import { MEMBERSHIP } from './lib/contracts.mjs';
 import { afterPaid } from './lib/paid.mjs';
@@ -22,7 +22,11 @@ export default async (req) => {
   // Onaylı başvurudan gelen ödeme: kişi bilgileri başvurudan alınır
   const app = b.b ? await byToken(String(b.b)) : null;
   if (b.b && (!app || app.status !== 'approved')) return json(403, { error: 'application' });
-  const program = findProgram(app ? app.programId : clean(b.program, 60));
+  const single = findProgram(app ? app.programId : clean(b.program, 60));
+  // Birlikte Gel: iki kişilik fiyat ve ikinci katılımcı
+  const wantPair = b.pair === true;
+  const program = wantPair ? pairOf(single) : single;
+  if (wantPair && single && !program) return json(400, { error: 'pair' });
   const name = app ? app.name : clean(b.name, 100);
   const email = app ? app.email : clean(b.email, 120).toLowerCase();
   const phone = app ? app.phone : clean(b.phone, 25);
@@ -38,6 +42,17 @@ export default async (req) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'email' });
   if (phone.replace(/\D/g, '').length < 7) return json(400, { error: 'phone' });
   if (b.consent !== true) return json(400, { error: 'consent' });
+  let partner = null;
+  let partnerApp = null;
+  if (wantPair && app) {
+    // Başvurulu program: arkadaşın da başvurmuş ve onay almış olmalı; bilgileri onun başvurusundan alınır.
+    const pe = clean(b.partner && b.partner.email, 120).toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) return json(400, { error: 'p_email' });
+    if (pe === email.toLowerCase()) return json(400, { error: 'p_same' });
+    const f = await findPartnerApp(app.programId, pe, app.id);
+    if (f.error) return json(400, { error: f.error });
+    partnerApp = f.app; partner = { name: f.app.name, email: f.app.email, phone: f.app.phone, appId: f.app.id };
+  } else if (wantPair) { const r = readPartner(b.partner, email); if (r.error) return json(400, { error: r.error }); partner = r.partner; }
 
   // Üyelik kartı: sözleşmeye yazılacak kimlik/adres bilgileri zorunlu.
   let member = null;
@@ -67,12 +82,14 @@ export default async (req) => {
   if (b.code) {
     disc = await evaluate(b.code, program, email, phone, name);
     if (!disc.ok) return json(400, { error: 'code', reason: disc.reason });
+    // Birlikte Gel zaten indirimli: yalnızca hediye çeki birlikte kullanılabilir.
+    if (wantPair && !disc.gift) return json(400, { error: 'code', reason: 'pair' });
   }
   const base = disc ? disc.total : program.price;
   const total = Math.round(base * (1 + rate / 100) * 100) / 100;
 
   const record = (orderId, extra) => ({
-    orderId, programId: program.id, program: program.title.tr, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
+    orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
     type: program.type || 'atolye', member, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 

@@ -1,6 +1,6 @@
 // Ödeme sayfasında "Uygula" butonu: kodu doğrular, indirimli toplamı döner.
 import { evaluate } from './lib/codes.mjs';
-import { findProgram } from './lib/catalog.mjs';
+import { findProgram, pairOf } from './lib/catalog.mjs';
 import { byToken, json, clean } from './lib/apps.mjs';
 import { limit } from './lib/guard.mjs';
 
@@ -10,12 +10,14 @@ export default async (req) => {
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   const app = b.b ? await byToken(String(b.b)) : null;
   if (b.b && !app) return json(404, { ok: false, reason: 'invalid' });
-  const program = findProgram(app ? app.programId : clean(b.program, 60));
+  const single = findProgram(app ? app.programId : clean(b.program, 60));
+  const program = b.pair === true ? pairOf(single) : single;
   if (!program) return json(400, { ok: false, reason: 'program' });
   const email = app ? app.email : clean(b.email, 120).toLowerCase();
   const phone = app ? app.phone : clean(b.phone, 25);
   const name = app ? app.name : clean(b.name, 100);
-  const r = await evaluate(b.code, program, email || null, phone || null, name || null);
+  let r = await evaluate(b.code, program, email || null, phone || null, name || null);
+  if (r.ok && program.isPair && !r.gift) r = { ok: false, reason: 'pair' };
   if (!r.ok) await new Promise((res) => setTimeout(res, 600)); // kod tahminini yavaşlat
   return json(200, r.ok ? { ok: true, code: r.code, discount: r.discount, total: r.total, label: r.label, price: program.price } : r);
 };

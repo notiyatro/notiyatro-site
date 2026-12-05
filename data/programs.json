@@ -22,6 +22,8 @@
    },
    "open": true,
    "net": 22000,
+   "pair": 48000,
+   "pairNet": 40000,
    "vat": 20,
    "capacity": 36
   },
@@ -46,6 +48,8 @@
    },
    "open": true,
    "net": 35000,
+   "pair": 72000,
+   "pairNet": 60000,
    "vat": 20,
    "capacity": 36
   },
@@ -70,6 +74,8 @@
    },
    "open": true,
    "net": 22000,
+   "pair": 48000,
+   "pairNet": 40000,
    "vat": 20,
    "capacity": 36,
    "pre": true
@@ -96,6 +102,8 @@
    "open": true,
    "capacity": 30,
    "net": 9000,
+   "pair": 18000,
+   "pairNet": 15000,
    "vat": 20
   },
   {

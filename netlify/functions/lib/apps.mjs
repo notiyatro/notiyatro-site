@@ -38,3 +38,28 @@ export async function byToken(t) {
 export const siteUrl = (req) => process.env.URL || new URL(req.url).origin;
 export const payLink = (req, a) => `${siteUrl(req)}${a.lang === 'en' ? '/en/payment/' : '/odeme/'}?b=${a.token}`;
 
+
+// Birlikte Gel (başvurulu programlar): ikinci kişinin de aynı programa başvurmuş ve onay almış olması gerekir.
+// Döner: { app } ya da { error: 'p_noapp' | 'p_pending' | 'p_paid' | 'p_same' }
+export async function findPartnerApp(programId, email, selfId) {
+  const e = String(email || '').trim().toLowerCase();
+  const store = apps();
+  const { blobs } = await store.list();
+  const list = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter((a) => a && a.programId === programId && String(a.email || '').toLowerCase() === e);
+  if (list.some((a) => a.id === selfId)) return { error: 'p_same' };
+  const ok = list.find((a) => a.status === 'approved' && !a.pairWith);
+  if (ok) return { app: ok };
+  if (list.some((a) => ['paid', 'payment_reported'].includes(a.status) || a.pairWith)) return { error: 'p_paid' };
+  if (list.some((a) => a.status === 'pending')) return { error: 'p_pending' };
+  return { error: 'p_noapp' };
+}
+// Eşlenen başvuruyu da aynı duruma getirir (ödendi / ödeme bildirildi / onaylandı'ya geri).
+export async function syncPartnerApp(partnerAppId, patch, by) {
+  if (!partnerAppId) return null;
+  const p = await apps().get(partnerAppId, { type: 'json' });
+  if (!p) return null;
+  const now = new Date().toISOString();
+  const next = { ...p, ...patch, history: [...(p.history || []), { at: now, status: patch.status || p.status, by }] };
+  await apps().setJSON(p.id, next);
+  return next;
+}

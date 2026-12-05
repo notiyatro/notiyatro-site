@@ -51,6 +51,7 @@ export const T = {
       ? { no: 'Order no', prog: 'Programme', name: 'Name', date: 'Payment date', method: 'Payment', card: o.installment > 1 ? `Card · ${o.installment} instalments` : 'Card', gift: 'Gift voucher', code: 'Discount', total: 'Amount paid' }
       : { no: 'Sipariş no', prog: 'Program', name: 'Ad soyad', date: 'Ödeme tarihi', method: 'Ödeme', card: o.installment > 1 ? `Kart · ${o.installment} taksit` : 'Kart', gift: 'Hediye çeki', code: 'İndirim', total: 'Ödenen tutar' };
     const rows = [[L.no, `<b>${esc(o.orderId)}</b>`], [L.prog, esc(o.program)], [L.name, esc(o.name)], [L.date, esc(when)], [L.method, o.paidBy === 'gift' || Number(o.amount) === 0 ? L.gift : L.card]]
+      .concat(o.partner ? [[en ? 'Second participant' : '2. katılımcı', esc(o.partner.name)]] : [])
       .concat(o.code ? [[L.code, `${esc(o.code)} · −${tl(o.discount)}`]] : [])
       .concat([[L.total, `<b>${tl(o.amount)}</b>`]]);
     const table = `<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:15px;background:#f8f7f2;border-radius:12px">${rows.map(([k, v], i) => `<tr><td style="padding:10px 14px;color:#666;${i ? 'border-top:1px solid #ebe8de;' : ''}white-space:nowrap">${k}</td><td style="padding:10px 14px;text-align:right;${i ? 'border-top:1px solid #ebe8de;' : ''}">${v}</td></tr>`).join('')}</table>`;
@@ -63,7 +64,7 @@ export const T = {
     return { subject: `${a.suspect ? '[Şüpheli] ' : ''}Yeni başvuru: ${a.name}`, text: (a.suspect ? 'Not: Bu başvuru otomatik bot kontrolüne takıldı (gizli alan dolu ya da form çok hızlı gönderildi). Gerçek biri olabilir; panelden kontrol et.\n\n' : '') + t, html: `<pre style="font-family:Helvetica,Arial,sans-serif;font-size:15px">${esc((a.suspect ? 'Not: otomatik bot kontrolüne takıldı; panelden kontrol et.\n\n' : '') + t)}</pre>` };
   },
   adminReported(a, url) {
-    const t = `${a.name} (${a.program}) havale/EFT yaptığını bildirdi. Başvuru no: ${a.id}\n${a.code ? `İndirim kodu: ${a.code} (−${a.discount} TL)\n` : ''}${a.amountDue ? `Beklenen tutar (havale %5 indirimli): ${a.amountDue} TL\n` : ''}Hesabı kontrol edip panelden "Ödendi" olarak işaretle: ${url}/yonetim/`;
+    const t = `${a.name} (${a.program}) havale/EFT yaptığını bildirdi. Başvuru no: ${a.id}\n${a.partner ? `2. katılımcı: ${a.partner.name} · ${a.partner.email} · ${a.partner.phone}\n` : ''}${a.code ? `İndirim kodu: ${a.code} (−${a.discount} TL)\n` : ''}${a.amountDue ? `Beklenen tutar (havale %5 indirimli): ${a.amountDue} TL\n` : ''}Hesabı kontrol edip panelden "Ödendi" olarak işaretle: ${url}/yonetim/`;
     return { subject: `Ödeme bildirimi: ${a.name}`, text: t, html: `<pre style="font-family:Helvetica,Arial,sans-serif;font-size:15px">${esc(t)}</pre>` };
   },
 };

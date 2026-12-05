@@ -1,5 +1,5 @@
 // Yönetim paneli: başvuruları listele, onayla/reddet/ödendi işaretle
-import { apps, tokens, newToken, adminGate, json, payLink, clean } from './lib/apps.mjs';
+import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp } from './lib/apps.mjs';
 import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 import { removeApp } from './lib/remove.mjs';
@@ -37,7 +37,10 @@ export default async (req) => {
       if (notify) mailed = await sendMail(a.email, M.approved(a, payLink(req, a)));
     }
     if (action === 'reject' && notify) mailed = await sendMail(a.email, M.rejected(a));
-    if (action === 'paid') { a.paidAt = now; if (notify) mailed = await sendMail(a.email, M.paid(a)); }
+    if (action === 'paid') {
+      a.paidAt = now; if (notify) mailed = await sendMail(a.email, M.paid(a));
+      if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, 'panel · Birlikte Gel'); if (p && notify) await sendMail(p.email, M.paid(p)).catch(() => {}); }
+    }
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];
     await store.setJSON(a.id, a);
     return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, mailed });

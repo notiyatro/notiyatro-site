@@ -540,6 +540,11 @@ main{overflow-x:clip}
 .pmb b{font-size:17px}.pmb small{font-size:13px;color:#555;font-weight:700}.pmb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
 .pinfo{font-size:13px;font-weight:700;color:#555;margin:6px 0 0;text-align:right}.pinfo:empty{display:none}
 .memnote{font-size:13px;color:#555;margin:-4px 0 14px}
+.ptype{display:grid;gap:8px;margin-top:18px}.ptype .lbl2{font-size:13px;font-weight:800;margin:0}
+.ptb{appearance:none;-webkit-appearance:none;color:#111;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:14px;padding:11px 14px;cursor:pointer;font:inherit;display:grid;gap:2px}
+.ptb b{font-size:15px}.ptb small{font-size:13px;color:#555;font-weight:700;white-space:nowrap}.ptb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
+.ptb[data-pair="1"] b::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#E4452F;margin-right:7px;vertical-align:1px}
+.pairfs{border:0;margin:0 0 26px;padding:18px 18px 4px;background:#F6F4EA;border-radius:16px}.pairfs legend{font-size:20px;font-weight:900;padding:0;float:left;width:100%;margin-bottom:10px}.pairfs legend+*{clear:both}
 #mem-fs textarea{font:inherit;padding:12px 14px;border:1.5px solid #bbb;border-radius:12px;width:100%;box-sizing:border-box;resize:vertical}
 .dcode{margin:16px 0 0}
 .dlink{appearance:none;background:none;border:0;padding:0;font:700 14px Urbanist,system-ui,sans-serif;text-decoration:underline;cursor:pointer;color:inherit}
@@ -784,6 +789,8 @@ main{overflow-x:clip}
     
     
     
+    
+    
     <div class="hright"><details class="hshopd"><summary class="hshop">Gifts</summary><div class="hshopm"><a href="/en/#hediyeler">Gift shop</a><a href="/en/gift/">Gift a workshop</a></div></details><a class="hcart" id="hcart" href="/en/#sepet" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">EN</summary><div class="langm"><a href="/odeme/" hreflang="tr" lang="tr">Türkçe</a><a href="/en/payment/" hreflang="en" lang="en" aria-current="page">English</a><a href="/en/payment/" hreflang="de" lang="de">Deutsch</a><a href="/en/payment/" hreflang="ru" lang="ru">Русский</a><a href="/en/payment/" hreflang="fr" lang="fr">Français</a><a href="/en/payment/" hreflang="es" lang="es">Español</a><a href="/en/payment/" hreflang="it" lang="it">Italiano</a><a href="/en/payment/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menu</button>
   </div>
@@ -803,6 +810,11 @@ main{overflow-x:clip}
         <p class="lbl">Programme</p>
         <h2 id="s-title"></h2>
         <p class="dt" id="s-date"></p>
+        <div class="ptype" id="ptype" hidden role="radiogroup" aria-label="Registration">
+          <p class="lbl2">Registration</p>
+          <button type="button" class="ptb" role="radio" aria-checked="true" data-pair="0"><b>One person</b><small id="pt-s1"></small></button>
+          <button type="button" class="ptb" role="radio" aria-checked="false" data-pair="1"><b>Come Together · 2 people</b><small id="pt-s2"></small></button>
+        </div>
         <div class="fld" id="inst-wrap" style="margin-top:18px" hidden>
           <label for="inst">Instalments</label>
           <select id="inst"></select>
@@ -825,6 +837,15 @@ main{overflow-x:clip}
         <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>Credit card</b></button>
         <button type="button" class="pmb" role="radio" aria-checked="false" data-m="bank"><b>Bank transfer</b><small>5% discount</small></button>
       </div>
+      <fieldset id="pair-fs" class="pairfs" hidden>
+        <legend>Second participant</legend>
+        <p class="memnote" id="pt-note">With Come Together you register as two. You pay for both; enter your friend’s details so we can register them too.</p>
+        <div class="fgrid">
+          <div class="fld full" id="p-name-w"><label for="p-name">Full name</label><input id="p-name" autocomplete="off" maxlength="100"><div class="msg" id="m-p_name"></div></div>
+          <div class="fld half-m" id="p-email-w"><label for="p-email" id="p-email-l">Email</label><input id="p-email" type="email" autocomplete="off" inputmode="email" maxlength="120"><div class="msg" id="m-p_email"></div></div>
+          <div class="fld half-m" id="p-phone-w"><label for="p-phone">Phone (WhatsApp)</label><input id="p-phone" type="tel" autocomplete="off" inputmode="tel" maxlength="25"><div class="msg" id="m-p_phone"></div></div>
+        </div>
+      </fieldset>
       <div id="bank" class="bank" hidden>
         <h2 class="bh">Pay by bank transfer</h2>
         <dl class="ibanbox">
@@ -1217,7 +1238,7 @@ main{overflow-x:clip}
 <script>{const h=document.getElementById('top'),m=document.getElementById('menu');m&&m.addEventListener('click',()=>{const o=h.classList.toggle('open');m.setAttribute('aria-expanded',o)})}</script>
 <script>
 {
-  const CAT = [{"id": "pfs-2027-01", "t": "Prague Film School — Acting for Film", "d": "22–24 January 2027 · DasDas Ataşehir, Istanbul", "price": 26400, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-01-22"}, {"id": "isc-winter-2027", "t": "International Stage Camp (ISC) — Winter Edition", "d": "28–31 January 2027 · Narköy Ecological Hotel, Kandıra", "price": 42000, "cur": "TRY", "max": 12, "type": "kamp", "start": "2027-01-28"}, {"id": "central-2027-02", "t": "Royal Central School of Speech and Drama — Audition Bootcamp", "d": "5–7 February 2027 · Istanbul", "price": 26400, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-02-05"}, {"id": "frantic-2027-03", "t": "Frantic Assembly — Scott Graham", "d": "20–21 March 2027 · Istanbul", "price": 10800, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-03-20"}, {"id": "isc-summer-2027", "t": "International Stage Camp (ISC) — Summer Edition", "d": "22–25 July 2027 · Çeşmeköy, İzmir", "price": null, "cur": "TRY", "max": 12, "type": "kamp", "start": "2027-07-22"}, {"id": "pass-start", "t": "ISL Community · Start Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 48000, "cur": "TRY", "max": 12, "type": "uyelik", "start": null}, {"id": "pass-stage", "t": "ISL Community · Stage Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 90000, "cur": "TRY", "max": 12, "type": "uyelik", "start": null}, {"id": "pass-premium", "t": "ISL Community · Premium Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 120000, "cur": "TRY", "max": 12, "type": "uyelik", "start": null}], T = {"vat": "Includes {net} + {r}% VAT ({v})", "vat_in": "VAT included", "ct_need": "Please scroll to the end of the agreement to be able to accept it.", "ct_done": "You have read the whole agreement and can now accept it.", "hello": "Hi {n}, your application has been approved. You can now complete your registration by paying below.", "copy": "Copy", "copied": "Copied", "bank_reported": "We have received your payment notice. Once it reaches our account, we will confirm your place and let you know.", "bank_paid": "Your payment is confirmed and you are registered. See you soon!", "badlink": "This payment link is invalid, or your application has not been approved yet.", "noiban": "Bank details will appear here shortly. In the meantime, message us on WhatsApp.", "bconsent": "Please accept the agreement to continue.", "err": {"idno": "Please enter a valid Turkish ID or passport number.", "address": "Please enter your full address.", "guardian": "Please enter your parent or guardian’s full name.", "name": "Please enter your full name.", "email": "Please enter a valid email address.", "phone": "Please enter your phone number.", "holder": "Please enter the name on the card.", "cardno": "This card number doesn’t look right.", "exp": "Enter the expiry date as MM/YY.", "expired": "This card has expired.", "cvv": "CVV must be 3 or 4 digits.", "consent": "Please accept the agreements to continue.", "not_configured": "Online payment isn’t active right now. Message us on WhatsApp to register.", "gateway": "The payment system isn’t responding. Please try again shortly or message us on WhatsApp.", "network": "We couldn’t connect. Check your internet connection and try again.", "program": "Online payment is not open for this programme."}, "pay": "Pay", "paying": "Redirecting you to your bank…", "free_btn": "Complete registration", "single": "Single payment", "x": "instalments", "regmsg": "", "consent": "I have read and accept the <a href=\"/en/legal/{c}/\" target=\"_blank\">{cn}</a> and the <a href=\"/en/legal/on-bilgilendirme/\" target=\"_blank\">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "cn": {"atolye": "Workshop Participation Agreement", "kamp": "Camp Participation Agreement"}, "refund_ok": "Cancel by {d} for a full refund.", "refund_no": "Fewer than {n} days remain before the programme, so this booking is non-refundable.", "pm": {"bank_disc": "Bank transfer discount (5%)", "inst_fee": "Instalment charge ({r}%)", "inst_line": "{n} instalments × {m}", "o1": "Single payment", "on": "{n} instalments", "free": "no extra charge", "plus": "+{r}% charge"}, "dc": {"q": "Have a discount code or gift voucher?", "ph": "CODE", "lbl": "Discount code", "apply": "Apply", "rm": "Remove", "ok": "Code {c} applied", "line": "Discount", "checking": "Checking…", "e": {"invalid": "This code is not valid.", "inactive": "This code cannot be used right now.", "expired": "This code has expired.", "not_started": "This code is not active yet.", "used_up": "This code has reached its usage limit.", "program": "This code is not valid for this programme.", "used_by_you": "You have already used this code.", "min_total": "This code cannot be applied to this programme.", "need_contact": "This code is personal. Enter your full name first, then apply the code.", "not_listed": "This code is only valid for people on the participant list. Make sure your full name matches your workshop registration.", "network": "The code could not be checked. Please try again."}}, "consent_m": "I have read and accept the <a href=\"/en/legal/uyelik-sozlesmesi/\" target=\"_blank\">ISL Community Membership Agreement</a>, and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "mkt_m": "<b>Optional:</b> I consent to my personal data being processed for announcements, information, promotion and archive purposes, and to receiving information about future events."}, LANG = 'en';
+  const CAT = [{"id": "pfs-2027-01", "t": "Prague Film School — Acting for Film", "d": "22–24 January 2027 · DasDas Ataşehir, Istanbul", "price": 26400, "pair": 48000, "pairNet": 40000, "net": 22000, "vatr": 20, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-01-22"}, {"id": "isc-winter-2027", "t": "International Stage Camp (ISC) — Winter Edition", "d": "28–31 January 2027 · Narköy Ecological Hotel, Kandıra", "price": 42000, "pair": 72000, "pairNet": 60000, "net": 35000, "vatr": 20, "cur": "TRY", "max": 12, "type": "kamp", "start": "2027-01-28"}, {"id": "central-2027-02", "t": "Royal Central School of Speech and Drama — Audition Bootcamp", "d": "5–7 February 2027 · Istanbul", "price": 26400, "pair": 48000, "pairNet": 40000, "net": 22000, "vatr": 20, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-02-05"}, {"id": "frantic-2027-03", "t": "Frantic Assembly — Scott Graham", "d": "20–21 March 2027 · Istanbul", "price": 10800, "pair": 18000, "pairNet": 15000, "net": 9000, "vatr": 20, "cur": "TRY", "max": 12, "type": "atolye", "start": "2027-03-20"}, {"id": "isc-summer-2027", "t": "International Stage Camp (ISC) — Summer Edition", "d": "22–25 July 2027 · Çeşmeköy, İzmir", "price": null, "pair": null, "pairNet": null, "net": null, "vatr": null, "cur": "TRY", "max": 12, "type": "kamp", "start": "2027-07-22"}, {"id": "pass-start", "t": "ISL Community · Start Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 48000, "pair": null, "pairNet": null, "net": 40000, "vatr": 20, "cur": "TRY", "max": 12, "type": "uyelik", "start": null}, {"id": "pass-stage", "t": "ISL Community · Stage Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 90000, "pair": null, "pairNet": null, "net": 75000, "vatr": 20, "cur": "TRY", "max": 12, "type": "uyelik", "start": null}, {"id": "pass-premium", "t": "ISL Community · Premium Pass", "d": "2026–2027 season · valid until 31 August 2027", "price": 120000, "pair": null, "pairNet": null, "net": 100000, "vatr": 20, "cur": "TRY", "max": 12, "type": "uyelik", "start": null}], T = {"vat": "Includes {net} + {r}% VAT ({v})", "vat_in": "VAT included", "ct_need": "Please scroll to the end of the agreement to be able to accept it.", "ct_done": "You have read the whole agreement and can now accept it.", "hello": "Hi {n}, your application has been approved. You can now complete your registration by paying below.", "copy": "Copy", "copied": "Copied", "bank_reported": "We have received your payment notice. Once it reaches our account, we will confirm your place and let you know.", "bank_paid": "Your payment is confirmed and you are registered. See you soon!", "badlink": "This payment link is invalid, or your application has not been approved yet.", "noiban": "Bank details will appear here shortly. In the meantime, message us on WhatsApp.", "bconsent": "Please accept the agreement to continue.", "err": {"idno": "Please enter a valid Turkish ID or passport number.", "address": "Please enter your full address.", "guardian": "Please enter your parent or guardian’s full name.", "name": "Please enter your full name.", "email": "Please enter a valid email address.", "phone": "Please enter your phone number.", "holder": "Please enter the name on the card.", "cardno": "This card number doesn’t look right.", "exp": "Enter the expiry date as MM/YY.", "expired": "This card has expired.", "cvv": "CVV must be 3 or 4 digits.", "consent": "Please accept the agreements to continue.", "not_configured": "Online payment isn’t active right now. Message us on WhatsApp to register.", "gateway": "The payment system isn’t responding. Please try again shortly or message us on WhatsApp.", "network": "We couldn’t connect. Check your internet connection and try again.", "program": "Online payment is not open for this programme."}, "pay": "Pay", "paying": "Redirecting you to your bank…", "free_btn": "Complete registration", "single": "Single payment", "x": "instalments", "regmsg": "", "consent": "I have read and accept the <a href=\"/en/legal/{c}/\" target=\"_blank\">{cn}</a> and the <a href=\"/en/legal/on-bilgilendirme/\" target=\"_blank\">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "cn": {"atolye": "Workshop Participation Agreement", "kamp": "Camp Participation Agreement"}, "refund_ok": "Cancel by {d} for a full refund.", "refund_no": "Fewer than {n} days remain before the programme, so this booking is non-refundable.", "pm": {"bank_disc": "Bank transfer discount (5%)", "inst_fee": "Instalment charge ({r}%)", "inst_line": "{n} instalments × {m}", "o1": "Single payment", "on": "{n} instalments", "free": "no extra charge", "plus": "+{r}% charge"}, "pt": {"each": "{m} per person", "err": {"p_name": "Enter your friend’s full name.", "p_email": "Enter your friend’s email address.", "p_same": "Your friend’s email must be different from yours.", "p_phone": "Enter your friend’s phone number.", "p_noapp": "We could not find an approved application for this programme with that email. Your friend also needs to apply and be approved.", "p_pending": "Your friend’s application has not been approved yet. Once it is, you can pay with Come Together.", "p_paid": "Your friend’s place is already paid or linked to another Come Together registration.", "pair": "Come Together registration is not available for this programme right now."}, "note_app": "With Come Together you pay once for both of you. Your friend must also have applied for this programme and been approved; enter the email address they used in their application.", "email_app": "Email your friend used to apply"}, "dc": {"q": "Have a discount code or gift voucher?", "ph": "CODE", "lbl": "Discount code", "apply": "Apply", "rm": "Remove", "ok": "Code {c} applied", "line": "Discount", "checking": "Checking…", "e": {"pair": "The Come Together price is already discounted; only a gift voucher can be added.", "invalid": "This code is not valid.", "inactive": "This code cannot be used right now.", "expired": "This code has expired.", "not_started": "This code is not active yet.", "used_up": "This code has reached its usage limit.", "program": "This code is not valid for this programme.", "used_by_you": "You have already used this code.", "min_total": "This code cannot be applied to this programme.", "need_contact": "This code is personal. Enter your full name first, then apply the code.", "not_listed": "This code is only valid for people on the participant list. Make sure your full name matches your workshop registration.", "network": "The code could not be checked. Please try again."}}, "consent_m": "I have read and accept the <a href=\"/en/legal/uyelik-sozlesmesi/\" target=\"_blank\">ISL Community Membership Agreement</a>, and I have read the <a href=\"/en/legal/kvkk/\" target=\"_blank\">Privacy Notice (KVKK)</a>.", "mkt_m": "<b>Optional:</b> I consent to my personal data being processed for announcements, information, promotion and archive purposes, and to receiving information about future events."}, LANG = 'en';
   const $ = id => document.getElementById(id);
   const fmt = (n, cur) => cur === 'TRY' || !cur ? new Intl.NumberFormat(LANG === 'tr' ? 'tr-TR' : 'en-GB', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}).format(n) + ' TL' : new Intl.NumberFormat(LANG === 'tr' ? 'tr-TR' : 'en-GB', {style:'currency', currency:cur, maximumFractionDigits:2}).format(n);
   const Q = new URLSearchParams(location.search), BT = Q.get('b');
@@ -1259,7 +1280,7 @@ main{overflow-x:clip}
       const code = $('d-in').value.trim(); if (!code) { $('d-in').focus(); return; }
       $('d-apply').disabled = true; dmsg(T.dc.checking);
       let r = null;
-      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, code, email: BT ? undefined : $('f-email').value.trim(), phone: BT ? undefined : $('f-phone').value.trim(), name: BT ? undefined : $('f-name').value.trim()})}); r = await res.json(); } catch {}
+      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, pair: PAIR || undefined, code, email: BT ? undefined : $('f-email').value.trim(), phone: BT ? undefined : $('f-phone').value.trim(), name: BT ? undefined : $('f-name').value.trim()})}); r = await res.json(); } catch {}
       $('d-apply').disabled = false;
       if (!r) { dmsg(T.dc.e.network); return; }
       if (!r.ok) { dmsg(T.dc.e[r.reason] || T.dc.e.invalid); return; }
@@ -1267,6 +1288,33 @@ main{overflow-x:clip}
       dmsg(T.dc.ok.replace('{c}', r.code) + ' · −' + fmt(r.discount, CUR), true); showTotal();
     });
   };
+  let PAIR = false, PROG = null;
+  const setPair = on => {
+    if (!PROG || on === PAIR) return; PAIR = on;
+    document.querySelectorAll('.ptb').forEach(b => b.setAttribute('aria-checked', String((b.dataset.pair === '1') === on)));
+    $('pair-fs').hidden = !on;
+    if (CODE) clearCode();
+    BASE = TOTAL = on ? PROG.pair : PROG.price; showTotal();
+  };
+  const initPair = prog => {
+    if (!prog || !(prog.pair > 0)) return; PROG = prog;
+    if (BT) { $('pt-note').textContent = T.pt.note_app; $('p-email-l').textContent = T.pt.email_app; $('p-name-w').hidden = true; $('p-phone-w').hidden = true; $('p-email-w').className = 'fld full'; }
+    $('ptype').hidden = false;
+    $('pt-s1').textContent = fmt(prog.price, prog.cur);
+    $('pt-s2').textContent = fmt(prog.pair, prog.cur) + ' · ' + T.pt.each.replace('{m}', fmt(r2(prog.pair / 2), prog.cur));
+    document.querySelectorAll('.ptb').forEach(b => b.addEventListener('click', () => setPair(b.dataset.pair === '1')));
+    ['p-name', 'p-email', 'p-phone'].forEach(id => $(id).addEventListener('input', () => pmsg(id.replace('-', '_'), '')));
+  };
+  const pmsg = (k, msg) => { const id = ['p_same', 'p_noapp', 'p_pending', 'p_paid'].includes(k) ? 'p_email' : k; const el = $(id.replace('_', '-')); if (el) el.setAttribute('aria-invalid', !!msg); $('m-' + id).textContent = msg || ''; };
+  const partner = () => PAIR ? {name: $('p-name').value.trim(), email: $('p-email').value.trim(), phone: $('p-phone').value.trim()} : undefined;
+  const partnerErrs = payer => {
+    const e = {}; if (!PAIR) return e; const v = partner();
+    if (!BT && v.name.length < 3) e.p_name = T.pt.err.p_name;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) e.p_email = T.pt.err.p_email; else if (payer && v.email.toLowerCase() === payer.toLowerCase()) e.p_email = T.pt.err.p_same;
+    if (!BT && v.phone.replace(/\D/g, '').length < 7) e.p_phone = T.pt.err.p_phone;
+    return e;
+  };
+  const showPErrs = e => { ['p_name', 'p_email', 'p_phone'].forEach(k => pmsg(k, e[k])); const f = Object.keys(e)[0]; if (f) { $(f.replace('_', '-')).focus(); return true; } return false; };
   const codeFail = reason => { clearCode(); $('d-row').hidden = false; dmsg(T.dc.e[reason] || T.dc.e.invalid); $('d-in').focus(); };
   const gate = (prog) => {
     const CT = prog && prog.type === 'uyelik' ? 'uyelik' : prog && prog.type === 'kamp' ? 'kamp' : 'atolye';
@@ -1296,7 +1344,7 @@ main{overflow-x:clip}
       $('s-total').textContent = amt; refundLine(prog);
       if (typeof d.price === 'number' && d.net) $('s-vat').textContent = T.vat.replace('{net}', fmt(d.net, d.currency)).replace('{r}', d.vat).replace('{v}', fmt(d.price - d.net, d.currency));
       $('b-hello').textContent = T.hello.replace('{n}', d.name.split(' ')[0]);
-      if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null);
+      if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) { initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null); initPair(prog); }
       $('b-hello').hidden = false; $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
       if (d.iban) {
         $('b-name').textContent = d.ibanName; $('b-iban').textContent = d.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
@@ -1314,9 +1362,10 @@ main{overflow-x:clip}
       $('b-consent').addEventListener('change', () => { $('m-bconsent').textContent = ''; });
       $('b-done').addEventListener('click', async () => {
         if (!READ) { $('m-bconsent').textContent = T.ct_need; $('ctbox').focus(); return; }
+        if (showPErrs(partnerErrs())) return;
         if (!$('b-consent').checked) { $('m-bconsent').textContent = T.bconsent; $('b-consent').focus(); return; }
         $('b-done').disabled = true;
-        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined, method: 'bank'})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } setState(j.status || 'payment_reported'); }
+        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined, method: 'bank', pair: PAIR || undefined, partner: partner()})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } if (j.error && j.error.startsWith('p_')) { $('b-done').disabled = false; showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(j.error) ? 'p_email' : j.error]: T.pt.err[j.error]}); return; } if (j.error === 'pair') { $('b-done').disabled = false; $('m-bconsent').textContent = T.pt.err.pair; return; } setState(j.status || 'payment_reported'); }
         catch { $('b-done').disabled = false; }
       });
       if (d.card && d.status === 'approved' && typeof prog.price === 'number') {
@@ -1338,7 +1387,7 @@ main{overflow-x:clip}
   } else {
     $('pay-wrap').hidden = false;
     $('s-title').textContent = p.t; $('s-date').textContent = p.d; $('s-total').textContent = fmt(p.price, p.cur);
-    initCode(p, p.price, p.cur, null);
+    initCode(p, p.price, p.cur, null); initPair(p); $('pay-form').insertBefore($('pair-fs'), $('mem-fs'));
     refundLine(p);
     $('pay-form').insertBefore($('ctwrap'), $('f-consent').closest('label')); gate(p);
     CARD();
@@ -1390,16 +1439,21 @@ main{overflow-x:clip}
       if (!/^\d{3,4}$/.test(v.cvv)) errs.cvv = T.err.cvv;
       }
       if (!READ) errs.consent = T.ct_need; else if (!$('f-consent').checked) errs.consent = T.err.consent;
+      const perr = partnerErrs(APP ? '' : v.email);
       ['name','email','phone','idno','address','guardian','holder','cardno','exp','cvv','consent'].forEach(k => setErr(k, errs[k]));
       const first = Object.keys(errs)[0];
+      if (first && ['name','email','phone','idno','address','guardian'].includes(first)) { $(fields[first]).focus(); showPErrs(perr); return; }
+      if (showPErrs(perr)) return;
       if (first) { ($(fields[first]) || $('f-consent')).focus(); return; }
       btn.disabled = true; btn.textContent = T.paying;
       try {
         // Kart bilgileri bu isteğe EKLENMEZ; yalnızca kişi ve program bilgisi gider.
         const r = await fetch('/api/pay-start', {method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined})});
+          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined, pair: PAIR || undefined, partner: partner()})});
         const d = await r.json().catch(() => ({error: r.status === 404 ? 'not_configured' : 'gateway'}));
         if (d.error === 'code') { btn.disabled = false; codeFail(d.reason); showTotal(); return; }
+        if (d.error && d.error.startsWith('p_')) { btn.disabled = false; showTotal(); showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(d.error) ? 'p_email' : d.error]: T.pt.err[d.error]}); return; }
+        if (d.error === 'pair') { btn.disabled = false; showTotal(); showAlert(T.pt.err.pair); return; }
         if (r.ok && d.free && d.redirect) { location.href = d.redirect; return; }
         if (!r.ok || !d.sessionId) throw new Error(d.error || 'gateway');
         // Kart bilgileri doğrudan Tosla'ya gönderilir.

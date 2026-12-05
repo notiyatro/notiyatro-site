@@ -1,6 +1,6 @@
 // Ödeme tamamlandığında yapılacak işler (kart callback'i ve hediye çekiyle 0 TL'lik kayıtlar ortak kullanır).
 import { orders } from './store.mjs';
-import { apps } from './apps.mjs';
+import { apps, syncPartnerApp } from './apps.mjs';
 import { customerMail, adminMail } from './shopmail.mjs';
 import { sendMail } from './mail.mjs';
 import { T } from './templates.mjs';
@@ -21,8 +21,14 @@ export async function afterPaid(order) {
     const a = await apps().get(order.appId, { type: 'json' });
     if (a && a.status !== 'paid') {
       const now = new Date().toISOString(), by = order.amount > 0 ? 'card' : 'gift';
-      await apps().setJSON(a.id, { ...a, status: 'paid', paidAt: now, paidBy: by, orderId, history: [...(a.history || []), { at: now, status: 'paid', by }] });
+      const pairFields = order.pair ? { pair: true, partner: order.partner, partnerAppId: order.partnerAppId || null, seats: order.partnerAppId ? 1 : 2, program: order.program } : {};
+      await apps().setJSON(a.id, { ...a, ...pairFields, status: 'paid', paidAt: now, paidBy: by, orderId, history: [...(a.history || []), { at: now, status: 'paid', by }] });
       await sendMail(a.email, T.receipt({ ...order, lang: order.lang || a.lang, program: order.program || a.program, name: order.name || a.name })).catch((e) => console.error('paid mail', e));
+      // Birlikte Gel: arkadaşın başvurusu da ödendi olur, ona da onay e-postası gider
+      if (order.partnerAppId) {
+        const p = await syncPartnerApp(order.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', orderId, pair: true, pairWith: a.id, program: order.program }, `Birlikte Gel · ${a.name} ödedi`);
+        if (p) await sendMail(p.email, T.receipt({ ...order, lang: p.lang || order.lang, name: p.name, partner: { name: a.name } })).catch((e) => console.error('partner mail', e));
+      }
     }
   }
   if (order.type === 'shop') {
@@ -42,6 +48,6 @@ export async function afterPaid(order) {
   if (order.type !== 'shop' && order.type !== 'gift' && !order.appId && order.type !== 'uyelik') {
     // Doğrudan program ödemesi: müşteriye sipariş bilgili onay, yönetime kısa bilgi
     await sendMail(order.email, T.receipt(order)).catch((e) => console.error('receipt mail', e));
-    await sendMail(ADMIN(), { subject: `Ödeme alındı: ${order.program} · ${order.name} · ${order.amount} TL`, html: `<p>${order.name} · ${order.email} · ${order.phone}<br>Program: ${order.program}<br>Tutar: ${order.amount} TL${order.code ? ' (kod ' + order.code + ', −' + order.discount + ' TL)' : ''}<br>Sipariş: ${orderId}</p>` }).catch(() => {});
+    await sendMail(ADMIN(), { subject: `Ödeme alındı: ${order.program} · ${order.name} · ${order.amount} TL`, html: `<p>${order.name} · ${order.email} · ${order.phone}<br>Program: ${order.program}<br>Tutar: ${order.amount} TL${order.code ? ' (kod ' + order.code + ', −' + order.discount + ' TL)' : ''}${order.partner ? '<br>2. katılımcı: ' + order.partner.name + ' · ' + order.partner.email + ' · ' + order.partner.phone : ''}<br>Sipariş: ${orderId}</p>` }).catch(() => {});
   }
 }

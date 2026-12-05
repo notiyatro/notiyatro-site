@@ -64,6 +64,10 @@ export async function removeOrder(id, { revertApp = true } = {}) {
       const { paidAt, paidBy, orderId, ...rest } = a;
       await apps().setJSON(a.id, { ...rest, status: 'approved', history: [...(a.history || []), { at: now, status: 'approved', by: 'panel · ödeme silindi' }] });
       done.push('bağlı başvuru "Onaylandı"ya döndü');
+      if (o.partnerAppId) {
+        const pa = await apps().get(o.partnerAppId, { type: 'json' });
+        if (pa && pa.orderId === o.orderId) { const { paidAt: _p, paidBy: _b, orderId: _o, pairWith: _w, ...r2 } = pa; await apps().setJSON(pa.id, { ...r2, status: 'approved', history: [...(pa.history || []), { at: now, status: 'approved', by: 'panel · ödeme silindi' }] }); done.push('arkadaşın başvurusu da "Onaylandı"ya döndü'); }
+      }
     }
   }
   await orders().delete(id);
