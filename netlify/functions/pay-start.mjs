@@ -95,7 +95,7 @@ export default async (req) => {
   if (disc && disc.gift && !(await holdGift(disc.code, orderId, disc.discount))) return json(400, { error: 'code', reason: 'used_up' });
   const origin = process.env.URL || new URL(req.url).origin;
   const res = await post(c, 'threeDPayment', signed(c, {
-    callbackUrl: `${origin}/api/pay-callback`,
+    callbackUrl: `${origin}/api/pay-callback?o=${encodeURIComponent(orderId)}`,
     orderId,
     amount: Math.round(total * 100),
     currency: CURRENCY[program.currency] || CURRENCY.TRY,

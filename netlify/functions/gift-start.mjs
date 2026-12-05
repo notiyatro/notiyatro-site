@@ -27,7 +27,7 @@ export default async (req) => {
   let c; try { c = tosla(); } catch { return json(503, { error: 'not_configured' }); }
   const orderId = `GF${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const origin = process.env.URL || new URL(req.url).origin;
-  const res = await post(c, 'threeDPayment', signed(c, { callbackUrl: `${origin}/api/pay-callback`, orderId, amount: amount * 100, currency: CURRENCY.TRY, installmentCount: 0 })).catch((e) => ({ Code: -1, Message: String(e) }));
+  const res = await post(c, 'threeDPayment', signed(c, { callbackUrl: `${origin}/api/pay-callback?o=${encodeURIComponent(orderId)}`, orderId, amount: amount * 100, currency: CURRENCY.TRY, installmentCount: 0 })).catch((e) => ({ Code: -1, Message: String(e) }));
   if (res.Code !== 0 || !res.ThreeDSessionId) { console.error('gift threeDPayment failed', orderId, res.Code, res.Message); return json(502, { error: 'gateway' }); }
   await orders().setJSON(orderId, {
     orderId, type: 'gift', program: `Hediye çeki · ${amount.toLocaleString('tr-TR')} TL`, amount, listPrice: amount, currency: 'TRY', installment: 1, name, email, phone, lang,

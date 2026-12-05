@@ -46,7 +46,7 @@ export default async (req) => {
   if (c && b.card !== true) return json(409, { error: 'card_required' });
   if (c && b.card === true) {
     const origin = process.env.URL || new URL(req.url).origin;
-    const res = await post(c, 'threeDPayment', signed(c, { callbackUrl: `${origin}/api/pay-callback`, orderId, amount: Math.round(total * 100), currency: CURRENCY.TRY, installmentCount: 0 })).catch((e) => ({ Code: -1, Message: String(e) }));
+    const res = await post(c, 'threeDPayment', signed(c, { callbackUrl: `${origin}/api/pay-callback?o=${encodeURIComponent(orderId)}`, orderId, amount: Math.round(total * 100), currency: CURRENCY.TRY, installmentCount: 0 })).catch((e) => ({ Code: -1, Message: String(e) }));
     if (res.Code !== 0 || !res.ThreeDSessionId) { console.error('shop threeDPayment failed', orderId, res.Code, res.Message); return json(502, { error: 'gateway' }); }
     await orders().setJSON(orderId, { ...base, status: 'pending', env: c.env });
     return json(200, { orderId, sessionId: res.ThreeDSessionId, gateway: `${c.base}/ProcessCardForm` });
