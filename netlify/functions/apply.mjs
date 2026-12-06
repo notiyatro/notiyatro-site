@@ -4,6 +4,7 @@ import { computeStatus } from './lib/status.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
 import { appAdminMail } from './lib/appmail.mjs';
+import { ageAt, readGuardian } from './lib/minor.mjs';
 import { timeSpan } from './lib/tosla.mjs';
 import { limit } from './lib/guard.mjs';
 
@@ -31,8 +32,25 @@ export default async (req) => {
   if (progs.some((p) => ['full', 'closed'].includes(st[p.id]?.state))) return err('full');
   if (f.name.length < 3) return err('name');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.birth)) return err('birth');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return err('email');
-  if (f.phone.replace(/\D/g, '').length < 7) return err('phone');
+  // 18 yaş altı: yaş, seçilen programların en erkeninin başlangıç gününe göre hesaplanır.
+  const start = progs.map((p) => p.start).filter(Boolean).sort()[0] || null;
+  const yrs = ageAt(f.birth, start);
+  if (yrs === null || yrs < 5 || yrs > 100) return err('birth');
+  const minor = yrs < 18;
+  const filledBy = b.filledBy === 'guardian' ? 'guardian' : 'self';
+  let guardian = null;
+  if (minor) {
+    const g = readGuardian(b.guardian); if (g.error) return err(g.error);
+    guardian = g.guardian;
+    // Katılımcının kendi e-postası/telefonu isteğe bağlı; yazıldıysa geçerli olmalı.
+    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return err('email');
+    if (f.phone && f.phone.replace(/\D/g, '').length < 7) return err('phone');
+  } else {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return err('email');
+    if (f.phone.replace(/\D/g, '').length < 7) return err('phone');
+  }
+  // Veli varsa tüm yazışmalar (onay, ödeme linki) veliye gider; katılımcının kendi iletişimi ayrıca saklanır.
+  const contact = minor ? { email: guardian.email, phone: guardian.phone, participantEmail: f.email || null, participantPhone: f.phone || null } : {};
   if (f.city.length < 2) return err('city');
   if (!LEVELS.includes(f.english)) return err('english');
   if (!f.student) return err('student');
@@ -46,17 +64,18 @@ export default async (req) => {
   const out = [];
   for (const p of progs) {
     // aynı kişi aynı programa ikinci kez başvurmasın
-    const dup = existing.find((a) => a.email === f.email && a.programId === p.id && a.status !== 'rejected');
+    const myEmail = minor ? guardian.email : f.email;
+    const dup = existing.find((a) => a.email === myEmail && a.programId === p.id && a.status !== 'rejected' && String(a.name).toLocaleLowerCase('tr') === f.name.toLocaleLowerCase('tr'));
     if (dup) { out.push({ id: dup.id, program: p.title[lang], duplicate: true }); continue; }
     const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const now = new Date().toISOString();
-    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang, ...f, marketing: b.marketing === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
+    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
     out.push({ id, program: p.title[lang], programId: p.id });
   }
   const fresh = out.filter((x) => !x.duplicate);
   if (fresh.length) {
-    const a = { name: f.name, email: f.email, phone: f.phone, lang };
-    await Promise.all([suspect ? null : sendMail(f.email, T.received(a, fresh)), sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', appAdminMail({ ...f, lang, suspect, marketing: b.marketing === true }, fresh.map((x) => ({ id: x.id, program: program(x.programId)?.title?.tr || x.program, p: program(x.programId), st: st[x.programId] }))))]);
+    const a = { name: f.name, email: minor ? guardian.email : f.email, phone: minor ? guardian.phone : f.phone, lang, guardian, filledBy };
+    await Promise.all([suspect ? null : sendMail(f.email, T.received(a, fresh)), sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', appAdminMail({ ...f, lang, suspect, marketing: b.marketing === true, minor, age: yrs, guardian, filledBy }, fresh.map((x) => ({ id: x.id, program: program(x.programId)?.title?.tr || x.program, p: program(x.programId), st: st[x.programId] }))))]);
   }
   return json(200, { applications: out, id: out[0].id });
 };

@@ -74,7 +74,7 @@ def contract(kind):
 <h2>11. Bildirimler</h2>
 <p>Taraflar arasındaki iptal, iade, devir ve benzeri bildirimler yazılı olarak yapılır. Organizasyon adına bağlayıcı beyan, taahhüt ve feragatler yalnızca <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a> adresinden yazılı olarak yapılabilir; WhatsApp ve benzeri anlık mesajlaşma kanallarındaki yazışmalar bilgilendirme niteliğindedir. Katılımcının kayıt sırasında bildirdiği e-posta adresi ve telefon numarası bildirim adresi olarak kabul edilir.</p>
 <h2>12. Onay ve kabul</h2>
-<p>Katılımcı, ödeme sayfasındaki onay kutusunu işaretleyerek işbu {Ev} Katılım Sözleşmesi'ni ve <a href="../on-bilgilendirme/">Ön Bilgilendirme Formu</a>'nu okuduğunu, anladığını ve kabul ettiğini beyan eder. 18 yaşından küçük katılımcıların kaydı, yasal temsilcinin onayıyla yapılır; yasal temsilcinin adı ve soyadı Organizasyon tarafından ayrıca istenir.</p>
+<p>Katılımcı, ödeme sayfasındaki onay kutusunu işaretleyerek işbu {Ev} Katılım Sözleşmesi'ni ve <a href="../on-bilgilendirme/">Ön Bilgilendirme Formu</a>'nu okuduğunu, anladığını ve kabul ettiğini beyan eder. 18 yaşından küçük katılımcıların başvurusu ve kaydı veli / yasal temsilci aracılığıyla yapılır; işbu Sözleşme, ödeme sayfasında katılımcı adına veli / yasal temsilci tarafından onaylanır. Onaylayan veli / yasal temsilcinin adı soyadı ve yakınlık derecesi; onayın tarihi, saati ve IP adresiyle birlikte kayıt altına alınır.</p>
 '''
 
 PREINFO = f'''

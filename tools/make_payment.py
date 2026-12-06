@@ -58,6 +58,7 @@ T = {
    card='Kart bilgileri', holder='Kart üzerindeki isim', cardno='Kart numarası', exp='Son kullanma (AA/YY)', cvv='CVV',
    consent='<a href="{p}yasal/{c}/" target="_blank">{cn}</a>\'ni ve <a href="{p}yasal/on-bilgilendirme/" target="_blank">Ön Bilgilendirme Formu</a>\'nu okudum, kabul ediyorum. Programa 45 günden az kala yapılan iptallerde ve kişisel nedenlerle katılamamam halinde iade yapılmayacağını biliyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    cn=dict(atolye='Atölye Katılım Sözleşmesi', kamp='Kamp Katılım Sözleşmesi'),
+   gc_h='Veli onayı', gc_note_app='Katılımcı 18 yaşından küçük. Katılım sözleşmesini katılımcının velisi / yasal temsilcisi onaylamalıdır. Onaylayan kişinin adı, tarih, saat ve IP adresiyle kayda geçer.', gc_note_d='Katılımcı 18 yaşından küçükse kayıt ve sözleşme onayı veli / yasal temsilci tarafından yapılır. Yukarıdaki alanlara katılımcının bilgilerini, aşağıya velinin bilgilerini yaz.', gc_name='Onaylayan veli / yasal temsilcinin adı soyadı', gc_ok='Katılımcının{n} velisi / yasal temsilcisi olarak katılım sözleşmesini ve ön bilgilendirme formunu okudum; katılımcı adına onaylıyorum.', d_minor='Katılımcı 18 yaşından küçük (veli olarak dolduruyorum)', dg_name='Velinin adı soyadı', dg_rel='Yakınlığı', dg_rels=[('anne','Anne'),('baba','Baba'),('vasi','Yasal vasi'),('diger','Diğer yasal temsilci')], dg_phone='Velinin telefonu', dg_email='Velinin e-postası (isteğe bağlı)', gc_err=dict(gc_name='Onaylayan velinin adını ve soyadını yaz.', gc_ok='Sözleşmenin veli tarafından onaylanması gerekiyor.', g_name='Velinin adını ve soyadını yaz.', g_relation='Yakınlık derecesini seç.', g_phone='Velinin telefon numarasını yaz.', g_email='Velinin e-posta adresini kontrol et.', g_consent='Sözleşmenin veli tarafından onaylanması gerekiyor.'),
    pt_h='Kayıt türü', pt_single='Tek kişi', pt_pair='Birlikte Gel · 2 kişi', pt_each='kişi başı {m}', pt_partner='2. katılımcı', pt_note='Birlikte Gel ile ikiniz birlikte kaydoluyorsunuz. Ödemeyi sen yapıyorsun; arkadaşının bilgilerini yaz, onu da programa kaydedelim.', pt_note_app='Birlikte Gel ile ikiniz için tek ödeme yaparsın. Arkadaşının da bu programa başvurmuş ve başvurusunun onaylanmış olması gerekir; başvuruda kullandığı e-posta adresini yaz.', pt_email_app='Arkadaşının başvuruda kullandığı e-posta', pt_name='Adı soyadı', pt_email='E-posta', pt_phone='Telefon (WhatsApp)', pt_err=dict(p_name='Arkadaşının adını ve soyadını yaz.', p_email='Arkadaşının e-posta adresini yaz.', p_same='Arkadaşının e-posta adresi seninkinden farklı olmalı.', p_phone='Arkadaşının telefon numarasını yaz.', p_noapp='Bu e-postayla bu programa yapılmış onaylı bir başvuru bulamadık. Arkadaşının da başvuru formunu doldurması ve başvurusunun onaylanması gerekiyor.', p_pending='Arkadaşının başvurusu henüz onaylanmadı. Onaylandığında Birlikte Gel ile ödemeyi yapabilirsin.', p_paid='Arkadaşının kaydı zaten ödenmiş ya da başka bir Birlikte Gel kaydına bağlı.', pair='Bu programda Birlikte Gel kaydı şu an yapılamıyor.'),
    pm_h='Nasıl ödemek istersin?', pm_card='Kredi kartı', pm_card_s='2 taksite kadar vade farksız', pm_bank='Havale / EFT', pm_bank_s='%5 indirimli', bank_disc='Havale indirimi (%5)', inst_fee='Vade farkı (%{r})', inst_line='{n} taksit × {m}', inst_opt1='Tek çekim', inst_optn='{n} taksit', inst_free='vade farksız', inst_plus='+%{r} vade farkı',
    mem='Üyelik bilgileri', mem_note='Bu bilgiler üyelik sözleşmesine ve faturaya yazılır.', idno='T.C. kimlik no (yabancı uyrukluysan pasaport no)', address='Açık adres', minorq='18 yaşından küçüğüm', guardian='Yasal temsilcinin (veli) adı soyadı',
@@ -92,6 +93,7 @@ T = {
    card='Card details', holder='Name on card', cardno='Card number', exp='Expiry (MM/YY)', cvv='CVV',
    consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    cn=dict(atolye='Workshop Participation Agreement', kamp='Camp Participation Agreement'),
+   gc_h='Parent / guardian approval', gc_note_app='The participant is under 18. The participation agreement must be accepted by the participant’s parent or legal guardian. The name of the person accepting is recorded with the date, time and IP address.', gc_note_d='If the participant is under 18, registration and acceptance of the agreement are done by a parent or legal guardian. Enter the participant’s details above and the parent / guardian’s details below.', gc_name='Full name of the parent / guardian accepting', gc_ok='As the participant’s{n} parent / legal guardian, I have read the participation agreement and the pre-contract information form and accept them on the participant’s behalf.', d_minor='The participant is under 18 (I am filling this in as their parent / guardian)', dg_name='Parent / guardian full name', dg_rel='Relationship', dg_rels=[('anne','Mother'),('baba','Father'),('vasi','Legal guardian'),('diger','Other legal representative')], dg_phone='Parent / guardian phone', dg_email='Parent / guardian email (optional)', gc_err=dict(gc_name='Enter the full name of the parent / guardian accepting.', gc_ok='The agreement must be accepted by the parent / guardian.', g_name='Enter the parent / guardian’s full name.', g_relation='Select the relationship.', g_phone='Enter the parent / guardian’s phone number.', g_email='Check the parent / guardian’s email address.', g_consent='The agreement must be accepted by the parent / guardian.'),
    pt_h='Registration', pt_single='One person', pt_pair='Come Together · 2 people', pt_each='{m} per person', pt_partner='Second participant', pt_note='With Come Together you register as two. You pay for both; enter your friend’s details so we can register them too.', pt_note_app='With Come Together you pay once for both of you. Your friend must also have applied for this programme and been approved; enter the email address they used in their application.', pt_email_app='Email your friend used to apply', pt_name='Full name', pt_email='Email', pt_phone='Phone (WhatsApp)', pt_err=dict(p_name='Enter your friend’s full name.', p_email='Enter your friend’s email address.', p_same='Your friend’s email must be different from yours.', p_phone='Enter your friend’s phone number.', p_noapp='We could not find an approved application for this programme with that email. Your friend also needs to apply and be approved.', p_pending='Your friend’s application has not been approved yet. Once it is, you can pay with Come Together.', p_paid='Your friend’s place is already paid or linked to another Come Together registration.', pair='Come Together registration is not available for this programme right now.'),
    pm_h='How would you like to pay?', pm_card='Credit card', pm_card_s='up to 2 instalments, no extra charge', pm_bank='Bank transfer', pm_bank_s='5% discount', bank_disc='Bank transfer discount (5%)', inst_fee='Instalment charge ({r}%)', inst_line='{n} instalments × {m}', inst_opt1='Single payment', inst_optn='{n} instalments', inst_free='no extra charge', inst_plus='+{r}% charge',
    mem='Membership details', mem_note='These details are written on the membership agreement and the invoice.', idno='Turkish ID number (passport number if you are not a Turkish citizen)', address='Full address', minorq='I am under 18', guardian='Full name of your parent or legal guardian',
@@ -191,6 +193,7 @@ CSS = '''
 .ptb{appearance:none;-webkit-appearance:none;color:#111;text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:14px;padding:11px 14px;cursor:pointer;font:inherit;display:grid;gap:2px}
 .ptb b{font-size:15px}.ptb small{font-size:13px;color:#555;font-weight:700;white-space:nowrap}.ptb[aria-checked=true]{border-color:#000;box-shadow:0 0 0 2px #000 inset;background:#F6F4EA}
 .ptb[data-pair="1"] b::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#E4452F;margin-right:7px;vertical-align:1px}
+.pairfs [hidden],.gsec [hidden]{display:none!important}
 .pairfs{border:0;margin:0 0 26px;padding:18px 18px 4px;background:#F6F4EA;border-radius:16px}.pairfs legend{font-size:20px;font-weight:900;padding:0;float:left;width:100%;margin-bottom:10px}.pairfs legend+*{clear:both}
 #mem-fs textarea{font:inherit;padding:12px 14px;border:1.5px solid #bbb;border-radius:12px;width:100%;box-sizing:border-box;resize:vertical}
 .dcode{margin:16px 0 0}
@@ -268,6 +271,19 @@ def pay_page(lang):
         <button type="button" class="pmb" role="radio" aria-checked="true" data-m="card"><b>{x["pm_card"]}</b></button>
         <button type="button" class="pmb" role="radio" aria-checked="false" data-m="bank"><b>{x["pm_bank"]}</b><small>{x["pm_bank_s"]}</small></button>
       </div>
+      <fieldset id="gc-fs" class="pairfs" hidden>
+        <legend>{x["gc_h"]}</legend>
+        <p class="memnote" id="gc-note">{x["gc_note_app"]}</p>
+        <div class="fgrid" id="dg-fields" hidden>
+          <div class="fld half-m"><label for="dg-name">{x["dg_name"]}</label><input id="dg-name" autocomplete="off" maxlength="100"><div class="msg" id="m-g_name"></div></div>
+          <div class="fld half-m"><label for="dg-rel">{x["dg_rel"]}</label><select id="dg-rel"><option value=""></option>{''.join(f'<option value="{k}">{v}</option>' for k, v in x['dg_rels'])}</select><div class="msg" id="m-g_relation"></div></div>
+          <div class="fld half-m"><label for="dg-phone">{x["dg_phone"]}</label><input id="dg-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="25"><div class="msg" id="m-g_phone"></div></div>
+          <div class="fld half-m"><label for="dg-email">{x["dg_email"]}</label><input id="dg-email" type="email" inputmode="email" autocomplete="off" maxlength="120"><div class="msg" id="m-g_email"></div></div>
+        </div>
+        <div class="fld full" id="gc-name-w"><label for="gc-name">{x["gc_name"]}</label><input id="gc-name" autocomplete="off" maxlength="100"><div class="msg" id="m-gc_name"></div></div>
+        <label class="consent full" style="margin:6px 0 0"><input type="checkbox" id="gc-ok"><span id="gc-t"></span></label>
+        <div class="msg" id="m-gc_ok" style="color:var(--red);font-weight:700;font-size:13px"></div>
+      </fieldset>
       <fieldset id="pair-fs" class="pairfs" hidden>
         <legend>{x["pt_partner"]}</legend>
         <p class="memnote" id="pt-note">{x["pt_note"]}</p>
@@ -310,6 +326,7 @@ def pay_page(lang):
             <div class="fld full"><label for="f-name">{x["name"]}</label><input id="f-name" autocomplete="name" required><div class="msg" id="m-name"></div></div>
             <div class="fld half-m"><label for="f-email">{x["email"]}</label><input id="f-email" type="email" autocomplete="email" inputmode="email" required><div class="msg" id="m-email"></div></div>
             <div class="fld half-m"><label for="f-phone">{x["phone"]}</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required><div class="msg" id="m-phone"></div></div>
+            <label class="consent full" style="margin:0" id="d-minor-w" hidden><input type="checkbox" id="d-minor"><span>{x["d_minor"]}</span></label>
           </div>
         </fieldset>
         <fieldset id="mem-fs" hidden>
@@ -335,7 +352,7 @@ def pay_page(lang):
         <label class="consent"><input type="checkbox" id="f-consent"><span id="consent-t"></span></label>
         <div class="msg" id="m-consent" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
         <label class="consent"><input type="checkbox" id="f-mkt"><span id="mkt-t">{x["mkt"]}</span></label>
-        <p class="minor" id="minor-p">{x["minor"]}</p>
+        <p class="minor" id="minor-p" hidden>{x["minor"]}</p>
         <button class="btn paybtn" id="paybtn" type="submit"></button>
       </form>
       </div>
@@ -422,6 +439,31 @@ def pay_page(lang):
     return e;
   };
   const showPErrs = e => { ['p_name', 'p_email', 'p_phone'].forEach(k => pmsg(k, e[k])); const f = Object.keys(e)[0]; if (f) { $(f.replace('_', '-')).focus(); return true; } return false; };
+  let MINOR = false;
+  const gcSet = (on, child) => { MINOR = on; $('gc-fs').hidden = !on; $('gc-t').textContent = T.gc.ok.replace('{n}', child ? ' (' + child + ')' : ''); };
+  const gmsg = (k, msg) => { const id = {gc_name:'gc-name', g_name:'dg-name', g_relation:'dg-rel', g_phone:'dg-phone', g_email:'dg-email', gc_ok:'gc-ok'}[k]; if ($(id)) $(id).setAttribute('aria-invalid', !!msg); if ($('m-' + k)) $('m-' + k).textContent = msg || ''; };
+  ['gc-name', 'dg-name', 'dg-phone', 'dg-email'].forEach(id => $(id).addEventListener('input', () => gmsg({'gc-name':'gc_name','dg-name':'g_name','dg-phone':'g_phone','dg-email':'g_email'}[id], '')));
+  $('dg-rel').addEventListener('change', () => gmsg('g_relation', '')); $('gc-ok').addEventListener('change', () => gmsg('gc_ok', ''));
+  const gcData = () => {
+    if (!MINOR) return {};
+    if (APP) return {guardianConsent: $('gc-ok').checked, guardianName: $('gc-name').value.trim()};
+    const g = {name: $('dg-name').value.trim(), relation: $('dg-rel').value, phone: $('dg-phone').value.trim(), email: $('dg-email').value.trim()};
+    return {minor: true, guardian: g, guardianConsent: $('gc-ok').checked, guardianName: g.name};
+  };
+  const gcErrs = () => {
+    const e = {}; if (!MINOR) return e; const d = gcData();
+    if (APP) { if (d.guardianName.length < 3) e.gc_name = T.gc.err.gc_name; }
+    else {
+      if (d.guardian.name.length < 3) e.g_name = T.gc.err.g_name;
+      if (!d.guardian.relation) e.g_relation = T.gc.err.g_relation;
+      if (d.guardian.phone.replace(/\\D/g, '').length < 7) e.g_phone = T.gc.err.g_phone;
+      if (d.guardian.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(d.guardian.email)) e.g_email = T.gc.err.g_email;
+    }
+    if (!d.guardianConsent) e.gc_ok = T.gc.err.gc_ok;
+    return e;
+  };
+  const showGcErrs = e => { ['gc_name', 'g_name', 'g_relation', 'g_phone', 'g_email', 'gc_ok'].forEach(k => gmsg(k, e[k])); const f = Object.keys(e)[0]; if (f) { const id = {gc_name:'gc-name', g_name:'dg-name', g_relation:'dg-rel', g_phone:'dg-phone', g_email:'dg-email', gc_ok:'gc-ok'}[f]; $(id).focus(); return true; } return false; };
+  const gcServer = err => { if (err === 'g_consent') return showGcErrs({gc_ok: T.gc.err.gc_ok}); if (err && err.startsWith('g_')) return showGcErrs({[err]: T.gc.err[err]}); return false; };
   const codeFail = reason => { clearCode(); $('d-row').hidden = false; dmsg(T.dc.e[reason] || T.dc.e.invalid); $('d-in').focus(); };
   const gate = (prog) => {
     const CT = prog && prog.type === 'uyelik' ? 'uyelik' : prog && prog.type === 'kamp' ? 'kamp' : 'atolye';
@@ -452,6 +494,7 @@ def pay_page(lang):
       if (typeof d.price === 'number' && d.net) $('s-vat').textContent = T.vat.replace('{net}', fmt(d.net, d.currency)).replace('{r}', d.vat).replace('{v}', fmt(d.price - d.net, d.currency));
       $('b-hello').textContent = T.hello.replace('{n}', d.name.split(' ')[0]);
       if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) { initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null); initPair(prog); }
+      if (d.minor && d.status === 'approved') { gcSet(true, d.name); $('gc-name').value = d.guardianName || ''; }
       $('b-hello').hidden = false; $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
       if (d.iban) {
         $('b-name').textContent = d.ibanName; $('b-iban').textContent = d.iban.replace(/\\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
@@ -470,9 +513,10 @@ def pay_page(lang):
       $('b-done').addEventListener('click', async () => {
         if (!READ) { $('m-bconsent').textContent = T.ct_need; $('ctbox').focus(); return; }
         if (showPErrs(partnerErrs())) return;
+        if (showGcErrs(gcErrs())) return;
         if (!$('b-consent').checked) { $('m-bconsent').textContent = T.bconsent; $('b-consent').focus(); return; }
         $('b-done').disabled = true;
-        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined, method: 'bank', pair: PAIR || undefined, partner: partner()})}); const j = await r.json(); if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } if (j.error && j.error.startsWith('p_')) { $('b-done').disabled = false; showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(j.error) ? 'p_email' : j.error]: T.pt.err[j.error]}); return; } if (j.error === 'pair') { $('b-done').disabled = false; $('m-bconsent').textContent = T.pt.err.pair; return; } setState(j.status || 'payment_reported'); }
+        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT, code: CODE || undefined, method: 'bank', consent: true, pair: PAIR || undefined, partner: partner(), ...gcData()})}); const j = await r.json(); if (gcServer(j.error)) { $('b-done').disabled = false; return; } if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } if (j.error && j.error.startsWith('p_')) { $('b-done').disabled = false; showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(j.error) ? 'p_email' : j.error]: T.pt.err[j.error]}); return; } if (j.error === 'pair') { $('b-done').disabled = false; $('m-bconsent').textContent = T.pt.err.pair; return; } setState(j.status || 'payment_reported'); }
         catch { $('b-done').disabled = false; }
       });
       if (d.card && d.status === 'approved' && typeof prog.price === 'number') {
@@ -500,8 +544,9 @@ def pay_page(lang):
     CARD();
   }
   function CARD() {
-    legal($('consent-t'), p);
+    legal($('consent-t'), p); const form0 = $('pay-form');
     const MEM = p.type === 'uyelik';
+    if (!MEM && !APP) { $('d-minor-w').hidden = false; $('gc-note').textContent = T.gc.note_d; $('gc-name-w').hidden = true; form0.insertBefore($('gc-fs'), $('f-consent').closest('label')); $('d-minor').addEventListener('change', () => { gcSet($('d-minor').checked, ''); $('dg-fields').hidden = !$('d-minor').checked; }); }
     if (MEM) { $('mem-fs').hidden = false; $('minor-p').hidden = true; $('mkt-t').innerHTML = T.mkt_m; $('m-minor').addEventListener('change', () => { $('m-guard-w').hidden = !$('m-minor').checked; }); }
     const tcOk = v => { if (!/^[1-9][0-9]{10}$/.test(v)) return false; const d = v.split('').map(Number); const o = d[0]+d[2]+d[4]+d[6]+d[8], e = d[1]+d[3]+d[5]+d[7]; return (o * 7 - e) %% 10 === d[9] && d.slice(0, 10).reduce((a, b) => a + b, 0) %% 10 === d[10]; };
     const idOk = v => /^[0-9]{11}$/.test(v) ? tcOk(v) : /^[A-Z0-9]{6,20}$/i.test(v);
@@ -534,7 +579,7 @@ def pay_page(lang):
       if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v.email)) errs.email = T.err.email;
       if (digits(v.phone).length < 7) errs.phone = T.err.phone;
       }
-      const mem = MEM ? {idno: $('m-idno-i').value.replace(/\s+/g, '').toUpperCase(), address: $('m-addr-i').value.trim(), minor: $('m-minor').checked, guardian: $('m-guard-i').value.trim()} : null;
+      const mem = MEM ? {idno: $('m-idno-i').value.replace(/\\s+/g, '').toUpperCase(), address: $('m-addr-i').value.trim(), minor: $('m-minor').checked, guardian: $('m-guard-i').value.trim()} : null;
       if (MEM) { if (!idOk(mem.idno)) errs.idno = T.err.idno; if (mem.address.length < 10) errs.address = T.err.address; if (mem.minor && mem.guardian.length < 3) errs.guardian = T.err.guardian; }
       const FREE = FINAL() === 0;
       if (!FREE) {
@@ -551,16 +596,18 @@ def pay_page(lang):
       const first = Object.keys(errs)[0];
       if (first && ['name','email','phone','idno','address','guardian'].includes(first)) { $(fields[first]).focus(); showPErrs(perr); return; }
       if (showPErrs(perr)) return;
+      if (showGcErrs(gcErrs())) return;
       if (first) { ($(fields[first]) || $('f-consent')).focus(); return; }
       btn.disabled = true; btn.textContent = T.paying;
       try {
         // Kart bilgileri bu isteğe EKLENMEZ; yalnızca kişi ve program bilgisi gider.
         const r = await fetch('/api/pay-start', {method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined, pair: PAIR || undefined, partner: partner()})});
+          body: JSON.stringify({b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined, pair: PAIR || undefined, partner: partner(), ...gcData()})});
         const d = await r.json().catch(() => ({error: r.status === 404 ? 'not_configured' : 'gateway'}));
         if (d.error === 'code') { btn.disabled = false; codeFail(d.reason); showTotal(); return; }
         if (d.error && d.error.startsWith('p_')) { btn.disabled = false; showTotal(); showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(d.error) ? 'p_email' : d.error]: T.pt.err[d.error]}); return; }
         if (d.error === 'pair') { btn.disabled = false; showTotal(); showAlert(T.pt.err.pair); return; }
+        if (gcServer(d.error)) { btn.disabled = false; showTotal(); return; }
         if (r.ok && d.free && d.redirect) { location.href = d.redirect; return; }
         if (!r.ok || !d.sessionId) throw new Error(d.error || 'gateway');
         // Kart bilgileri doğrudan Tosla'ya gönderilir.
@@ -576,13 +623,18 @@ def pay_page(lang):
     addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; showTotal(); } });
   }
 }
-</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], free_btn=x['free_btn'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], pm=dict(bank_disc=x['bank_disc'], inst_fee=x['inst_fee'], inst_line=x['inst_line'], o1=x['inst_opt1'], on=x['inst_optn'], free=x['inst_free'], plus=x['inst_plus']), pt=dict(each=x['pt_each'], err=x['pt_err'], note_app=x['pt_note_app'], email_app=x['pt_email_app']), dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
+</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], free_btn=x['free_btn'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], pm=dict(bank_disc=x['bank_disc'], inst_fee=x['inst_fee'], inst_line=x['inst_line'], o1=x['inst_opt1'], on=x['inst_optn'], free=x['inst_free'], plus=x['inst_plus']), gc=dict(ok=x['gc_ok'], note_d=x['gc_note_d'], err=x['gc_err']), pt=dict(each=x['pt_each'], err=x['pt_err'], note_app=x['pt_note_app'], email_app=x['pt_email_app']), dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
     return shell(lang, prefix, lang_href, x['title'], CSS, body, js, noindex=True)
 
 
 A = {
  'tr': dict(title='Başvuru — NO Tiyatro', kick='International Stage Lab.', h1='Başvuru formu',
    lede='Başvurunu inceleyip en kısa sürede sana dönüş yapacağız. Başvurun onaylanınca ödeme linkin e-posta ve WhatsApp ile gelecek.',
+   who='Bu formu kim dolduruyor?', who_self='Katılımcının kendisiyim', who_g='Katılımcının velisi / yasal temsilcisiyim',
+   psec='Katılımcı bilgileri', psec_g='Aşağıdaki alanlara katılımcının (çocuğunun) bilgilerini yaz. Senin bilgilerini bir sonraki bölümde alacağız.',
+   gsec='Veli / yasal temsilci bilgileri', gsec_note='Katılımcı programın başladığı tarihte 18 yaşından küçük olacak. Başvuruyla ilgili tüm yazışmaları ve ödeme bağlantısını veliye göndeririz; katılım sözleşmesini ödeme aşamasında veli onaylar.', gsec_self='18 yaşından küçük olduğun için velinin bilgileri gerekiyor. Ödeme bağlantısı velinin e-postasına gider ve sözleşmeyi velin onaylar.',
+   g_name='Velinin adı soyadı', g_rel='Yakınlığı', g_rels=[('anne','Anne'),('baba','Baba'),('vasi','Yasal vasi'),('diger','Diğer yasal temsilci')], g_phone='Velinin telefonu (WhatsApp)', g_email='Velinin e-postası',
+   kvkk_g='Katılımcının velisi / yasal temsilcisi olarak (ya da velimin bilgisi ve onayıyla) kişisel verilerin <a href="{r}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a> kapsamında başvurunun değerlendirilmesi için işlenmesini kabul ediyorum.',
    prog='Başvurmak istediğin programlar', prog_hint='Birden fazla program seçebilirsin; her biri ayrı değerlendirilir.', name='Ad soyad', birth='Doğum tarihi', email='E-posta', phone='Telefon (WhatsApp)', ig='Instagram kullanıcı adı', opt='isteğe bağlı', city='Yaşadığın şehir',
    eng='İngilizce seviyen', student='Aktif öğrenci misin?', yes='Evet', no='Hayır', school='Okuduğun ya da mezun olduğun okul / bölüm', last='Katıldığın eğitim programları veya atölyeler', cv='CV', cv_hint='PDF ya da Word, en fazla 4 MB.', cv_btn='Dosya seç', cv_none='Dosya seçilmedi', cv_up='Yükleniyor…', cv_ok='Yüklendi', cv_rm='Kaldır', why='Bu programa neden katılmak istiyorsun?',
    kvkk='Kişisel verilerimin <a href="{r}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a> kapsamında başvurumun değerlendirilmesi için işlenmesini kabul ediyorum.',
@@ -591,9 +643,14 @@ A = {
    dup_h='Bu programa zaten başvurmuşsun.', dup_p='Aynı programa ikinci kez başvuru alınmıyor. Önceki başvurun ({id}) kayıtlı; sonucunu e-posta ve WhatsApp ile bildireceğiz. Başka bir programa başvurmak istersen formu yeniden doldurabilirsin.',
    fallback='Başvuru sistemine şu an ulaşılamıyor. Başvurunu bu formdan da yapabilirsin:', fallback_btn='Başvuru formunu aç', home='Ana sayfa',
    levels=['A1 (Başlangıç)','A2 (Temel)','B1 (Orta)','B2 (Orta üstü)','C1 (İleri)','C2 (Anadile yakın)'],
-   err=dict(full='Seçtiğin programlardan birinin kontenjanı doldu. Lütfen seçimini güncelle.', full_tag='Kontenjan doldu', few_tag='Son yerler', cv_type='Lütfen PDF ya da Word dosyası yükle.', cv_big='Dosya 4 MB’tan büyük olamaz.', cv_fail='CV yüklenemedi, tekrar dene.', program='En az bir program seç.', name='Adını ve soyadını yaz.', birth='Doğum tarihini seç.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.', city='Şehrini yaz.', english='İngilizce seviyeni seç.', student='Bir seçenek işaretle.', school='Okulunu ya da bölümünü yaz.', why='Birkaç cümleyle neden katılmak istediğini anlat.', kvkk='Devam etmek için KVKK onayı gerekiyor.', gateway='Bir sorun oluştu. Lütfen tekrar dene.')),
+   err=dict(full='Seçtiğin programlardan birinin kontenjanı doldu. Lütfen seçimini güncelle.', full_tag='Kontenjan doldu', few_tag='Son yerler', cv_type='Lütfen PDF ya da Word dosyası yükle.', cv_big='Dosya 4 MB’tan büyük olamaz.', cv_fail='CV yüklenemedi, tekrar dene.', program='En az bir program seç.', g_name='Velinin adını ve soyadını yaz.', g_relation='Yakınlık derecesini seç.', g_phone='Velinin telefon numarasını yaz.', g_email='Velinin geçerli e-posta adresini yaz.', who='Formu kimin doldurduğunu seç.', name='Adını ve soyadını yaz.', birth='Doğum tarihini seç.', email='Geçerli bir e-posta adresi yaz.', phone='Telefon numaranı yaz.', city='Şehrini yaz.', english='İngilizce seviyeni seç.', student='Bir seçenek işaretle.', school='Okulunu ya da bölümünü yaz.', why='Birkaç cümleyle neden katılmak istediğini anlat.', kvkk='Devam etmek için KVKK onayı gerekiyor.', gateway='Bir sorun oluştu. Lütfen tekrar dene.')),
  'en': dict(title='Application — NO Tiyatro', kick='International Stage Lab.', h1='Application form',
    lede='We will review your application and get back to you as soon as possible. Once approved, your payment link will arrive by email and WhatsApp.',
+   who='Who is filling in this form?', who_self='I am the participant', who_g='I am the participant’s parent / legal guardian',
+   psec='Participant details', psec_g='Enter the participant’s (your child’s) details below. We will ask for your details in the next section.',
+   gsec='Parent / legal guardian details', gsec_note='The participant will be under 18 on the programme start date. We send all correspondence and the payment link to the parent or guardian, who accepts the participation agreement at the payment step.', gsec_self='As you are under 18, we need your parent or guardian’s details. The payment link goes to their email and they accept the agreement.',
+   g_name='Parent / guardian full name', g_rel='Relationship', g_rels=[('anne','Mother'),('baba','Father'),('vasi','Legal guardian'),('diger','Other legal representative')], g_phone='Parent / guardian phone (WhatsApp)', g_email='Parent / guardian email',
+   kvkk_g='As the participant’s parent / legal guardian (or with my guardian’s knowledge and consent), I agree to the personal data being processed to assess this application, as described in the <a href="{r}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    prog='Programmes you are applying for', prog_hint='You can choose more than one; each is reviewed separately.', name='Full name', birth='Date of birth', email='Email', phone='Phone (WhatsApp)', ig='Instagram username', opt='optional', city='City you live in',
    eng='Your English level', student='Are you currently a student?', yes='Yes', no='No', school='School / department you attend or graduated from', last='Training programmes or workshops you have attended', cv='CV', cv_hint='PDF or Word, up to 4 MB.', cv_btn='Choose file', cv_none='No file chosen', cv_up='Uploading…', cv_ok='Uploaded', cv_rm='Remove', why='Why do you want to join this programme?',
    kvkk='I agree to my personal data being processed to assess my application, as described in the <a href="{r}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
@@ -602,7 +659,7 @@ A = {
    dup_h='You have already applied for this programme.', dup_p='We do not accept a second application for the same programme. Your earlier application ({id}) is on file, and we will let you know the outcome by email and WhatsApp. To apply for a different programme, you can fill in the form again.',
    fallback='The application system cannot be reached right now. You can also apply using this form:', fallback_btn='Open the application form', home='Home',
    levels=['A1 (Beginner)','A2 (Elementary)','B1 (Intermediate)','B2 (Upper intermediate)','C1 (Advanced)','C2 (Near native)'],
-   err=dict(full='One of the programmes you selected is now full. Please update your selection.', full_tag='Fully booked', few_tag='Last places', cv_type='Please upload a PDF or Word file.', cv_big='The file must be 4 MB or smaller.', cv_fail='The CV could not be uploaded. Please try again.', program='Please choose at least one programme.', name='Please enter your full name.', birth='Please select your date of birth.', email='Please enter a valid email address.', phone='Please enter your phone number.', city='Please enter your city.', english='Please select your English level.', student='Please choose an option.', school='Please enter your school or department.', why='Tell us in a few sentences why you want to join.', kvkk='Please accept the privacy notice to continue.', gateway='Something went wrong. Please try again.')),
+   err=dict(full='One of the programmes you selected is now full. Please update your selection.', full_tag='Fully booked', few_tag='Last places', cv_type='Please upload a PDF or Word file.', cv_big='The file must be 4 MB or smaller.', cv_fail='The CV could not be uploaded. Please try again.', program='Please choose at least one programme.', g_name='Enter the parent / guardian’s full name.', g_relation='Select the relationship.', g_phone='Enter the parent / guardian’s phone number.', g_email='Enter a valid email for the parent / guardian.', who='Choose who is filling in the form.', name='Please enter your full name.', birth='Please select your date of birth.', email='Please enter a valid email address.', phone='Please enter your phone number.', city='Please enter your city.', english='Please select your English level.', student='Please choose an option.', school='Please enter your school or department.', why='Tell us in a few sentences why you want to join.', kvkk='Please accept the privacy notice to continue.', gateway='Something went wrong. Please try again.')),
 }
 GFORM = 'https://docs.google.com/forms/d/14PzXPCxvlBrst-hDBj_JiiL5kZgiGx2zQC-7AHUgRWA/viewform'
 
@@ -610,8 +667,9 @@ def apply_page(lang):
     x = A[lang]; root = '../' if lang == 'tr' else '../../'
     lang_href = '../en/apply/' if lang == 'tr' else '../../basvuru/'
     progs = [p for p in CAT if p.get('open', True) and p.get('type') != 'uyelik']  # üyelik kartları başvurusuz, doğrudan satın alınır
-    opts = ''.join(f'<label class="pchk"><input type="checkbox" name="prog" value="{p["id"]}"><span><b>{p["title"][lang]}</b><small>{p["date"][lang]}</small></span></label>' for p in progs)
+    opts = ''.join(f'<label class="pchk"><input type="checkbox" name="prog" value="{p["id"]}" data-start="{p.get("start") or ""}"><span><b>{p["title"][lang]}</b><small>{p["date"][lang]}</small></span></label>' for p in progs)
     lv = ''.join(f'<option value="{l[:2]}">{l}</option>' for l in x['levels'])
+    grel = ''.join(f'<option value="{k}">{v}</option>' for k, v in x['g_rels'])
     body = f"""<section class="band" aria-labelledby="h-ap">
   <div class="wrap">
     <p class="kick2">{x['kick']}</p>
@@ -622,11 +680,13 @@ def apply_page(lang):
       <p class="pay-alert" id="alert" role="alert" hidden></p>
       <div class="fgrid">
         <div class="fld full"><span class="lbl2" id="l-prog">{x['prog']}</span><p class="hint">{x['prog_hint']}</p><div class="plist2" id="a-program" role="group" aria-labelledby="l-prog" tabindex="-1">{opts}</div><div class="msg" id="m-program"></div></div>
+        <div class="fld full"><span class="lbl2" id="l-who">{x['who']}</span><div class="radios wrapr" role="radiogroup" aria-labelledby="l-who"><label><input type="radio" name="who" value="self"> {x['who_self']}</label><label><input type="radio" name="who" value="guardian"> {x['who_g']}</label></div><div class="msg" id="m-who"></div></div>
+        <div class="fld full"><h2 class="fsec">{x['psec']}</h2><p class="hint" id="psec-g" hidden>{x['psec_g']}</p></div>
         <div class="fld full"><label for="a-name">{x['name']}</label><input id="a-name" autocomplete="name"><div class="msg" id="m-name"></div></div>
         <div class="fld half-m"><label for="a-birth">{x['birth']}</label><input id="a-birth" type="date" min="1940-01-01" max="2015-12-31"><div class="msg" id="m-birth"></div></div>
         <div class="fld half-m"><label for="a-city">{x['city']}</label><input id="a-city" autocomplete="address-level2"><div class="msg" id="m-city"></div></div>
-        <div class="fld half-m"><label for="a-email">{x['email']}</label><input id="a-email" type="email" autocomplete="email" inputmode="email"><div class="msg" id="m-email"></div></div>
-        <div class="fld half-m"><label for="a-phone">{x['phone']}</label><input id="a-phone" type="tel" autocomplete="tel" inputmode="tel"><div class="msg" id="m-phone"></div></div>
+        <div class="fld half-m"><label for="a-email">{x['email']} <small class="ifminor" hidden>({x['opt']})</small></label><input id="a-email" type="email" autocomplete="email" inputmode="email"><div class="msg" id="m-email"></div></div>
+        <div class="fld half-m"><label for="a-phone">{x['phone']} <small class="ifminor" hidden>({x['opt']})</small></label><input id="a-phone" type="tel" autocomplete="tel" inputmode="tel"><div class="msg" id="m-phone"></div></div>
         <div class="fld half-m"><label for="a-ig">{x['ig']} <small>({x['opt']})</small></label><input id="a-ig" autocomplete="off" placeholder="@"></div>
         <div class="fld half-m"><label for="a-english">{x['eng']}</label><select id="a-english"><option value=""></option>{lv}</select><div class="msg" id="m-english"></div></div>
         <div class="fld full"><span class="lbl2" id="l-student">{x['student']}</span><div class="radios" role="radiogroup" aria-labelledby="l-student"><label><input type="radio" name="student" value="yes"> {x['yes']}</label><label><input type="radio" name="student" value="no"> {x['no']}</label></div><div class="msg" id="m-student"></div></div>
@@ -634,9 +694,17 @@ def apply_page(lang):
         <div class="fld full"><label for="a-last">{x['last']} <small>({x['opt']})</small></label><textarea id="a-last" rows="3"></textarea></div>
         <div class="fld full"><span class="lbl2">{x['cv']} <small>({x['opt']})</small></span><div class="cvbox"><label class="btn ghost cvbtn" for="a-cv">{x['cv_btn']}</label><input type="file" id="a-cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr"><span id="cv-name" class="cvname">{x['cv_none']}</span><button type="button" id="cv-rm" class="copy" hidden>{x['cv_rm']}</button></div><p class="hint" style="margin-top:6px">{x['cv_hint']}</p><div class="msg" id="m-cv"></div></div>
         <div class="fld full"><label for="a-why">{x['why']}</label><textarea id="a-why" rows="5"></textarea><div class="msg" id="m-why"></div></div>
+        <div class="fld full gsec" id="g-sec" hidden><h2 class="fsec">{x['gsec']}</h2><p class="hint" id="g-note">{x['gsec_note']}</p>
+          <div class="fgrid">
+            <div class="fld half-m"><label for="g-name">{x['g_name']}</label><input id="g-name" autocomplete="off" maxlength="100"><div class="msg" id="m-g_name"></div></div>
+            <div class="fld half-m"><label for="g-rel">{x['g_rel']}</label><select id="g-rel"><option value=""></option>{grel}</select><div class="msg" id="m-g_relation"></div></div>
+            <div class="fld half-m"><label for="g-phone">{x['g_phone']}</label><input id="g-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="25"><div class="msg" id="m-g_phone"></div></div>
+            <div class="fld half-m"><label for="g-email">{x['g_email']}</label><input id="g-email" type="email" inputmode="email" autocomplete="off" maxlength="120"><div class="msg" id="m-g_email"></div></div>
+          </div>
+        </div>
         <input type="text" id="a-website" name="no_fill_hp" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
-      <label class="consent" style="margin-top:18px"><input type="checkbox" id="a-kvkk"><span>{x['kvkk'].format(r=root)}</span></label>
+      <label class="consent" style="margin-top:18px"><input type="checkbox" id="a-kvkk"><span id="kvkk-t" data-g="{x['kvkk_g'].format(r=root).replace('"','&quot;')}">{x['kvkk'].format(r=root)}</span></label>
       <div class="msg" id="m-kvkk" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
       <label class="consent"><input type="checkbox" id="a-mkt"><span>{x['mkt']}</span></label>
       <button class="btn paybtn" id="a-send" type="submit">{x['send']}</button>
@@ -657,10 +725,25 @@ def apply_page(lang):
     if (v !== 'few') { c.checked = false; c.disabled = true; c.closest('.pchk').classList.add('off'); }
   })).catch(() => {});
   const T0 = Date.now();
+  const KV0 = $('kvkk-t').innerHTML, KVG = $('kvkk-t').dataset.g;
+  const ageAt = (b, d) => { const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(b || ''); if (!m) return null; const t = d ? new Date(d + 'T12:00:00Z') : new Date(); let a = t.getUTCFullYear() - +m[1]; if (t.getUTCMonth() + 1 < +m[2] || (t.getUTCMonth() + 1 === +m[2] && t.getUTCDate() < +m[3])) a--; return a; };
+  const who = () => (document.querySelector('input[name=who]:checked') || {}).value || '';
+  const isMinor = () => { const st = [...document.querySelectorAll('input[name=prog]:checked')].map(c => c.dataset.start).filter(Boolean).sort()[0]; const a = ageAt($('a-birth').value, st); return a !== null && a < 18; };
+  const syncMinor = () => {
+    const m = isMinor(), g = who() === 'guardian';
+    $('psec-g').hidden = !g; $('g-sec').hidden = !m;
+    $('g-note').textContent = g ? X.gsec_note : X.gsec_self;
+    document.querySelectorAll('.ifminor').forEach(e => e.hidden = !m);
+    $('kvkk-t').innerHTML = m ? KVG : KV0;
+  };
+  $('a-birth').addEventListener('change', syncMinor); $('a-birth').addEventListener('input', syncMinor);
+  document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', () => { setErr('who', ''); syncMinor(); }));
+  document.querySelectorAll('input[name=prog]').forEach(c => c.addEventListener('change', syncMinor));
+  ['g-name','g-rel','g-phone','g-email'].forEach(id => $(id).addEventListener(id === 'g-rel' ? 'change' : 'input', () => { const k = {'g-name':'g_name','g-rel':'g_relation','g-phone':'g_phone','g-email':'g_email'}[id]; $(id).setAttribute('aria-invalid', false); $('m-' + k).textContent = ''; }));
   const picked = () => [...document.querySelectorAll('input[name=prog]:checked')].map(c => c.value);
-  const F = {program:'a-program', name:'a-name', birth:'a-birth', city:'a-city', email:'a-email', phone:'a-phone', english:'a-english', school:'a-school', why:'a-why', kvkk:'a-kvkk'};
+  const F = {who:'a-who-x', g_name:'g-name', g_relation:'g-rel', g_phone:'g-phone', g_email:'g-email', program:'a-program', name:'a-name', birth:'a-birth', city:'a-city', email:'a-email', phone:'a-phone', english:'a-english', school:'a-school', why:'a-why', kvkk:'a-kvkk'};
   const setErr = (k, m) => { const el = $(F[k]); if (el) el.setAttribute('aria-invalid', !!m); $('m-' + k).textContent = m || ''; };
-  Object.entries(F).filter(([k]) => k !== 'program').forEach(([k, id]) => $(id).addEventListener(id === 'a-kvkk' ? 'change' : 'input', () => setErr(k, '')));
+  Object.entries(F).filter(([k]) => k !== 'program' && k !== 'who' && !k.startsWith('g_')).forEach(([k, id]) => $(id).addEventListener(id === 'a-kvkk' ? 'change' : 'input', () => setErr(k, '')));
   document.querySelectorAll('input[name=prog]').forEach(c => c.addEventListener('change', () => setErr('program', '')));
   document.querySelectorAll('input[name=student]').forEach(r => r.addEventListener('change', () => setErr('student', '')));
   let CV = null, CVBUSY = null;
@@ -688,16 +771,26 @@ def apply_page(lang):
     if (v.name.length < 3) er.name = X.err.name;
     if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(v.birth)) er.birth = X.err.birth;
     if (v.city.length < 2) er.city = X.err.city;
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v.email)) er.email = X.err.email;
-    if (v.phone.replace(/\\D/g, '').length < 7) er.phone = X.err.phone;
+    const minor = isMinor();
+    if (!who()) er.who = X.err.who;
+    if (minor ? (v.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v.email)) : !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v.email)) er.email = X.err.email;
+    if (minor ? (v.phone && v.phone.replace(/\\D/g, '').length < 7) : v.phone.replace(/\\D/g, '').length < 7) er.phone = X.err.phone;
+    const gv = {name: $('g-name').value.trim(), relation: $('g-rel').value, phone: $('g-phone').value.trim(), email: $('g-email').value.trim()};
+    if (minor) {
+      if (gv.name.length < 3) er.g_name = X.err.g_name;
+      if (!gv.relation) er.g_relation = X.err.g_relation;
+      if (gv.phone.replace(/\\D/g, '').length < 7) er.g_phone = X.err.g_phone;
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(gv.email)) er.g_email = X.err.g_email;
+    }
     if (!v.english) er.english = X.err.english;
     if (!v.student) er.student = X.err.student;
     if (v.school.length < 2) er.school = X.err.school;
     if (v.why.length < 10) er.why = X.err.why;
     if (!$('a-kvkk').checked) er.kvkk = X.err.kvkk;
-    ['program','name','birth','city','email','phone','english','student','school','why','kvkk'].forEach(k => setErr(k, er[k]));
-    const first = Object.keys(er)[0];
-    if (first) { (first === 'student' ? document.querySelector('input[name=student]') : first === 'program' ? document.querySelector('input[name=prog]') : $(F[first])).focus(); return; }
+    ['who','program','name','birth','city','email','phone','english','student','school','why','g_name','g_relation','g_phone','g_email','kvkk'].forEach(k => setErr(k, er[k]));
+    const first = ['program','who','name','birth','city','email','phone','english','student','school','why','g_name','g_relation','g_phone','g_email','kvkk'].find(k => er[k]);
+    if (first) { (first === 'student' ? document.querySelector('input[name=student]') : first === 'who' ? document.querySelector('input[name=who]') : first === 'program' ? document.querySelector('input[name=prog]') : $(F[first])).focus(); return; }
+    v.filledBy = who(); if (minor) v.guardian = gv;
     const btn = $('a-send'), label = btn.textContent; btn.disabled = true; btn.textContent = X.sending;
     try {
       if (CVBUSY) await CVBUSY;
@@ -705,7 +798,7 @@ def apply_page(lang):
       const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, website:$('a-website').value, t: Date.now() - T0})});
       if (r.status === 404 || r.status >= 500) throw new TypeError('down');
       const d = await r.json();
-      if (!r.ok) { const k = d.error in X.err ? d.error : 'gateway'; if (k in F || k === 'student') { setErr(k, X.err[k]); } else alertBox(esc(X.err[k])); btn.disabled = false; btn.textContent = label; return; }
+      if (!r.ok) { const k = d.error in X.err ? d.error : 'gateway'; if (k.startsWith('g_')) syncMinor(); if (k in F || k === 'student') { setErr(k, X.err[k]); } else alertBox(esc(X.err[k])); btn.disabled = false; btn.textContent = label; return; }
       $('apform').hidden = true; document.querySelector('.lede').hidden = true;
       $('done').hidden = false;
       $('done').innerHTML = `<div class="ic ok"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div>${(d.applications || []).every(a => a.duplicate) ? `<h2>${esc(X.dup_h)}</h2><p class="lede" style="margin:14px 0 18px">${esc(X.dup_p.replace('{id}', d.applications.map(a => a.id).join(', ')))}</p>` : `<h2>${esc(X.ok_h)}</h2><p class="lede" style="margin:14px 0 18px">${esc(X.ok_p.replace('{n}', v.name.split(' ')[0]))}</p>`}<ul class="aplist">${(d.applications || []).map(a => `<li><b>${esc(a.program)}</b> · ${esc(a.id)}${a.duplicate ? ' <small>(' + esc(X.dup_s) + ')</small>' : ''}</li>`).join('')}</ul><a class="btn solid" href="../">${esc(X.home)}</a>`;
@@ -716,8 +809,8 @@ def apply_page(lang):
     }
   });
 }
-</script>""" % (json.dumps({k: x[k] for k in ['err','sending','ok_h','ok_p','dup_s','dup_h','dup_p','fallback','fallback_btn','home','cv_none','cv_up','cv_ok']}, ensure_ascii=False), lang, GFORM)
-    css = CSS + '.apform{max-width:820px}.hint{font-size:13px;color:#666;margin:-4px 0 10px}.cvbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fld label.cvbtn{display:inline-flex;align-items:center;margin:0;cursor:pointer;min-height:44px}.cvname{font-weight:600;color:#444;overflow-wrap:anywhere}.fld input.sr{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}.cvbox:focus-within .cvbtn{outline:3px solid var(--red);outline-offset:2px}.copy{border:1.5px solid #000;background:#fff;border-radius:999px;padding:4px 12px;font:800 12px Urbanist,system-ui,sans-serif;cursor:pointer}.plist2{display:grid;gap:8px}.pchk{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #ccc;border-radius:12px;padding:12px 14px;cursor:pointer}.pchk:has(input:checked){border-color:#000;background:#F6F4EA}.pchk input{width:20px;height:20px;margin-top:2px;accent-color:#000;flex:0 0 20px}.pchk span{display:grid;gap:2px}.pchk small{color:#666;font-weight:600}.pchk.off{opacity:.55;cursor:not-allowed}.ptag{justify-self:start;font-style:normal;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;margin-top:4px;background:#fde9e6;color:#9b2a18}.ptag.few{background:#fff1d6;color:#8a5300}.fld .pchk{display:flex;font-size:15px;font-weight:600;margin:0}.fld .pchk input,.fld .radios input{width:20px;height:20px;min-height:0;padding:0;border-radius:4px;flex:0 0 20px}.fld .pchk b{font-weight:800}.aplist{margin:0 0 20px;padding-left:20px;line-height:1.8}.apform textarea{width:100%;box-sizing:border-box;border:1.5px solid #bdbdbd;border-radius:12px;padding:12px 14px;font:600 16px Urbanist,system-ui,sans-serif;resize:vertical}.apform textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}.lbl2{display:block;font-size:14px;font-weight:800;margin-bottom:8px}.radios{display:flex;gap:22px}.radios label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.radios input{width:20px;height:20px;accent-color:#000}.fld small{font-weight:600;color:#777}.apform .paybtn{margin-top:6px}'
+</script>""" % (json.dumps({k: x[k] for k in ['err','sending','ok_h','ok_p','dup_s','dup_h','dup_p','fallback','fallback_btn','home','cv_none','cv_up','cv_ok','gsec_note','gsec_self']}, ensure_ascii=False), lang, GFORM)
+    css = CSS + '.apform{max-width:820px}.hint{font-size:13px;color:#666;margin:-4px 0 10px}.cvbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fld label.cvbtn{display:inline-flex;align-items:center;margin:0;cursor:pointer;min-height:44px}.cvname{font-weight:600;color:#444;overflow-wrap:anywhere}.fld input.sr{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}.cvbox:focus-within .cvbtn{outline:3px solid var(--red);outline-offset:2px}.copy{border:1.5px solid #000;background:#fff;border-radius:999px;padding:4px 12px;font:800 12px Urbanist,system-ui,sans-serif;cursor:pointer}.plist2{display:grid;gap:8px}.pchk{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #ccc;border-radius:12px;padding:12px 14px;cursor:pointer}.pchk:has(input:checked){border-color:#000;background:#F6F4EA}.pchk input{width:20px;height:20px;margin-top:2px;accent-color:#000;flex:0 0 20px}.pchk span{display:grid;gap:2px}.pchk small{color:#666;font-weight:600}.pchk.off{opacity:.55;cursor:not-allowed}.ptag{justify-self:start;font-style:normal;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;margin-top:4px;background:#fde9e6;color:#9b2a18}.ptag.few{background:#fff1d6;color:#8a5300}.fld .pchk{display:flex;font-size:15px;font-weight:600;margin:0}.fld .pchk input,.fld .radios input{width:20px;height:20px;min-height:0;padding:0;border-radius:4px;flex:0 0 20px}.fld .pchk b{font-weight:800}.aplist{margin:0 0 20px;padding-left:20px;line-height:1.8}.apform textarea{width:100%;box-sizing:border-box;border:1.5px solid #bdbdbd;border-radius:12px;padding:12px 14px;font:600 16px Urbanist,system-ui,sans-serif;resize:vertical}.apform textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(228,69,47,.25)}.lbl2{display:block;font-size:14px;font-weight:800;margin-bottom:8px}.radios{display:flex;gap:22px}.radios label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.radios input{width:20px;height:20px;accent-color:#000}.fld small{font-weight:600;color:#777}.apform .paybtn{margin-top:6px}.fsec{font-size:22px;margin:18px 0 0}.gsec{background:#F6F4EA;border-radius:16px;padding:6px 18px 4px}.gsec .fsec{margin-top:10px}.wrapr{flex-wrap:wrap;gap:10px 22px}'
     return shell(lang, '../', lang_href, x['title'], css, body, js)
 
 R = {
@@ -893,7 +986,8 @@ def admin_page():
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
     acts.push(`<button class="btn ghost del" data-del="${esc(o.id)}">Sil</button>`);
-    const info = [...(o.partner ? [['Birlikte Gel · 2. katılımcı', `${esc(o.partner.name)} · <a href="https://wa.me/${phoneWa(o.partner.phone)}" target="_blank" rel="noopener">${esc(o.partner.phone)}</a> · <a href="mailto:${esc(o.partner.email)}">${esc(o.partner.email)}</a>`, true]] : []), ['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], ['E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ['Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
+    const REL = {anne:'Anne', baba:'Baba', vasi:'Yasal vasi', diger:'Diğer yasal temsilci'};
+    const info = [...(o.guardian ? [['Veli / yasal temsilci', `<b>${esc(o.guardian.name)}</b> · ${esc(REL[o.guardian.relation] || o.guardian.relation || '')} · <a href="https://wa.me/${phoneWa(o.guardian.phone)}" target="_blank" rel="noopener">${esc(o.guardian.phone)}</a> · <a href="mailto:${esc(o.guardian.email)}">${esc(o.guardian.email)}</a>${o.filledBy === 'guardian' ? ' <small>(formu veli doldurdu)</small>' : ' <small>(formu katılımcı doldurdu)</small>'}`, true]] : []), ...(o.consent && o.consent.by === 'guardian' ? [['Sözleşme onayı', `Veli: ${esc(o.consent.name)} · ${dt(o.consent.at)}`, true]] : []), ...(o.partner ? [['Birlikte Gel · 2. katılımcı', `${esc(o.partner.name)} · <a href="https://wa.me/${phoneWa(o.partner.phone)}" target="_blank" rel="noopener">${esc(o.partner.phone)}</a> · <a href="mailto:${esc(o.partner.email)}">${esc(o.partner.email)}</a>`, true]] : []), ['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], [o.guardian ? 'E-posta (veli · yazışma)' : 'E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ...(o.participantEmail || o.participantPhone ? [['Katılımcının kendi iletişimi', esc([o.participantEmail, o.participantPhone].filter(Boolean).join(' · '))]] : []), [o.guardian ? 'Telefon (veli)' : 'Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
       .concat([['Uyarı', o.suspect ? 'Otomatik bot kontrolüne takıldı (gizli alan dolu ya da çok hızlı gönderim). Gerçek biri olabilir, kontrol et.' : '']])
       .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL` : ''], ['Beklenen havale tutarı', o.amountDue ? `${o.amountDue} TL (%5 havale indirimi dahil)` : '']])
       .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd></div>`).join('');
@@ -912,7 +1006,7 @@ def admin_page():
     const paid = ORDERS.filter(o => o.status === 'paid'); const sums = {}; paid.forEach(o => { sums[o.currency] = (sums[o.currency] || 0) + o.amount; });
     $('n-orders').textContent = ORDERS.length || '';
     $('stats').innerHTML = `<div><b>${paid.length}</b>kartla ödenen</div>` + Object.entries(sums).map(([c, v]) => `<div><b>${money(v, c)}</b>tahsilat</div>`).join('');
-    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}${o.partner ? `<br><small><b>2. katılımcı:</b> ${esc(o.partner.name)} · ${esc(o.partner.phone)} · ${esc(o.partner.email)}</small>` : ''}${o.member ? `<br><small>Kimlik: ${esc(o.member.idno)} · ${esc(o.member.address)}${o.member.guardian ? ' · Veli: ' + esc(o.member.guardian) : ''}</small>` : ''}${o.acceptance ? `<br><small>Sözleşme onayı: ${esc(dt(o.acceptance.at))} · IP ${esc(o.acceptance.ip || '-')}</small>` : ''}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span>${o.needsCheck ? `<br><small class="warn">Kontrol et: ${esc(o.checkReason || 'banka sonucu gelmedi')} · Tosla panelinden bak</small>` : ''}${o.bankMessage && o.status !== 'paid' ? `<br><small>Banka: ${esc(o.bankMessage)}${o.bankCode ? ' (' + esc(o.bankCode) + ')' : ''}</small>` : ''}</td><td>${o.status !== 'paid' && o.status !== 'awaiting_payment' ? `<button class="btn solid" data-opaid="${esc(o.orderId)}" style="padding:6px 14px;font-size:13px;white-space:nowrap;margin-bottom:6px">Ödendi yap</button><br>` : ''}<button class="btn ghost del" data-odel="${esc(o.orderId)}">Sil</button></td></tr>`).join('') || '<tr><td colspan="9">Kartlı ödeme yok.</td></tr>';
+    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}${o.minor && o.guardian ? `<br><small><b>18 yaş altı · veli:</b> ${esc(o.guardian.name)} · ${esc(o.guardian.phone)}${o.consent && o.consent.by === 'guardian' ? ' · sözleşmeyi veli onayladı' : ''}</small>` : ''}${o.partner ? `<br><small><b>2. katılımcı:</b> ${esc(o.partner.name)} · ${esc(o.partner.phone)} · ${esc(o.partner.email)}</small>` : ''}${o.member ? `<br><small>Kimlik: ${esc(o.member.idno)} · ${esc(o.member.address)}${o.member.guardian ? ' · Veli: ' + esc(o.member.guardian) : ''}</small>` : ''}${o.acceptance ? `<br><small>Sözleşme onayı: ${esc(dt(o.acceptance.at))} · IP ${esc(o.acceptance.ip || '-')}</small>` : ''}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span>${o.needsCheck ? `<br><small class="warn">Kontrol et: ${esc(o.checkReason || 'banka sonucu gelmedi')} · Tosla panelinden bak</small>` : ''}${o.bankMessage && o.status !== 'paid' ? `<br><small>Banka: ${esc(o.bankMessage)}${o.bankCode ? ' (' + esc(o.bankCode) + ')' : ''}</small>` : ''}</td><td>${o.status !== 'paid' && o.status !== 'awaiting_payment' ? `<button class="btn solid" data-opaid="${esc(o.orderId)}" style="padding:6px 14px;font-size:13px;white-space:nowrap;margin-bottom:6px">Ödendi yap</button><br>` : ''}<button class="btn ghost del" data-odel="${esc(o.orderId)}">Sil</button></td></tr>`).join('') || '<tr><td colspan="9">Kartlı ödeme yok.</td></tr>';
   }
   $('rows').addEventListener('click', async e => {
     const pb = e.target.closest('[data-opaid]');

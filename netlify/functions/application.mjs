@@ -5,6 +5,7 @@ import { T } from './lib/templates.mjs';
 import { evaluate, markUsed } from './lib/codes.mjs';
 import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs';
 import { limit } from './lib/guard.mjs';
+import { consentRecord, REL_TR } from './lib/minor.mjs';
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -15,6 +16,7 @@ export default async (req) => {
     const tosla = !!(process.env.TOSLA_CLIENT_ID && process.env.TOSLA_API_USER && process.env.TOSLA_API_PASS);
     return json(200, {
       id: a.id, name: a.name, status: a.status, programId: a.programId,
+      minor: !!a.minor, guardianName: a.guardian ? a.guardian.name : null, guardianRelation: a.guardian ? (REL_TR[a.guardian.relation] || null) : null,
       title: p.title || { tr: a.program, en: a.program }, date: p.date || null, priceText: p.priceText || null,
       price: typeof p.price === 'number' ? p.price : null, pair: typeof p.pair === 'number' ? p.pair : null, pairNet: p.pairNet ?? null, net: p.net ?? null, vat: p.vat ?? null, currency: p.currency || 'TRY',
       // Banka bilgileri: Netlify ortam değişkeniyle değiştirilebilir, yoksa aşağıdaki şirket hesabı kullanılır.
@@ -28,6 +30,11 @@ export default async (req) => {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
     const a = await byToken(b.b);
     if (!a || a.status !== 'approved') return json(a ? 200 : 404, { status: a?.status || 'not_found' });
+    if (b.consent !== true) return json(400, { error: 'consent' });
+    // 18 yaş altı: sözleşmeyi veli onaylar; onaylayanın adı kayda geçer.
+    const gname = String(b.guardianName || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 100);
+    if (a.minor && (b.guardianConsent !== true || gname.length < 3)) return json(400, { error: 'g_consent' });
+    a.consent = consentRecord(req, a.minor ? 'guardian' : 'participant', a.minor ? gname : a.name);
     // Havale + indirim kodu: kod yeniden doğrulanır, indirimli tutar başvuruya yazılır.
     const single = findProgram(a.programId);
     const progB = b.pair === true ? pairOf(single) : single;

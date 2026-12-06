@@ -5,6 +5,7 @@ import { config as tosla, post, signed, CURRENCY, timeSpan } from './lib/tosla.m
 import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs';
 import { orders } from './lib/store.mjs';
 import { byToken, findPartnerApp } from './lib/apps.mjs';
+import { readGuardian, consentRecord } from './lib/minor.mjs';
 import { evaluate, holdGift, releaseGift } from './lib/codes.mjs';
 import { MEMBERSHIP } from './lib/contracts.mjs';
 import { afterPaid } from './lib/paid.mjs';
@@ -42,6 +43,17 @@ export default async (req) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'email' });
   if (phone.replace(/\D/g, '').length < 7) return json(400, { error: 'phone' });
   if (b.consent !== true) return json(400, { error: 'consent' });
+  // 18 yaş altı katılımcı: sözleşmeyi veli / yasal temsilci onaylar.
+  let minor = false, guardian = null, consent = null;
+  if (app && app.minor) {
+    const gname = clean(b.guardianName, 100);
+    if (b.guardianConsent !== true || gname.length < 3) return json(400, { error: 'g_consent' });
+    minor = true; guardian = app.guardian || null; consent = consentRecord(req, 'guardian', gname);
+  } else if (!app && b.minor === true && program && program.type !== 'uyelik') {
+    const g = readGuardian(b.guardian, { needEmail: false }); if (g.error) return json(400, { error: g.error });
+    if (b.guardianConsent !== true) return json(400, { error: 'g_consent' });
+    minor = true; guardian = g.guardian; consent = consentRecord(req, 'guardian', guardian.name);
+  } else consent = consentRecord(req, 'participant', name);
   let partner = null;
   let partnerApp = null;
   if (wantPair && app) {
@@ -89,7 +101,7 @@ export default async (req) => {
   const total = Math.round(base * (1 + rate / 100) * 100) / 100;
 
   const record = (orderId, extra) => ({
-    orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
+    orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
     type: program.type || 'atolye', member, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 
