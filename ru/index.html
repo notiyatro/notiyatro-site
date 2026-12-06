@@ -75,6 +75,7 @@ nav.main a:hover{background:rgba(217,212,179,.1)}
 
 /* season list */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head .btn{white-space:normal;max-width:100%;min-height:48px;height:auto;padding:12px 22px;line-height:1.25;text-align:left}
 .season{list-style:none;margin:0;padding:0;border-top:2px solid var(--k)}
 .season li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--lineK)}
 .when{font-weight:900;font-size:22px;line-height:1.1;white-space:nowrap}
@@ -891,7 +892,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         <h2 id="h-sezon">Сезон 2026–2027</h2>
         <p class="lede" style="margin-top:14px">Короткие интенсивные мастер-классы и лагеря с педагогами ведущих театральных школ и сцен мира. Количество мест в каждой программе ограничено; для молодёжи и взрослых могут формироваться отдельные группы.</p>
       </div>
-      <a class="btn ghost" href="https://whatsapp.com/channel/0029VbE5jet8vd1LXougX318" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>Подпишитесь на WhatsApp-канал со всеми анонсами</span></a>
+      <a class="btn ghost" href="https://whatsapp.com/channel/0029VbE5jet8vd1LXougX318" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>Все анонсы — в нашем WhatsApp-канале</span></a>
     </div>
     <ul class="season" id="list"></ul>
   </div>
