@@ -52,7 +52,25 @@ section[aria-labelledby="h-hero"] .igseal span{color:rgba(224,219,186,.85)}
 section[aria-labelledby="h-hero"] .igseal span b{color:#DC7781}
 section[aria-labelledby="h-hero"] .igseal svg{filter:drop-shadow(2px 6px 10px rgba(0,0,0,.55))}
 section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224,219,186,.5)}
-</style>'''
+/* rakamlar: kartlar, büyük sayılar */
+section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border-top:0;margin-top:clamp(36px,5vw,64px)}
+section[aria-labelledby="h-hero"] .facts div{position:relative;padding:22px 20px 20px;border:1px solid rgba(224,219,186,.22);border-radius:18px;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden}
+section[aria-labelledby="h-hero"] .facts div::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:#E4452F;margin-bottom:16px}
+section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web",Urbanist,system-ui,sans-serif;font-weight:700;font-size:clamp(42px,5vw,68px);line-height:.95;color:#E0DBBA;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+section[aria-labelledby="h-hero"] .facts span{display:block;margin-top:10px;font-size:13px;line-height:1.35;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(224,219,186,.72)}
+section[aria-labelledby="h-hero"] .facts div:first-child{background:#E4452F;border-color:#E4452F}
+section[aria-labelledby="h-hero"] .facts div:first-child::before{background:#fff}
+section[aria-labelledby="h-hero"] .facts div:first-child b{color:#fff}
+section[aria-labelledby="h-hero"] .facts div:first-child span{color:rgba(255,255,255,.9)}
+:lang(ru) section[aria-labelledby="h-hero"] .facts b,:lang(el) section[aria-labelledby="h-hero"] .facts b{font-family:inherit;font-weight:900}
+@media(max-width:900px){section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}section[aria-labelledby="h-hero"] .facts div{padding:18px 16px 16px}section[aria-labelledby="h-hero"] .facts div:first-child{grid-column:1/-1}section[aria-labelledby="h-hero"] .facts div:first-child b{font-size:64px}section[aria-labelledby="h-hero"] .facts span{font-size:12px}}
+</style>
+<script id="hx-facts">
+addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const run=b=>{const t=b.textContent,m=/^(\\D*)(\\d+)(.*)$/.exec(t);if(!m)return;const n=+m[2],t0=performance.now(),d=1300;b.style.minWidth=b.offsetWidth+'px';const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(n*e)+m[3];if(k<1)requestAnimationFrame(step);else b.textContent=t;};requestAnimationFrame(step);};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);run(x.target);}}),{threshold:.6});els.forEach(b=>io.observe(b));});
+</script>'''
 
 def badge(l):
     ring, mid = SEAL[l]
@@ -74,7 +92,7 @@ TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100
 H1 = {'tr': 'Sahnede, perdede ve hayatın İçinde.'}
 TRX = re.compile(r'<style id="trim-css">.*?</style>', re.S)
 
-RX = re.compile(r'<style id="hx-css">.*?</style>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="ig(?:badge|seal)".*?</svg>.*?</a>', re.S)
+RX = re.compile(r'<style id="hx-css">.*?</style>|<script id="hx-facts">.*?</script>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="ig(?:badge|seal)".*?</svg>.*?</a>', re.S)
 
 def main():
     n = 0
