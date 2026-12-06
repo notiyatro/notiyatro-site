@@ -35,36 +35,35 @@ CSS = '''<style id="hx-css">
 .igseal span{font-size:14.5px;line-height:1.45;color:#3a3628}
 .igseal span b{display:block;font-size:13px;letter-spacing:.02em;color:#E4452F;margin-bottom:2px}
 @media (max-width:600px){.igseal svg{width:96px;height:96px}.igseal span{font-size:13px}}
-/* sinematik koyu hero */
-section[aria-labelledby="h-hero"]{position:relative;isolation:isolate;background:#0b0b0b;color:#E0DBBA;padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(40px,6vw,96px);overflow:hidden}
-section[aria-labelledby="h-hero"]::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/s-isc-winter-2026.jpg) center 35%/cover no-repeat;filter:grayscale(.35) contrast(1.05);transform:scale(1.04)}
-section[aria-labelledby="h-hero"]::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,8,.96) 0%,rgba(8,8,8,.86) 42%,rgba(8,8,8,.55) 100%),linear-gradient(0deg,rgba(8,8,8,.9),rgba(8,8,8,0) 45%)}
+/* sıcak krem hero: marka renkleri, büyük kırmızı yıldız */
+section[aria-labelledby="h-hero"]{position:relative;isolation:isolate;background:#F3EFD8;color:#111;padding-top:clamp(36px,5vw,84px);padding-bottom:clamp(40px,6vw,96px);overflow:hidden}
+section[aria-labelledby="h-hero"]::before{content:"";position:absolute;z-index:-1;width:clamp(420px,62vw,980px);aspect-ratio:1;right:clamp(-300px,-14vw,-90px);top:clamp(-260px,-12vw,-60px);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22539.5%20413.5%20170%20170%22%3E%3Cpath%20d%3D%22M%20672.25%20511.09375%20L%20700.488281%20501.824219%20L%20708.644531%20499.175781%20L%20708.636719%20499.148438%20L%20692.335938%20448.964844%20L%20655.816406%20460.828125%20L%20651.8125%20466.585938%20L%20646.800781%20463.101562%20L%20650.957031%20457.128906%20L%20650.957031%20418.90625%20L%20598.164062%20418.90625%20L%20598.164062%20457.058594%20L%20602.441406%20463.203125%20L%20597.429688%20466.6875%20L%20593.363281%20460.847656%20L%20556.789062%20448.964844%20L%20540.480469%20499.175781%20L%20577.179688%20511.097656%20L%20583.515625%20508.722656%20L%20585.65625%20514.441406%20L%20579.148438%20516.878906%20L%20556.988281%20548.53125%20L%20600.238281%20578.808594%20L%20621.652344%20548.214844%20L%20621.652344%20540.652344%20L%20627.757812%20540.652344%20L%20627.757812%20547.96875%20L%20628.398438%20548.886719%20L%20649.347656%20578.808594%20L%20692.59375%20548.53125%20L%20670.457031%20516.910156%20L%20663.585938%20514.335938%20L%20665.722656%20508.628906%20Z%20M%20672.25%20511.09375%22%20fill%3D%22%23E4452F%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-12deg);animation:hxspin 90s linear infinite}
+section[aria-labelledby="h-hero"]::after{content:"";position:absolute;z-index:-1;width:clamp(150px,18vw,280px);aspect-ratio:1;left:clamp(-70px,-3vw,-30px);bottom:clamp(-90px,-5vw,-40px);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22539.5%20413.5%20170%20170%22%3E%3Cpath%20d%3D%22M%20672.25%20511.09375%20L%20700.488281%20501.824219%20L%20708.644531%20499.175781%20L%20708.636719%20499.148438%20L%20692.335938%20448.964844%20L%20655.816406%20460.828125%20L%20651.8125%20466.585938%20L%20646.800781%20463.101562%20L%20650.957031%20457.128906%20L%20650.957031%20418.90625%20L%20598.164062%20418.90625%20L%20598.164062%20457.058594%20L%20602.441406%20463.203125%20L%20597.429688%20466.6875%20L%20593.363281%20460.847656%20L%20556.789062%20448.964844%20L%20540.480469%20499.175781%20L%20577.179688%20511.097656%20L%20583.515625%20508.722656%20L%20585.65625%20514.441406%20L%20579.148438%20516.878906%20L%20556.988281%20548.53125%20L%20600.238281%20578.808594%20L%20621.652344%20548.214844%20L%20621.652344%20540.652344%20L%20627.757812%20540.652344%20L%20627.757812%20547.96875%20L%20628.398438%20548.886719%20L%20649.347656%20578.808594%20L%20692.59375%20548.53125%20L%20670.457031%20516.910156%20L%20663.585938%20514.335938%20L%20665.722656%20508.628906%20Z%20M%20672.25%20511.09375%22%20fill%3D%22%23E0D49A%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(20deg);animation:hxspin 120s linear infinite reverse}
+@keyframes hxspin{to{transform:rotate(348deg)}}
+@media (prefers-reduced-motion:reduce){section[aria-labelledby="h-hero"]::before,section[aria-labelledby="h-hero"]::after{animation:none}}
+@media (max-width:900px){section[aria-labelledby="h-hero"]::before{width:520px;right:-260px;top:-200px}}
 section[aria-labelledby="h-hero"] .hero{padding-top:0}
-section[aria-labelledby="h-hero"] h1{color:#E0DBBA;font-size:clamp(46px,7vw,104px);line-height:1;letter-spacing:-.01em}
-section[aria-labelledby="h-hero"] .kick{color:#DC7781}
-section[aria-labelledby="h-hero"] .lede{color:rgba(224,219,186,.82)}
+section[aria-labelledby="h-hero"] h1{color:#000;font-size:clamp(46px,7vw,104px);line-height:1;letter-spacing:-.01em}
+section[aria-labelledby="h-hero"] .kick{color:#E4452F}
+section[aria-labelledby="h-hero"] .lede{color:#2b2a24}
 section[aria-labelledby="h-hero"] .btn.solid{background:#E4452F;border-color:#E4452F;color:#fff}
-section[aria-labelledby="h-hero"] .btn.solid:hover{background:transparent;color:#E0DBBA;border-color:#E0DBBA}
-section[aria-labelledby="h-hero"] .btn.ghost{color:#E0DBBA;border-color:rgba(224,219,186,.6)}
-section[aria-labelledby="h-hero"] .btn.ghost:hover{background:#E0DBBA;color:#000;border-color:#E0DBBA}
-section[aria-labelledby="h-hero"] .track{box-shadow:0 40px 80px -30px rgba(0,0,0,.9);outline:1px solid rgba(224,219,186,.14)}
-section[aria-labelledby="h-hero"] .igseal span{color:rgba(224,219,186,.85)}
-section[aria-labelledby="h-hero"] .igseal span b{color:#DC7781}
-section[aria-labelledby="h-hero"] .igseal svg{filter:drop-shadow(2px 6px 10px rgba(0,0,0,.55))}
-section[aria-labelledby="h-hero"] :is(.dots,.sbtn,.snav) *{border-color:rgba(224,219,186,.5)}
+section[aria-labelledby="h-hero"] .btn.solid:hover{background:#000;border-color:#000;color:#fff}
+section[aria-labelledby="h-hero"] .btn.ghost{color:#000;border-color:#000;background:rgba(255,255,255,.55)}
+section[aria-labelledby="h-hero"] .btn.ghost:hover{background:#000;color:#fff}
+section[aria-labelledby="h-hero"] .track{box-shadow:0 30px 60px -28px rgba(60,40,10,.45);border:6px solid #fff;border-radius:22px}
 /* rakamlar: kartlar, büyük sayılar */
 section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border-top:0;margin-top:clamp(36px,5vw,64px)}
-section[aria-labelledby="h-hero"] .facts div{position:relative;padding:22px 20px 20px;border:1px solid rgba(224,219,186,.22);border-radius:18px;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden}
+section[aria-labelledby="h-hero"] .facts div{position:relative;padding:22px 20px 20px;border:1.5px solid #000;border-radius:18px;background:#fff;box-shadow:4px 4px 0 #000;overflow:hidden}
 section[aria-labelledby="h-hero"] .facts div::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:#E4452F;margin-bottom:16px}
-section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web",Urbanist,system-ui,sans-serif;font-weight:700;font-size:clamp(42px,5vw,68px);line-height:.95;color:#E0DBBA;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-section[aria-labelledby="h-hero"] .facts span{display:block;margin-top:10px;font-size:13px;line-height:1.35;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(224,219,186,.72)}
-section[aria-labelledby="h-hero"] .facts div:first-child{background:#E4452F;border-color:#E4452F}
+section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web",Urbanist,system-ui,sans-serif;font-weight:700;font-size:clamp(42px,5vw,68px);line-height:.95;color:#000;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+section[aria-labelledby="h-hero"] .facts span{display:block;margin-top:10px;font-size:13px;line-height:1.35;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5c5640}
+section[aria-labelledby="h-hero"] .facts div:first-child{background:#E4452F}
 section[aria-labelledby="h-hero"] .facts div:first-child::before{background:#fff}
 section[aria-labelledby="h-hero"] .facts div:first-child b{color:#fff}
-section[aria-labelledby="h-hero"] .facts div:first-child span{color:rgba(255,255,255,.9)}
+section[aria-labelledby="h-hero"] .facts div:first-child span{color:rgba(255,255,255,.92)}
 :lang(ru) section[aria-labelledby="h-hero"] .facts b,:lang(el) section[aria-labelledby="h-hero"] .facts b{font-family:inherit;font-weight:900}
 @media(max-width:900px){section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}section[aria-labelledby="h-hero"] .facts div{padding:18px 16px 16px}section[aria-labelledby="h-hero"] .facts div:first-child{grid-column:1/-1}section[aria-labelledby="h-hero"] .facts div:first-child b{font-size:64px}section[aria-labelledby="h-hero"] .facts span{font-size:12px}}
+@media(max-width:560px){section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section[aria-labelledby="h-hero"] .facts div{padding:18px 16px 16px;box-shadow:3px 3px 0 #000}section[aria-labelledby="h-hero"] .facts div:first-child{grid-column:1/-1}section[aria-labelledby="h-hero"] .facts div:first-child b{font-size:64px}section[aria-labelledby="h-hero"] .facts span{font-size:12px}}
 </style>
 <script id="hx-facts">
 addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
