@@ -87,7 +87,7 @@ def badge(l):
     return (f'<a class="igseal" href="https://www.instagram.com/notiyatro/" target="_blank" rel="noopener">{svg}'
             f'<span><b>@notiyatro</b>{BADGE[l]}</span></a>')
 
-TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}h1,h2,h3{font-family:"Trim Web",Urbanist,"Gilroy",system-ui,sans-serif;font-weight:700}:lang(ru) :is(h1,h2,h3),:lang(el) :is(h1,h2,h3){font-family:inherit;font-weight:900}</style>"""
+TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:100 500;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-light.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:600 900;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-extrabold.woff2) format("woff2")}body,body *{font-family:"Gilroy",Urbanist,system-ui,sans-serif!important}:is(h1,h2,h3,h4,h5,h6),:is(h1,h2,h3,h4,h5,h6) *,.iteam span b,section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web","Gilroy",Urbanist,system-ui,sans-serif!important;font-weight:700}:lang(ru) :is(h1,h2,h3,h4,h5,h6),:lang(ru) :is(h1,h2,h3,h4,h5,h6) *,:lang(el) :is(h1,h2,h3,h4,h5,h6),:lang(el) :is(h1,h2,h3,h4,h5,h6) *{font-family:"Gilroy",system-ui,sans-serif!important;font-weight:800}</style>"""
 H1 = {'tr': 'Sahnede, perdede ve hayatın İçinde.'}
 TRX = re.compile(r'<style id="trim-css">.*?</style>', re.S)
 
