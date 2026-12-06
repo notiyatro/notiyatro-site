@@ -25,7 +25,7 @@ function greet(a, lang) {
   if (!a || !a.guardian || !a.guardian.name) return [lang === 'en' ? `Hi ${esc(first(a && a.name))},` : `Merhaba ${esc(first(a && a.name))},`];
   return lang === 'en'
     ? [`Hi ${esc(first(a.guardian.name))},`, `We are writing about the registration of <b>${esc(a.name)}</b>. As the participant is under 18, we handle all correspondence with you as their parent or legal guardian.`]
-    : [`Merhaba ${esc(first(a.guardian.name))},`, `<b>${esc(a.name)}</b> adına yapılan kayıtla ilgili yazıyoruz. Katılımcı 18 yaşından küçük olduğu için tüm yazışmaları veli olarak seninle yürütüyoruz.`];
+    : [`Merhaba ${esc(first(a.guardian.name))},`, `<b>${esc(a.name)}</b> adına yapılan kayıtla ilgili yazıyoruz. Katılımcı 18 yaşından küçük olduğu için tüm yazışmaları veli olarak sizinle yürütüyoruz.`];
 }
 
 export const T = {
@@ -38,7 +38,7 @@ export const T = {
   approved(a, link) {
     return a.lang === 'en'
       ? { subject: `Your application has been approved · ${a.program}`, ...wrap('en', [...greet(a, 'en'), `Good news: your application for <b>${esc(a.program)}</b> has been approved.`,...(a.guardian ? ['The participation agreement on the payment page must be <b>accepted by you</b> as the participant’s parent or legal guardian.'] : []), 'To secure your place, please complete your payment using the link below <b>within 24 hours</b>. Your registration is confirmed once the payment reaches us.', 'Please note: if payment is not made within 24 hours, we cannot guarantee your place or the current fee.', 'We look forward to seeing you,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Complete registration' }) }
-      : { subject: `Başvurun onaylandı · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `Güzel bir haberimiz var: <b>${esc(a.program)}</b> başvurun onaylandı.`, ...(a.guardian ? ['Ödeme sayfasındaki katılım sözleşmesini katılımcının velisi / yasal temsilcisi olarak <b>senin onaylaman</b> gerekiyor.'] : []), 'Yerini ayırmak için ödemeni aşağıdaki linkten <b>24 saat içinde</b> tamamlaman gerekiyor. Ödemen bize ulaştığında kaydın kesinleşir.', '24 saat içinde ödeme yapılmaması durumunda kontenjan ve fiyat garantisi verilmez.', 'Görüşmek üzere,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Kaydımı tamamla' }) };
+      : { subject: `Başvurun onaylandı · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `Güzel bir haberimiz var: <b>${esc(a.program)}</b> başvurun onaylandı.`, ...(a.guardian ? ['Ödeme sayfasındaki katılım sözleşmesini katılımcının velisi / yasal temsilcisi olarak <b>sizin onaylamanız</b> gerekiyor.'] : []), 'Yerini ayırmak için ödemeni aşağıdaki linkten <b>24 saat içinde</b> tamamlaman gerekiyor. Ödemen bize ulaştığında kaydın kesinleşir.', '24 saat içinde ödeme yapılmaması durumunda kontenjan ve fiyat garantisi verilmez.', 'Görüşmek üzere,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Kaydımı tamamla' }) };
   },
   rejected(a) {
     return a.lang === 'en'
