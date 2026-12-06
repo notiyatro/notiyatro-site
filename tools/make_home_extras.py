@@ -64,6 +64,25 @@ section[aria-labelledby="h-hero"] .facts div:first-child span{color:rgba(255,255
 :lang(ru) section[aria-labelledby="h-hero"] .facts b,:lang(el) section[aria-labelledby="h-hero"] .facts b{font-family:inherit;font-weight:900}
 @media(max-width:900px){section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){section[aria-labelledby="h-hero"] .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section[aria-labelledby="h-hero"] .facts div{padding:18px 16px 16px;box-shadow:3px 3px 0 #000}section[aria-labelledby="h-hero"] .facts div:first-child{grid-column:1/-1}section[aria-labelledby="h-hero"] .facts div:first-child b{font-size:64px}section[aria-labelledby="h-hero"] .facts span{font-size:12px}}
+/* Vajra Theatre: koyu ortaklık bandı */
+#partner{position:relative;isolation:isolate;overflow:hidden;background:#0b0b0b;color:#E0DBBA;border-top:0;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px)}
+#partner::before{content:"";position:absolute;z-index:-1;width:clamp(320px,45vw,640px);aspect-ratio:1;border-radius:50%;left:-12%;bottom:-38%;background:radial-gradient(circle,rgba(228,69,47,.35),rgba(228,69,47,0) 65%)}
+#partner .ptn{align-items:center}
+#partner .pmark{position:relative;background:#E0DBBA;border-radius:28px;box-shadow:10px 10px 0 #E4452F;transform:rotate(-2.5deg);transition:transform .35s}
+#partner .pmark:hover{transform:rotate(0)}
+#partner .pnx{position:absolute;left:22px;top:18px;font:700 28px/1 "Trim Web",Urbanist,sans-serif;color:#000;letter-spacing:.01em}
+#partner .pnx i{font-style:normal;color:#E4452F;margin-left:4px}
+#partner .kick2{color:#DC7781}
+#partner h2{color:#E0DBBA;font-size:clamp(40px,5.5vw,76px);line-height:1}
+#partner .lede{color:rgba(224,219,186,.86)}
+#partner .plist li{border-color:rgba(224,219,186,.55);color:#E0DBBA;padding:9px 16px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+#partner .plist li::before{content:"";width:8px;height:8px;border-radius:50%;background:#E4452F;flex:none}
+#partner details.about{border-top:1px solid rgba(224,219,186,.2);margin-top:28px;padding-top:18px}
+#partner details.about summary{display:inline-flex;background:#E0DBBA;color:#000;border-radius:999px;padding:10px 12px 10px 20px;min-height:0}
+#partner details.about summary::after{border-color:#000;width:26px;height:26px}
+#partner details.about summary:hover{background:#fff}
+#partner details.about p{color:rgba(224,219,186,.8)}
+@media(max-width:820px){#partner .pmark{max-width:360px;transform:rotate(-2deg)}}
 </style>
 <script id="hx-facts">
 addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
@@ -87,11 +106,11 @@ def badge(l):
     return (f'<a class="igseal" href="https://www.instagram.com/notiyatro/" target="_blank" rel="noopener">{svg}'
             f'<span><b>@notiyatro</b>{BADGE[l]}</span></a>')
 
-TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:100 500;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-light.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:600 900;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-extrabold.woff2) format("woff2")}body,body *{font-family:"Gilroy",Urbanist,system-ui,sans-serif!important}:is(h1,h2,h3,h4,h5,h6),:is(h1,h2,h3,h4,h5,h6) *,.iteam span b,section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web","Gilroy",Urbanist,system-ui,sans-serif!important;font-weight:700}:lang(ru) :is(h1,h2,h3,h4,h5,h6),:lang(ru) :is(h1,h2,h3,h4,h5,h6) *,:lang(el) :is(h1,h2,h3,h4,h5,h6),:lang(el) :is(h1,h2,h3,h4,h5,h6) *{font-family:"Gilroy",system-ui,sans-serif!important;font-weight:800}</style>"""
+TRIM = """<style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:100 500;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-light.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:600 900;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-extrabold.woff2) format("woff2")}body,body *{font-family:"Gilroy",Urbanist,system-ui,sans-serif!important}:is(h1,h2,h3,h4,h5,h6),:is(h1,h2,h3,h4,h5,h6) *,.iteam span b,#partner .pnx,section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web","Gilroy",Urbanist,system-ui,sans-serif!important;font-weight:700}:lang(ru) :is(h1,h2,h3,h4,h5,h6),:lang(ru) :is(h1,h2,h3,h4,h5,h6) *,:lang(el) :is(h1,h2,h3,h4,h5,h6),:lang(el) :is(h1,h2,h3,h4,h5,h6) *{font-family:"Gilroy",system-ui,sans-serif!important;font-weight:800}</style>"""
 H1 = {'tr': 'Sahnede, perdede ve hayatın İçinde.'}
 TRX = re.compile(r'<style id="trim-css">.*?</style>', re.S)
 
-RX = re.compile(r'<style id="hx-css">.*?</style>|<script id="hx-facts">.*?</script>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="ig(?:badge|seal)".*?</svg>.*?</a>', re.S)
+RX = re.compile(r'<span class="pnx" aria-hidden="true">NO<i>×</i></span>|<style id="hx-css">.*?</style>|<script id="hx-facts">.*?</script>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="ig(?:badge|seal)".*?</svg>.*?</a>', re.S)
 
 def main():
     n = 0
@@ -100,6 +119,7 @@ def main():
         s = RX.sub('', f.read_text())
         s = s.replace('</head>', CSS + '</head>', 1)
         s = s.replace('<p class="kick">', badge(l) + '<p class="kick">', 1)
+        s = s.replace('<div class="pmark">', '<div class="pmark"><span class="pnx" aria-hidden="true">NO<i>×</i></span>', 1)
         if l in H1: s = re.sub(r'(<h1 id="h-hero">)[^<]*', lambda m: m.group(1) + H1[l], s, count=1)
         f.write_text(s); n += 1
     m = 0
