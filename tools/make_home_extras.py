@@ -29,6 +29,7 @@ IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" h
 
 CSS = '''<style id="hx-css">
 #sezon{padding-top:clamp(28px,3.5vw,52px)}
+.pcard[id]{scroll-margin-top:110px}
 .igseal{display:flex;align-items:center;gap:18px;margin:0 0 22px;color:#5c5640;text-decoration:none;max-width:560px}
 .igseal svg{flex:none;width:118px;height:118px;transform:rotate(-9deg);filter:drop-shadow(1px 2px 2px rgba(0,0,0,.18));transition:transform .3s}
 .igseal:hover svg{transform:rotate(0)}
@@ -120,6 +121,7 @@ def main():
         s = s.replace('</head>', CSS + '</head>', 1)
         s = s.replace('<p class="kick">', badge(l) + '<p class="kick">', 1)
         s = s.replace('<div class="pmark">', '<div class="pmark"><span class="pnx" aria-hidden="true">NO<i>×</i></span>', 1)
+        s = re.sub(r'<article class="pcard" data-id="([a-z0-9-]+)"', r'<article class="pcard" id="\1" data-id="\1"', s)  # ürünlere doğrudan link (#canta-godot)
         if l in H1: s = re.sub(r'(<h1 id="h-hero">)[^<]*', lambda m: m.group(1) + H1[l], s, count=1)
         f.write_text(s); n += 1
     m = 0
