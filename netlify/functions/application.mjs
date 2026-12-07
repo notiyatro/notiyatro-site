@@ -1,4 +1,5 @@
 // Onaylanan başvurunun ödeme sayfası için bilgi + "ödemeyi yaptım" bildirimi
+import { readInvoice } from './lib/invoice.mjs';
 import { byToken, apps, program, json, siteUrl, findPartnerApp, syncPartnerApp } from './lib/apps.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
@@ -31,6 +32,8 @@ export default async (req) => {
     const a = await byToken(b.b);
     if (!a || a.status !== 'approved') return json(a ? 200 : 404, { status: a?.status || 'not_found' });
     if (b.consent !== true) return json(400, { error: 'consent' });
+    const ri = readInvoice(b.inv, a.name); if (ri.error) return json(400, { error: ri.error });
+    if (ri.inv) a.invoice = ri.inv;
     // 18 yaş altı: sözleşmeyi veli onaylar; onaylayanın adı kayda geçer.
     const gname = String(b.guardianName || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 100);
     if (a.minor && (b.guardianConsent !== true || gname.length < 3)) return json(400, { error: 'g_consent' });

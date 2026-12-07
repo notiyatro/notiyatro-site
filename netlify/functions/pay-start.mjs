@@ -10,6 +10,7 @@ import { evaluate, holdGift, releaseGift } from './lib/codes.mjs';
 import { MEMBERSHIP } from './lib/contracts.mjs';
 import { afterPaid } from './lib/paid.mjs';
 import { limit } from './lib/guard.mjs';
+import { readInvoice } from './lib/invoice.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -30,6 +31,8 @@ export default async (req) => {
   if (wantPair && single && !program) return json(400, { error: 'pair' });
   const name = app ? app.name : clean(b.name, 100);
   const email = app ? app.email : clean(b.email, 120).toLowerCase();
+  const ri = readInvoice(b.inv, name); if (ri.error) return json(400, { error: ri.error });
+  const invoice = ri.inv;
   const phone = app ? app.phone : clean(b.phone, 25);
   const lang = b.lang === 'en' ? 'en' : 'tr';
   // Atölye/kamp/üyelik kartı: 12 taksite kadar (1-2 vade farksız, 3: %3, 4-6: %5, 7: %8, 8-9: %10, 10-12: %14).
@@ -102,7 +105,7 @@ export default async (req) => {
 
   const record = (orderId, extra) => ({
     orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
-    type: program.type || 'atolye', member, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
+    type: program.type || 'atolye', member, invoice, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 
   // Hediye çeki fiyatın tamamını karşılıyorsa kart gerekmez: kayıt doğrudan "ödendi" olur.
