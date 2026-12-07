@@ -2,7 +2,7 @@
 # make_abroad.py'den sonra çalışır: ana yurt dışı sayfasını kabuk olarak kullanır ve ana sayfaya "Hangi ülke?" bölümünü ekler.
 import re, sys, pathlib, datetime
 sys.path.insert(0, '/home/claude/build/i18n')
-from abroad_c import SLUG, IMG, SCHOOLS, NAME, G, P
+from abroad_c import SLUG, IMG, SCHOOLS, NAME, G, P, LOC
 from abroad_v2 import V2
 from make_abroad import C, url, CSS as ABCSS, FORM, WA, LANGS, B
 ROOT = pathlib.Path('/home/claude/notiyatro')
@@ -46,7 +46,7 @@ def page(l, c, shell):
 <section class="band"><div class="wrap"><h2 style="margin:0 0 22px">{g["other"]}</h2><div class="abco">{chooser(l, c)}</div></div></section>
 </main>'''
     s = shell[:a] + main + shell[b:]
-    title = g['title'].format(c=cn); desc = g['desc'].format(c=cn); u = curl(l, c)
+    cl = LOC.get(l, {}).get(c, cn); title = g['title'].format(c=cn, cl=cl); desc = g['desc'].format(c=cn, cl=cl); u = curl(l, c)
     s = re.sub(r'<title>.*?</title>', f'<title>{title} — NO Tiyatro</title>', s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{B}{u}">', s)
