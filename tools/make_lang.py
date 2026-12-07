@@ -118,6 +118,16 @@ DD_TX = {'tr':('Tüm atölyeler','Tüm kamplar'),'en':('All workshops','All camp
 DD_SHORT = {'pfs-2027-01':'Prague Film School — Acting for Film','central-2027-02':'Royal Central — Audition Bootcamp','frantic-2027-03':'Frantic Assembly — Scott Graham',
             'isc-winter-2027':'ISC — Winter Edition','isc-summer-2027':'ISC — Summer Edition'}
 DD_CSS = '<style id="ddm-css">nav.main .dd{position:relative;display:flex;flex-direction:column}nav.main .dd>a{display:inline-flex;align-items:center;gap:6px}nav.main .dd>a::after{content:"";display:inline-block;flex:none;box-sizing:border-box;width:8px;height:8px;border:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s;margin-left:2px}nav.main .dd.open>a::after{transform:rotate(-135deg) translate(-2px,-2px)}.ddp{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:240px;background:#fff;color:#000;border:1px solid rgba(0,0,0,.1);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:8px;z-index:90}.dd.open .ddp{display:block;animation:ddin .18s ease}@keyframes ddin{from{opacity:0;transform:translateY(-4px)}}.ddp a{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:2px;padding:10px 12px!important;border-radius:10px!important;border:0!important;color:#000!important;text-decoration:none;font-size:15px!important;white-space:normal!important}.ddp a::after{display:none!important}.ddp a:hover{background:#f3efd8!important}.ddp a small{font-size:12px;font-weight:600;color:#666}.ddp a.ddall{margin-top:4px;border-top:1px solid #eee!important;border-radius:0 0 10px 10px!important;color:#E4452F!important}nav.main.ddcol .ddp{position:static;min-width:0;box-shadow:none;border:0;border-radius:0;padding:0 0 8px 12px;background:transparent}nav.main.ddcol .ddp a{color:inherit!important;font-size:16px!important;padding:10px 4px!important}nav.main.ddcol .ddp a small{color:inherit;opacity:.65}</style>'
+EDU_TX = {
+ 'tr':('Eğitimler',('Uluslararası eğitmenlerle yoğun atölyeler','Konaklamalı, çok günlü sahne kampları','Yurt dışında drama eğitimi danışmanlığı')),
+ 'en':('Courses',('Intensive workshops with international tutors','Residential, multi-day stage camps','Guidance for studying drama abroad')),
+ 'de':('Kurse',('Intensive Workshops mit internationalen Dozierenden','Mehrtägige Bühnencamps mit Unterkunft','Beratung für ein Schauspielstudium im Ausland')),
+ 'ru':('Обучение',('Интенсивные мастер-классы с международными педагогами','Многодневные театральные лагеря с проживанием','Консультации по театральному образованию за рубежом')),
+ 'fr':('Formations',('Ateliers intensifs avec des intervenants internationaux','Stages de scène de plusieurs jours avec hébergement','Accompagnement pour étudier le théâtre à l’étranger')),
+ 'es':('Formación',('Talleres intensivos con docentes internacionales','Campamentos escénicos de varios días con alojamiento','Asesoría para estudiar teatro en el extranjero')),
+ 'it':('Formazione',('Workshop intensivi con docenti internazionali','Campus teatrali di più giorni con alloggio','Orientamento per studiare teatro all’estero')),
+ 'el':('Εκπαίδευση',('Εντατικά εργαστήρια με διεθνείς εκπαιδευτές','Πολυήμερες σκηνικές κατασκηνώσεις με διαμονή','Καθοδήγηση για σπουδές θεάτρου στο εξωτερικό')),
+}
 def dd_js(cur, root):
     import json as _j, re as _r
     paths = {'tr': ('atolyeler/', 'kamplar/'), 'en': ('en/workshops/', 'en/camps/')}.get(cur, (f'{cur}/workshops/', f'{cur}/camps/'))
@@ -138,17 +148,23 @@ def dd_js(cur, root):
     allt = _r.search(r'<p class="mvalid">.*?<a class="btn solid"[^>]*>([^<]+)</a>', hh, _r.S)
     pm.append([allt.group(1).strip() if allt else 'ISL Community Pass', '', '/uyelik/' if cur == 'tr' else f'/{cur}/membership/', 1])
     menu['pass'] = pm
+    menu['edu'] = {'l': EDU_TX.get(cur, EDU_TX['en'])[0], 'd': list(EDU_TX.get(cur, EDU_TX['en'])[1])}
     return ('<script id="ddm-js">(()=>{const M=' + _j.dumps(menu, ensure_ascii=False) + ';'
       'const nav=document.querySelector("nav.main");if(!nav)return;'
       'const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]));'
-      'const kindOf=a=>{const h=a.getAttribute("href")||"";return /(atolyeler|workshops)\\/?$/.test(h)?"atolye":/(kamplar|camps)\\/?$/.test(h)?"kamp":/#pass$/.test(h)?"pass":null};'
-      '[...nav.querySelectorAll(":scope > a")].forEach(a=>{const k=kindOf(a);if(!k)return;const w=document.createElement("div");w.className="dd";a.replaceWith(w);w.appendChild(a);a.setAttribute("aria-haspopup","true");a.setAttribute("aria-expanded","false");'
-      'const pn=document.createElement("div");pn.className="ddp";pn.innerHTML=M[k].map(x=>{const[t,s,u,al]=x.length===2?[x[0],"",x[1],0]:x;return`<a href="${u}"${al?" class=\\"ddall\\"":""}>${esc(t)}${s?`<small>${esc(s)}</small>`:""}</a>`}).join("");w.appendChild(pn);'
+      'const kindOf=a=>{const h=a.getAttribute("href")||"";return /(atolyeler|workshops)\\/?$/.test(h)?"atolye":/(kamplar|camps)\\/?$/.test(h)?"kamp":/(yurt-disi-egitim|study-abroad)\\/?$/.test(h)?"abroad":/#pass$/.test(h)?"pass":null};'
+      'const mk=(a,items)=>{const w=document.createElement("div");w.className="dd";a.replaceWith(w);w.appendChild(a);a.setAttribute("aria-haspopup","true");a.setAttribute("aria-expanded","false");'
+      'const pn=document.createElement("div");pn.className="ddp";pn.innerHTML=items.map(x=>{const[t,s,u,al]=x.length===2?[x[0],"",x[1],0]:x;return`<a href="${u}"${al?" class=\\"ddall\\"":""}>${esc(t)}${s?`<small>${esc(s)}</small>`:""}</a>`}).join("");w.appendChild(pn);'
       'const set=o=>{nav.querySelectorAll(".dd.open").forEach(x=>{if(x!==w){x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false")}});w.classList.toggle("open",o);a.setAttribute("aria-expanded",String(o))};'
       'const fine=matchMedia("(hover:hover) and (pointer:fine)");let tm,hv=0;'
       'a.addEventListener("click",e=>{e.preventDefault();nav.classList.toggle("ddcol",getComputedStyle(nav).flexDirection==="column");set(Date.now()-hv<700?true:!w.classList.contains("open"))});'
       'w.addEventListener("mouseenter",()=>{if(!fine.matches||getComputedStyle(nav).flexDirection==="column")return;clearTimeout(tm);nav.classList.remove("ddcol");if(!w.classList.contains("open"))hv=Date.now();set(true)});w.addEventListener("mouseleave",()=>{if(!fine.matches||getComputedStyle(nav).flexDirection==="column")return;tm=setTimeout(()=>set(false),180)});'
-      'pn.addEventListener("click",e=>{if(e.target.closest("a"))set(false)})});'
+      'pn.addEventListener("click",e=>{if(e.target.closest("a"))set(false)})};'
+      'const top=[...nav.querySelectorAll(":scope > a")],by=k=>top.find(a=>kindOf(a)===k);'
+      'const eg=["atolye","kamp","abroad"].map(by).filter(Boolean);'
+      'if(eg.length){const g=document.createElement("a");g.href=eg[0].getAttribute("href");g.textContent=M.edu.l;g.className="ddedu";if(eg.some(x=>x.hasAttribute("aria-current")))g.setAttribute("data-cur","1");eg[0].before(g);'
+      'const it=eg.map(x=>{const k=kindOf(x),i=["atolye","kamp","abroad"].indexOf(k);return[x.textContent.trim(),M.edu.d[i],x.href]});eg.forEach(x=>x.remove());mk(g,it)}'
+      'const ap=by("pass");if(ap)mk(ap,M.pass);'
       'document.addEventListener("click",e=>{if(!e.target.closest(".dd"))nav.querySelectorAll(".dd.open").forEach(x=>{x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false")})});'
       'addEventListener("keydown",e=>{if(e.key==="Escape")nav.querySelectorAll(".dd.open").forEach(x=>{x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false")})})})()</script>')
 
