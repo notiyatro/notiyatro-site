@@ -206,7 +206,7 @@ T=[
 ('<h4>Destek ve hediye</h4>','<h4>Support &amp; gifts</h4>'),
 ('<h4>Takip et</h4>','<h4>Follow</h4>'),
 ('>WhatsApp kanalı<','>WhatsApp channel<'),
-('Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, İstanbul','Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, Floor 3, Flat 5, Beyoğlu, Istanbul, Türkiye'),
+('Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, İstanbul, Türkiye','Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, Floor 3, Flat 5, Beyoğlu, Istanbul, Türkiye'),
 # script
 (open('/home/claude/build/season_tr.txt').read(), open('/home/claude/build/season_en.txt').read()),
 ('<h4>Sözleşmeler</h4>','<h4>Terms</h4>'),
