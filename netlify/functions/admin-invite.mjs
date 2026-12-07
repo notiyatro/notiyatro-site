@@ -14,7 +14,7 @@ function body(name) {
   const link = 'https://notiyatro.com/#bulten';
   const text = `${hi}
 
-Daha önce International Stage Lab atölyelerimizden birine başvurmuştun, ilgin için tekrar teşekkürler.
+Daha önce International Stage Lab atölyelerimizden birine başvurmuş ya da katılmıştın, ilgin için tekrar teşekkürler.
 
 Yeni atölye, kamp ve programlarımızı açıklandığı anda e-postayla duymak ister misin? İstersen aşağıdaki bağlantıdan kaydolabilirsin. Ayda en fazla dört e-posta gönderiyoruz, istediğin an tek tıkla ayrılabilirsin.
 
@@ -28,7 +28,7 @@ hello@notiyatro.com`;
   const html = `<!doctype html><html><body style="margin:0;background:#f6f3ef;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a">
 <div style="max-width:560px;margin:0 auto;padding:32px 22px">
 <p style="font-size:16px;line-height:1.6;margin:0 0 16px">${esc(hi)}</p>
-<p style="font-size:16px;line-height:1.6;margin:0 0 16px">Daha önce International Stage Lab atölyelerimizden birine başvurmuştun, ilgin için tekrar teşekkürler.</p>
+<p style="font-size:16px;line-height:1.6;margin:0 0 16px">Daha önce International Stage Lab atölyelerimizden birine başvurmuş ya da katılmıştın, ilgin için tekrar teşekkürler.</p>
 <p style="font-size:16px;line-height:1.6;margin:0 0 22px">Yeni atölye, kamp ve programlarımızı açıklandığı anda e-postayla duymak ister misin? İstersen aşağıdaki bağlantıdan kaydolabilirsin. Ayda en fazla dört e-posta gönderiyoruz, istediğin an tek tıkla ayrılabilirsin.</p>
 <p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#DC7781;color:#fff;text-decoration:none;font-weight:bold;padding:13px 24px;border-radius:999px">Bültene kaydol</a></p>
 <p style="font-size:14px;line-height:1.6;color:#555;margin:0 0 22px">Kaydolmazsan sana bir daha bu konuda yazmayacağız.</p>
