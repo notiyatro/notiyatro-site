@@ -5,9 +5,9 @@ import functools, http.server, pathlib, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path('/home/claude/notiyatro')
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; "
-       "frame-src https://www.youtube-nocookie.com blob:; form-action 'self' https:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'")
+import re as _re
+# CSP, yayındaki netlify.toml ile birebir aynı olsun diye oradan okunur (upgrade-insecure-requests yerelde kapalı)
+CSP = _re.search(r'Content-Security-Policy = "([^"]+)"', open('/home/claude/notiyatro-site/netlify.toml').read()).group(1).replace('; upgrade-insecure-requests','')
 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
