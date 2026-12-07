@@ -1,8 +1,10 @@
 # New strings added after the first translation pass: EN -> {lang: text}.
 X = {
+ 'Istanbul office': {'de': 'Büro Istanbul', 'ru': 'Офис в Стамбуле', 'fr': 'Bureau d’Istanbul', 'es': 'Oficina de Estambul', 'it': 'Ufficio di Istanbul', 'el': 'Γραφείο Κωνσταντινούπολης'},
+ 'Frankfurt office': {'de': 'Büro Frankfurt', 'ru': 'Офис во Франкфурте', 'fr': 'Bureau de Francfort', 'es': 'Oficina de Fráncfort', 'it': 'Ufficio di Francoforte', 'el': 'Γραφείο Φρανκφούρτης'},
+ 'Alte Oper, Frankfurt am Main, Germany': {'de': 'Alte Oper, Frankfurt am Main, Deutschland', 'ru': 'Alte Oper, Франкфурт-на-Майне, Германия', 'fr': 'Alte Oper, Francfort-sur-le-Main, Allemagne', 'es': 'Alte Oper, Fráncfort del Meno, Alemania', 'it': 'Alte Oper, Francoforte sul Meno, Germania', 'el': 'Alte Oper, Φρανκφούρτη επί του Μάιν, Γερμανία'},
  'Private Arts Club · Since 2017': {'de': 'Privater Kunstclub · Since 2017', 'ru': 'Частный клуб искусств · Since 2017', 'fr': 'Club d’arts privé · Since 2017', 'es': 'Club privado de artes · Since 2017', 'it': 'Club privato d’arte · Since 2017', 'el': 'Ιδιωτική Λέσχη Τεχνών · Since 2017'},
  'Workshops, camps and productions with international tutors.': {'de': 'Workshops, Camps und Produktionen mit internationalen Dozentinnen und Dozenten.', 'ru': 'Мастерские, кэмпы и постановки с международными педагогами.', 'fr': 'Ateliers, stages et productions avec des intervenants internationaux.', 'es': 'Talleres, campamentos y producciones con docentes internacionales.', 'it': 'Workshop, campus e produzioni con docenti internazionali.', 'el': 'Εργαστήρια, κατασκηνώσεις και παραγωγές με διεθνείς εκπαιδευτές.'},
- 'Studio &amp; office': {'de': 'Studio &amp; Büro', 'ru': 'Студия и офис', 'fr': 'Studio &amp; bureau', 'es': 'Estudio y oficina', 'it': 'Studio e ufficio', 'el': 'Στούντιο &amp; γραφείο'},
  'Get directions': {'de': 'Route anzeigen', 'ru': 'Как добраться', 'fr': 'Itinéraire', 'es': 'Cómo llegar', 'it': 'Indicazioni stradali', 'el': 'Οδηγίες πρόσβασης'},
  'Sign up for the newsletter': {'de': 'Newsletter abonnieren', 'ru': 'Подписаться на рассылку', 'fr': 'S’inscrire à la newsletter', 'es': 'Suscribirse al boletín', 'it': 'Iscriviti alla newsletter', 'el': 'Εγγραφή στο ενημερωτικό δελτίο'},
  'Programmes': {'de': 'Programme', 'ru': 'Программы', 'fr': 'Programmes', 'es': 'Programas', 'it': 'Programmi', 'el': 'Προγράμματα'},
