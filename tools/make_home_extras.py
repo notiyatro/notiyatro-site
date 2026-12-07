@@ -113,6 +113,37 @@ TRX = re.compile(r'<style id="trim-css">.*?</style>', re.S)
 
 RX = re.compile(r'<span class="pnx" aria-hidden="true">NO<i>×</i></span>|<style id="hx-css">.*?</style>|<script id="hx-facts">.*?</script>|<div class="nticker".*?<script id="hx-js">.*?</script>|<a class="ig(?:badge|seal)".*?</svg>.*?</a>', re.S)
 
+
+# ---- reklam/analitik ölçümü (ads_config.json doluysa): Consent Mode v2 + çerez bandı + dönüşüm olayları
+import json as _json
+ADS = _json.load(open('/home/claude/build/ads_config.json'))
+CB = {'tr':('Sitemizin ve reklamlarımızın nasıl çalıştığını ölçmek için çerez kullanmak istiyoruz.','Kabul et','Reddet','KVKK Aydınlatma Metni','/yasal/kvkk/'),
+ 'en':('We would like to use cookies to measure how our website and ads perform.','Accept','Decline','Privacy notice','/yasal/kvkk/'),
+ 'de':('Wir möchten Cookies verwenden, um die Leistung unserer Website und Anzeigen zu messen.','Akzeptieren','Ablehnen','Datenschutzhinweis','/yasal/kvkk/'),
+ 'ru':('Мы хотели бы использовать файлы cookie, чтобы оценивать работу сайта и рекламы.','Принять','Отклонить','Политика конфиденциальности','/yasal/kvkk/'),
+ 'fr':('Nous souhaitons utiliser des cookies pour mesurer les performances de notre site et de nos annonces.','Accepter','Refuser','Avis de confidentialité','/yasal/kvkk/'),
+ 'es':('Queremos usar cookies para medir el rendimiento de nuestra web y nuestros anuncios.','Aceptar','Rechazar','Aviso de privacidad','/yasal/kvkk/'),
+ 'it':('Vorremmo usare i cookie per misurare il rendimento del nostro sito e dei nostri annunci.','Accetta','Rifiuta','Informativa privacy','/yasal/kvkk/'),
+ 'el':('Θα θέλαμε να χρησιμοποιούμε cookies για να μετράμε την απόδοση του ιστότοπου και των διαφημίσεών μας.','Αποδοχή','Απόρριψη','Πολιτική απορρήτου','/yasal/kvkk/')}
+def ads_js(lang):
+    ids = [x for x in (ADS.get('ga4'), ADS.get('ads')) if x]
+    if not ids:
+        return '<script id="ads-js">window.noTrack=function(){};</script>'
+    t = CB.get(lang, CB['en'])
+    cfg = _json.dumps({'ids': ids, 'ads': ADS.get('ads', ''), 'conv': ADS.get('conv', {}), 't': t})
+    return ('<script id="ads-js">(()=>{const C=' + cfg + ';window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=g;'
+      'g("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});'
+      'let K=null;try{K=localStorage.getItem("no-consent")}catch(_){}'
+      'const grant=()=>g("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});'
+      'if(K==="y")grant();'
+      'const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+C.ids[0];document.head.appendChild(s);g("js",new Date());C.ids.forEach(i=>g("config",i));'
+      'window.noTrack=(n,p)=>{p=p||{};if(n==="apply"&&p.dup)return;g("event",n==="apply"?"generate_lead":n,p);const c=C.conv[n];if(C.ads&&c)g("event","conversion",Object.assign({send_to:C.ads+"/"+c},p.transaction_id?{transaction_id:p.transaction_id}:{}))};'
+      'if(K)return;addEventListener("DOMContentLoaded",()=>{const b=document.createElement("div");b.id="nocb";b.setAttribute("role","dialog");b.setAttribute("aria-label","Cookies");'
+      'b.innerHTML=`<p>${C.t[0]} <a href="${C.t[4]}">${C.t[3]}</a></p><div><button type="button" data-v="n">${C.t[2]}</button><button type="button" data-v="y" class="y">${C.t[1]}</button></div>`;'
+      'b.addEventListener("click",e=>{const v=e.target.closest("button");if(!v)return;try{localStorage.setItem("no-consent",v.dataset.v)}catch(_){}if(v.dataset.v==="y")grant();b.remove()});document.body.appendChild(b)})})()</script>'
+      '<style id="ads-css">#nocb{position:fixed;left:16px;right:16px;bottom:16px;z-index:9998;max-width:560px;margin:0 auto;background:#000;color:#F3EFD8;border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:14px;line-height:1.45}#nocb p{margin:0;flex:1 1 260px}#nocb a{color:inherit}#nocb div{display:flex;gap:8px}#nocb button{appearance:none;border:1.5px solid #F3EFD8;background:none;color:inherit;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}#nocb button.y{background:#E4452F;border-color:#E4452F;color:#fff}</style>')
+ADSX = re.compile(r'<script id="ads-js">.*?</script>(?:<style id="ads-css">.*?</style>)?', re.S)
+
 def main():
     n = 0
     for l in LANGS:
@@ -130,6 +161,8 @@ def main():
         t = f.read_text()
         if '</head>' not in t: continue
         u = TRX.sub('', t).replace('</head>', TRIM + '</head>', 1)
+        lm = re.search(r'<html lang="([a-z]{2})"', u)
+        u = ADSX.sub('', u).replace('</head>', ads_js(lm.group(1) if lm else 'tr') + '</head>', 1)
         if u != t: f.write_text(u)
         m += 1
     print('home extras', n, '· trim', m)

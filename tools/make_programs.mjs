@@ -55,6 +55,22 @@ function load(l) {
 }
 
 const data = {}; for (const l of LANGS) data[l] = load(l);
+const wsFile = l => `${ROOT}${l === 'tr' ? '/atolyeler' : '/' + l + '/workshops'}/index.html`;
+const WD = {}, WT = {};
+for (const l of LANGS) { const h = fs.readFileSync(wsFile(l), 'utf8'); WD[l] = JSON.parse(h.match(/const D=(\[.*?\]);/s)[1]); WT[l] = JSON.parse(h.match(/const T=(\{.*?\});/s)[1]); }
+const PRICE = {}; for (const p of JSON.parse(fs.readFileSync(`${ROOT}/data/programs.json`, 'utf8')).programs) PRICE[p.id] = p;
+const ORG = { '@type': 'Organization', name: 'NO Tiyatro', url: B + '/', logo: B + '/img/og.jpg' };
+function eventLD(w, l, url, img, desc, offerUrl) {
+  if (!w || !w.sd) return '';
+  const ld = { '@context': 'https://schema.org', '@type': 'Event', name: w.t, startDate: w.sd, endDate: w.ed || w.sd,
+    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: (w.pl || 'İstanbul').split(',')[0], address: { '@type': 'PostalAddress', streetAddress: w.pl || '', addressLocality: /İzmir|Izmir/.test(w.pl || '') ? 'İzmir' : /Kocaeli|Kandıra/.test(w.pl || '') ? 'Kocaeli' : /Nevşehir|Ürgüp/.test(w.pl || '') ? 'Nevşehir' : 'İstanbul', addressCountry: 'TR' } },
+    image: [B + (img || '/img/og.jpg')], description: desc, url, inLanguage: l, organizer: ORG };
+  if (w.tut) ld.performer = w.tut.split(/,\s*/).filter(Boolean).map(n => ({ '@type': 'Person', name: n }));
+  const pr = w.pid && PRICE[w.pid];
+  if (offerUrl && pr && pr.price) ld.offers = { '@type': 'Offer', price: pr.price, priceCurrency: pr.currency || 'TRY', availability: pr.open === false ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', url: offerUrl, validFrom: '2026-11-01' };
+  return `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+}
 const ids = data.tr.R.season.filter(s => !s.soon).map(s => s.id).filter(Boolean);
 let n = 0;
 for (const l of LANGS) {
@@ -107,7 +123,79 @@ for (const l of LANGS) {
     h = h.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
     const alts = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${B}${pre(x)}program/${id}/">`).join('') + `<link rel="alternate" hreflang="x-default" href="${B}/en/program/${id}/">`;
     const og = `<meta property="og:type" content="website"><meta property="og:site_name" content="NO Tiyatro"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${B}${img || '/img/og.jpg'}"><meta property="og:locale" content="${LOC[l]}"><meta name="twitter:card" content="summary_large_image">`;
-    h = h.replace('</head>', `<link rel="canonical" href="${url}">${alts}${og}<style id="pg-css">${CSS}</style></head>`);
+    const wE = WD[l].find(x => x.pid === id);
+    const ldE = eventLD(wE, l, url, img, desc, B + apply);
+    h = h.replace('</head>', `<link rel="canonical" href="${url}">${alts}${og}<style id="pg-css">${CSS}</style>${ldE}</head>`);
+    h = h.replace('</body>', `<script id="pg-js">${PJS(R.L)}</script></body>`);
+    const dir = `${ROOT}${pre(l)}program/${id}`;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(`${dir}/index.html`, h);
+    n++;
+  }
+}
+// Geçmiş programlar için detay sayfaları: /program/<slug>/ (8 dil)
+const UIP = {
+  tr: { done: 'Tamamlandı', ws: 'Tüm atölyeler', camp: 'Tüm kamplar', ctah: 'Sıradaki programlara göz at', ctab: 'Sıradaki programlar', nl: 'E-bültene kaydol', hp: 'siradaki', hpast: 'gecmis' },
+  en: { done: 'Completed', ws: 'All workshops', camp: 'All camps', ctah: 'See what’s coming up', ctab: 'Upcoming programmes', nl: 'Sign up for the newsletter', hp: 'upcoming', hpast: 'past' },
+  de: { done: 'Abgeschlossen', ws: 'Alle Workshops', camp: 'Alle Camps', ctah: 'Die nächsten Programme ansehen', ctab: 'Kommende Programme', nl: 'Newsletter abonnieren', hp: 'upcoming', hpast: 'past' },
+  ru: { done: 'Завершено', ws: 'Все мастер-классы', camp: 'Все лагеря', ctah: 'Посмотрите ближайшие программы', ctab: 'Ближайшие программы', nl: 'Подписаться на рассылку', hp: 'upcoming', hpast: 'past' },
+  fr: { done: 'Terminé', ws: 'Tous les ateliers', camp: 'Tous les camps', ctah: 'Découvrir les prochains programmes', ctab: 'Programmes à venir', nl: 'S’inscrire à la newsletter', hp: 'upcoming', hpast: 'past' },
+  es: { done: 'Finalizado', ws: 'Todos los talleres', camp: 'Todos los campamentos', ctah: 'Descubre los próximos programas', ctab: 'Próximos programas', nl: 'Suscribirse al boletín', hp: 'upcoming', hpast: 'past' },
+  it: { done: 'Concluso', ws: 'Tutti i workshop', camp: 'Tutti i campi', ctah: 'Scopri i prossimi programmi', ctab: 'Prossimi programmi', nl: 'Iscriviti alla newsletter', hp: 'upcoming', hpast: 'past' },
+  el: { done: 'Ολοκληρώθηκε', ws: 'Όλα τα εργαστήρια', camp: 'Όλες οι κατασκηνώσεις', ctah: 'Δείτε τα επόμενα προγράμματα', ctab: 'Επόμενα προγράμματα', nl: 'Εγγραφή στο ενημερωτικό δελτίο', hp: 'upcoming', hpast: 'past' },
+};
+const PCSS = `.pgdone{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;padding:4px 11px 4px 9px;border-radius:999px;background:#eee;color:#444}.pgdone::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pgtags .tag{margin:0}.pgpl{font-weight:700;opacity:.7;margin:-6px 0 14px}.pgtut{font-size:15px;margin:0 0 22px}
+.pggal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pggal .igimg{display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#eee;cursor:zoom-in}.pggal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.pggal .igimg:hover img{transform:scale(1.04)}
+.pggal h2{grid-column:1/-1;margin:0 0 6px;font-size:clamp(22px,2.6vw,30px)}
+@media(max-width:820px){.pggal{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
+const past = WD.tr.map((w, i) => ({ w, i })).filter(x => x.w.u);
+const pastIds = past.map(x => x.w.u);
+for (const l of LANGS) {
+  const { html, js, R } = data[l];
+  const u = UIP[l], T = WT[l];
+  for (const { i } of past) {
+    const w = WD[l][i]; const id = w.u;
+    const back = (w.type === 'kamp' ? wsPath[l].kamp : wsPath[l].atolye);
+    const img = w.img ? `/img/${w.img}.jpg` : '';
+    const title = `${w.t} — NO Tiyatro`;
+    const desc = String(w.p || w.t).replace(/\*\*/g, '');
+    const url = `${B}${pre(l)}program/${id}/`;
+    const tags = `<span class="pgdone">${esc(u.done)}</span>` + (w.tags || []).map(g => `<span class="tag">${esc(g)}</span>`).join('');
+    const gal = (w.gal || []);
+    const galH = gal.length ? `<section class="band pgbody"><div class="wrap"><div class="pggal"><h2>${esc(T.photos)}</h2>${gal.map(g => `<a class="igimg" href="/img/${g}.jpg" data-full="/img/${g}.jpg"><img src="/img/${g}.jpg" alt="${esc(w.t)}" loading="lazy" width="700" height="933"></a>`).join('')}</div></div></section>` : '';
+    const main = `<main id="prog" data-id="">
+<section class="band pg">
+  <div class="wrap">
+    <a class="pgback" href="${back}#${u.hpast}">← ${esc(w.type === 'kamp' ? u.camp : u.ws)}</a>
+    <div class="pghead">
+      ${img ? `<div class="pgimg"><a class="igimg" href="${img}" data-full="${img}"><img src="${img}" alt="${esc(w.t)}" width="1200" height="900"></a></div>` : ''}
+      <div class="pgtxt">
+        <div class="pgtags">${tags}</div>
+        <h1>${esc(w.t)}</h1>
+        <p class="pgwhen">${esc(w.d)}</p>
+        ${w.pl ? `<p class="pgpl">${esc(w.pl)}</p>` : ''}
+        <p class="pglead">${esc(desc)}</p>
+        ${w.tut ? `<p class="pgtut"><b>${esc(T.tut)}:</b> ${esc(w.tut)}</p>` : ''}
+      </div>
+    </div>
+  </div>
+</section>
+${galH}
+<section class="band pgbody"><div class="wrap">
+  <div class="pgcta"><h2>${esc(u.ctah)}</h2><div class="pgacts"><a class="btn solid" href="${back}#${u.hp}">${esc(u.ctab)}</a><a class="btn ghost" href="${pre(l)}#bulten">${esc(u.nl)}</a></div></div>
+</div></section>
+</main>`;
+    let h = html.slice(0, js[0]) + html.slice(js[1] + 9);
+    h = h.replace(/<main>[\s\S]*<\/main>/, main);
+    h = h.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, '');
+    h = h.replace(/<meta name="google-site-verification"[^>]*>/, '');
+    h = h.replace(/<head>/, `<head><base href="${pre(l)}">`);
+    h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+    h = h.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc.slice(0, 300))}">`);
+    const alts = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${B}${pre(x)}program/${id}/">`).join('') + `<link rel="alternate" hreflang="x-default" href="${B}/en/program/${id}/">`;
+    const og = `<meta property="og:type" content="website"><meta property="og:site_name" content="NO Tiyatro"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc.slice(0, 300))}"><meta property="og:url" content="${url}"><meta property="og:image" content="${B}${img || '/img/og.jpg'}"><meta property="og:locale" content="${LOC[l]}"><meta name="twitter:card" content="summary_large_image">`;
+    h = h.replace('</head>', `<link rel="canonical" href="${url}">${alts}${og}<style id="pg-css">${CSS}${PCSS}</style>${eventLD(w, l, url, img, desc, '')}</head>`);
     h = h.replace('</body>', `<script id="pg-js">${PJS(R.L)}</script></body>`);
     const dir = `${ROOT}${pre(l)}program/${id}`;
     fs.mkdirSync(dir, { recursive: true });
@@ -120,7 +208,7 @@ const sm = `${ROOT}/sitemap.xml`;
 if (fs.existsSync(sm)) {
   let x = fs.readFileSync(sm, 'utf8').replace(/<url><loc>[^<]*\/program\/[\s\S]*?<\/url>\n?/g, '');
   const today = new Date().toISOString().slice(0, 10);
-  const add = ids.flatMap(id => LANGS.map(l => `<url><loc>${B}${pre(l)}program/${id}/</loc><lastmod>${today}</lastmod>${LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${B}${pre(x)}program/${id}/"/>`).join('')}<priority>0.9</priority></url>`)).join('\n');
+  const add = ids.concat(pastIds).flatMap(id => LANGS.map(l => `<url><loc>${B}${pre(l)}program/${id}/</loc><lastmod>${today}</lastmod>${LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${B}${pre(x)}program/${id}/"/>`).join('')}<priority>0.9</priority></url>`)).join('\n');
   x = x.replace('</urlset>', add + '\n</urlset>');
   fs.writeFileSync(sm, x);
 }

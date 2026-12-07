@@ -801,6 +801,7 @@ def apply_page(lang):
       if (!r.ok) { const k = d.error in X.err ? d.error : 'gateway'; if (k.startsWith('g_')) syncMinor(); if (k in F || k === 'student') { setErr(k, X.err[k]); } else alertBox(esc(X.err[k])); btn.disabled = false; btn.textContent = label; return; }
       $('apform').hidden = true; document.querySelector('.lede').hidden = true;
       $('done').hidden = false;
+      try { window.noTrack && noTrack('apply', {dup: (d.applications || []).every(x => x.duplicate)}); } catch (_) {}
       $('done').innerHTML = `<div class="ic ok"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div>${(d.applications || []).every(a => a.duplicate) ? `<h2>${esc(X.dup_h)}</h2><p class="lede" style="margin:14px 0 18px">${esc(X.dup_p.replace('{id}', d.applications.map(a => a.id).join(', ')))}</p>` : `<h2>${esc(X.ok_h)}</h2><p class="lede" style="margin:14px 0 18px">${esc(X.ok_p.replace('{n}', v.name.split(' ')[0]))}</p>`}<ul class="aplist">${(d.applications || []).map(a => `<li><b>${esc(a.program)}</b> · ${esc(a.id)}${a.duplicate ? ' <small>(' + esc(X.dup_s) + ')</small>' : ''}</li>`).join('')}</ul><a class="btn solid" href="../">${esc(X.home)}</a>`;
       $('done').scrollIntoView({block:'start', behavior:'smooth'});
     } catch {
@@ -847,6 +848,7 @@ def result_page(lang):
   const icon = k === 'ok' ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>'
                           : '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 7v6M12 17h.01"/></svg>';
   const wa = 'https://wa.me/905304808292?text=' + encodeURIComponent((X.ord + ': ' + (ord || '-')));
+  if (k === 'ok') { try { window.noTrack && noTrack('purchase', {transaction_id: ord, kind: shop ? 'shop' : gift ? 'gift' : 'program'}); } catch (_) {} }
   document.getElementById('res').innerHTML = `<div class="ic ${k === 'ok' ? 'ok' : 'no'}">${icon}</div><h1>${esc(X[k + '_h'])}</h1><p class="lede" style="margin:14px 0 18px">${esc(X[k + '_p'])}</p>`
     + (ord ? `<p class="ord">${esc(X.ord)}: ${esc(ord)}</p><br>` : '')
     + (k === 'fail' && (prog || gift) ? `<a class="btn solid" href="${gift ? X.gifth : '../?p=' + encodeURIComponent(prog)}">${esc(X.retry)}</a>` : '')

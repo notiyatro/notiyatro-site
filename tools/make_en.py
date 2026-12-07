@@ -203,6 +203,7 @@ T=[
 ('>Yol tarifi al</a>','>Get directions</a>'),
 ('>E-bültene kaydol</a>','>Sign up for the newsletter</a>'),
 ('<h4>Programlar</h4>','<h4>Programmes</h4>'),
+('<a href="/oyunculuk-egitimi/">Oyunculuk Eğitimi</a>','<a href="/en/acting-training/">Acting Training</a>'),
 ('<h4>Destek ve hediye</h4>','<h4>Support &amp; gifts</h4>'),
 ('<h4>Takip et</h4>','<h4>Follow</h4>'),
 ('>WhatsApp kanalı<','>WhatsApp channel<'),

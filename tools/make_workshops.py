@@ -55,6 +55,25 @@ items=[
  dict(s='past',type='atolye',d_tr='17–18 Mayıs 2025',d_en='17–18 May 2025',t_tr='Silvia Farias Heredia — Pina Bausch Lab. I',t_en='Silvia Farias Heredia — Pina Bausch Lab. I',place_tr='Swing Beyoğlu, İstanbul, Türkiye',place_en='Swing Beyoğlu, Istanbul, Türkiye',tags_tr=['Dans tiyatrosu'],tags_en=['Dance theatre'],p_tr='20. yüzyıl dans ve tiyatrosunu kökten değiştiren, Tanztheater’ın öncüsü Pina Bausch’un mirası, Pina Bausch Vakfı ile resmî iş birliği içinde düzenlenen Pina Bausch Lab. ile İstanbul’da ilk kez katılımcılarla buluştu. Tanztheater Wuppertal’in önemli dansçılarından Silvia Farias Heredia’nın yürütücülüğündeki iki günlük yoğun atölyede, Bausch’un koreografilerinden bölümler, bireysel ve grup çalışmaları ve katılımcıların kendi yaratım süreçleri üzerinden bedenle düşünme ve ifade pratikleri çalışıldı. Dansçılardan öğrencilere, hiç dans deneyimi olmayanlara kadar herkese açık olan atölyede, performans ya da değerlendirme baskısı olmadan kişinin kendi deneyimine ve keşfine odaklanıldı.',p_en='The legacy of Pina Bausch, pioneer of Tanztheater and one of the artists who transformed 20th-century dance and theatre, met participants in Istanbul for the first time through a Pina Bausch Lab held in official partnership with the Pina Bausch Foundation. Over two intensive days led by Silvia Farias Heredia, a leading dancer of Tanztheater Wuppertal, participants explored thinking and expressing through the body via excerpts from Bausch’s choreographies, individual and group work, and their own creative processes. Open to everyone from dancers and students to people with no dance experience, the workshop focused on each person’s own experience and discovery, free from the pressure of performance or assessment.',tut='Silvia Farias Heredia',img='w/pina1-grup',gal=['w/pina1-g1','w/pina1-g2','w/pina1-g3','w/pina1-g4','w/pina1-g5','w/pina1-g6','w/pina1-g7']),
 ]
 
+MON={m:i+1 for i,m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])}
+def dates(d):
+    y=re.findall(r'\b(20\d\d)\b',d)[-1]
+    parts=re.findall(r'(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?\s+([A-Z][a-z]{2})',d)
+    # parts: (day1, day2_or_empty, Mon)
+    first=parts[0]; last=parts[-1]
+    sd=f'{y}-{MON[first[2]]:02d}-{int(first[0]):02d}'
+    ed=f'{y}-{MON[last[2]]:02d}-{int(last[1] or last[0]):02d}'
+    return sd,ed
+def slug(t,y):
+    tr=str.maketrans({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','Ç':'c','Ğ':'g','İ':'i','Ö':'o','Ş':'s','Ü':'u','’':'','²':'2'})
+    x=t.translate(tr).lower()
+    x=re.sub(r'[^a-z0-9]+','-',x).strip('-')
+    return f'{x}-{y}'
+for it in items:
+    it['sd'],it['ed']=dates(it['d_en'])
+    if it['s']=='past' and not it.get('pid'): it['u']=slug(it['t_en'],it['sd'][:4])
+_us=[it['u'] for it in items if it.get('u')]; assert len(_us)==len(set(_us)),_us
+
 L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English version',lang_code='en',reg='Başvur',info='Bilgi',regmsg=' programına kayıt olmak istiyorum',tut='Eğitmenler',
    empty='Bu sekmede henüz program yok.',ph='Görsel yakında',close='Kapat',photos='Fotoğraflar',up_h='siradaki',past_h='gecmis',
    atolye=dict(slug='atolyeler',title='Atölyeler — NO Tiyatro',kick='International Stage Lab. (ISL)',h1='Atölyeler',
@@ -99,7 +118,7 @@ def build(lang, kind):
     # active nav
     header=header.replace(f'<a href="../{x["slug"]}/">',f'<a href="../{x["slug"]}/" aria-current="page">',1)
     imgp='../img/' if lang=='tr' else '../../img/'
-    data=[dict(pid=it.get('pid',''),s=it['s'],type=it['type'],d=it['d_'+lang],t=it['t_'+lang],pl=it['place_'+lang],tags=it['tags_'+lang],p=it['p_'+lang],tut=it['tut'],img=it['img'],gal=it.get('gal',[]),f=it.get('f',False),**({'soon':it['soon_'+lang]} if it.get('soon_'+lang) else {})) for it in items]
+    data=[dict(pid=it.get('pid',''),s=it['s'],type=it['type'],d=it['d_'+lang],t=it['t_'+lang],pl=it['place_'+lang],tags=it['tags_'+lang],p=it['p_'+lang],tut=it['tut'],img=it['img'],gal=it.get('gal',[]),f=it.get('f',False),sd=it['sd'],ed=it['ed'],u=it.get('u',''),**({'soon':it['soon_'+lang]} if it.get('soon_'+lang) else {})) for it in items]
     css='''
 .whero{padding-bottom:12px}
 .tabs{display:flex;gap:6px;border-bottom:2px solid #000;margin-top:34px;flex-wrap:wrap}
@@ -122,6 +141,7 @@ def build(lang, kind):
 .wcard .when{font-weight:900;font-size:16px;color:var(--red)}
 .wcard .pl{font-weight:700;font-size:14px;color:#555}
 .wcard h3{font-size:22px;margin:6px 0 8px}
+.wcard h3 .wtl{color:inherit;text-decoration:none}.wcard h3 .wtl:hover{text-decoration:underline}
 .wcard p{font-size:15px;color:#444;margin-bottom:14px}
 .wcard .btn{align-self:flex-start}.wacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
 .wtags{margin-bottom:6px}
@@ -162,8 +182,8 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
     const tags=`<div class="wtags">${{stb}}${{w.tags.map((g,i)=>`<span class="tag${{(w.f&&i===1)||['Resmî İş Birliği','Official partnership','Offizielle Partnerschaft','Официальное партнёрство','Partenariat officiel','Colaboración oficial','Partnership ufficiale','Επίσημη συνεργασία'].includes(g)?' f':''}}${{i===0&&w.type==='kamp'?(/summer/.test(w.pid||'')?' camp y':' camp'):''}}">${{esc(g)}}</span>`).join('')}}</div>`;
     const msg={json.dumps(lang)}==='tr'?w.t+T.regmsg:"I'd like to register for "+w.t;
     const btn=w.s!=='up'?'':w.soon?`<span class="btn solid dis" aria-disabled="true">${{esc(T.reg)}}</span>`:x&&(x.state==='full'||x.state==='closed')?`<span class="btn solid dis" aria-disabled="true">${{esc(SL[x.state])}}</span>`:`<a class="btn solid" href="{'../basvuru/' if lang=='tr' else '../apply/'}?p=${{w.pid}}">${{esc(x&&x.state==='pre'?SL.prebtn:T.reg)}}</a>`;
-    const info=w.soon?`<span class="btn ghost dis" aria-disabled="true">${{esc(T.info)}}</span>`:w.s==='up'&&w.pid?`<a class="btn ghost" href="../program/${{w.pid}}/">${{esc(T.info)}}</a>`:'';
-    return `<article class="wcard">${{img}}${{tags}}<div class="when">${{esc(w.d)}}</div>${{w.pl?`<div class="pl">${{esc(w.pl)}}</div>`:''}}<h3>${{esc(w.t)}}</h3>${{w.p?`<p>${{esc(w.p)}}</p>`:''}}${{w.tut?`<p class="tut"><b>${{esc(T.tut)}}:</b> ${{esc(w.tut)}}</p>`:''}}${{(info||btn)?`<div class="wacts">${{info}}${{btn}}</div>`:''}}</article>`;
+    const info=w.soon?`<span class="btn ghost dis" aria-disabled="true">${{esc(T.info)}}</span>`:w.s==='up'&&w.pid?`<a class="btn ghost" href="../program/${{w.pid}}/">${{esc(T.info)}}</a>`:w.u?`<a class="btn ghost" href="../program/${{w.u}}/">${{esc(T.info)}}</a>`:'';
+    return `<article class="wcard">${{img}}${{tags}}<div class="when">${{esc(w.d)}}</div>${{w.pl?`<div class="pl">${{esc(w.pl)}}</div>`:''}}<h3>${{w.u?`<a class="wtl" href="../program/${{w.u}}/">${{esc(w.t)}}</a>`:esc(w.t)}}</h3>${{w.p?`<p>${{esc(w.p)}}</p>`:''}}${{w.tut?`<p class="tut"><b>${{esc(T.tut)}}:</b> ${{esc(w.tut)}}</p>`:''}}${{(info||btn)?`<div class="wacts">${{info}}${{btn}}</div>`:''}}</article>`;
   }};
   const render=()=>{{
     const list=D.filter(w=>w.s===tab&&(KIND==='kamp')===(w.type==='kamp'));

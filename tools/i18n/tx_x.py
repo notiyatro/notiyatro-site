@@ -1,5 +1,6 @@
 # New strings added after the first translation pass: EN -> {lang: text}.
 X = {
+ 'Acting Training': {'de': 'Schauspielausbildung', 'ru': 'Актёрское обучение', 'fr': 'Formation d’acteur', 'es': 'Formación actoral', 'it': 'Formazione attoriale', 'el': 'Υποκριτική εκπαίδευση'},
  'Neue Mainzer Straße 84 (Alte Oper), 60311 Frankfurt am Main, Germany': {'de': 'Neue Mainzer Straße 84 (Alte Oper), 60311 Frankfurt am Main, Deutschland', 'ru': 'Neue Mainzer Straße 84 (Alte Oper), 60311 Франкфурт-на-Майне, Германия', 'fr': 'Neue Mainzer Straße 84 (Alte Oper), 60311 Francfort-sur-le-Main, Allemagne', 'es': 'Neue Mainzer Straße 84 (Alte Oper), 60311 Fráncfort del Meno, Alemania', 'it': 'Neue Mainzer Straße 84 (Alte Oper), 60311 Francoforte sul Meno, Germania', 'el': 'Neue Mainzer Straße 84 (Alte Oper), 60311 Φρανκφούρτη επί του Μάιν, Γερμανία'},
  'Istanbul office': {'de': 'Büro Istanbul', 'ru': 'Офис в Стамбуле', 'fr': 'Bureau d’Istanbul', 'es': 'Oficina de Estambul', 'it': 'Ufficio di Istanbul', 'el': 'Γραφείο Κωνσταντινούπολης'},
  'Frankfurt office': {'de': 'Büro Frankfurt', 'ru': 'Офис во Франкфурте', 'fr': 'Bureau de Francfort', 'es': 'Oficina de Fráncfort', 'it': 'Ufficio di Francoforte', 'el': 'Γραφείο Φρανκφούρτης'},

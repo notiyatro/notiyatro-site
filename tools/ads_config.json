@@ -1,0 +1,6 @@
+{
+  "_not": "Google Analytics 4 ölçüm kimliği (G-XXXX) ve Google Ads etiketi (AW-XXXX). Dönüşüm etiketleri Google Ads'teki 'send_to' değerinin / işaretinden sonraki kısmı. Boş bırakılırsa sitede hiçbir izleme kodu ve çerez çalışmaz.",
+  "ga4": "",
+  "ads": "",
+  "conv": {"apply": "", "purchase": ""}
+}
