@@ -155,13 +155,13 @@ def _season_imgs():
     return out
 SMORE = {'tr': ('Devamını oku', 'Daha az göster'), 'en': ('Read more', 'Show less'), 'de': ('Weiterlesen', 'Weniger anzeigen'), 'ru': ('Читать далее', 'Свернуть'),
          'fr': ('Lire la suite', 'Réduire'), 'es': ('Leer más', 'Mostrar menos'), 'it': ('Leggi di più', 'Mostra meno'), 'el': ('Διάβασε περισσότερα', 'Λιγότερα')}
-SCSS = ('<style id="sx-css">.season li.sxrow{grid-template-columns:150px 130px minmax(0,1fr) auto;padding:22px 0}'
+SCSS = ('<style id="sx-css">.season li.sxrow{grid-template-columns:260px minmax(0,1fr) auto;padding:24px 0;gap:28px}.season li.sxrow>.when{display:none}.season .sthumb{position:relative}.season .sdate{position:absolute;left:10px;top:10px;background:#000;color:#F3EFD8;font:700 16px/1.15 "Trim Web","Gilroy",sans-serif;padding:7px 11px;border-radius:10px;white-space:nowrap}'
   '.season .sthumb{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#111;align-self:start}.season .sthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.season li.sxrow:hover .sthumb img{transform:scale(1.04)}'
   '.season li.sxrow .when{font-family:"Trim Web","Gilroy",sans-serif!important;font-size:21px;align-self:start;padding-top:4px}.season li.sxrow .when small{font-family:"Gilroy",sans-serif!important;font-size:13px}'
   '.season .spl{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:#555;margin:6px 0 2px}.season .spl svg{width:15px;height:15px;color:#E4452F;flex:none}'
   '.season .sdesc p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}.season .sdesc.open p{display:block}'
   '.season .smore{appearance:none;background:none;border:0;padding:0;margin-top:4px;font:800 13px Gilroy,system-ui,sans-serif;color:#E4452F;cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
-  '@media(max-width:1000px) and (min-width:701px){.season li.sxrow{grid-template-columns:120px minmax(0,1fr) auto}.season li.sxrow .when{display:none}}'
+  '@media(max-width:1000px) and (min-width:701px){.season li.sxrow{grid-template-columns:200px minmax(0,1fr) auto;gap:20px}}'
   '@media(max-width:700px){.season li.sxrow{grid-template-columns:1fr}.season .sthumb{aspect-ratio:16/9}}</style>')
 def season_js(l):
     a, b = SMORE.get(l, SMORE['en'])
@@ -169,7 +169,7 @@ def season_js(l):
       'const PIN=\'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>\';'
       'const go=()=>{document.querySelectorAll(".season li[id^=\\"p-\\"]").forEach(li=>{if(li.classList.contains("sxrow"))return;li.classList.add("sxrow");const id=li.id.slice(2),w=li.querySelector(".when"),wh=li.querySelector(".what");'
       'const th=document.createElement("div");th.className="sthumb";th.innerHTML=IM[id]?`<img src="/img/${IM[id]}.jpg" alt="" loading="lazy">`:`<img src="/img/isl-logo.png" alt="" loading="lazy" style="object-fit:contain;padding:18%">`;li.prepend(th);'
-      'const sm=w&&w.querySelector("small");if(sm&&wh){const parts=sm.textContent.split(" · ");if(parts.length>1){sm.textContent=parts[0];const pl=document.createElement("div");pl.className="spl";pl.innerHTML=PIN;pl.append(parts.slice(1).join(" · "));const h=wh.querySelector("h3");h&&h.before(pl)}}'
+      'const sm=w&&w.querySelector("small");if(w){const dd=document.createElement("span");dd.className="sdate";dd.textContent=(w.firstChild&&w.firstChild.nodeType===3?w.firstChild.textContent.trim():"")+(sm?" "+sm.textContent.split(" · ")[0]:"");th.append(dd)}if(sm&&wh){const parts=sm.textContent.split(" · ");if(parts.length>1){sm.textContent=parts[0];const pl=document.createElement("div");pl.className="spl";pl.innerHTML=PIN;pl.append(parts.slice(1).join(" · "));const h=wh.querySelector("h3");h&&h.before(pl)}}'
       'const p=wh&&wh.querySelector(":scope > p");if(p){const d=document.createElement("div");d.className="sdesc";p.before(d);d.append(p);const bt=document.createElement("button");bt.type="button";bt.className="smore";bt.textContent=MORE;bt.hidden=true;d.append(bt);'
       'requestAnimationFrame(()=>{if(p.scrollHeight>p.clientHeight+2)bt.hidden=false});bt.addEventListener("click",()=>{const o=d.classList.toggle("open");bt.textContent=o?LESS:MORE})}})};'
       'go();const L=document.getElementById("list");L&&new MutationObserver(go).observe(L,{childList:true})})()</script>')
