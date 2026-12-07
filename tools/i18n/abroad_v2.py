@@ -1,7 +1,7 @@
 # Yurt dışı eğitim sayfası, sadeleştirilmiş içerik (8 dil). Aralık 2026.
 V2 = {
 'tr': dict(
- lead='İngiltere’de oyunculuk okumak mı istiyorsun? Okula başvuruyu sen yaparsın; biz seni seçmelere hazırlar, yol boyunca yanında oluruz.',
+ lead='Almanya veya İngiltere’de oyunculuk okumak mı istiyorsun? Okula başvuruyu sen yaparsın; biz seni seçmelere hazırlar, yol boyunca yanında oluruz.',
  off_h='Neler yapıyoruz?',
  off=[('Yaz okuluna grupla git', 'Londra’daki bir drama okulunun yaz programı, okulu ve şehri tanımak için en iyi ilk adım. Küçük bir grupla gidiyoruz; uçuş, konaklama, refakat ve tiyatro programı bizden. 18 yaş altı için ideal.'),
       ('Seçmelere hazırlan', 'Yaklaşık 9 ay boyunca haftalık monolog koçluğu, self-tape çekimleri ve deneme seçmeleri. Başvuru dönemine hazır girersin.'),
@@ -15,7 +15,7 @@ V2 = {
       ('Okullarla anlaşmanız var mı?', 'Hayır. Bağımsız bir danışmanlık hizmeti sunuyoruz; başvurular doğrudan okullara yapılır ve kabul kararını okullar verir.')],
  cta_h='İlk adımı atalım', cta_p='Formu doldur, ücretsiz ön görüşme için sana ulaşalım.'),
 'en': dict(
- lead='Want to train as an actor in the UK? You apply to the school yourself; we prepare you for auditions and stay with you all the way.',
+ lead='Want to train as an actor in Germany or the UK? You apply to the school yourself; we prepare you for auditions and stay with you all the way.',
  off_h='What we do',
  off=[('Go to summer school as a group', 'A summer programme at a London drama school is the best first step to get to know the school and the city. We travel as a small group; flights, accommodation, a chaperone and a theatre programme are on us. Ideal for under-18s.'),
       ('Get ready for auditions', 'About nine months of weekly monologue coaching, self-tapes and mock auditions, so you go into the application season ready.'),
@@ -29,7 +29,7 @@ V2 = {
       ('Do you have agreements with the schools?', 'No. We offer independent guidance; you apply directly to the schools and they make all admission decisions.')],
  cta_h='Let’s take the first step', cta_p='Fill in the form and we will contact you for a free first call.'),
 'de': dict(
- lead='Du willst in Großbritannien Schauspiel studieren? Bewerben tust du dich selbst bei der Schule; wir bereiten dich aufs Vorsprechen vor und begleiten dich auf dem ganzen Weg.',
+ lead='Du willst in Deutschland oder Großbritannien Schauspiel studieren? Bewerben tust du dich selbst bei der Schule; wir bereiten dich aufs Vorsprechen vor und begleiten dich auf dem ganzen Weg.',
  off_h='Was wir machen',
  off=[('Mit der Gruppe zur Sommerschule', 'Ein Sommerprogramm an einer Londoner Schauspielschule ist der beste erste Schritt, um Schule und Stadt kennenzulernen. Wir reisen in einer kleinen Gruppe; Flug, Unterkunft, Begleitung und Theaterprogramm übernehmen wir. Ideal für unter 18-Jährige.'),
       ('Bereit fürs Vorsprechen', 'Rund neun Monate wöchentliches Monologcoaching, Self-Tapes und Probevorsprechen, damit du gut vorbereitet in die Bewerbungsphase gehst.'),
@@ -43,7 +43,7 @@ V2 = {
       ('Habt ihr Verträge mit den Schulen?', 'Nein. Wir beraten unabhängig; du bewirbst dich direkt bei den Schulen, und sie entscheiden über die Aufnahme.')],
  cta_h='Machen wir den ersten Schritt', cta_p='Füll das Formular aus – wir melden uns für ein kostenloses Erstgespräch.'),
 'ru': dict(
- lead='Хотите учиться актёрскому мастерству в Великобритании? Заявку в школу вы подаёте сами, а мы готовим вас к прослушиваниям и сопровождаем на всём пути.',
+ lead='Хотите учиться актёрскому мастерству в Германии или Великобритании? Заявку в школу вы подаёте сами, а мы готовим вас к прослушиваниям и сопровождаем на всём пути.',
  off_h='Что мы делаем',
  off=[('Летняя школа в группе', 'Летняя программа лондонской театральной школы — лучший первый шаг, чтобы узнать школу и город. Мы едем небольшой группой; перелёт, проживание, сопровождение и театральная программа — с нас. Идеально для тех, кому нет 18.'),
       ('Подготовка к прослушиваниям', 'Около девяти месяцев еженедельных занятий по монологам, самопробы и пробные прослушивания — чтобы вы подошли к приёму заявок готовыми.'),
@@ -57,7 +57,7 @@ V2 = {
       ('У вас есть договоры со школами?', 'Нет. Мы консультируем независимо; заявки подаются напрямую в школы, и решение о приёме принимают они.')],
  cta_h='Сделаем первый шаг', cta_p='Заполните анкету, и мы свяжемся с вами для бесплатной консультации.'),
 'fr': dict(
- lead='Tu veux étudier le métier d’acteur au Royaume-Uni ? Tu postules toi-même auprès de l’école ; nous te préparons aux auditions et t’accompagnons tout au long du chemin.',
+ lead='Tu veux étudier le métier d’acteur en Allemagne ou au Royaume-Uni ? Tu postules toi-même auprès de l’école ; nous te préparons aux auditions et t’accompagnons tout au long du chemin.',
  off_h='Ce que nous faisons',
  off=[('L’école d’été en groupe', 'Le programme d’été d’une école d’art dramatique londonienne est la meilleure première étape pour découvrir l’école et la ville. Nous partons en petit groupe ; vols, hébergement, accompagnateur et programme théâtre sont pris en charge. Idéal pour les moins de 18 ans.'),
       ('Se préparer aux auditions', 'Environ neuf mois de coaching hebdomadaire sur les monologues, de self-tapes et d’auditions blanches, pour aborder la période de candidature prêt.'),
@@ -71,7 +71,7 @@ V2 = {
       ('Avez-vous des accords avec les écoles ?', 'Non. Nous proposons un accompagnement indépendant ; tu postules directement auprès des écoles, qui décident seules des admissions.')],
  cta_h='Faisons le premier pas', cta_p='Remplis le formulaire et nous te contacterons pour un premier échange gratuit.'),
 'es': dict(
- lead='¿Quieres estudiar interpretación en el Reino Unido? La solicitud a la escuela la haces tú; nosotros te preparamos para las audiciones y te acompañamos en todo el camino.',
+ lead='¿Quieres estudiar interpretación en Alemania o en el Reino Unido? La solicitud a la escuela la haces tú; nosotros te preparamos para las audiciones y te acompañamos en todo el camino.',
  off_h='Qué hacemos',
  off=[('Escuela de verano en grupo', 'El programa de verano de una escuela de arte dramático de Londres es el mejor primer paso para conocer la escuela y la ciudad. Viajamos en un grupo pequeño; vuelos, alojamiento, acompañante y programa teatral corren de nuestra cuenta. Ideal para menores de 18.'),
       ('Prepárate para las audiciones', 'Unos nueve meses de coaching semanal de monólogos, self-tapes y audiciones de prueba, para llegar preparado al periodo de solicitudes.'),
@@ -85,7 +85,7 @@ V2 = {
       ('¿Tenéis acuerdos con las escuelas?', 'No. Ofrecemos orientación independiente; las solicitudes se hacen directamente a las escuelas y ellas deciden la admisión.')],
  cta_h='Demos el primer paso', cta_p='Rellena el formulario y te contactaremos para una primera llamada gratuita.'),
 'it': dict(
- lead='Vuoi studiare recitazione nel Regno Unito? La domanda alla scuola la fai tu; noi ti prepariamo alle audizioni e ti accompagniamo per tutto il percorso.',
+ lead='Vuoi studiare recitazione in Germania o nel Regno Unito? La domanda alla scuola la fai tu; noi ti prepariamo alle audizioni e ti accompagniamo per tutto il percorso.',
  off_h='Cosa facciamo',
  off=[('Scuola estiva in gruppo', 'Il programma estivo di una scuola di teatro londinese è il primo passo ideale per conoscere la scuola e la città. Viaggiamo in un piccolo gruppo; voli, alloggio, accompagnatore e programma teatrale sono a cura nostra. Ideale per i minori di 18 anni.'),
       ('Preparati alle audizioni', 'Circa nove mesi di coaching settimanale sui monologhi, self-tape e audizioni di prova, per arrivare pronto al periodo delle domande.'),
@@ -99,7 +99,7 @@ V2 = {
       ('Avete accordi con le scuole?', 'No. Offriamo una consulenza indipendente; le domande si presentano direttamente alle scuole, che decidono sull’ammissione.')],
  cta_h='Facciamo il primo passo', cta_p='Compila il modulo e ti contatteremo per un primo colloquio gratuito.'),
 'el': dict(
- lead='Θέλεις να σπουδάσεις υποκριτική στο Ηνωμένο Βασίλειο; Την αίτηση στη σχολή την κάνεις εσύ· εμείς σε προετοιμάζουμε για τις οντισιόν και είμαστε δίπλα σου σε όλη τη διαδρομή.',
+ lead='Θέλεις να σπουδάσεις υποκριτική στη Γερμανία ή στο Ηνωμένο Βασίλειο; Την αίτηση στη σχολή την κάνεις εσύ· εμείς σε προετοιμάζουμε για τις οντισιόν και είμαστε δίπλα σου σε όλη τη διαδρομή.',
  off_h='Τι κάνουμε',
  off=[('Θερινό σχολείο με την ομάδα', 'Το θερινό πρόγραμμα μιας δραματικής σχολής του Λονδίνου είναι το καλύτερο πρώτο βήμα για να γνωρίσεις τη σχολή και την πόλη. Ταξιδεύουμε σε μικρή ομάδα· πτήσεις, διαμονή, συνοδός και θεατρικό πρόγραμμα από εμάς. Ιδανικό για ανήλικους.'),
       ('Προετοιμασία για οντισιόν', 'Περίπου εννέα μήνες εβδομαδιαίου coaching μονολόγων, self-tapes και δοκιμαστικών οντισιόν, ώστε να μπεις έτοιμος στην περίοδο αιτήσεων.'),
