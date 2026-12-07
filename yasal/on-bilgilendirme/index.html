@@ -535,6 +535,7 @@ main{overflow-x:clip}
 
 
 
+
 <script id="hx-facts">
 addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 const run=b=>{const t=b.textContent,m=/^(\D*)(\d+)(.*)$/.exec(t);if(!m)return;const n=+m[2],t0=performance.now(),d=1300;b.style.minWidth=b.offsetWidth+'px';const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(n*e)+m[3];if(k<1)requestAnimationFrame(step);else b.textContent=t;};requestAnimationFrame(step);};
@@ -831,6 +832,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     
     
     
+    
     <div class="hright"><details class="hshopd"><summary class="hshop">Hediyeler</summary><div class="hshopm"><a href="/#hediyeler">Hediyelik ürünler</a><a href="/hediye/">Bir atölye hediye et</a></div></details><a class="hcart" id="hcart" href="/#sepet" aria-label="Sepet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg><b>0</b></a><details class="langs"><summary aria-label="Language · Dil">TR</summary><div class="langm"><a href="/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a></div></details></div>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menü</button>
   </div>
@@ -850,7 +852,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 <h2>2. Hizmetin konusu ve temel nitelikleri</h2>
 <p>NO Tiyatro / International Stage Lab. kapsamında düzenlenen atölye veya kamp programına katılım hizmetidir. Programın adı, tarihleri, yeri ve eğitmenleri ilgili program sayfasında ve ödeme sayfasında gösterilir.</p>
 <h2>3. Toplam bedel ve ödeme</h2>
-<p>Katılım bedeli, vergiler dahil toplam tutar olarak ödeme sayfasında gösterilir. Ödeme kredi veya banka kartıyla, 3D Secure doğrulamasıyla, AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş.'nin Tosla İşim Sanal POS altyapısı üzerinden alınır. Kart bilgileri NO Yapım ve Organizasyon Ltd. Şti. tarafından görülmez ve saklanmaz. Taksit seçeneği sunulan programlarda taksit sayısı ödeme sayfasında seçilir.</p>
+<p>Katılım bedeli, vergiler dahil toplam tutar olarak ödeme sayfasında gösterilir. Ödeme kredi veya banka kartıyla, 3D Secure doğrulamasıyla, AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş.'nin Tosla İşim Sanal POS altyapısı üzerinden alınır. Kart bilgileri NO Yapım ve Organizasyon Ltd. Şti. tarafından görülmez ve saklanmaz. Taksit seçeneği sunulan programlarda taksit sayısı ödeme sayfasında seçilir. Fatura (e-Arşiv / e-Fatura), ödeme tarihi ile programın bitiş tarihinden sonraki 7 gün arasında düzenlenir ve e-posta adresine gönderilir.</p>
 <h2>4. Hizmetin ifası</h2>
 <p>Hizmet, programın ilan edilen tarihlerinde ve yerinde (ya da Organizasyonun duyurduğu çevrim içi formatta) ifa edilir. Kayıt onayı ve program bilgileri katılımcının verdiği e-posta adresine ve/veya telefon numarasına gönderilir.</p>
 <h2 id="iptal">5. İptal ve iade koşulları</h2>

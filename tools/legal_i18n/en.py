@@ -71,7 +71,7 @@ PREINFO = '''
 <h2>2. Subject and main characteristics of the service</h2>
 <p>The service is participation in a workshop or camp programme organised under NO Tiyatro / International Stage Lab. The programme’s name, dates, venue and instructors are shown on the relevant programme page and on the payment page.</p>
 <h2>3. Total price and payment</h2>
-<p>The participation fee is shown on the payment page as a total amount including taxes. Payment is taken by credit or debit card, with 3D Secure verification, through the Tosla İşim Virtual POS infrastructure of AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Card details are not seen or stored by NO Yapım ve Organizasyon Ltd. Şti. For programmes where instalments are offered, the number of instalments is chosen on the payment page.</p>
+<p>The participation fee is shown on the payment page as a total amount including taxes. Payment is taken by credit or debit card, with 3D Secure verification, through the Tosla İşim Virtual POS infrastructure of AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Card details are not seen or stored by NO Yapım ve Organizasyon Ltd. Şti. For programmes where instalments are offered, the number of instalments is chosen on the payment page. The invoice (e-Arşiv / e-Fatura) is issued between the payment date and 7 days after the programme’s end date, and sent to your email address.</p>
 <h2>4. Performance of the service</h2>
 <p>The service is performed on the announced dates and at the announced venue of the programme (or in an online format announced by the Organisation). Registration confirmation and programme information are sent to the email address and/or phone number provided by the participant.</p>
 <h2 id="iptal">5. Cancellation and refund conditions</h2>

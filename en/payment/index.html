@@ -605,6 +605,7 @@ main{overflow-x:clip}
 
 
 
+
 <script id="hx-facts">
 addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 const run=b=>{const t=b.textContent,m=/^(\D*)(\d+)(.*)$/.exec(t);if(!m)return;const n=+m[2],t0=performance.now(),d=1300;b.style.minWidth=b.offsetWidth+'px';const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(n*e)+m[3];if(k<1)requestAnimationFrame(step);else b.textContent=t;};requestAnimationFrame(step);};
@@ -634,6 +635,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     
@@ -1041,7 +1043,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 <h2>2. Subject and main characteristics of the service</h2>
 <p>The service is participation in a workshop or camp programme organised under NO Tiyatro / International Stage Lab. The programme’s name, dates, venue and instructors are shown on the relevant programme page and on the payment page.</p>
 <h2>3. Total price and payment</h2>
-<p>The participation fee is shown on the payment page as a total amount including taxes. Payment is taken by credit or debit card, with 3D Secure verification, through the Tosla İşim Virtual POS infrastructure of AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Card details are not seen or stored by NO Yapım ve Organizasyon Ltd. Şti. For programmes where instalments are offered, the number of instalments is chosen on the payment page.</p>
+<p>The participation fee is shown on the payment page as a total amount including taxes. Payment is taken by credit or debit card, with 3D Secure verification, through the Tosla İşim Virtual POS infrastructure of AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Card details are not seen or stored by NO Yapım ve Organizasyon Ltd. Şti. For programmes where instalments are offered, the number of instalments is chosen on the payment page. The invoice (e-Arşiv / e-Fatura) is issued between the payment date and 7 days after the programme’s end date, and sent to your email address.</p>
 <h2>4. Performance of the service</h2>
 <p>The service is performed on the announced dates and at the announced venue of the programme (or in an online format announced by the Organisation). Registration confirmation and programme information are sent to the email address and/or phone number provided by the participant.</p>
 <h2 id="iptal">5. Cancellation and refund conditions</h2>
@@ -1135,7 +1137,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 <h2>2. Subject and main characteristics of the service</h2>
 <p>The service is participation in a workshop or camp programme organised under NO Tiyatro / International Stage Lab. The programme’s name, dates, venue and instructors are shown on the relevant programme page and on the payment page.</p>
 <h2>3. Total price and payment</h2>
-<p>The participation fee is shown on the payment page as a total amount including taxes. Payment is taken by credit or debit card, with 3D Secure verification, through the Tosla İşim Virtual POS infrastructure of AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Card details are not seen or stored by NO Yapım ve Organizasyon Ltd. Şti. For programmes where instalments are offered, the number of instalments is chosen on the payment page.</p>
+<p>The participation fee is shown on the payment page as a total amount including taxes. Payment is taken by credit or debit card, with 3D Secure verification, through the Tosla İşim Virtual POS infrastructure of AKÖde Elektronik Para ve Ödeme Hizmetleri A.Ş. Card details are not seen or stored by NO Yapım ve Organizasyon Ltd. Şti. For programmes where instalments are offered, the number of instalments is chosen on the payment page. The invoice (e-Arşiv / e-Fatura) is issued between the payment date and 7 days after the programme’s end date, and sent to your email address.</p>
 <h2>4. Performance of the service</h2>
 <p>The service is performed on the announced dates and at the announced venue of the programme (or in an online format announced by the Organisation). Registration confirmation and programme information are sent to the email address and/or phone number provided by the participant.</p>
 <h2 id="iptal">5. Cancellation and refund conditions</h2>
@@ -1259,8 +1261,8 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         </fieldset>
         <fieldset id="inv-fs">
           <legend>Invoice details</legend>
-          <p class="memnote">A legal Turkish e-invoice (e-Arşiv / e-Fatura) for your payment is issued with these details and emailed to you.</p>
-          <details class="invr"><summary>Who is the invoice issued to?</summary><ul><li>The invoice is issued to the person or organisation paying for or buying the service; this does not have to be the participant.</li><li>For participants under 18, the invoice can be issued to a parent or legal guardian, with their Turkish ID number.</li><li>For an invoice to a company (limited, joint-stock, sole trader etc.), choose <b>Company</b> and enter the company name, tax number and tax office. Companies registered for e-Fatura receive an e-Fatura; everyone else receives an e-Arşiv invoice.</li><li>The programme and the participant’s name always appear in the invoice description.</li><li>If you are not a Turkish citizen, the invoice is issued in the name shown on your passport.</li><li>Once issued, changing the name, company name or tax details means cancelling and reissuing the invoice, so please check your details carefully.</li></ul></details>
+          <p class="memnote">A legal Turkish e-invoice (e-Arşiv / e-Fatura) for your payment is issued with these details between the payment date and 7 days after the programme ends, and emailed to you.</p>
+          <details class="invr"><summary>Who is the invoice issued to?</summary><ul><li>The invoice is issued to the person or organisation paying for or buying the service; this does not have to be the participant.</li><li>For participants under 18, the invoice can be issued to a parent or legal guardian, with their Turkish ID number.</li><li>For an invoice to a company (limited, joint-stock, sole trader etc.), choose <b>Company</b> and enter the company name, tax number and tax office. Companies registered for e-Fatura receive an e-Fatura; everyone else receives an e-Arşiv invoice.</li><li>The programme and the participant’s name always appear in the invoice description.</li><li>The invoice is issued between the payment date and 7 days after the programme’s end date, and emailed to you.</li><li>If you are not a Turkish citizen, the invoice is issued in the name shown on your passport.</li><li>Once issued, changing the name, company name or tax details means cancelling and reissuing the invoice, so please check your details carefully.</li></ul></details>
           <div class="invt" role="radiogroup" aria-label="Invoice details"><button type="button" class="invb" role="radio" aria-checked="true" data-t="ind">Individual</button><button type="button" class="invb" role="radio" aria-checked="false" data-t="corp">Company</button></div>
           <div class="fgrid">
             <div class="fld full" data-inv="ind"><label for="i-name">Name on invoice</label><input id="i-name" autocomplete="name" maxlength="120" aria-describedby="h-i_name"><div class="hint" id="h-i_name">If the participant is under 18, you can enter a parent or guardian’s name.</div><div class="msg" id="m-i_name"></div></div>
