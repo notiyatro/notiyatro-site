@@ -496,8 +496,8 @@ main{overflow-x:clip}
 .wimg.ph span{position:absolute;bottom:12px;left:14px;color:#888;font-size:12px;font-weight:700}
 .wcard{border-top:0;padding-top:0;background:#fff;border:1.5px solid #000;border-radius:20px;padding:12px 12px 16px;transition:transform .2s,box-shadow .2s}.wcard:hover{transform:translateY(-3px);box-shadow:6px 6px 0 #000}
 .wtop{position:relative;margin-bottom:14px}.wtop .wimg{margin-bottom:0;border-radius:12px}
-.wov{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
-.wdate{background:#000;color:#F3EFD8;font:800 15px/1.15 "Trim Web","Trim",Urbanist,sans-serif;padding:7px 11px;border-radius:10px;letter-spacing:.01em}
+.wov{position:absolute;left:10px;right:10px;top:10px;bottom:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;pointer-events:none}.wov .stb{max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdate{white-space:nowrap;background:#000;color:#F3EFD8;font:800 15px/1.15 "Trim Web","Trim",Urbanist,sans-serif;padding:7px 11px;border-radius:10px;letter-spacing:.01em}
 .wov .stb{margin:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .wcard .wtags,.wcard .pl,.wcard h3,.wcard .wdesc,.wcard p.tut,.wcard .wacts{padding:0 6px}
 .wcard .pl{display:flex;align-items:center;gap:5px;margin:2px 0 0}.wcard .pl svg{width:15px;height:15px;color:var(--red);flex:none}
@@ -525,6 +525,7 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
 @media(max-width:600px){.wgrid{grid-template-columns:1fr}.tab{font-size:16px;padding:12px}}
 </style>
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" id="noicon"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#000000">
+
 
 
 
@@ -662,6 +663,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
       <a class="btn ghost" href="../#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
     
     
     

@@ -141,8 +141,8 @@ def build(lang, kind):
 .wimg.ph span{position:absolute;bottom:12px;left:14px;color:#888;font-size:12px;font-weight:700}
 .wcard{border-top:0;padding-top:0;background:#fff;border:1.5px solid #000;border-radius:20px;padding:12px 12px 16px;transition:transform .2s,box-shadow .2s}.wcard:hover{transform:translateY(-3px);box-shadow:6px 6px 0 #000}
 .wtop{position:relative;margin-bottom:14px}.wtop .wimg{margin-bottom:0;border-radius:12px}
-.wov{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
-.wdate{background:#000;color:#F3EFD8;font:800 15px/1.15 "Trim Web","Trim",Urbanist,sans-serif;padding:7px 11px;border-radius:10px;letter-spacing:.01em}
+.wov{position:absolute;left:10px;right:10px;top:10px;bottom:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;pointer-events:none}.wov .stb{max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdate{white-space:nowrap;background:#000;color:#F3EFD8;font:800 15px/1.15 "Trim Web","Trim",Urbanist,sans-serif;padding:7px 11px;border-radius:10px;letter-spacing:.01em}
 .wov .stb{margin:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .wcard .wtags,.wcard .pl,.wcard h3,.wcard .wdesc,.wcard p.tut,.wcard .wacts{padding:0 6px}
 .wcard .pl{display:flex;align-items:center;gap:5px;margin:2px 0 0}.wcard .pl svg{width:15px;height:15px;color:var(--red);flex:none}
