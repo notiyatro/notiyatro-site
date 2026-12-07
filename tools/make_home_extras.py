@@ -187,6 +187,8 @@ def main():
         s = s.replace('<p class="kick">', badge(l) + '<p class="kick">', 1)
         s = s.replace('<div class="pmark">', '<div class="pmark"><span class="pnx" aria-hidden="true">NO<i>×</i></span>', 1)
         s = re.sub(r'<article class="pcard" data-id="([a-z0-9-]+)"', r'<article class="pcard" id="\1" data-id="\1"', s)  # ürünlere doğrudan link (#canta-godot)
+        if l == 'tr' and 'class="lplink"' not in s:  # "oyunculuk eğitimi" anahtar kelimesiyle açılış sayfasına iç link
+            s = s.replace("eğitmenleriyle atölyeler, kamplar ve yaz okulları", 'eğitmenleriyle <a class="lplink" href="oyunculuk-egitimi/" style="color:inherit;text-decoration:underline;text-decoration-color:#E4452F;text-underline-offset:3px;font-weight:700">oyunculuk eğitimi</a> atölyeleri, kamplar ve yaz okulları', 1)
         if l in H1: s = re.sub(r'(<h1 id="h-hero">)[^<]*', lambda m: m.group(1) + H1[l], s, count=1)
         f.write_text(s); n += 1
     m = 0

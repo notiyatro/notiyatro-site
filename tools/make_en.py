@@ -1,6 +1,7 @@
 import re,sys
 from langnorm import norm
-src=norm(open('/home/claude/notiyatro/index.html').read())
+import re as _re
+src=norm(_re.sub(r'<a class="lplink"[^>]*>oyunculuk eğitimi</a> atölyeleri','atölyeler',open('/home/claude/notiyatro/index.html').read()))
 h=src
 from urllib.parse import quote
 T=[
