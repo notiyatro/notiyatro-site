@@ -75,7 +75,7 @@ for it in items:
     if it['s']=='past' and not it.get('pid'): it['u']=slug(it['t_en'],it['sd'][:4])
 _us=[it['u'] for it in items if it.get('u')]; assert len(_us)==len(set(_us)),_us
 
-L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English version',lang_code='en',reg='Başvur',info='Bilgi',regmsg=' programına kayıt olmak istiyorum',tut='Eğitmenler',
+L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English version',lang_code='en',reg='Başvur',info='Bilgi',more='Devamını oku',less='Daha az göster',allc='Tüm şehirler',regmsg=' programına kayıt olmak istiyorum',tut='Eğitmenler',
    empty='Bu sekmede henüz program yok.',ph='Görsel yakında',close='Kapat',photos='Fotoğraflar',up_h='siradaki',past_h='gecmis',
    atolye=dict(slug='atolyeler',title='Atölyeler — NO Tiyatro',kick='International Stage Lab. (ISL)',h1='Atölyeler',
      lede='Uluslararası drama okullarının ve sanatçılarının eğitmenleriyle yoğun atölyeler. Sıradaki atölyelere kayıt olabilir, geçmiş atölyelerimize göz atabilirsin.',
@@ -83,7 +83,7 @@ L={'tr':dict(back='Ana sayfa',home='../',lang_label='EN',lang_aria='English vers
    kamp=dict(slug='kamplar',title='Kamplar — NO Tiyatro',kick='International Stage Camp (ISC)',h1='Kamplar',
      lede='Birkaç gün boyunca uluslararası eğitmenlerle birlikte çalışıp birlikte yaşadığımız International Stage Camp edisyonları. Sıradaki kamplara kayıt olabilir, geçmiş kamplarımıza göz atabilirsin.',
      up='Sıradaki kamplar',past='Geçmiş kamplar',lang_href='../en/camps/')),
- 'en':dict(back='Home',home='../',lang_label='TR',lang_aria='Türkçe sürüm',lang_code='tr',reg='Apply',info='Details',regmsg='',tut='Tutors',
+ 'en':dict(back='Home',home='../',lang_label='TR',lang_aria='Türkçe sürüm',lang_code='tr',reg='Apply',info='Details',more='Read more',less='Show less',allc='All cities',regmsg='',tut='Tutors',
    empty='No programmes in this tab yet.',ph='Image coming soon',close='Close',photos='Photos',up_h='upcoming',past_h='past',
    atolye=dict(slug='workshops',title='Workshops — NO Tiyatro',kick='International Stage Lab. (ISL)',h1='Workshops',
      lede='Intensive workshops with tutors from international drama schools and artists. Register for upcoming workshops or browse our past ones.',
@@ -139,6 +139,17 @@ def build(lang, kind):
 .glb{position:fixed;inset:0;z-index:9999;background:rgba(10,10,10,.94);display:grid;place-items:center}.glb[hidden]{display:none}.glb img{max-width:92vw;max-height:84vh;object-fit:contain;border-radius:8px}.glb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center}.glb button:hover{background:rgba(255,255,255,.24)}.glb .gx{top:18px;right:18px}.glb .gp{left:18px;top:50%;transform:translateY(-50%)}.glb .gn{right:18px;top:50%;transform:translateY(-50%)}.glb .gi{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#bbb;font-size:13px;font-weight:700}
 .wimg.ph img{width:48%;height:auto;object-fit:contain;opacity:.9}
 .wimg.ph span{position:absolute;bottom:12px;left:14px;color:#888;font-size:12px;font-weight:700}
+.wcard{border-top:0;padding-top:0;background:#fff;border:1.5px solid #000;border-radius:20px;padding:12px 12px 16px;transition:transform .2s,box-shadow .2s}.wcard:hover{transform:translateY(-3px);box-shadow:6px 6px 0 #000}
+.wtop{position:relative;margin-bottom:14px}.wtop .wimg{margin-bottom:0;border-radius:12px}
+.wov{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.wdate{background:#000;color:#F3EFD8;font:800 15px/1.15 "Trim Web","Trim",Urbanist,sans-serif;padding:7px 11px;border-radius:10px;letter-spacing:.01em}
+.wov .stb{margin:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.wcard .wtags,.wcard .pl,.wcard h3,.wcard .wdesc,.wcard p.tut,.wcard .wacts{padding:0 6px}
+.wcard .pl{display:flex;align-items:center;gap:5px;margin:2px 0 0}.wcard .pl svg{width:15px;height:15px;color:var(--red);flex:none}
+.wdesc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}.wdesc.open p{display:block}
+.wmore{appearance:none;background:none;border:0;padding:0;font:800 13px Urbanist,system-ui,sans-serif;color:var(--red);cursor:pointer;margin-bottom:12px;text-decoration:underline;text-underline-offset:3px}
+.wcard .wacts{border-top:1px solid #e5e1cc;padding-top:14px;margin-top:auto;align-items:center}
+.wcity{margin:22px 0 4px}.wcity[hidden]{display:none}
 .wcard .when{font-weight:900;font-size:16px;color:var(--red)}
 .wcard .pl{font-weight:700;font-size:14px;color:#555}
 .wcard h3{font-size:22px;margin:6px 0 8px}
@@ -151,7 +162,7 @@ def build(lang, kind):
 .stb::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .stb.few{background:#fff1d6;color:#8a5300}.stb.pre{background:#e4ecfb;color:#1d4f91}.stb.full{background:#fde9e6;color:#9b2a18}.stb.closed{background:#eee;color:#555}
 .btn.dis{opacity:.45;cursor:not-allowed;pointer-events:none}
-.wcard p.tut{font-size:14px;color:#333}
+.wcard p.tut{font-size:14px;color:#333;margin-bottom:14px}
 .wempty{padding:40px 0;color:#666}
 .wnote{font-size:14px;color:#666;margin-top:34px}
 nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
@@ -164,7 +175,7 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
     js=f'''<script>
 {{
   const D={json.dumps(data,ensure_ascii=False)};
-  const T={json.dumps(dict(reg=x['reg'],info=x['info'],regmsg=x['regmsg'],empty=x['empty'],ph=x['ph'],tut=x['tut'],close=x['close'],photos=x['photos']),ensure_ascii=False)};
+  const T={json.dumps(dict(more=x['more'],less=x['less'],allc=x['allc'],reg=x['reg'],info=x['info'],regmsg=x['regmsg'],empty=x['empty'],ph=x['ph'],tut=x['tut'],close=x['close'],photos=x['photos']),ensure_ascii=False)};
   const H={json.dumps(dict(up=x['up_h'],past=x['past_h']))}, KIND={json.dumps(kind)};
   const ALIAS={json.dumps({'gelecek':'up','upcoming':'up','siradaki':'up','gecmis':'past','past':'past'})};
   {{const h=location.hash.slice(1); if(KIND==='atolye'&&(h==='kamplar'||h==='camps')) location.replace('../'+(h==='kamplar'?'kamplar':'camps')+'/');}}
@@ -175,20 +186,30 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
   const fromHash=()=>ALIAS[location.hash.slice(1)]||'up';
   let tab=fromHash();
   const grid=document.getElementById('wgrid');
+  const cityOf=w=>{{const a=(w.pl||'').split(',').map(x=>x.trim()).filter(Boolean);return a.length>1?a[a.length-2]:(a[0]||'')}};
+  let city='';
+  const fbox=document.createElement('div');fbox.className='filters wcity';fbox.setAttribute('role','group');grid.before(fbox);
   const card=w=>{{
     const G=w.img?[w.img,...(w.gal||[])]:[];const img=w.img?`<div class="wimg${{G.length>1?' wgal':''}}"${{G.length>1?` role="button" tabindex="0" aria-label="${{esc(T.photos)}}: ${{esc(w.t)}}" data-g="${{G.join('|')}}"`:''}}><img src="${{IMG}}${{w.img}}.jpg" alt="${{esc(w.t)}}" loading="lazy">${{G.length>1?`<span class="gcount"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm8 3.5A4.5 4.5 0 1 0 12 17.5 4.5 4.5 0 0 0 12 8.5Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>${{G.length}}</span>`:''}}</div>`
       :`<div class="wimg ph"><img src="${{IMG}}isl-logo.png" alt=""><span>${{esc(T.ph)}}</span></div>`;
     const x=w.s==='up'&&w.pid?ST[w.pid]:null;
     const stb=w.soon?`<span class="stb closed">${{esc(w.soon)}}</span>`:x?`<span class="stb ${{x.state}}">${{esc(x.state==='few'&&x.left?SL.left.replace('{{n}}',x.left):SL[x.state])}}</span>`:'';
-    const tags=`<div class="wtags">${{stb}}${{w.tags.map((g,i)=>`<span class="tag${{(w.f&&i===1)||['Resmî İş Birliği','Official partnership','Offizielle Partnerschaft','Официальное партнёрство','Partenariat officiel','Colaboración oficial','Partnership ufficiale','Επίσημη συνεργασία'].includes(g)?' f':''}}${{i===0&&w.type==='kamp'?(/summer/.test(w.pid||'')?' camp y':' camp'):''}}">${{esc(g)}}</span>`).join('')}}</div>`;
+    const ov=`<div class="wov"><span class="wdate">${{esc(w.d)}}</span>${{stb}}</div>`;
+    const tags=`<div class="wtags">${{w.tags.map((g,i)=>`<span class="tag${{(w.f&&i===1)||['Resmî İş Birliği','Official partnership','Offizielle Partnerschaft','Официальное партнёрство','Partenariat officiel','Colaboración oficial','Partnership ufficiale','Επίσημη συνεργασία'].includes(g)?' f':''}}${{i===0&&w.type==='kamp'?(/summer/.test(w.pid||'')?' camp y':' camp'):''}}">${{esc(g)}}</span>`).join('')}}</div>`;
     const msg={json.dumps(lang)}==='tr'?w.t+T.regmsg:"I'd like to register for "+w.t;
     const btn=w.s!=='up'?'':w.soon?`<span class="btn solid dis" aria-disabled="true" data-ap="${{w.pid}}">${{esc(T.reg)}}</span>`:x&&(x.state==='full'||x.state==='closed')?`<span class="btn solid dis" aria-disabled="true">${{esc(SL[x.state])}}</span>`:`<a class="btn solid" href="{'../basvuru/' if lang=='tr' else '../apply/'}?p=${{w.pid}}">${{esc(x&&x.state==='pre'?SL.prebtn:T.reg)}}</a>`;
     const info=w.soon?`<span class="btn ghost dis" aria-disabled="true">${{esc(T.info)}}</span>`:w.s==='up'&&w.pid?`<a class="btn ghost" href="../program/${{w.pid}}/">${{esc(T.info)}}</a>`:w.u?`<a class="btn ghost" href="../program/${{w.u}}/">${{esc(T.info)}}</a>`:'';
-    return `<article class="wcard">${{img}}${{tags}}<div class="when">${{esc(w.d)}}</div>${{w.pl?`<div class="pl">${{esc(w.pl)}}</div>`:''}}<h3>${{w.u?`<a class="wtl" href="../program/${{w.u}}/">${{esc(w.t)}}</a>`:esc(w.t)}}</h3>${{w.p?`<p>${{esc(w.p)}}</p>`:''}}${{w.tut?`<p class="tut"><b>${{esc(T.tut)}}:</b> ${{esc(w.tut)}}</p>`:''}}${{(info||btn)?`<div class="wacts">${{info}}${{btn}}</div>`:''}}</article>`;
+    return `<article class="wcard" data-city="${{esc(cityOf(w))}}"><div class="wtop">${{img}}${{ov}}</div>${{tags}}${{w.pl?`<div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${{esc(w.pl)}}</div>`:''}}<h3>${{w.u?`<a class="wtl" href="../program/${{w.u}}/">${{esc(w.t)}}</a>`:esc(w.t)}}</h3>${{w.p?`<div class="wdesc"><p>${{esc(w.p)}}</p><button type="button" class="wmore" hidden>${{esc(T.more)}}</button></div>`:''}}${{w.tut?`<p class="tut"><b>${{esc(T.tut)}}:</b> ${{esc(w.tut)}}</p>`:''}}${{(info||btn)?`<div class="wacts">${{info}}${{btn}}</div>`:''}}</article>`;
   }};
   const render=()=>{{
     const list=D.filter(w=>w.s===tab&&(KIND==='kamp')===(w.type==='kamp'));
-    grid.innerHTML=list.length?list.map(card).join(''):`<p class="wempty">${{esc(T.empty)}}</p>`;
+    const cities=[...new Set(list.map(cityOf).filter(Boolean))];
+    if(!cities.includes(city))city='';
+    fbox.hidden=cities.length<2;
+    fbox.innerHTML=[['',T.allc],...cities.map(c=>[c,c])].map(([v,l])=>`<button type="button" class="chip" aria-pressed="${{v===city}}" data-c="${{esc(v)}}">${{esc(l)}}</button>`).join('');
+    const shown=city?list.filter(w=>cityOf(w)===city):list;
+    grid.innerHTML=shown.length?shown.map(card).join(''):`<p class="wempty">${{esc(T.empty)}}</p>`;
+    requestAnimationFrame(()=>grid.querySelectorAll('.wdesc').forEach(d=>{{const p=d.querySelector('p'),b=d.querySelector('.wmore');if(p.scrollHeight>p.clientHeight+2)b.hidden=false}}));
     document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
   }};
   document.querySelectorAll('.tab').forEach(b=>{{
@@ -196,6 +217,8 @@ nav.main a[aria-current=page]{background:rgba(0,0,0,.06)}
     b.addEventListener('click',()=>{{tab=b.dataset.tab;history.replaceState(null,'','#'+H[tab]);render()}});
   }});
   addEventListener('hashchange',()=>{{tab=fromHash();render()}});
+  fbox.addEventListener('click',e=>{{const b=e.target.closest('.chip');if(!b)return;city=b.dataset.c;render()}});
+  grid.addEventListener('click',e=>{{const b=e.target.closest('.wmore');if(!b)return;const d=b.parentElement,o=d.classList.toggle('open');b.textContent=o?T.less:T.more}});
   render();
   const lb=document.createElement('div');lb.className='glb';lb.hidden=true;lb.innerHTML=`<button class="gx" aria-label="${{esc(T.close)}}">×</button><button class="gp" aria-label="‹">‹</button><img alt=""><button class="gn" aria-label="›">›</button><div class="gi"></div>`;document.body.appendChild(lb);
   let GL=[],GI=0,GT='';const gimg=lb.querySelector('img'),gi=lb.querySelector('.gi');
