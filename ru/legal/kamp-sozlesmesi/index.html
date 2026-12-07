@@ -600,6 +600,9 @@ main{overflow-x:clip}
 
 
 
+
+
+
 <script id="hx-facts">
 addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 const run=b=>{const t=b.textContent,m=/^(\D*)(\d+)(.*)$/.exec(t);if(!m)return;const n=+m[2],t0=performance.now(),d=1300;b.style.minWidth=b.offsetWidth+'px';const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(n*e)+m[3];if(k<1)requestAnimationFrame(step);else b.textContent=t;};requestAnimationFrame(step);};
@@ -626,7 +629,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 #bulten .nlm.ok{color:#0b3d22}#bulten .nlm.bad{color:#6b0f04}
 #bulten .nlhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:820px){#bulten .nlw{grid-template-columns:1fr}#bulten .nlr{flex-direction:column}}
-</style><style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:100 500;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-light.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:600 900;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-extrabold.woff2) format("woff2")}body,body *{font-family:"Gilroy",Urbanist,system-ui,sans-serif!important}:is(h1,h2,h3,h4,h5,h6),:is(h1,h2,h3,h4,h5,h6) *,.iteam span b,#partner .pnx,section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web","Gilroy",Urbanist,system-ui,sans-serif!important;font-weight:700}:lang(ru) :is(h1,h2,h3,h4,h5,h6),:lang(ru) :is(h1,h2,h3,h4,h5,h6) *,:lang(el) :is(h1,h2,h3,h4,h5,h6),:lang(el) :is(h1,h2,h3,h4,h5,h6) *{font-family:"Gilroy",system-ui,sans-serif!important;font-weight:800}#top .logo::after{content:"SINCE\A 2017";white-space:pre;display:block;padding-left:10px;border-left:1.5px solid currentColor;font-family:"Gilroy",system-ui,sans-serif!important;font-weight:800;font-size:9.5px;line-height:1.15;letter-spacing:.16em;opacity:.85}@media(max-width:600px){#top .logo::after{display:none}}</style></head>
+</style><style id="trim-css">@font-face{font-family:"Trim Web";font-weight:100 900;font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:100 500;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-light.woff2) format("woff2")}@font-face{font-family:"Gilroy";font-weight:600 900;font-style:normal;font-display:swap;src:url(/img/fonts/gilroy-extrabold.woff2) format("woff2")}body,body *{font-family:"Gilroy",Urbanist,system-ui,sans-serif!important}:is(h1,h2,h3,h4,h5,h6),:is(h1,h2,h3,h4,h5,h6) *,.iteam span b,#partner .pnx,section[aria-labelledby="h-hero"] .facts b{font-family:"Trim Web","Gilroy",Urbanist,system-ui,sans-serif!important;font-weight:700}:lang(ru) :is(h1,h2,h3,h4,h5,h6),:lang(ru) :is(h1,h2,h3,h4,h5,h6) *,:lang(el) :is(h1,h2,h3,h4,h5,h6),:lang(el) :is(h1,h2,h3,h4,h5,h6) *{font-family:"Gilroy",system-ui,sans-serif!important;font-weight:800}#top .logo::after{content:"SINCE\A 2017";white-space:pre;display:block;padding-left:10px;border-left:1.5px solid currentColor;font-family:"Gilroy",system-ui,sans-serif!important;font-weight:800;font-size:9.5px;line-height:1.15;letter-spacing:.16em;opacity:.85}@media(max-width:600px){#top .logo::after{display:none}}footer#iletisim{display:flex;flex-direction:column}footer#iletisim>.wrap{width:100%}#iletisim .ftop{display:flex;justify-content:space-between;align-items:flex-start;gap:32px 48px;flex-wrap:wrap;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid rgba(224,219,186,.18)}#iletisim .fbrand .logo{display:inline-flex;margin:0 0 18px}#iletisim .ftag{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.03em;color:#E4452F}#iletisim .fabout{margin:0;max-width:360px;font-size:15px;line-height:1.5;opacity:.8}#iletisim .fsoc h4,#iletisim .flegal h4{margin:0 0 14px;font-size:15px;font-weight:800;color:var(--c2)}#iletisim .fsocl{display:flex;flex-wrap:wrap;gap:8px;max-width:600px}#iletisim .fsocl a{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 14px;border:1px solid rgba(224,219,186,.32);border-radius:999px;font-size:14px;line-height:1.2;color:inherit;text-decoration:none;transition:background .15s,color .15s,border-color .15s}#iletisim .fsocl a:hover{background:#E0DBBA;border-color:#E0DBBA;color:#000}#iletisim .fsocl .fi{width:16px;height:16px;flex:0 0 16px}#iletisim .foot{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}#iletisim .foot p{opacity:.8;max-width:280px}#iletisim .farr{font-weight:800}#iletisim .farr::after{content:" →"}#iletisim .fnw{white-space:nowrap;overflow-wrap:normal}#iletisim .flegal{margin-top:40px;padding-top:28px;border-top:1px solid rgba(224,219,186,.18)}#iletisim .flegl{display:flex;flex-wrap:wrap;gap:8px 24px}#iletisim .flegl a{font-size:13px;opacity:.75;text-decoration:none;color:inherit}#iletisim .flegl a:hover{opacity:1;text-decoration:underline}#iletisim .paylogos{order:2;width:100%;max-width:1240px;margin:28px auto 0;padding:0}#iletisim .fbottom{order:3}#iletisim .fbottom .legal{margin-top:20px}@media(max-width:900px){#iletisim .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}@media(max-width:520px){#iletisim .ftop{padding-bottom:32px;margin-bottom:32px}#iletisim .foot{gap:28px 16px}#iletisim .foot a,#iletisim .foot p{font-size:14px}#iletisim .flegl{display:grid;grid-template-columns:1fr;gap:10px}#iletisim .foot>div:nth-child(-n+2){grid-column:1/-1}#iletisim .fmer{display:block;margin-top:4px}}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -651,6 +654,8 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
       <a class="btn ghost" href="/ru/#partner"><span class="lg">Vajra Theatre</span><span class="sm">Vajra</span></a>
       
     </div>
+    
+    
     
     
     
@@ -954,37 +959,53 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 </main>
 <section id="bulten" aria-labelledby="nl-h"><div class="nlw"><div><p class="nlk">Рассылка</p><h2 id="nl-h">Узнавайте о новых мастер-классах первыми!</h2><p class="nlp">Мастер-классы, лагеря и постановки — ещё до открытия регистрации. Не более четырёх писем в месяц.</p></div><form id="nlf" novalidate><div class="nlr"><label class="nlhp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required><button type="submit">Подписаться</button></div><label class="nlc"><input type="checkbox" name="consent"><span>Я согласен(на) получать от NO Yapım ve Organizasyon Ltd. Şti. письма о мастер-классах, лагерях и событиях. Я ознакомился(ась) с <a href="/ru/legal/kvkk/">уведомлением о конфиденциальности</a>. Отписаться можно в любой момент одним кликом.</span></label><p class="nlm" id="nlm" role="status" aria-live="polite"></p></form></div></section><script id="nl-js">(()=>{const f=document.getElementById("nlf");if(!f)return;const m=document.getElementById("nlm"),b=f.querySelector("button"),M={"ok": "Почти готово! Мы отправили вам письмо для подтверждения; нажмите кнопку в нём, чтобы завершить подписку.", "err_e": "Введите корректный адрес e-mail.", "err_c": "Отметьте согласие, чтобы продолжить.", "err": "Сейчас не удалось оформить подписку. Попробуйте чуть позже.", "q_ok": "Подписка подтверждена. Добро пожаловать! 🎭", "q_out": "Вы отписались. Мы больше не будем вам писать.", "q_err": "Ссылка недействительна или устарела."};const say=(x,ok)=>{m.textContent=x;m.className="nlm "+(ok?"ok":"bad")};const q=new URLSearchParams(location.search).get("bulten");if(q){say(q==="ok"?M.q_ok:q==="cikis"?M.q_out:M.q_err,q!=="hata");}f.consent.addEventListener("change",()=>f.querySelector(".nlc").classList.remove("need"));f.addEventListener("submit",async e=>{e.preventDefault();const em=f.email.value.trim();if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return say(M.err_e);if(!f.consent.checked){const c=f.querySelector(".nlc");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");f.consent.focus();return say(M.err_c)}b.disabled=true;try{const r=await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,consent:true,lang:document.documentElement.lang||"tr",src:location.pathname.slice(0,40),website:f.website.value})});if(r.ok){say(M.ok,true);f.reset()}else{const d=await r.json().catch(()=>({}));say(d.error==="email"?M.err_e:M.err)}}catch(_){say(M.err)}b.disabled=false})})()</script><footer class="band" id="iletisim">
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="logo" href="/ru/" style="margin-bottom:18px" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
-        <p>Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, 3-й этаж, кв. 5, Бейоглу, Стамбул, Турция</p>
-      </div>
-      <div>
-        <h4>Контакты</h4>
-        <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>
-        <a href="https://wa.me/905304808292" target="_blank" rel="noopener">WhatsApp +90 530 480 82 92</a>
-      </div>
-      <div>
-        <h4>Разделы</h4>
-        <a href="/ru/workshops/">Мастер-классы</a>
-        <a href="/ru/camps/">Лагеря</a>
-        <a href="/ru/#oyunlar">Постановки</a>
-        <a href="/ru/#pass">Членство</a>
-        <a href="/ru/#hediyeler">Подарки</a>
-        <a href="/ru/study-abroad/">Учёба за рубежом</a>
-        <a href="/ru/#partner">Vajra Theatre</a>
-        <a href="/ru/#sertifika">Проверка сертификата</a><a class="ftsup" href="/ru/support/">Поддержите нас</a><a class="ftgift" href="/en/gift/">Подарить мастер-класс</a>
+    <div class="ftop">
+      <div class="fbrand">
+        <a class="logo" href="/ru/" aria-label="NO Tiyatro"><svg viewBox="0 0 770 164" style="width:220px;height:47px"><use href="#wordmark"/></svg></a>
+        <p class="ftag">Частный клуб искусств · Since 2017</p>
+        <p class="fabout">Мастерские, кэмпы и постановки с международными педагогами.</p>
       </div>
       <div class="fsoc">
         <h4>Мы в соцсетях</h4>
+        <div class="fsocl">
         <a href="https://www.instagram.com/notiyatro/" target="_blank" rel="noopener" aria-label="Instagram @notiyatro"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>@notiyatro</a>
         <a href="https://www.instagram.com/internationalstagelab/" target="_blank" rel="noopener" aria-label="Instagram @internationalstagelab"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>@internationalstagelab</a>
         <a href="https://www.instagram.com/vajra.theatre/" target="_blank" rel="noopener" aria-label="Instagram @vajra.theatre"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>@vajra.theatre</a>
         <a href="https://www.youtube.com/@notiyatro" target="_blank" rel="noopener"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>YouTube</a>
         <a href="https://whatsapp.com/channel/0029VbE5jet8vd1LXougX318" target="_blank" rel="noopener"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c0 .2 0 .3-.1.5l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.1.3-.2.5-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.5-.4.7-.6.4-1.3.5-2 .3-2.3-.7-4.2-2.6-4.9-4.9-.2-.7-.1-1.4.3-2z" fill="currentColor"/></svg>Канал в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <div>
+        <h4>Студия и офис</h4>
+        <p>Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, 3-й этаж, кв. 5, Бейоглу, Стамбул, Турция</p>
+        <a class="farr" href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Pera+%C4%B0stiklal+Caddesi+56+Beyo%C4%9Flu+%C4%B0stanbul" target="_blank" rel="noopener">Как добраться</a>
       </div>
       <div>
-        <h4>Документы</h4>
+        <h4>Контакты</h4>
+        <a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a>
+        <a class="fnw" href="https://wa.me/905304808292" target="_blank" rel="noopener">WhatsApp +90 530 480 82 92</a>
+        <a class="farr" href="/ru/#bulten">Подписаться на рассылку</a>
+      </div>
+      <div>
+        <h4>Программы</h4>
+        <a href="/ru/workshops/">Мастер-классы</a>
+        <a href="/ru/camps/">Лагеря</a>
+        <a href="/ru/#oyunlar">Постановки</a>
+        <a href="/ru/#pass">Членство</a>
+        <a href="/ru/study-abroad/">Учёба за рубежом</a>
+        <a href="/ru/#partner">Vajra Theatre</a>
+      </div>
+      <div>
+        <h4>Поддержка и подарки</h4>
+        <a href="/ru/#hediyeler">Подарки</a>
+        <a href="/ru/#sertifika">Проверка сертификата</a><a class="ftsup" href="/ru/support/">Поддержите нас</a><a class="ftgift" href="/en/gift/">Подарить мастер-класс</a>
+      </div>
+    </div>
+    <div class="flegal">
+      <h4>Документы</h4>
+      <div class="flegl">
         <a href="/ru/legal/atolye-sozlesmesi/">Договор участия в мастер-классе</a>
         <a href="/ru/legal/kamp-sozlesmesi/">Договор участия в лагере</a>
         <a href="/ru/legal/on-bilgilendirme/">Предварительная информация</a>
@@ -995,8 +1016,10 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         <a href="/ru/legal/kvkk/">Уведомление о конфиденциальности (KVKK)</a>
       </div>
     </div>
+  </div>
+  <div class="wrap fbottom">
     <div class="legal">
-      <span>© 2026 NO Yapım ve Organizasyon Limited Şirketi</span>
+      <span>© 2026 NO Yapım ve Organizasyon Limited Şirketi · <span class="fmer">Номер MERSİS: 0631192525900001</span></span>
       <span><a href="/yasal/kamp-sozlesmesi/" hreflang="tr" lang="tr">Türkçe</a> · notiyatro.com</span>
     </div>
   </div>
