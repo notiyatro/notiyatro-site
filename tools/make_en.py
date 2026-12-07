@@ -202,7 +202,6 @@ T=[
 ('>E-bültene kaydol</a>','>Sign up for the newsletter</a>'),
 ('<h4>Programlar</h4>','<h4>Programmes</h4>'),
 ('<h4>Destek ve hediye</h4>','<h4>Support &amp; gifts</h4>'),
-('MERSİS No: 0631192525900001','Central Registry (MERSİS) No: 0631192525900001'),
 ('<h4>Takip et</h4>','<h4>Follow</h4>'),
 ('>WhatsApp kanalı<','>WhatsApp channel<'),
 ('Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, İstanbul','Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58, Floor 3, Flat 5, Beyoğlu, Istanbul, Türkiye'),

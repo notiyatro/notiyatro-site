@@ -1,6 +1,5 @@
 # New strings added after the first translation pass: EN -> {lang: text}.
 X = {
- 'Central Registry (MERSİS) No: 0631192525900001': {'de': 'MERSİS-Nr.: 0631192525900001', 'ru': 'Номер MERSİS: 0631192525900001', 'fr': 'N° MERSİS : 0631192525900001', 'es': 'N.º MERSİS: 0631192525900001', 'it': 'N. MERSİS: 0631192525900001', 'el': 'Αρ. MERSİS: 0631192525900001'},
  'Private Arts Club · Since 2017': {'de': 'Privater Kunstclub · Since 2017', 'ru': 'Частный клуб искусств · Since 2017', 'fr': 'Club d’arts privé · Since 2017', 'es': 'Club privado de artes · Since 2017', 'it': 'Club privato d’arte · Since 2017', 'el': 'Ιδιωτική Λέσχη Τεχνών · Since 2017'},
  'Workshops, camps and productions with international tutors.': {'de': 'Workshops, Camps und Produktionen mit internationalen Dozentinnen und Dozenten.', 'ru': 'Мастерские, кэмпы и постановки с международными педагогами.', 'fr': 'Ateliers, stages et productions avec des intervenants internationaux.', 'es': 'Talleres, campamentos y producciones con docentes internacionales.', 'it': 'Workshop, campus e produzioni con docenti internazionali.', 'el': 'Εργαστήρια, κατασκηνώσεις και παραγωγές με διεθνείς εκπαιδευτές.'},
  'Studio &amp; office': {'de': 'Studio &amp; Büro', 'ru': 'Студия и офис', 'fr': 'Studio &amp; bureau', 'es': 'Estudio y oficina', 'it': 'Studio e ufficio', 'el': 'Στούντιο &amp; γραφείο'},
