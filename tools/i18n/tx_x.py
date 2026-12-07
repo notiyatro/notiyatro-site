@@ -1,5 +1,7 @@
 # New strings added after the first translation pass: EN -> {lang: text}.
 X = {
+ 'Narköy, Türkiye': {'de': 'Narköy, Türkei', 'ru': 'Нарькёй, Турция', 'fr': 'Narköy, Turquie', 'es': 'Narköy, Turquía', 'it': 'Narköy, Turchia', 'el': 'Narköy, Τουρκία'},
+ '2027 · Narköy, Türkiye': {'de': '2027 · Narköy, Türkei', 'ru': '2027 · Нарькёй, Турция', 'fr': '2027 · Narköy, Turquie', 'es': '2027 · Narköy, Turquía', 'it': '2027 · Narköy, Turchia', 'el': '2027 · Narköy, Τουρκία'},
  'Kocaeli, Türkiye': {'de': 'Kocaeli, Türkei', 'ru': 'Коджаэли, Турция', 'fr': 'Kocaeli, Turquie', 'es': 'Kocaeli, Turquía', 'it': 'Kocaeli, Turchia', 'el': 'Κοτζαελί, Τουρκία'},
  '2027 · Kocaeli, Türkiye': {'de': '2027 · Kocaeli, Türkei', 'ru': '2027 · Коджаэли, Турция', 'fr': '2027 · Kocaeli, Turquie', 'es': '2027 · Kocaeli, Turquía', 'it': '2027 · Kocaeli, Turchia', 'el': '2027 · Κοτζαελί, Τουρκία'},
  'Read more': {'de': 'Weiterlesen', 'ru': 'Читать далее', 'fr': 'Lire la suite', 'es': 'Leer más', 'it': 'Leggi di più', 'el': 'Διάβασε περισσότερα'},
