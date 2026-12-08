@@ -49,14 +49,14 @@ C = {
    wamsg='Γεια σας, θέλουμε να εγγραφούμε δύο άτομα με την προσφορά «Ελάτε μαζί».', close='Κλείσιμο',
    note='Οι τιμές «Ελάτε μαζί» αναγράφονται στη σελίδα κάθε προγράμματος.'),
 }
-MON = {'tr': ['Ocak', 'Şubat', 'Mart'], 'en': ['January', 'February', 'March'], 'de': ['Januar', 'Februar', 'März'],
- 'ru': ['января', 'февраля', 'марта'], 'fr': ['janvier', 'février', 'mars'], 'es': ['de enero', 'de febrero', 'de marzo'],
- 'it': ['gennaio', 'febbraio', 'marzo'], 'el': ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου']}
+MON = {'tr': ['Ocak', 'Şubat', 'Mart', 'Nisan'], 'en': ['January', 'February', 'March', 'April'], 'de': ['Januar', 'Februar', 'März', 'April'],
+ 'ru': ['января', 'февраля', 'марта', 'апреля'], 'fr': ['janvier', 'février', 'mars', 'avril'], 'es': ['de enero', 'de febrero', 'de marzo', 'de abril'],
+ 'it': ['gennaio', 'febbraio', 'marzo', 'aprile'], 'el': ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου']}
 TITLES = {
  'pfs-2027-01': ('Prague Film School — Acting for Film', ('22–24', 0)),
  'isc-winter-2027': ('International Stage Camp (ISC) — Winter Edition', ('28–31', 0)),
- 'central-2027-02': ('Royal Central School of Speech and Drama — Audition Bootcamp', ('5–7', 1)),
  'frantic-2027-03': ('Frantic Assembly — Scott Graham', ('20–21', 2)),
+ 'central-2027-02': ('Royal Central School of Speech and Drama — Audition Bootcamp', ('23–25', 3)),
 }
 def dstr(l, d):
     days, m = d

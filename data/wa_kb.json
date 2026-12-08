@@ -15,20 +15,6 @@
    "basvuru": "https://notiyatro.com/basvuru/?p=pfs-2027-01"
   },
   {
-   "id": "central-2027-02",
-   "tur": "Atölye",
-   "baslik": "Royal Central School of Speech and Drama — Audition Bootcamp",
-   "tarih": "5–7 Şubat 2027",
-   "yer": "İstanbul, Türkiye",
-   "egitmenler": "James Palm, Mairi Hayes",
-   "aciklama": "Royal Central’ın Kısa Süreli Eğitim Programları Direktörü Dr. James Palm ve eğitmen Mairi Hayes ile profesyonel oyuncular ve oyuncu adayları için üç günlük yoğun seçme kampı; son gün gerçek bir seçmenin birebir provası.",
-   "ucret": "22.000 TL + KDV",
-   "birlikte_gel_iki_kisi": "40.000 TL + KDV",
-   "durum": "Kayıtlar açık",
-   "sayfa": "https://notiyatro.com/program/central-2027-02/",
-   "basvuru": "https://notiyatro.com/basvuru/?p=central-2027-02"
-  },
-  {
    "id": "guildhall-2027-02",
    "tur": "Atölye",
    "baslik": "Guildhall School of Music & Drama",
@@ -71,6 +57,20 @@
    "basvuru": ""
   },
   {
+   "id": "central-2027-02",
+   "tur": "Atölye",
+   "baslik": "Royal Central School of Speech and Drama — Audition Bootcamp",
+   "tarih": "23–25 Nisan 2027",
+   "yer": "İstanbul, Türkiye",
+   "egitmenler": "James Palm, Mairi Hayes",
+   "aciklama": "Royal Central’ın Kısa Süreli Eğitim Programları Direktörü Dr. James Palm ve eğitmen Mairi Hayes ile profesyonel oyuncular ve oyuncu adayları için üç günlük yoğun seçme kampı; son gün gerçek bir seçmenin birebir provası.",
+   "ucret": "22.000 TL + KDV",
+   "birlikte_gel_iki_kisi": "40.000 TL + KDV",
+   "durum": "Kayıtlar açık",
+   "sayfa": "https://notiyatro.com/program/central-2027-02/",
+   "basvuru": "https://notiyatro.com/basvuru/?p=central-2027-02"
+  },
+  {
    "id": "globe-ankara-2027-08",
    "tur": "Atölye",
    "baslik": "Shakespeare’s Globe Summer School — Ankara Intensive",
@@ -108,9 +108,9 @@
    "aciklama": "Yaz kampı. Eğitmenler yakında duyurulacak.",
    "ucret": "",
    "birlikte_gel_iki_kisi": "",
-   "durum": "Kayıtlar açık",
+   "durum": "Kayıtlar kapalı",
    "sayfa": "https://notiyatro.com/program/isc-summer-2027/",
-   "basvuru": "https://notiyatro.com/basvuru/?p=isc-summer-2027"
+   "basvuru": ""
   }
  ],
  "passes": [

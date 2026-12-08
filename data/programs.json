@@ -60,14 +60,14 @@
     "en": "Royal Central School of Speech and Drama — Audition Bootcamp"
    },
    "date": {
-    "tr": "5–7 Şubat 2027 · İstanbul",
-    "en": "5–7 February 2027 · Istanbul"
+    "tr": "23–25 Nisan 2027 · İstanbul",
+    "en": "23–25 April 2027 · Istanbul"
    },
    "price": 26400,
    "currency": "TRY",
    "maxInstallment": 1,
    "type": "atolye",
-   "start": "2027-02-05",
+   "start": "2027-04-23",
    "priceText": {
     "tr": "22.000 TL + KDV",
     "en": "22,000 TL + VAT"
@@ -77,8 +77,7 @@
    "pair": 48000,
    "pairNet": 40000,
    "vat": 20,
-   "capacity": 36,
-   "pre": true
+   "capacity": 36
   },
   {
    "id": "frantic-2027-03",
@@ -122,9 +121,8 @@
    "type": "kamp",
    "start": "2027-07-22",
    "priceText": null,
-   "open": true,
-   "capacity": 0,
-   "pre": true
+   "open": false,
+   "capacity": 0
   },
   {
    "id": "pass-start",
