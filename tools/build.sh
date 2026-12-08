@@ -13,6 +13,7 @@ node make_programs.mjs
 node make_landing.mjs
 python3 make_membership.py
 python3 make_support.py
+python3 make_about.py
 python3 make_abroad.py && python3 make_abroad_c.py
 python3 make_legal.py
 python3 make_popup.py
