@@ -1,6 +1,7 @@
 // Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
 import { adminGate } from './lib/apps.mjs';
-import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen } from './lib/wa.mjs';
+import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, d360Templates, d360CreateTemplate } from './lib/wa.mjs';
+import { templateDefs } from './lib/wanotify.mjs';
 import { botReady, teachText } from './lib/wabot.mjs';
 
 const cleanId = (v) => String(v || '').replace(/\D/g, '').slice(0, 15);
@@ -26,6 +27,15 @@ export default async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b = {}; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   if (b.action === 'config') return json(200, { config: await setConfig({ botEnabled: b.botEnabled !== false }) });
+  if (b.action === 'templates') {
+    const have = await d360Templates();
+    if (!have.ok) return json(502, have);
+    if (b.create !== true) return json(200, { list: have.list });
+    const exists = new Set(have.list.map((t) => `${t.name}/${t.language}`));
+    const made = [];
+    for (const def of templateDefs()) { if (!exists.has(`${def.name}/${def.language}`)) made.push(await d360CreateTemplate(def)); }
+    return json(200, { made, list: (await d360Templates()).list || [] });
+  }
   if (b.action === 'teach') { await setConfig({ teach: String(b.teach ?? '').replace(/\r/g, '').slice(0, 8000) }); return json(200, { ok: true, teach: await teachText() }); }
   if (b.action === 'setup') {
     if (!via360()) return json(400, { error: 'not_360' });

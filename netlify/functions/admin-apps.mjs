@@ -37,9 +37,9 @@ export default async (req) => {
       a.approvedAt = now;
       if (notify) { mailed = await sendMail(a.email, M.approved(a, payLink(req, a))); if (await waNotify(a, 'approved', { link: payLink(req, a) })) a.waSent = [...(a.waSent || []), { at: now, type: 'approved' }]; }
     }
-    if (action === 'reject' && notify) mailed = await sendMail(a.email, M.rejected(a));
+    if (action === 'reject' && notify) { mailed = await sendMail(a.email, M.rejected(a)); if (await waNotify(a, 'rejected')) a.waSent = [...(a.waSent || []), { at: now, type: 'rejected' }]; }
     if (action === 'paid') {
-      a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); await waNotify(a, 'paid'); }
+      a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if (await waNotify(a, 'paid')) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
       if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, 'panel · Birlikte Gel'); if (p && notify) await sendMail(p.email, M.paid(p)).catch(() => {}); }
     }
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];

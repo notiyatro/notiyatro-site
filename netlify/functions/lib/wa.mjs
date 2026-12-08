@@ -183,3 +183,16 @@ export async function markRead(msgId, typing = false) {
 
 // 24 saatlik müşteri hizmeti penceresi açık mı? (müşterinin son mesajından itibaren)
 export const windowOpen = (c) => !!(c?.lastInAt && Date.now() - Date.parse(c.lastInAt) < 24 * 3600 * 1000);
+
+// 360dialog şablon yönetimi (yalnızca 360dialog anahtarı varsa)
+export async function d360Templates() {
+  if (!via360()) return { ok: false, error: 'not_360' };
+  const r = await fetch(`${D360}/v1/configs/templates?limit=200`, { headers: { 'D360-API-KEY': process.env.WA_360_KEY } });
+  const d = await r.json().catch(() => ({}));
+  return r.ok ? { ok: true, list: (d.waba_templates || d.data || []).map((t) => ({ name: t.name, language: t.language, status: t.status, reason: t.rejected_reason || '' })) } : { ok: false, error: r.status, detail: JSON.stringify(d).slice(0, 300) };
+}
+export async function d360CreateTemplate(def) {
+  const r = await fetch(`${D360}/v1/configs/templates`, { method: 'POST', headers: { 'D360-API-KEY': process.env.WA_360_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(def) });
+  const d = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, name: def.name, language: def.language, detail: r.ok ? (d.status || '') : JSON.stringify(d).slice(0, 300) };
+}

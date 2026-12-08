@@ -711,7 +711,7 @@ A = {
    prog='Başvurmak istediğiniz programlar', prog_hint='Birden fazla program seçebilirsiniz; her biri ayrı değerlendirilir.', name='Ad soyad', birth='Doğum tarihi', email='E-posta', phone='Telefon (WhatsApp)', ig='Instagram kullanıcı adı', opt='isteğe bağlı', city='Yaşadığı şehir',
    eng='İngilizce seviyesi', student='Aktif öğrenci mi?', yes='Evet', no='Hayır', school='Okuduğu ya da mezun olduğu okul / bölüm', last='Katıldığı eğitim programları veya atölyeler', cv='CV', cv_hint='PDF ya da Word, en fazla 4 MB.', cv_btn='Dosya seç', cv_none='Dosya seçilmedi', cv_up='Yükleniyor…', cv_ok='Yüklendi', cv_rm='Kaldır', why='Bu programa neden katılmak istiyor?',
    kvkk='Kişisel verilerimin <a href="{r}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a> kapsamında başvurumun değerlendirilmesi için işlenmesini kabul ediyorum.',
-   mkt='<b>İsteğe bağlı:</b> Gelecekteki atölye ve kamplar hakkında bilgilendirme almak istiyorum.', wa='<b>İsteğe bağlı:</b> Başvurumun ve ödememin durumuyla ilgili bildirimleri WhatsApp’tan almak istiyorum.', send='Başvuruyu gönder', sending='Gönderiliyor…',
+   mkt='<b>İsteğe bağlı:</b> Gelecekteki atölye ve kamplar hakkında bilgilendirme almak istiyorum.', wa='Başvurumun ve ödememin durumuyla ilgili bildirimleri WhatsApp’tan da almak istiyorum.', send='Başvuruyu gönder', sending='Gönderiliyor…',
    ok_h='Başvurunuz bize ulaştı.', ok_p='Teşekkür ederiz! Başvurunuzu inceleyip en kısa sürede e-posta ve WhatsApp üzerinden dönüş yapacağız.', dup_s='daha önce başvuru yapılmış',
    dup_h='Bu programa daha önce başvuru yapılmış.', dup_p='Aynı programa ikinci kez başvuru alınmıyor. Önceki başvuru ({id}) kayıtlı; sonucunu e-posta ve WhatsApp ile bildireceğiz. Başka bir programa başvurmak isterseniz formu yeniden doldurabilirsiniz.',
    fallback='Başvuru sistemine şu an ulaşılamıyor. Başvurunuzu bu formdan da yapabilirsiniz:', fallback_btn='Başvuru formunu aç', home='Ana sayfa',
@@ -727,7 +727,7 @@ A = {
    prog='Programmes you are applying for', prog_hint='You can choose more than one; each is reviewed separately.', name='Full name', birth='Date of birth', email='Email', phone='Phone (WhatsApp)', ig='Instagram username', opt='optional', city='City you live in',
    eng='Your English level', student='Are you currently a student?', yes='Yes', no='No', school='School / department you attend or graduated from', last='Training programmes or workshops you have attended', cv='CV', cv_hint='PDF or Word, up to 4 MB.', cv_btn='Choose file', cv_none='No file chosen', cv_up='Uploading…', cv_ok='Uploaded', cv_rm='Remove', why='Why do you want to join this programme?',
    kvkk='I agree to my personal data being processed to assess my application, as described in the <a href="{r}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
-   mkt='<b>Optional:</b> I would like to receive information about future workshops and camps.', wa='<b>Optional:</b> I would like to receive updates about my application and payment on WhatsApp.', send='Submit application', sending='Sending…',
+   mkt='<b>Optional:</b> I would like to receive information about future workshops and camps.', wa='I would also like to receive updates about my application and payment on WhatsApp.', send='Submit application', sending='Sending…',
    ok_h='We have received your application.', ok_p='Thank you, {n}! We will review your application and get back to you by email and WhatsApp soon.', dup_s='already applied',
    dup_h='You have already applied for this programme.', dup_p='We do not accept a second application for the same programme. Your earlier application ({id}) is on file, and we will let you know the outcome by email and WhatsApp. To apply for a different programme, you can fill in the form again.',
    fallback='The application system cannot be reached right now. You can also apply using this form:', fallback_btn='Open the application form', home='Home',
@@ -779,7 +779,7 @@ def apply_page(lang):
       </div>
       <label class="consent" style="margin-top:18px"><input type="checkbox" id="a-kvkk"><span id="kvkk-t" data-g="{x['kvkk_g'].format(r=root).replace('"','&quot;')}">{x['kvkk'].format(r=root)}</span></label>
       <div class="msg" id="m-kvkk" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
-      <label class="consent"><input type="checkbox" id="a-wa"><span>{x['wa']}</span></label>
+      <label class="consent"><input type="checkbox" id="a-wa" checked><span>{x['wa']}</span></label>
       <label class="consent"><input type="checkbox" id="a-mkt"><span>{x['mkt']}</span></label>
       <button class="btn paybtn" id="a-send" type="submit">{x['send']}</button>
     </form>
