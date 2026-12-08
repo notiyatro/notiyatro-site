@@ -49,7 +49,7 @@ export function validSignature(raw, header) {
 }
 
 const chatKey = (id) => `chat/${id}`;
-export async function getChat(id) { return (await waStore().get(chatKey(id), { type: 'json' })) || null; }
+export async function getChat(id) { const c = (await waStore().get(chatKey(id), { type: 'json' })) || null; if (c && !c.waid) c.waid = String(id); return c; }
 export async function saveChat(c) { await waStore().setJSON(chatKey(c.waid), c); }
 
 export async function getConfig() {
@@ -80,6 +80,7 @@ export async function setContactName(waid, name) {
 
 // past=true: geçmiş aktarımı (okunmamış sayılmaz, sıra tarihe göre düzeltilir)
 export async function addMessage(waid, msg, extra = {}, past = false) {
+  waid = String(waid || '').replace(/\D/g, ''); if (!waid) return null;
   const now = new Date().toISOString();
   let c = await getChat(waid);
   if (!c) {
@@ -102,6 +103,7 @@ export async function addMessage(waid, msg, extra = {}, past = false) {
 
 // Geçmiş aktarımı: bir sohbete çok sayıda eski mesajı tek kayıtla ekler (okunmamış sayılmaz).
 export async function addHistory(waid, list) {
+  waid = String(waid || '').replace(/\D/g, ''); if (!waid) return null;
   const now = new Date().toISOString();
   let c = await getChat(waid);
   if (!c) {

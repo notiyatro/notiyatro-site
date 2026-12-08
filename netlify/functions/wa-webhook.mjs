@@ -7,7 +7,7 @@ import { sendMail } from './lib/mail.mjs';
 const REFUND_TO = () => process.env.WA_REFUND_EMAIL || 'hello@notiyatro.com';
 const CHAT_DAILY = 25;
 const GLOBAL_DAILY = () => Number(process.env.WA_BOT_DAILY_MAX || 400);
-const HUMAN_PAUSE_H = 12;
+const HUMAN_PAUSE_H = 1;
 const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
 
@@ -45,7 +45,8 @@ async function maybeReply(waid, msgId) {
   if (c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()) return diag('skip', 'sohbet susturulmuş: ' + c.pausedUntil);
   const last = [...c.msgs].reverse().find((m) => m.dir === 'in');
   if (!last || last.id !== msgId) return diag('skip', 'daha yeni mesaj var');
-  if (c.msgs[c.msgs.length - 1].dir === 'out') return diag('skip', 'son mesaj bizden'); // bu arada ekipten biri cevap yazdıysa asistan karışmaz
+  const tail = c.msgs[c.msgs.length - 1];
+  if (tail.dir === 'out' && tail.by !== 'auto') return diag('skip', 'son mesaj bizden'); // bu arada ekipten biri cevap yazdıysa asistan karışmaz
   const d = day();
   const used = c.botDay === d ? c.botCount || 0 : 0;
   if (used >= CHAT_DAILY) return diag('skip', 'sohbet günlük sınırı');
@@ -155,9 +156,16 @@ async function handle(body) {
       if (ch.field === 'smb_message_echoes') {
         for (const m of v.message_echoes || []) {
           if (!(await firstTime(m.id))) continue;
-          const waid = m.to;
-          await addMessage(waid, { id: m.id, dir: 'out', by: 'phone', type: m.type, text: textOf(m), at: new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString(), status: 'sent' },
-            { pausedUntil: new Date(Date.now() + HUMAN_PAUSE_H * 3600e3).toISOString(), unread: 0 });
+          const waid = String(m.to || m.recipient_id || '').replace(/\D/g, '');
+          if (!waid) continue;
+          // WhatsApp Business uygulamasının otomatik karşılama/uzakta mesajları müşterinin mesajından hemen sonra gider.
+          // Bunlar insan cevabı sayılmaz: müşterinin son mesajından 20 sn içinde gelen yankı asistanı susturmaz.
+          const prev = await getChat(waid);
+          const lastIn = prev && [...(prev.msgs || [])].reverse().find((x) => x.dir === 'in');
+          const auto = lastIn && Date.now() - Date.parse(lastIn.at) < 20000;
+          await addMessage(waid, { id: m.id, dir: 'out', by: auto ? 'auto' : 'phone', type: m.type, text: textOf(m), at: new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString(), status: 'sent' },
+            auto ? {} : { pausedUntil: new Date(Date.now() + HUMAN_PAUSE_H * 3600e3).toISOString(), unread: 0 });
+          if (!auto) await diag('paused', `+${waid} telefondan yazıldı`);
         }
       }
     }

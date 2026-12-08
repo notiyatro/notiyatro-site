@@ -20,7 +20,7 @@ export default async (req) => {
     }
     const store = waStore();
     const { blobs } = await store.list({ prefix: 'chat/' });
-    const list = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean).map(summary);
+    const list = (await Promise.all(blobs.map(async (b) => { const c = await store.get(b.key, { type: 'json' }); if (c && !c.waid) c.waid = b.key.slice(5); return c; }))).filter(Boolean).map(summary);
     list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
     return json(200, { chats: list.slice(0, 300), config: await getConfig(), teach: await teachText(), diag: ((await waStore().get('diag', { type: 'json' })) || []).slice(-10), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
   }
@@ -53,7 +53,7 @@ export default async (req) => {
     const r = await sendText(id, text, 'panel');
     if (!r.ok) return json(502, { error: r.error, detail: r.detail });
     const n = await getChat(id);
-    n.pausedUntil = new Date(Date.now() + 12 * 3600e3).toISOString(); n.unread = 0;
+    n.pausedUntil = new Date(Date.now() + 1 * 3600e3).toISOString(); n.unread = 0;
     await saveChat(n);
     return json(200, { ok: true });
   }
