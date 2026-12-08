@@ -37,9 +37,40 @@ CSS = ('<style id="ab-css">'
   '.abcta .btn.solid{background:#E0DBBA;color:#000;border-color:#E0DBBA}.abcta .btn.ghost{color:#E0DBBA;border-color:#E0DBBA}.abcta .pgacts{margin:0}'
   '.abact{font:800 13px Gilroy,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#E4452F}.abfest .abact{color:#E4452F}'
   '#about .abcta .abhand{color:#E0DBBA;font-size:clamp(34px,3.6vw,48px);margin:0 0 10px}#about .abcta .abhand::after{display:none}'
+  '#about .abscriptw{position:relative;max-width:980px;margin:6px 0 0}'
+  '#about .abscript{font-family:"Caveat",cursive!important;font-weight:600;font-size:clamp(28px,3.1vw,42px);line-height:1.28;color:#1a1a1a;margin:0;transform:rotate(-1.2deg);transform-origin:left top}'
+  '#about .abscript *{font-family:"Caveat",cursive!important;font-weight:600}#about .abscript .sc,#about .abscript .sl{position:relative;display:inline-block}#about .abscript .sr{color:#E4452F}'
+  '#about .abscript svg{position:absolute;pointer-events:none;overflow:visible}#about .abscript svg.o{left:-12px;right:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 18px)}#about .abscript svg.u{left:0;bottom:-2px;width:100%;height:12px}'
+  '#about .abarrow{position:absolute;left:-74px;top:-34px;width:70px;height:56px;display:none}@media(min-width:1380px){#about .abarrow{display:block}}'
+  '#about svg path[pathLength]{stroke-dasharray:1;stroke-dashoffset:0}'
+  '#about .abnote{font-family:"Caveat",cursive!important;font-weight:600;color:#E4452F;font-size:.5em;letter-spacing:0;display:inline-block;transform:rotate(-4deg) translateY(-.25em);margin-left:.4em;white-space:nowrap}'
+  '#about .abval i{font-family:"Caveat",cursive!important;font-size:30px;font-weight:600;transform:rotate(-6deg);padding-top:0;display:inline-block}'
+  '.abcard{will-change:transform}.abwhat .abcard:nth-child(odd):hover{transform:translateY(-6px) rotate(-1.4deg)}.abwhat .abcard:nth-child(even):hover{transform:translateY(-6px) rotate(1.4deg)}'
+  '.abjs .rv,.abjs .rvs>*{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.abjs .rv.in,.abjs .rvs.in>*{opacity:1;transform:none}'
+  '.abjs .rvs.in>*:nth-child(2){transition-delay:.12s}.abjs .rvs.in>*:nth-child(3){transition-delay:.24s}.abjs .rvs.in>*:nth-child(4){transition-delay:.36s}'
+  '.abjs .abscript{clip-path:inset(-20% 100% -20% 0)}.abjs .abscriptw.in .abscript{animation:abwrite 2.6s steps(60,end) .2s forwards}@keyframes abwrite{to{clip-path:inset(-20% -5% -20% 0)}}'
+  '.abjs svg path[pathLength]{stroke-dashoffset:1}.abjs .abscriptw.in svg path[pathLength]{animation:abdraw .9s ease forwards 2.4s}.abjs .abscriptw.in .abarrow path{animation-delay:.1s}@keyframes abdraw{to{stroke-dashoffset:0}}'
+  '.abjs .abh1{animation:abpop .9s cubic-bezier(.2,1.4,.4,1) both}@keyframes abpop{from{opacity:0;transform:translateY(30px) rotate(-2deg) scale(.96)}}'
+  '.abjs .abcta.in .abhand{animation:abwiggle 2.4s ease-in-out 1s infinite}@keyframes abwiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1.5deg) translateY(-2px)}}'
+  '@media(prefers-reduced-motion:reduce){.abjs .rv,.abjs .rvs>*{opacity:1!important;transform:none!important;transition:none}.abjs .abscript{clip-path:none!important;animation:none!important}.abjs svg path[pathLength]{stroke-dashoffset:0!important;animation:none!important}.abjs .abh1,.abjs .abhand{animation:none!important}}'
   '@media(max-width:980px){.abwhat{grid-template-columns:1fr 1fr}.abfacts{grid-template-columns:repeat(3,1fr)}.abstory,.abfnd{grid-template-columns:1fr}.abvals{grid-template-columns:1fr}}'
   '@media(max-width:560px){.abwhat{grid-template-columns:1fr}.abfacts{grid-template-columns:repeat(2,1fr)}}'
   '</style>')
+
+O_SVG = '<svg class="o" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 C 90 -2, 190 6, 194 28 S 120 58, 60 54 S 2 40, 10 22 S 60 4, 120 6" fill="none" stroke="#E4452F" stroke-width="2.6" stroke-linecap="round" pathLength="1"/></svg>'
+U_SVG = '<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 40 2, 80 11, 120 6 S 180 3, 198 7" fill="none" stroke="#E4452F" stroke-width="2.4" stroke-linecap="round" pathLength="1"/></svg>'
+JS = r'''<script id="ab-js">(()=>{const R=document.getElementById('about');if(!R)return;R.classList.add('abjs');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('abfacts'))count(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+R.querySelectorAll('.rv,.rvs').forEach(el=>io.observe(el));
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(box){if(red)return;box.querySelectorAll('b').forEach(b=>{const t=b.textContent,m=t.match(/^([\d.,  ]*\d)(.*)$/);if(!m)return;const raw=m[1],suf=m[2],sep=(raw.match(/[.,  ]/)||[''])[0],n=parseInt(raw.replace(/\D/g,''),10),from=n>1900?n-17:0,t0=performance.now(),d=1600;
+const fmt=v=>sep?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,sep):String(v);
+const step=now=>{const p=Math.min(1,(now-t0)/d),e=1-Math.pow(1-p,3);b.textContent=fmt(Math.round(from+(n-from)*e))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}})()</script>'''
+def script(t):
+    t = re.sub(r'\*\*(.+?)\*\*', lambda m: f'<span class="sc">{m.group(1)}{O_SVG}</span>', t)
+    t = re.sub(r'__(.+?)__', lambda m: f'<span class="sl">{m.group(1)}{U_SVG}</span>', t)
+    t = re.sub(r'~~(.+?)~~', lambda m: f'<span class="sr">{m.group(1)}</span>', t)
+    return t
 
 def build():
     n = 0
@@ -58,20 +89,18 @@ def build():
             else:
                 cards.append(f'<div class="abcard abfest">{lab}<h3>{t}</h3><p>{p}</p><span>{more}</span></div>')
         vals = ''.join(f'<div class="abval"><i>0{i + 1}</i><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(c['vals']))
-        part = ''.join(f'<span>{x}</span>' for x in PARTNERS)
         main = f'''<main id="about">
 <section class="band pg"><div class="wrap">
   <a class="pgback" href="{pre(lg)}">{c["back"]}</a>
   <p class="abtag">{c["tag"]}</p>
   <h1 class="abh1">{c["h1"]}</h1>
-  <p class="ablead">{c["lead"]}</p>
-  <div class="abfacts">{facts}</div>
+  <div class="abscriptw rv"><svg class="abarrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 10 C 40 2, 78 18, 70 46 S 40 76, 96 80" fill="none" stroke="#E4452F" stroke-width="3" stroke-linecap="round" pathLength="1"/><path d="M84 70 L98 80 L84 88" fill="none" stroke="#E4452F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><p class="abscript">{script(c["lead"])}</p></div>
+  <div class="abfacts rv">{facts}</div>
 </div></section>
-<section class="band"><div class="wrap abstory"><h2 class="abh2">{c["story_h"]}</h2><div>{"".join(f"<p>{p}</p>" for p in c["story"])}</div></div></section>
-<section class="band"><div class="wrap"><h2 class="abh2">{c["what_h"]}</h2><div class="abwhat">{"".join(cards)}</div></div></section>
-<section class="band"><div class="wrap"><h2 class="abh2">{c["val_h"]}</h2><div class="abvals">{vals}</div></div></section>
-<section class="band"><div class="wrap"><h2 class="abh2">{c["par_h"]}</h2><div class="abpart">{part}</div></div></section>
-<section class="band"><div class="wrap"><div class="abcta"><div><p class="abhand">{c["hand"]}</p><h2>{c["cta_h"]}</h2><p>{c["cta_p"]}</p></div><div class="pgacts"><a class="btn solid" href="{wk(lg)}">{c["cta1"]}</a><a class="btn ghost" href="mailto:hello@notiyatro.com">{c["cta2"]}</a></div></div></div></section>
+<section class="band"><div class="wrap abstory"><h2 class="abh2 rv">{c["story_h"]}<span class="abnote">{c["note"]}</span></h2><div>{"".join(f'<p class="rv">{p}</p>' for p in c["story"])}</div></div></section>
+<section class="band"><div class="wrap"><h2 class="abh2 rv">{c["what_h"]}</h2><div class="abwhat rvs">{"".join(cards)}</div></div></section>
+<section class="band"><div class="wrap"><h2 class="abh2 rv">{c["val_h"]}</h2><div class="abvals rvs">{vals}</div></div></section>
+<section class="band"><div class="wrap"><div class="abcta rv"><div><p class="abhand">{c["hand"]}</p><h2>{c["cta_h"]}</h2><p>{c["cta_p"]}</p></div><div class="pgacts"><a class="btn solid" href="{wk(lg)}">{c["cta1"]}</a><a class="btn ghost" href="mailto:hello@notiyatro.com">{c["cta2"]}</a></div></div></div></section>
 </main>'''
         s = s[:a] + main + s[b:]
         s = re.sub(r'<title>.*?</title>', f'<title>{c["title"]} — NO Tiyatro</title>', s, count=1)
@@ -82,6 +111,7 @@ def build():
         s = re.sub(r'(<a href=")[^"]*(" hreflang="([a-z]{2})")', lambda m: m.group(1) + url(m.group(3)) + m.group(2), s)
         s = re.sub(r'<script type="application/ld\+json">.*?</script>', '', s, flags=re.S)
         s = s.replace('</style>', '</style>' + CSS, 1)
+        s = s.replace('</body>', JS + '</body>', 1)
         out = ROOT / url(lg).strip('/') / 'index.html'; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s); n += 1
     return n
 
@@ -94,6 +124,12 @@ def footer():
         s = f.read_text()
         m = re.search(r'<html lang="([a-z]{2})', s); lg = m.group(1) if m and m.group(1) in C else 'tr'
         t = rx.sub(lambda m: m.group(1) + f'<a class="farr fabl" href="{url(lg)}">{C[lg]["title"]}</a>', s)
+        # Üst menü: "İletişim"in hemen önüne "Hakkımızda" (bir kez)
+        def nav(m):
+            n = re.sub(r'<a class="nvab"[^>]*>[^<]*</a>\s*', '', m.group(0))
+            cur = ' aria-current="page"' if f.parent.as_posix().endswith(url(lg).rstrip('/')) else ''
+            return re.sub(r'(<a href="[^"]*#iletisim")', f'<a class="nvab" href="{url(lg)}"{cur}>{C[lg]["title"]}</a>\n      \\1', n, count=1)
+        t = re.sub(r'<nav class="main".*?</nav>', nav, t, count=1, flags=re.S)
         if t != s: f.write_text(t); n += 1
     return n
 

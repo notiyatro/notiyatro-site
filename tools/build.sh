@@ -21,5 +21,6 @@ python3 make_newsletter.py
 python3 fix_links.py
 python3 landing_links.py
 python3 make_home_extras.py
+python3 -c "import make_about as m; print('about nav/footer', m.footer())"
 python3 optimize_html.py
 python3 check_site.py
