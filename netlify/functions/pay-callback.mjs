@@ -63,7 +63,22 @@ export default async (req) => {
   try { c = tosla(); } catch { return go(lang, 'error', orderId); }
 
   const hashOk = verifyCallbackHash(c, d);
-  const paid = hashOk && String(d.MdStatus) === '1' && String(d.BankResponseCode) === '00' && String(d.RequestStatus) === '1';
+  // Hash'in hangi alanları kapsadığını gönderen belirler (HashParameters). Sahte bir "başarılı" sonucu engellemek için
+  // ödeme kararını veren alanların ve sipariş numarasının imzaya dahil olması, sipariş numarasının da eşleşmesi şart.
+  const signed = new Set(String(d.HashParameters || '').split(',').map((k) => k.trim().toLowerCase()));
+  const covers = ['orderid', 'mdstatus', 'bankresponsecode', 'requeststatus'].every((k) => signed.has(k)) && String(d.OrderId || '') === orderId;
+  const looksPaid = String(d.MdStatus) === '1' && String(d.BankResponseCode) === '00' && String(d.RequestStatus) === '1';
+  const paid = hashOk && covers && looksPaid;
+  // İmza geçerli ama kapsam eksikse siparişi başarısız saymayız: elle kontrol için işaretlenir ve yönetime haber verilir.
+  if (hashOk && !covers && looksPaid && order.status !== 'paid') {
+    console.error('callback hash does not cover result fields', orderId, d.HashParameters);
+    await store.setJSON(orderId, { ...order, needsCheck: true, checkReason: 'Banka imzası sonucu kapsamıyor', updatedAt: new Date().toISOString() });
+    await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', {
+      subject: `Kontrol et: ödeme doğrulanamadı · ${order.name || ''} · ${orderId}`,
+      html: `<p>Bu siparişte banka "başarılı" sonucu gönderdi ama imza sonucu kapsamıyor. Tosla İşim panelinden <b>${orderId}</b> numaralı işlemi kontrol et; çekim varsa panelden "Ödendi yap" ile onayla.</p>`,
+    }).catch(() => {});
+    return go(lang, 'error', orderId, order.programId);
+  }
 
   // Bir kez "paid" olan sipariş tekrar eden/sahte bir callback ile geri alınmaz.
   if (order.status !== 'paid') {

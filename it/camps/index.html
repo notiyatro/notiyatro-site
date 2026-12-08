@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campi internazionali di teatro — NO Tiyatro</title>
+<title>Campi internazionali di teatro — NO Tiyatro</title><link rel="preload" href="/img/fonts/gilroy-extrabold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/img/fonts/trim-web-bold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="International Stage Camp: campi residenziali di recitazione e teatro nella natura in Turchia con docenti internazionali. Edizioni invernali ed estive, quote e candidature.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE: a confident drama-school house — calm, editorial, theatrical, in NO's own black and cream.
    IDEA: a theatre programme / playbill: dated "season" listings, house lights down, a single spotlight.
@@ -709,7 +709,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
   let city='';
   const fbox=document.createElement('div');fbox.className='filters wcity';fbox.setAttribute('role','group');grid.before(fbox);
   const card=w=>{
-    const G=w.img?[w.img,...(w.gal||[])]:[];const img=w.img?`<div class="wimg${G.length>1?' wgal':''}"${G.length>1?` role="button" tabindex="0" aria-label="${esc(T.photos)}: ${esc(w.t)}" data-g="${G.join('|')}"`:''}><img src="${IMG}${w.img}.jpg" alt="${esc(w.t)}" loading="lazy">${G.length>1?`<span class="gcount"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm8 3.5A4.5 4.5 0 1 0 12 17.5 4.5 4.5 0 0 0 12 8.5Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>${G.length}</span>`:''}</div>`
+    const G=w.img?[w.img,...(w.gal||[])]:[];const img=w.img?`<div class="wimg${G.length>1?' wgal':''}"${G.length>1?` role="button" tabindex="0" aria-label="${esc(T.photos)}: ${esc(w.t)}" data-g="${G.join('|')}"`:''}><img decoding="async" src="${IMG}${w.img}.jpg" alt="${esc(w.t)}" loading="lazy">${G.length>1?`<span class="gcount"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm8 3.5A4.5 4.5 0 1 0 12 17.5 4.5 4.5 0 0 0 12 8.5Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>${G.length}</span>`:''}</div>`
       :`<div class="wimg ph"><img src="${IMG}isl-logo.png" alt=""><span>${esc(T.ph)}</span></div>`;
     const x=w.s==='up'&&w.pid?ST[w.pid]:null;
     const stb=w.soon?`<span class="stb closed">${esc(w.soon)}</span>`:x?`<span class="stb ${x.state}">${esc(x.state==='few'&&x.left?SL.left.replace('{n}',x.left):SL[x.state])}</span>`:'';

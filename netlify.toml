@@ -22,7 +22,24 @@
 [[headers]]
   for = "/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
+# Fontlar hiç değişmiyor: tarayıcı bir yıl saklasın
+[[headers]]
+  for = "/img/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# API yanıtları arama motorlarında görünmesin
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 # Yönetim paneli ve ödeme sonuçları arama motorlarında görünmesin
 [[headers]]

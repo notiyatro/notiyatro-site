@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Payment — NO Tiyatro</title>
+<title>Payment — NO Tiyatro</title><link rel="preload" href="/img/fonts/gilroy-extrabold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/img/fonts/trim-web-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE: a confident drama-school house — calm, editorial, theatrical, in NO's own black and cream.
    IDEA: a theatre programme / playbill: dated "season" listings, house lights down, a single spotlight.
@@ -668,7 +668,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
           <div><dt>Payment reference</dt><dd><span id="b-ref" class="mono"></span><button type="button" class="copy" data-copy="b-ref">Copy</button></dd></div>
           <div><dt>Amount</dt><dd id="b-amt"></dd></div>
         </dl>
-        <div class="qr"><img src="../../img/akbank-qr.png" alt="Akbank payment QR code" width="180" height="180" loading="lazy"><p>Turkish bank customers can also scan this code in their mobile banking app.</p></div>
+        <div class="qr"><img decoding="async" src="../../img/akbank-qr.png" alt="Akbank payment QR code" width="180" height="180" loading="lazy"><p>Turkish bank customers can also scan this code in their mobile banking app.</p></div>
         <p class="bnote">Please use the reference above, including your application number, for your transfer. Once the payment reaches our account, we will confirm your place and let you know.</p>
         <div class="ctwrap" id="ctwrap">
           <p class="ct-h">Participation agreement</p><p class="ct-note">The English text is provided for information; the Turkish version is legally binding.</p>
