@@ -54,7 +54,39 @@ const isPhone = (id) => /^\d+$/.test(String(id));
 const to = (id) => (isPhone(id) ? { to: String(id) } : { recipient: String(id) });
 const chatKey = (id) => `chat/${id}`;
 export async function getChat(id) { const c = (await waStore().get(chatKey(id), { type: 'json' })) || null; if (c && !c.waid) c.waid = String(id); return c; }
-export async function saveChat(c) { await waStore().setJSON(chatKey(c.waid), c); }
+export async function saveChat(c) { await waStore().setJSON(chatKey(c.waid), c); await touchIndex(c.waid, chatSummary(c)); }
+
+// Panel hızlı açılsın diye tüm sohbetlerin özeti tek bir "index" kaydında tutulur.
+// Yazmalar koşullu (etag) yapılır; çakışmada yeniden denenir. Index 15 dakikada bir baştan kurulur.
+export const chatSummary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt || null, lastText: String(c.lastText || '').slice(0, 140), lastDir: c.lastDir || null, unread: c.unread || 0,
+  botOff: !!c.botOff, pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, ticket: c.ticket || null, optOut: !!c.optOut, lastInAt: c.lastInAt || null });
+export async function touchIndex(waid, sum) {
+  const st = waStore();
+  for (let i = 0; i < 5; i++) {
+    const r = await st.getWithMetadata('index', { type: 'json' });
+    if (!r || !r.data) return; // henüz kurulmadı; panel ilk açılışta kurar
+    const idx = r.data; idx.chats = idx.chats || {};
+    if (sum === null) { if (!(waid in idx.chats)) return; delete idx.chats[waid]; }
+    else { if (JSON.stringify(idx.chats[waid]) === JSON.stringify(sum)) return; idx.chats[waid] = sum; }
+    const w = await st.setJSON('index', idx, r.etag ? { onlyIfMatch: r.etag } : {});
+    if (!w || w.modified !== false) return;
+    await new Promise((ok) => setTimeout(ok, 30 + Math.random() * 100));
+  }
+}
+export async function readIndex() {
+  const st = waStore();
+  const cur = await st.get('index', { type: 'json' });
+  if (cur && cur.builtAt && Date.now() - Date.parse(cur.builtAt) < 15 * 60e3) return Object.values(cur.chats || {});
+  const { blobs } = await st.list({ prefix: 'chat/' });
+  const chats = {};
+  const keys = blobs.map((b) => b.key);
+  for (let i = 0; i < keys.length; i += 40) {
+    const part = await Promise.all(keys.slice(i, i + 40).map((k) => st.get(k, { type: 'json' })));
+    part.forEach((c, j) => { if (!c) return; if (!c.waid) c.waid = keys[i + j].slice(5); if (c.waid === 'undefined') return; chats[c.waid] = chatSummary(c); });
+  }
+  await st.setJSON('index', { builtAt: new Date().toISOString(), chats });
+  return Object.values(chats);
+}
 
 export async function getConfig() {
   return { botEnabled: true, ...((await waStore().get('config', { type: 'json' })) || {}) };

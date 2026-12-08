@@ -1,6 +1,6 @@
 // Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
 import { adminGate } from './lib/apps.mjs';
-import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, d360Templates, d360CreateTemplate } from './lib/wa.mjs';
+import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate } from './lib/wa.mjs';
 import { templateDefs } from './lib/wanotify.mjs';
 import { botReady, teachText } from './lib/wabot.mjs';
 
@@ -18,9 +18,7 @@ export default async (req) => {
       if (c.unread) { c.unread = 0; await saveChat(c); }
       return json(200, { chat: { ...summary(c), msgs: c.msgs } });
     }
-    const store = waStore();
-    const { blobs } = await store.list({ prefix: 'chat/' });
-    const list = (await Promise.all(blobs.map(async (b) => { const c = await store.get(b.key, { type: 'json' }); if (c && !c.waid) c.waid = b.key.slice(5); return c && c.waid !== 'undefined' ? c : null; }))).filter(Boolean).map(summary);
+    const list = (await readIndex()).map(summary);
     list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
     return json(200, { chats: list.slice(0, 300), config: await getConfig(), teach: await teachText(), diag: ((await waStore().get('diag', { type: 'json' })) || []).slice(-10), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
   }
@@ -60,7 +58,7 @@ export default async (req) => {
   if (b.action === 'bot') { c.botOff = b.off === true; if (!c.botOff) { c.pausedUntil = null; c.handoff = false; } await saveChat(c); return json(200, { ok: true }); }
   if (b.action === 'ticket') { c.ticket = null; await saveChat(c); return json(200, { ok: true }); }
   if (b.action === 'resume') { c.pausedUntil = null; c.handoff = false; await saveChat(c); return json(200, { ok: true }); }
-  if (b.action === 'delete' && b.confirm === true) { await waStore().delete(`chat/${id}`); return json(200, { ok: true }); }
+  if (b.action === 'delete' && b.confirm === true) { await waStore().delete(`chat/${id}`); await touchIndex(id, null); return json(200, { ok: true }); }
   return json(400, { error: 'action' });
 };
 
