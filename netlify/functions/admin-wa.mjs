@@ -8,7 +8,7 @@ const summary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt, la
   botOff: !!c.botOff, paused: !!(c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()), pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, optOut: !!c.optOut, window: windowOpen(c) });
 
 export default async (req) => {
-  const denied = await adminGate(req); if (denied) return denied;
+  const denied = await adminGate(req, { ownerOnly: true }); if (denied) return denied;
   const url = new URL(req.url);
   if (req.method === 'GET') {
     const id = cleanId(url.searchParams.get('id'));

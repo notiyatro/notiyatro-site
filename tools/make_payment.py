@@ -1039,6 +1039,7 @@ def admin_page():
   const phoneWa = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '90' + d.slice(1); if (d.length === 10 && d.startsWith('5')) d = '90' + d; return d; };
   let pw = ''; try { pw = sessionStorage.getItem('no_adm') || ''; } catch {}
   let APPS = [], ORDERS = [], MAIL = false;
+  let WA_DENIED = false, WA_PROBED = false;
   const api = (u, o = {}) => fetch(u, {...o, headers:{...(o.headers || {}), Authorization:'Bearer ' + pw, 'Content-Type':'application/json'}});
   async function load() {
     const [ra, ro] = await Promise.all([api('/api/admin/applications').catch(() => null), api('/api/admin/orders').catch(() => null)]);
@@ -1049,6 +1050,7 @@ def admin_page():
       return;
     }
     const a = await ra.json(); APPS = a.applications || []; MAIL = a.mail;
+    if (!WA_PROBED) { WA_PROBED = true; loadWa(true); }
     ORDERS = ro && ro.ok ? ((await ro.json()).orders || []) : [];
     $('login').hidden = true; $('panel').hidden = false;
     const progs = [...new Set(APPS.map(o => o.program))];
@@ -1162,7 +1164,10 @@ def admin_page():
   const WHO = {customer:'', bot:'Asistan', panel:'Panel', phone:'Telefon', system:'Bildirim'};
   const fmt = (t) => esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s<'"]+)/g, (u) => `<a target="_blank" rel="noopener" href='${u}'>${u}</a>`).replace(/\n/g, '<br>');
   async function loadWa(quiet) {
+    if (WA_DENIED) return;
     const r = await api('/api/admin/wa').catch(() => null);
+    // Ekip şifresiyle girildiyse WhatsApp sekmesi tamamen gizlenir (sunucu da 403 döner).
+    if (r && r.status === 403) { const tb = document.querySelector('.tab[data-v="wa"]'); if (tb) tb.remove(); $('v-wa').hidden = true; WA_ON = false; WA_DENIED = true; return; }
     if (!r || !r.ok) { if (!quiet) $('wa-chats').innerHTML = '<p class="wa-empty">Yüklenemedi.</p>'; return; }
     const d = await r.json(); WA_CHATS = d.chats || [];
     $('wa-bot').checked = d.config.botEnabled !== false;

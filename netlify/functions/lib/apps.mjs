@@ -11,19 +11,26 @@ export const newToken = () => crypto.randomBytes(18).toString('base64url');
 export const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 export const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f<>]/g, '').trim().slice(0, max);
 
-export function authorized(req) {
-  const want = (process.env.ADMIN_PASSWORD || '').trim();
+// İki yönetim şifresi: ADMIN_PASSWORD = sahip (her şey), ADMIN_PASSWORD_TEAM = ekip (WhatsApp hariç her şey).
+// Döner: 'owner' | 'team' | false
+const same = (want, got) => crypto.timingSafeEqual(crypto.createHash('sha256').update(want).digest(), crypto.createHash('sha256').update(got).digest());
+export function adminRole(req) {
   const got = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
-  if (want.length < 10 || !got) return false;
-  const a = crypto.createHash('sha256').update(want).digest();
-  const b = crypto.createHash('sha256').update(got).digest();
-  return crypto.timingSafeEqual(a, b);
+  if (!got) return false;
+  const owner = (process.env.ADMIN_PASSWORD || '').trim();
+  const team = (process.env.ADMIN_PASSWORD_TEAM || '').trim();
+  if (owner.length >= 10 && same(owner, got)) return 'owner';
+  if (team.length >= 10 && team !== owner && same(team, got)) return 'team';
+  return false;
 }
+export const authorized = (req) => !!adminRole(req);
 
 // Yönetim uçları için kapı: kilitliyse 429, şifre yanlışsa 401 (ve hatalı deneme sayılır), doğruysa null.
-export async function adminGate(req) {
+export async function adminGate(req, { ownerOnly = false } = {}) {
   if (await adminLocked(req)) return tooMany();
-  if (authorized(req)) return null;
+  const role = adminRole(req);
+  if (role === 'owner' || (role === 'team' && !ownerOnly)) return null;
+  if (role === 'team') return json(403, { error: 'owner_only' });
   await adminFailed(req);
   await new Promise((r) => setTimeout(r, 800));
   return json(401, { error: 'unauthorized' });
