@@ -1,0 +1,117 @@
+// WhatsApp Cloud API: sohbet kaydı, mesaj gönderme, imza doğrulama.
+// Netlify'da gereken anahtarlar (Meta uygulamasından):
+//   WA_TOKEN        kalıcı erişim jetonu (System User token)
+//   WA_PHONE_ID     telefon numarası kimliği (Phone number ID)
+//   WA_APP_SECRET   uygulama gizli anahtarı (App secret) — gelen webhook'ların imzasını doğrular
+//   WA_VERIFY_TOKEN webhook kurulumunda Meta'ya yazılan doğrulama metni
+// İsteğe bağlı: WA_API_VERSION (varsayılan v23.0)
+// Anahtarlar yoksa sistem mesaj göndermez, gelenleri yine de kaydetmez (webhook 503 döner).
+import crypto from 'node:crypto';
+import { getStore } from '@netlify/blobs';
+
+export const waStore = () => getStore({ name: 'whatsapp', consistency: 'strong' });
+export const waReady = () => !!(process.env.WA_TOKEN && process.env.WA_PHONE_ID);
+const VER = () => process.env.WA_API_VERSION || 'v23.0';
+const MAX_MSGS = 300;
+
+export const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+
+// Telefon numarasını WhatsApp biçimine çevirir: 0555 123 45 67 -> 905551234567
+export function waId(phone) {
+  let d = String(phone || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 11 && d.startsWith('0')) d = '90' + d.slice(1);
+  if (d.length === 10 && d.startsWith('5')) d = '90' + d;
+  return /^\d{8,15}$/.test(d) ? d : '';
+}
+
+export function validSignature(raw, header) {
+  const secret = process.env.WA_APP_SECRET || '';
+  if (!secret || !header || !header.startsWith('sha256=')) return false;
+  const want = crypto.createHmac('sha256', secret).update(raw).digest();
+  let got; try { got = Buffer.from(header.slice(7), 'hex'); } catch { return false; }
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
+}
+
+const chatKey = (id) => `chat/${id}`;
+export async function getChat(id) { return (await waStore().get(chatKey(id), { type: 'json' })) || null; }
+export async function saveChat(c) { await waStore().setJSON(chatKey(c.waid), c); }
+
+export async function getConfig() {
+  return { botEnabled: true, ...((await waStore().get('config', { type: 'json' })) || {}) };
+}
+export async function setConfig(patch) {
+  const c = { ...(await getConfig()), ...patch };
+  await waStore().setJSON('config', c);
+  return c;
+}
+
+// Aynı mesaj Meta tarafından tekrar gönderilirse ikinci kez işlenmesin.
+export async function firstTime(msgId) {
+  if (!msgId) return true;
+  const k = `seen/${String(msgId).slice(0, 120)}`;
+  if (await waStore().get(k)) return false;
+  await waStore().set(k, '1');
+  return true;
+}
+
+// Sohbete mesaj ekler (yoksa sohbeti oluşturur).
+export async function addMessage(waid, msg, extra = {}) {
+  const now = new Date().toISOString();
+  const c = (await getChat(waid)) || { waid, name: '', createdAt: now, msgs: [], unread: 0, botOff: false, pausedUntil: null, handoff: false };
+  const m = { id: msg.id || 'local-' + crypto.randomBytes(6).toString('hex'), dir: msg.dir, by: msg.by, type: msg.type || 'text', text: String(msg.text || '').slice(0, 4000), at: msg.at || now, status: msg.status || null };
+  if (c.msgs.some((x) => x.id === m.id)) return c;
+  c.msgs.push(m);
+  if (c.msgs.length > MAX_MSGS) c.msgs = c.msgs.slice(-MAX_MSGS);
+  c.lastAt = m.at; c.lastText = m.text.slice(0, 140); c.lastDir = m.dir;
+  if (m.dir === 'in') { c.unread = (c.unread || 0) + 1; c.lastInAt = m.at; }
+  Object.assign(c, extra);
+  await saveChat(c);
+  return c;
+}
+
+export async function setStatus(waid, msgId, status) {
+  const c = await getChat(waid); if (!c) return;
+  const m = c.msgs.find((x) => x.id === msgId); if (!m) return;
+  const rank = { sent: 1, delivered: 2, read: 3, failed: 4 };
+  if ((rank[status] || 0) > (rank[m.status] || 0)) { m.status = status; await saveChat(c); }
+}
+
+async function graph(body) {
+  if (!waReady()) return { ok: false, error: 'not_configured' };
+  const r = await fetch(`https://graph.facebook.com/${VER()}/${process.env.WA_PHONE_ID}/messages`, {
+    method: 'POST', headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messaging_product: 'whatsapp', ...body }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const e = d.error || {};
+    console.error('wa send failed', r.status, e.code, e.message);
+    // 131047: 24 saatlik pencere kapalı (yalnızca onaylı şablon gönderilebilir)
+    return { ok: false, error: e.code === 131047 || e.error_subcode === 2018278 ? 'window_closed' : 'send_failed', detail: e.message || '' };
+  }
+  return { ok: true, id: d.messages?.[0]?.id };
+}
+
+export async function sendText(waid, text, by) {
+  const r = await graph({ recipient_type: 'individual', to: waid, type: 'text', text: { body: String(text).slice(0, 4096), preview_url: true } });
+  if (r.ok) await addMessage(waid, { id: r.id, dir: 'out', by, text, status: 'sent' });
+  return r;
+}
+
+// Onaylı şablon mesajı (bildirimler için). params: gövdedeki {{1}}, {{2}}... değerleri.
+export async function sendTemplate(waid, name, lang, params = [], by = 'system', preview = '') {
+  const components = params.length ? [{ type: 'body', parameters: params.map((p) => ({ type: 'text', text: String(p).slice(0, 1000) })) }] : [];
+  const r = await graph({ to: waid, type: 'template', template: { name, language: { code: lang }, components } });
+  if (r.ok) await addMessage(waid, { id: r.id, dir: 'out', by, type: 'template', text: preview || `[Şablon: ${name}]`, status: 'sent' });
+  return r;
+}
+
+// Müşteriye "okundu" + "yazıyor..." göstergesi
+export async function markRead(msgId, typing = false) {
+  if (!msgId) return;
+  await graph({ status: 'read', message_id: msgId, ...(typing ? { typing_indicator: { type: 'text' } } : {}) }).catch(() => {});
+}
+
+// 24 saatlik müşteri hizmeti penceresi açık mı? (müşterinin son mesajından itibaren)
+export const windowOpen = (c) => !!(c?.lastInAt && Date.now() - Date.parse(c.lastInAt) < 24 * 3600 * 1000);

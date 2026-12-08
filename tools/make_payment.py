@@ -711,7 +711,7 @@ A = {
    prog='Başvurmak istediğiniz programlar', prog_hint='Birden fazla program seçebilirsiniz; her biri ayrı değerlendirilir.', name='Ad soyad', birth='Doğum tarihi', email='E-posta', phone='Telefon (WhatsApp)', ig='Instagram kullanıcı adı', opt='isteğe bağlı', city='Yaşadığı şehir',
    eng='İngilizce seviyesi', student='Aktif öğrenci mi?', yes='Evet', no='Hayır', school='Okuduğu ya da mezun olduğu okul / bölüm', last='Katıldığı eğitim programları veya atölyeler', cv='CV', cv_hint='PDF ya da Word, en fazla 4 MB.', cv_btn='Dosya seç', cv_none='Dosya seçilmedi', cv_up='Yükleniyor…', cv_ok='Yüklendi', cv_rm='Kaldır', why='Bu programa neden katılmak istiyor?',
    kvkk='Kişisel verilerimin <a href="{r}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a> kapsamında başvurumun değerlendirilmesi için işlenmesini kabul ediyorum.',
-   mkt='<b>İsteğe bağlı:</b> Gelecekteki atölye ve kamplar hakkında bilgilendirme almak istiyorum.', send='Başvuruyu gönder', sending='Gönderiliyor…',
+   mkt='<b>İsteğe bağlı:</b> Gelecekteki atölye ve kamplar hakkında bilgilendirme almak istiyorum.', wa='<b>İsteğe bağlı:</b> Başvurumun ve ödememin durumuyla ilgili bildirimleri WhatsApp’tan almak istiyorum.', send='Başvuruyu gönder', sending='Gönderiliyor…',
    ok_h='Başvurunuz bize ulaştı.', ok_p='Teşekkür ederiz! Başvurunuzu inceleyip en kısa sürede e-posta ve WhatsApp üzerinden dönüş yapacağız.', dup_s='daha önce başvuru yapılmış',
    dup_h='Bu programa daha önce başvuru yapılmış.', dup_p='Aynı programa ikinci kez başvuru alınmıyor. Önceki başvuru ({id}) kayıtlı; sonucunu e-posta ve WhatsApp ile bildireceğiz. Başka bir programa başvurmak isterseniz formu yeniden doldurabilirsiniz.',
    fallback='Başvuru sistemine şu an ulaşılamıyor. Başvurunuzu bu formdan da yapabilirsiniz:', fallback_btn='Başvuru formunu aç', home='Ana sayfa',
@@ -727,7 +727,7 @@ A = {
    prog='Programmes you are applying for', prog_hint='You can choose more than one; each is reviewed separately.', name='Full name', birth='Date of birth', email='Email', phone='Phone (WhatsApp)', ig='Instagram username', opt='optional', city='City you live in',
    eng='Your English level', student='Are you currently a student?', yes='Yes', no='No', school='School / department you attend or graduated from', last='Training programmes or workshops you have attended', cv='CV', cv_hint='PDF or Word, up to 4 MB.', cv_btn='Choose file', cv_none='No file chosen', cv_up='Uploading…', cv_ok='Uploaded', cv_rm='Remove', why='Why do you want to join this programme?',
    kvkk='I agree to my personal data being processed to assess my application, as described in the <a href="{r}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
-   mkt='<b>Optional:</b> I would like to receive information about future workshops and camps.', send='Submit application', sending='Sending…',
+   mkt='<b>Optional:</b> I would like to receive information about future workshops and camps.', wa='<b>Optional:</b> I would like to receive updates about my application and payment on WhatsApp.', send='Submit application', sending='Sending…',
    ok_h='We have received your application.', ok_p='Thank you, {n}! We will review your application and get back to you by email and WhatsApp soon.', dup_s='already applied',
    dup_h='You have already applied for this programme.', dup_p='We do not accept a second application for the same programme. Your earlier application ({id}) is on file, and we will let you know the outcome by email and WhatsApp. To apply for a different programme, you can fill in the form again.',
    fallback='The application system cannot be reached right now. You can also apply using this form:', fallback_btn='Open the application form', home='Home',
@@ -779,6 +779,7 @@ def apply_page(lang):
       </div>
       <label class="consent" style="margin-top:18px"><input type="checkbox" id="a-kvkk"><span id="kvkk-t" data-g="{x['kvkk_g'].format(r=root).replace('"','&quot;')}">{x['kvkk'].format(r=root)}</span></label>
       <div class="msg" id="m-kvkk" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
+      <label class="consent"><input type="checkbox" id="a-wa"><span>{x['wa']}</span></label>
       <label class="consent"><input type="checkbox" id="a-mkt"><span>{x['mkt']}</span></label>
       <button class="btn paybtn" id="a-send" type="submit">{x['send']}</button>
     </form>
@@ -868,7 +869,7 @@ def apply_page(lang):
     try {
       if (CVBUSY) await CVBUSY;
       if (CV) { v.cv = CV.key; v.cvName = CV.name; }
-      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, website:$('a-website').value, t: Date.now() - T0})});
+      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, waOptIn:$('a-wa').checked, website:$('a-website').value, t: Date.now() - T0})});
       if (r.status === 404 || r.status >= 500) throw new TypeError('down');
       const d = await r.json();
       if (!r.ok) { const k = d.error in X.err ? d.error : 'gateway'; if (k.startsWith('g_')) syncMinor(); if (k in F || k === 'student') { setErr(k, X.err[k]); } else alertBox(esc(X.err[k])); btn.disabled = false; btn.textContent = label; return; }
@@ -966,6 +967,7 @@ def admin_page():
         <button class="tab" role="tab" data-v="cap" aria-selected="false">Kontenjan</button>
         <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
         <button class="tab" role="tab" data-v="subs" aria-selected="false">Bülten listesi <span class="n" id="n-subs"></span></button>
+        <button class="tab" role="tab" data-v="wa" aria-selected="false">WhatsApp <span class="n" id="n-wa"></span></button>
       </div>
       <div id="v-apps">
         <div class="adm-bar">
@@ -999,6 +1001,15 @@ def admin_page():
           <div class="wide"><button class="btn solid" type="submit">Kodu kaydet</button> <button class="btn ghost" type="button" id="codegen">Rastgele kod üret</button> <span id="codemsg" class="codemsg"></span></div>
         </form>
         <div id="codelist" class="caplist"></div>
+      </div>
+      <div id="v-wa" hidden>
+        <div class="wa-top"><p class="caphelp" id="wa-help">Müşterilerin NO Tiyatro numarasına yazdığı mesajlar burada. Asistan tüm sohbetlere siteden bildiği bilgilerle kendisi cevap verir. İade soru ve taleplerinde kararı sana bırakır, sohbeti “İade talebi” olarak işaretler ve hello@notiyatro.com adresine e-posta gönderir. Sen panelden ya da telefondaki WhatsApp Business uygulamasından yazınca asistan o sohbette 12 saat susar, ikiniz aynı anda cevap vermezsiniz.</p>
+          <label class="wa-sw"><input type="checkbox" id="wa-bot"> <span>Asistan açık</span></label></div>
+        <p class="pay-alert" id="wa-warn" hidden></p>
+        <div class="wa-box">
+          <div class="wa-list"><input id="wa-q" type="search" placeholder="İsim ya da numara ara" aria-label="Sohbet ara"><div id="wa-chats"></div></div>
+          <div class="wa-conv" id="wa-conv"><p class="wa-empty">Soldan bir sohbet seç.</p></div>
+        </div>
       </div>
       <div id="v-subs" hidden>
         <p class="caphelp">Yalnızca izin vermiş kişiler: sitedeki bülten formundan kaydolup e-postasını onaylayanlar, başvuru formunda bilgilendirme izni verenler ve ödeme sırasında izin kutusunu işaretleyenler. Abonelikten çıkanlar otomatik düşer. CSV'yi bülten aracına (Brevo, Mailchimp vb.) ve İYS'ye yükleyebilirsin.</p>
@@ -1142,8 +1153,73 @@ def admin_page():
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders'; $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
+    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders'; $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
   }));
+
+  // ---- WhatsApp gelen kutusu
+  let WA_ON = false, WA_CHATS = [], WA_CUR = null, WA_T = null;
+  const waTime = (iso) => { if (!iso) return ''; const d = new Date(iso), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}) : d.toLocaleDateString('tr-TR', {day:'numeric', month:'short'}) + ' ' + d.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}); };
+  const WHO = {customer:'', bot:'Asistan', panel:'Panel', phone:'Telefon', system:'Bildirim'};
+  const fmt = (t) => esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s<'"]+)/g, (u) => `<a target="_blank" rel="noopener" href='${u}'>${u}</a>`).replace(/\n/g, '<br>');
+  async function loadWa(quiet) {
+    const r = await api('/api/admin/wa').catch(() => null);
+    if (!r || !r.ok) { if (!quiet) $('wa-chats').innerHTML = '<p class="wa-empty">Yüklenemedi.</p>'; return; }
+    const d = await r.json(); WA_CHATS = d.chats || [];
+    $('wa-bot').checked = d.config.botEnabled !== false;
+    const warn = [];
+    if (!d.ready.wa) warn.push('WhatsApp bağlantısı henüz kurulmadı (Netlify\'da WA_TOKEN ve WA_PHONE_ID eksik).');
+    if (!d.ready.bot) warn.push('Asistan kapalı: Netlify\'da ANTHROPIC_API_KEY eksik.');
+    $('wa-warn').hidden = !warn.length; $('wa-warn').textContent = warn.join(' ');
+    const un = WA_CHATS.reduce((n, c) => n + (c.unread ? 1 : 0), 0); $('n-wa').textContent = un || '';
+    renderWaList();
+    if (WA_CUR) openWa(WA_CUR, true);
+    clearTimeout(WA_T); WA_T = setTimeout(() => { if (WA_ON) loadWa(true); }, 15000);
+  }
+  function renderWaList() {
+    const q = $('wa-q').value.toLowerCase();
+    const L = WA_CHATS.filter(c => !q || (c.name + ' ' + c.waid).toLowerCase().includes(q));
+    $('wa-chats').innerHTML = L.length ? L.map(c => `<button type="button" class="wa-it${c.waid === WA_CUR ? ' on' : ''}" data-wa="${c.waid}"><span class="wa-n">${esc(c.name || '+' + c.waid)}${c.handoff ? ' <i class="wa-tag">İade talebi</i>' : ''}</span><span class="wa-t">${waTime(c.lastAt)}</span><span class="wa-l">${c.lastDir === 'out' ? '↪ ' : ''}${esc(c.lastText || '')}</span>${c.unread ? `<b class="wa-u">${c.unread}</b>` : ''}</button>`).join('') : '<p class="wa-empty">Henüz mesaj yok.</p>';
+  }
+  async function openWa(id, quiet) {
+    WA_CUR = id;
+    const r = await api('/api/admin/wa?id=' + id).catch(() => null);
+    if (!r || !r.ok) return;
+    const c = (await r.json()).chat;
+    const box = $('wa-conv'), atBottom = !quiet || box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    const keep = quiet && $('wa-txt') ? $('wa-txt').value : '';
+    const state = c.botOff ? 'Asistan bu sohbette kapalı' : c.paused ? 'Asistan ' + waTime(c.pausedUntil) + ' saatine kadar susuyor' : 'Asistan bu sohbette açık';
+    box.innerHTML = `<div class="wa-h"><div><b>${esc(c.name || '+' + c.waid)}</b> <a href="https://wa.me/${c.waid}" target="_blank" rel="noopener">+${c.waid}</a>${c.optOut ? ' <i class="wa-tag">Bildirim istemiyor</i>' : ''}<br><small>${state}</small></div><div class="wa-acts">${c.paused ? '<button class="btn ghost" data-wa-act="resume">Asistanı şimdi devam ettir</button>' : ''}${c.handoff ? '<button class="btn ghost" data-wa-act="resume">İade talebi işaretini kaldır</button>' : ''}<button class="btn ghost" data-wa-act="bot">${c.botOff ? 'Asistanı aç' : 'Asistanı kapat'}</button><button class="btn ghost" data-wa-act="delete">Sil</button></div></div>
+      <div class="wa-msgs">${c.msgs.map(m => `<div class="wa-m ${m.dir}${m.by === 'bot' ? ' bot' : ''}"><div>${fmt(m.text)}</div><small>${WHO[m.by] ? WHO[m.by] + ' · ' : ''}${waTime(m.at)}${m.dir === 'out' && m.status ? ' · ' + ({sent:'gönderildi', delivered:'iletildi', read:'okundu', failed:'iletilemedi'}[m.status] || '') : ''}</small></div>`).join('')}</div>
+      ${c.window ? `<form class="wa-f" id="wa-f"><textarea id="wa-txt" rows="2" placeholder="Mesaj yaz… (gönderince asistan 12 saat susar)" required></textarea><button class="btn solid" type="submit">Gönder</button></form>` : '<p class="wa-closed">Müşterinin son mesajının üzerinden 24 saat geçti. WhatsApp kuralları gereği artık serbest mesaj gönderilemiyor; müşteri yeniden yazınca buradan cevap verebilirsin ya da telefondaki uygulamadan arayabilirsin.</p>'}`;
+    if (keep && $('wa-txt')) $('wa-txt').value = keep;
+    const ms = box.querySelector('.wa-msgs'); if (ms && atBottom) ms.scrollTop = ms.scrollHeight;
+    const it = WA_CHATS.find(x => x.waid === id); if (it && it.unread) { it.unread = 0; renderWaList(); $('n-wa').textContent = WA_CHATS.filter(x => x.unread).length || ''; }
+    document.querySelectorAll('.wa-it').forEach(b => b.classList.toggle('on', b.dataset.wa === id));
+  }
+  $('wa-chats').addEventListener('click', e => { const b = e.target.closest('[data-wa]'); if (b) openWa(b.dataset.wa); });
+  $('wa-q').addEventListener('input', renderWaList);
+  $('wa-bot').addEventListener('change', async e => {
+    if (!e.target.checked && !confirm('Asistanı tüm sohbetlerde kapatmak istiyor musun? Mesajlar yine burada görünmeye devam eder.')) { e.target.checked = true; return; }
+    await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'config', botEnabled: e.target.checked})});
+  });
+  $('wa-conv').addEventListener('submit', async e => {
+    if (e.target.id !== 'wa-f') return; e.preventDefault();
+    const t = $('wa-txt').value.trim(); if (!t) return;
+    const btn = e.target.querySelector('button'); btn.disabled = true;
+    const r = await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'send', id: WA_CUR, text: t})}).catch(() => null);
+    btn.disabled = false;
+    if (!r || !r.ok) { const d = r ? await r.json().catch(() => ({})) : {}; alert(d.error === 'window_closed' ? '24 saatlik mesaj süresi dolmuş; müşteri yeniden yazınca cevap verebilirsin.' : 'Gönderilemedi. ' + (d.detail || '')); return; }
+    $('wa-txt').value = ''; openWa(WA_CUR); loadWa(true);
+  });
+  $('wa-conv').addEventListener('click', async e => {
+    const b = e.target.closest('[data-wa-act]'); if (!b) return;
+    const a = b.dataset.waAct, c = WA_CHATS.find(x => x.waid === WA_CUR) || {};
+    if (a === 'delete' && !confirm('Bu sohbet panelden kalıcı olarak silinsin mi? (Müşterinin telefonundaki mesajlar silinmez.)')) return;
+    const body = a === 'bot' ? {action:'bot', id: WA_CUR, off: !c.botOff} : {action: a, id: WA_CUR, confirm: true};
+    await api('/api/admin/wa', {method:'POST', body: JSON.stringify(body)});
+    if (a === 'delete') { WA_CUR = null; $('wa-conv').innerHTML = '<p class="wa-empty">Soldan bir sohbet seç.</p>'; }
+    loadWa(true);
+  });
   const CST = {open:'Kayıtlar devam ediyor', few:'Son yerler', full:'Kontenjan doldu', closed:'Kayıtlar kapandı'};
   const MODE = {auto:'Otomatik', pre:'Ön kayıt açık', open:'Kayıtlar devam ediyor', few:'Son yerler', full:'Kontenjan doldu', closed:'Kayıtlar kapandı'};
   async function loadCap(d) {
@@ -1264,6 +1340,20 @@ def admin_page():
 .codeprogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
 .codemsg{font-size:13px;font-weight:700;margin-left:8px}
 .codec .cc{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.05em}.codec.off{opacity:.6}
+.wa-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.wa-sw{display:flex;gap:8px;align-items:center;font-weight:800;margin:18px 0;white-space:nowrap}.wa-sw input{width:20px;height:20px;accent-color:var(--red)}
+.wa-box{display:grid;grid-template-columns:320px 1fr;border:2px solid #000;border-radius:16px;overflow:hidden;height:min(72vh,720px);background:#fff}
+.wa-list{border-right:2px solid #000;display:flex;flex-direction:column;min-height:0}.wa-list input{margin:10px;padding:10px 12px;border:1.5px solid #ccc;border-radius:10px;font:inherit}
+#wa-chats{overflow-y:auto;flex:1}.wa-it{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:12px 14px;cursor:pointer;font:inherit;position:relative}
+.wa-it:hover{background:#F3EFD8}.wa-it.on{background:#E0DBBA}.wa-n{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wa-t{font-size:12px;color:#666}.wa-l{grid-column:1/-1;font-size:13px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:28px}
+.wa-u{position:absolute;right:12px;bottom:12px;background:var(--red);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+.wa-tag{font-style:normal;font-size:11px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.wa-conv{display:flex;flex-direction:column;min-height:0}.wa-empty{color:#666;padding:24px;margin:0}
+.wa-h{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid #000;background:#F3EFD8}.wa-h small{color:#555}.wa-h a{color:#000}.wa-acts{display:flex;gap:6px;flex-wrap:wrap}.wa-acts .btn{padding:6px 12px;font-size:13px}
+.wa-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#F3EFD8 linear-gradient(#F3EFD8,#efe9cc)}
+.wa-m{max-width:78%;padding:9px 12px;border-radius:14px;background:#fff;line-height:1.45;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.08);word-wrap:break-word}.wa-m small{display:block;font-size:11px;color:#777;margin-top:4px}
+.wa-m.in{align-self:flex-start;border-bottom-left-radius:4px}.wa-m.out{align-self:flex-end;background:#000;color:#F3EFD8;border-bottom-right-radius:4px}.wa-m.out small{color:#bbb}.wa-m.out a{color:#F3EFD8}.wa-m.out.bot{background:#E4452F;color:#fff}.wa-m.out.bot small{color:#ffe1dc}
+.wa-f{display:flex;gap:8px;padding:10px;border-top:2px solid #000}.wa-f textarea{flex:1;resize:vertical;border:1.5px solid #ccc;border-radius:10px;padding:10px;font:inherit}.wa-closed{margin:0;padding:12px 16px;border-top:2px solid #000;font-size:14px;color:#444;background:#fff}
+@media(max-width:800px){.wa-box{grid-template-columns:1fr;height:auto}.wa-list{border-right:0;border-bottom:2px solid #000;max-height:280px}.wa-conv{height:70vh}}
 .caphelp{font-size:14px;color:#444;line-height:1.55;max-width:760px;margin:18px 0}
 .caplist{display:grid;gap:12px}
 .capc{border:1.5px solid #ddd;border-radius:14px;padding:16px 18px;background:#fff}

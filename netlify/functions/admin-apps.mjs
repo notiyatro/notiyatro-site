@@ -3,6 +3,7 @@ import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp
 import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 import { removeApp } from './lib/remove.mjs';
+import { waNotify } from './lib/wanotify.mjs';
 
 
 export default async (req) => {
@@ -34,11 +35,11 @@ export default async (req) => {
     if (action === 'approve') {
       if (!a.token) { a.token = newToken(); await tokens().set(a.token, a.id); }
       a.approvedAt = now;
-      if (notify) mailed = await sendMail(a.email, M.approved(a, payLink(req, a)));
+      if (notify) { mailed = await sendMail(a.email, M.approved(a, payLink(req, a))); if (await waNotify(a, 'approved', { link: payLink(req, a) })) a.waSent = [...(a.waSent || []), { at: now, type: 'approved' }]; }
     }
     if (action === 'reject' && notify) mailed = await sendMail(a.email, M.rejected(a));
     if (action === 'paid') {
-      a.paidAt = now; if (notify) mailed = await sendMail(a.email, M.paid(a));
+      a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); await waNotify(a, 'paid'); }
       if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, 'panel · Birlikte Gel'); if (p && notify) await sendMail(p.email, M.paid(p)).catch(() => {}); }
     }
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];

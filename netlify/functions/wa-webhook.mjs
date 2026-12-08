@@ -1,0 +1,121 @@
+// WhatsApp Cloud API webhook: Meta gelen mesajları ve durum bilgilerini buraya gönderir.
+// GET: Meta'nın kurulum doğrulaması. POST: imza kontrolü, kayıt, gerekirse asistan cevabı.
+import { json, validSignature, firstTime, addMessage, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore } from './lib/wa.mjs';
+import { botReady, botReply } from './lib/wabot.mjs';
+import { sendMail } from './lib/mail.mjs';
+
+const REFUND_TO = () => process.env.WA_REFUND_EMAIL || 'hello@notiyatro.com';
+const CHAT_DAILY = 25;
+const GLOBAL_DAILY = () => Number(process.env.WA_BOT_DAILY_MAX || 400);
+const HUMAN_PAUSE_H = 12;
+const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const day = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+
+function textOf(m) {
+  switch (m.type) {
+    case 'text': return m.text?.body || '';
+    case 'interactive': return m.interactive?.button_reply?.title || m.interactive?.list_reply?.title || '[Seçim]';
+    case 'button': return m.button?.text || '[Düğme]';
+    case 'image': return '[Fotoğraf]' + (m.image?.caption ? ' ' + m.image.caption : '');
+    case 'video': return '[Video]' + (m.video?.caption ? ' ' + m.video.caption : '');
+    case 'document': return '[Belge] ' + (m.document?.filename || '') + (m.document?.caption ? ' ' + m.document.caption : '');
+    case 'audio': return m.audio?.voice ? '[Sesli mesaj]' : '[Ses dosyası]';
+    case 'sticker': return '[Çıkartma]';
+    case 'location': return `[Konum] ${m.location?.name || ''} ${m.location?.address || ''}`.trim();
+    case 'contacts': return '[Kişi kartı]';
+    case 'reaction': return `[Tepki ${m.reaction?.emoji || ''}]`;
+    default: return `[${m.type || 'mesaj'}]`;
+  }
+}
+
+async function bumpGlobal() {
+  const k = `count/${day()}`;
+  const n = (Number(await waStore().get(k)) || 0) + 1;
+  await waStore().set(k, String(n));
+  return n;
+}
+
+async function maybeReply(waid, msgId) {
+  const cfg = await getConfig();
+  if (!cfg.botEnabled || !botReady()) return;
+  // Müşteri art arda birkaç mesaj yazarsa yalnızca sonuncusuna, hepsini görerek cevap ver.
+  await new Promise((r) => setTimeout(r, 4000));
+  let c = await getChat(waid);
+  if (!c || c.botOff) return;
+  if (c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()) return;
+  const last = [...c.msgs].reverse().find((m) => m.dir === 'in');
+  if (!last || last.id !== msgId) return;
+  if (c.msgs[c.msgs.length - 1].dir === 'out') return; // bu arada ekipten biri cevap yazdıysa asistan karışmaz
+  const d = day();
+  const used = c.botDay === d ? c.botCount || 0 : 0;
+  if (used >= CHAT_DAILY) return;
+  if ((await bumpGlobal()) > GLOBAL_DAILY()) return;
+  await markRead(msgId, true);
+  const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, text: m.text })));
+  if (!r) return;
+  const sent = await sendText(waid, r.text, 'bot');
+  if (!sent.ok) return;
+  c = await getChat(waid);
+  c.botDay = d; c.botCount = used + 1;
+  // İade talebi: sohbet işaretlenir, asistan devam eder. Aynı sohbetten 6 saat içinde ikinci e-posta gitmez.
+  const mailIt = r.handoff && !(c.handoffAt && Date.now() - Date.parse(c.handoffAt) < 6 * 3600e3);
+  if (r.handoff) { c.handoff = true; if (mailIt) c.handoffAt = new Date().toISOString(); }
+  await saveChat(c);
+  if (mailIt) {
+    const lines = c.msgs.slice(-8).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
+    await sendMail(REFUND_TO(), {
+      subject: `İade talebi (WhatsApp): ${c.name || '+' + waid}`,
+      html: `<p>WhatsApp'ta bir müşteri iadeyle ilgili yazdı. Asistan talebin ekibe iletildiğini söyledi; iade konusunda karar ya da şart bildirmedi. Müşteriye WhatsApp Business uygulamasından ya da yönetim panelinin WhatsApp sekmesinden dönebilirsin.</p><p>+${esc(waid)} · <a href="https://wa.me/${esc(waid)}">WhatsApp'ta aç</a></p>${lines}<p><a href="https://notiyatro.com/yonetim/">Yönetim paneli</a></p>`,
+    }).catch(() => {});
+  }
+}
+
+export default async (req, context) => {
+  const url = new URL(req.url);
+  if (req.method === 'GET') {
+    const want = process.env.WA_VERIFY_TOKEN || '';
+    if (want && url.searchParams.get('hub.mode') === 'subscribe' && url.searchParams.get('hub.verify_token') === want)
+      return new Response(url.searchParams.get('hub.challenge') || '', { status: 200, headers: { 'Content-Type': 'text/plain' } });
+    return new Response('forbidden', { status: 403 });
+  }
+  if (req.method !== 'POST') return json(405, { error: 'method' });
+  const raw = await req.text();
+  if (!validSignature(raw, req.headers.get('x-hub-signature-256'))) return json(401, { error: 'signature' });
+  let body; try { body = JSON.parse(raw); } catch { return json(400, { error: 'bad_json' }); }
+
+  const jobs = [];
+  for (const entry of body.entry || []) {
+    for (const ch of entry.changes || []) {
+      const v = ch.value || {};
+      if (ch.field === 'messages') {
+        const names = Object.fromEntries((v.contacts || []).map((x) => [x.wa_id, x.profile?.name || '']));
+        for (const m of v.messages || []) {
+          if (!(await firstTime(m.id))) continue;
+          const waid = m.from;
+          const at = new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString();
+          const text = textOf(m);
+          const stop = m.type === 'text' && /^\s*(dur|stop|iptal|abonelik iptal)\s*$/i.test(text);
+          const c = await addMessage(waid, { id: m.id, dir: 'in', by: 'customer', type: m.type, text, at }, { ...(names[waid] ? { name: names[waid] } : {}), ...(stop ? { optOut: true } : {}) });
+          if (m.type !== 'reaction' && !c.botOff) jobs.push(maybeReply(waid, m.id));
+        }
+        for (const s of v.statuses || []) await setStatus(s.recipient_id, s.id, s.status);
+      }
+      // Telefondaki WhatsApp Business uygulamasından yazılan mesajlar (coexistence): kaydet ve asistanı bir süre sustur.
+      if (ch.field === 'smb_message_echoes') {
+        for (const m of v.message_echoes || []) {
+          if (!(await firstTime(m.id))) continue;
+          const waid = m.to;
+          await addMessage(waid, { id: m.id, dir: 'out', by: 'phone', type: m.type, text: textOf(m), at: new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString(), status: 'sent' },
+            { pausedUntil: new Date(Date.now() + HUMAN_PAUSE_H * 3600e3).toISOString(), unread: 0 });
+        }
+      }
+    }
+  }
+  if (jobs.length) {
+    const all = Promise.allSettled(jobs).then((r) => r.forEach((x) => x.status === 'rejected' && console.error('wa reply', x.reason)));
+    if (context && typeof context.waitUntil === 'function') context.waitUntil(all); else await all;
+  }
+  return json(200, { ok: true });
+};
+
+export const config = { path: '/api/wa/webhook' };

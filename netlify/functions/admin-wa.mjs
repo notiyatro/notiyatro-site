@@ -1,0 +1,48 @@
+// Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
+import { adminGate } from './lib/apps.mjs';
+import { json, waStore, waReady, getChat, saveChat, getConfig, setConfig, sendText, windowOpen } from './lib/wa.mjs';
+import { botReady } from './lib/wabot.mjs';
+
+const cleanId = (v) => String(v || '').replace(/\D/g, '').slice(0, 15);
+const summary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt, lastText: c.lastText, lastDir: c.lastDir, unread: c.unread || 0,
+  botOff: !!c.botOff, paused: !!(c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()), pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, optOut: !!c.optOut, window: windowOpen(c) });
+
+export default async (req) => {
+  const denied = await adminGate(req); if (denied) return denied;
+  const url = new URL(req.url);
+  if (req.method === 'GET') {
+    const id = cleanId(url.searchParams.get('id'));
+    if (id) {
+      const c = await getChat(id); if (!c) return json(404, { error: 'not_found' });
+      if (c.unread) { c.unread = 0; await saveChat(c); }
+      return json(200, { chat: { ...summary(c), msgs: c.msgs } });
+    }
+    const store = waStore();
+    const { blobs } = await store.list({ prefix: 'chat/' });
+    const list = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean).map(summary);
+    list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
+    return json(200, { chats: list.slice(0, 300), config: await getConfig(), ready: { wa: waReady(), bot: botReady() } });
+  }
+  if (req.method !== 'POST') return json(405, { error: 'method' });
+  let b = {}; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
+  if (b.action === 'config') return json(200, { config: await setConfig({ botEnabled: b.botEnabled !== false }) });
+  const id = cleanId(b.id);
+  const c = id && await getChat(id); if (!c) return json(404, { error: 'not_found' });
+  if (b.action === 'send') {
+    const text = String(b.text || '').trim().slice(0, 4000);
+    if (!text) return json(400, { error: 'text' });
+    if (!windowOpen(c)) return json(409, { error: 'window_closed' });
+    const r = await sendText(id, text, 'panel');
+    if (!r.ok) return json(502, { error: r.error, detail: r.detail });
+    const n = await getChat(id);
+    n.pausedUntil = new Date(Date.now() + 12 * 3600e3).toISOString(); n.unread = 0;
+    await saveChat(n);
+    return json(200, { ok: true });
+  }
+  if (b.action === 'bot') { c.botOff = b.off === true; if (!c.botOff) { c.pausedUntil = null; c.handoff = false; } await saveChat(c); return json(200, { ok: true }); }
+  if (b.action === 'resume') { c.pausedUntil = null; c.handoff = false; await saveChat(c); return json(200, { ok: true }); }
+  if (b.action === 'delete' && b.confirm === true) { await waStore().delete(`chat/${id}`); return json(200, { ok: true }); }
+  return json(400, { error: 'action' });
+};
+
+export const config = { path: '/api/admin/wa' };

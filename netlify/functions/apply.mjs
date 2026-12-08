@@ -7,6 +7,7 @@ import { appAdminMail } from './lib/appmail.mjs';
 import { ageAt, readGuardian } from './lib/minor.mjs';
 import { timeSpan } from './lib/tosla.mjs';
 import { limit } from './lib/guard.mjs';
+import { waNotify } from './lib/wanotify.mjs';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -69,13 +70,16 @@ export default async (req) => {
     if (dup) { out.push({ id: dup.id, program: p.title[lang], duplicate: true }); continue; }
     const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const now = new Date().toISOString();
-    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
+    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, waOptIn: b.waOptIn === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
     out.push({ id, program: p.title[lang], programId: p.id });
   }
   const fresh = out.filter((x) => !x.duplicate);
   if (fresh.length) {
     const a = { name: f.name, email: minor ? guardian.email : f.email, phone: minor ? guardian.phone : f.phone, lang, guardian, filledBy };
     await Promise.all([suspect ? null : sendMail(f.email, T.received(a, fresh)), sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', appAdminMail({ ...f, lang, suspect, marketing: b.marketing === true, minor, age: yrs, guardian, filledBy }, fresh.map((x) => ({ id: x.id, program: program(x.programId)?.title?.tr || x.program, p: program(x.programId), st: st[x.programId] }))))]);
+  }
+  if (fresh.length && !suspect && b.waOptIn === true) {
+    await waNotify({ name: f.name, phone: minor ? guardian.phone : f.phone, lang, minor, guardian, waOptIn: true }, 'received', { program: fresh.map((x) => x.program).join(', ') });
   }
   return json(200, { applications: out, id: out[0].id });
 };

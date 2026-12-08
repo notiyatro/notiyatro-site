@@ -7,6 +7,7 @@ import { T } from './templates.mjs';
 import { markUsed, createGift } from './codes.mjs';
 import { memberMail, memberAdminMail } from './membermail.mjs';
 import { giftMail, giftBuyerMail, giftAdminMail } from './giftmail.mjs';
+import { waNotify } from './wanotify.mjs';
 
 const ADMIN = () => process.env.ADMIN_EMAIL || 'hello@notiyatro.com';
 
@@ -24,6 +25,7 @@ export async function afterPaid(order) {
       const pairFields = order.pair ? { pair: true, partner: order.partner, partnerAppId: order.partnerAppId || null, seats: order.partnerAppId ? 1 : 2, program: order.program } : {};
       await apps().setJSON(a.id, { ...a, ...pairFields, status: 'paid', paidAt: now, paidBy: by, orderId, history: [...(a.history || []), { at: now, status: 'paid', by }] });
       await sendMail(a.email, T.receipt({ ...order, lang: order.lang || a.lang, program: order.program || a.program, name: order.name || a.name })).catch((e) => console.error('paid mail', e));
+      await waNotify({ ...a, lang: order.lang || a.lang }, 'paid', { program: order.program || a.program });
       // Birlikte Gel: arkadaşın başvurusu da ödendi olur, ona da onay e-postası gider
       if (order.partnerAppId) {
         const p = await syncPartnerApp(order.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', orderId, pair: true, pairWith: a.id, program: order.program }, `Birlikte Gel · ${a.name} ödedi`);

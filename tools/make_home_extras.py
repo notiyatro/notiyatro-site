@@ -198,7 +198,10 @@ def main():
         if '</head>' not in t: continue
         u = TRX.sub('', t).replace('</head>', TRIM + '</head>', 1)
         lm = re.search(r'<html lang="([a-z]{2})"', u)
-        u = ADSX.sub('', u).replace('</head>', ads_js(lm.group(1) if lm else 'tr') + '</head>', 1)
+        u = ADSX.sub('', u)
+        if 'yonetim' not in f.parts:  # yönetim panelinde reklam etiketi ve çerez bandı olmaz
+            u = u.replace('</head>', ads_js(lm.group(1) if lm else 'tr') + '</head>', 1)
+        u = re.sub(r'\n(?:[ \t]*\n){2,}', '\n\n', u)  # derlemeler arasında biriken boş satırları temizle
         if u != t: f.write_text(u)
         m += 1
     print('home extras', n, '· trim', m)

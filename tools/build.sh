@@ -4,7 +4,7 @@ set -e
 cd /home/claude/build
 python3 make_payment.py --patch
 python3 make_en.py
-python3 make_workshops.py
+python3 make_workshops.py && python3 make_wa_kb.py
 python3 make_payment.py
 python3 make_lang.py
 python3 inject_icons.py
