@@ -52,7 +52,17 @@ async function maybeReply(waid, msgId) {
   if ((await bumpGlobal()) > GLOBAL_DAILY()) return diag('skip', 'genel günlük sınır');
   await markRead(msgId, true);
   const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, text: m.text })));
-  if (!r) return diag('skip', 'Claude cevap üretmedi');
+  if (!r) {
+    // Asistan susmasın: Claude'a ulaşılamazsa sabit bir karşılama gider (aynı sohbette 3 saatte en fazla bir kez).
+    await diag('fallback', 'Claude cevap üretmedi');
+    if (c.fallbackAt && Date.now() - Date.parse(c.fallbackAt) < 3 * 3600e3) return;
+    const en = /^[\x00-\x7F\s]*$/.test(last.text || '') && !/\b(merhaba|selam|tesekkur|nasil|fiyat|kayit|atolye)\b/i.test(last.text || '');
+    const fb = en ? 'Hi! Thanks for your message. Our team will get back to you shortly. You can also find all programmes at notiyatro.com or write to hello@notiyatro.com.'
+      : 'Merhaba! Mesajını aldık, ekibimiz en kısa sürede sana dönecek. Tüm programlara notiyatro.com adresinden ulaşabilir, hello@notiyatro.com adresine de yazabilirsin.';
+    const s2 = await sendText(waid, fb, 'bot');
+    if (s2.ok) { const c2 = await getChat(waid); c2.fallbackAt = new Date().toISOString(); await saveChat(c2); }
+    return;
+  }
   const sent = await sendText(waid, r.text, 'bot');
   if (!sent.ok) return diag('send_failed', sent.error + ' ' + (sent.detail || ''));
   await diag('replied', '+' + waid);

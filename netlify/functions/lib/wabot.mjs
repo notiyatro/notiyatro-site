@@ -48,6 +48,16 @@ KURALLAR
 
 // history: [{dir:'in'|'out', text}] eski -> yeni. Dönüş: { text, handoff } ya da null.
 export async function botReply(history) {
+  // Claude yoğunsa (529/5xx/zaman aşımı) bir kez daha dene.
+  const first = await botReplyOnce(history);
+  if (first !== RETRY) return first;
+  await new Promise((r) => setTimeout(r, 1200));
+  const second = await botReplyOnce(history);
+  return second === RETRY ? null : second;
+}
+const RETRY = Symbol('retry');
+
+async function botReplyOnce(history) {
   if (!botReady()) return null;
   const msgs = [];
   for (const m of history.slice(-14)) {
@@ -59,7 +69,7 @@ export async function botReply(history) {
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return null;
   const now = new Date().toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' });
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 7500); // Netlify fonksiyon süresi sınırlı
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 9000); // Netlify fonksiyon süresi sınırlı
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,
@@ -67,13 +77,13 @@ export async function botReply(history) {
       body: JSON.stringify({ model: MODEL(), max_tokens: 600, system: SYSTEM(await knowledge(), now), messages: msgs }),
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return null; }
+    if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return r.status === 429 || r.status >= 500 ? RETRY : null; }
     let text = (d.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
     const handoff = text.includes(HANDOFF);
     text = text.split(HANDOFF).join('').trim();
     return text ? { text, handoff } : null;
   } catch (e) {
     console.error('claude error', e.name, e.message); await diag('claude_error', `${e.name} ${e.message}`);
-    return null;
+    return RETRY;
   } finally { clearTimeout(t); }
 }
