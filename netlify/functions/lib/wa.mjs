@@ -140,7 +140,7 @@ export async function diag(step, info = '') {
   } catch { /* teşhis yazılamazsa sessiz geç */ }
 }
 
-async function graph(body) {
+async function graph(body, retry = true) {
   if (!waReady()) return { ok: false, error: 'not_configured' };
   const r = via360()
     ? await fetch(`${D360}/messages`, { method: 'POST', headers: { 'D360-API-KEY': process.env.WA_360_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ messaging_product: 'whatsapp', ...body }) })
@@ -148,6 +148,8 @@ async function graph(body) {
       method: 'POST', headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ messaging_product: 'whatsapp', ...body }),
     });
+  // Aynı numaraya kısa sürede art arda mesaj: WhatsApp birkaç saniye bekletir. Bir kez bekleyip yeniden dene.
+  if (r.status === 429 && retry) { await new Promise((ok) => setTimeout(ok, 6500)); return graph(body, false); }
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
     const e = d.error || {};
