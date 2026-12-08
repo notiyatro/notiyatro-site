@@ -48,6 +48,10 @@ export function validSignature(raw, header) {
   return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 
+// Kullanıcı kimliği: telefon numarası (yalnızca rakam) ya da kullanıcı adı açan kişiler için Meta'nın BSUID'si (ör. TR.1A2B...).
+export const userKey = (v) => { const t = String(v ?? '').trim(); if (!t || t === 'undefined' || t === 'null') return ''; return /^\+?[\d\s()-]+$/.test(t) ? t.replace(/\D/g, '') : t.replace(/[^A-Za-z0-9._-]/g, '').slice(0, 80); };
+const isPhone = (id) => /^\d+$/.test(String(id));
+const to = (id) => (isPhone(id) ? { to: String(id) } : { recipient: String(id) });
 const chatKey = (id) => `chat/${id}`;
 export async function getChat(id) { const c = (await waStore().get(chatKey(id), { type: 'json' })) || null; if (c && !c.waid) c.waid = String(id); return c; }
 export async function saveChat(c) { await waStore().setJSON(chatKey(c.waid), c); }
@@ -80,7 +84,7 @@ export async function setContactName(waid, name) {
 
 // past=true: geçmiş aktarımı (okunmamış sayılmaz, sıra tarihe göre düzeltilir)
 export async function addMessage(waid, msg, extra = {}, past = false) {
-  waid = String(waid || '').replace(/\D/g, ''); if (!waid) return null;
+  waid = userKey(waid); if (!waid) return null;
   const now = new Date().toISOString();
   let c = await getChat(waid);
   if (!c) {
@@ -103,7 +107,7 @@ export async function addMessage(waid, msg, extra = {}, past = false) {
 
 // Geçmiş aktarımı: bir sohbete çok sayıda eski mesajı tek kayıtla ekler (okunmamış sayılmaz).
 export async function addHistory(waid, list) {
-  waid = String(waid || '').replace(/\D/g, ''); if (!waid) return null;
+  waid = userKey(waid); if (!waid) return null;
   const now = new Date().toISOString();
   let c = await getChat(waid);
   if (!c) {
@@ -164,7 +168,7 @@ async function graph(body, retry = true) {
 }
 
 export async function sendText(waid, text, by) {
-  const r = await graph({ recipient_type: 'individual', to: waid, type: 'text', text: { body: String(text).slice(0, 4096), preview_url: true } });
+  const r = await graph({ recipient_type: 'individual', ...to(waid), type: 'text', text: { body: String(text).slice(0, 4096), preview_url: true } });
   if (r.ok) await addMessage(waid, { id: r.id, dir: 'out', by, text, status: 'sent' });
   return r;
 }
@@ -172,7 +176,7 @@ export async function sendText(waid, text, by) {
 // Onaylı şablon mesajı (bildirimler için). params: gövdedeki {{1}}, {{2}}... değerleri.
 export async function sendTemplate(waid, name, lang, params = [], by = 'system', preview = '') {
   const components = params.length ? [{ type: 'body', parameters: params.map((p) => ({ type: 'text', text: String(p).slice(0, 1000) })) }] : [];
-  const r = await graph({ to: waid, type: 'template', template: { name, language: { code: lang }, components } });
+  const r = await graph({ ...to(waid), type: 'template', template: { name, language: { code: lang }, components } });
   if (r.ok) await addMessage(waid, { id: r.id, dir: 'out', by, type: 'template', text: preview || `[Şablon: ${name}]`, status: 'sent' });
   return r;
 }

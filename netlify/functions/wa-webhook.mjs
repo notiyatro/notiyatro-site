@@ -1,6 +1,6 @@
 // WhatsApp Cloud API webhook: Meta gelen mesajları ve durum bilgilerini buraya gönderir.
 // GET: Meta'nın kurulum doğrulaması. POST: imza kontrolü, kayıt, gerekirse asistan cevabı.
-import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore, diag } from './lib/wa.mjs';
+import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore, diag, userKey } from './lib/wa.mjs';
 import { botReady, botReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
 
@@ -118,17 +118,18 @@ async function handle(body) {
     for (const ch of entry.changes || []) {
       const v = ch.value || {};
       if (ch.field === 'messages') {
-        const names = Object.fromEntries((v.contacts || []).map((x) => [x.wa_id, x.profile?.name || '']));
+        const names = {}; for (const x of v.contacts || []) { const nm = x.profile?.name || x.username || ''; for (const k of [x.wa_id, x.user_id]) if (k) names[userKey(k)] = nm; }
         for (const m of v.messages || []) {
           if (!(await firstTime(m.id))) continue;
-          const waid = m.from;
+          const waid = userKey(m.from) || userKey(m.from_user_id) || userKey(m.user_id) || userKey(v.contacts?.[0]?.wa_id) || userKey(v.contacts?.[0]?.user_id);
+          if (!waid) { await diag('error', 'kimliksiz mesaj: ' + JSON.stringify(m).slice(0, 250)); continue; }
           const at = new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString();
           const text = textOf(m);
           const stop = m.type === 'text' && /^\s*(dur|stop|iptal|abonelik iptal)\s*$/i.test(text);
           const c = await addMessage(waid, { id: m.id, dir: 'in', by: 'customer', type: m.type, text, at }, { ...(names[waid] ? { name: names[waid] } : {}), ...(stop ? { optOut: true } : {}) });
           if (m.type !== 'reaction' && !c.botOff) jobs.push(maybeReply(waid, m.id));
         }
-        for (const s of v.statuses || []) await setStatus(s.recipient_id, s.id, s.status);
+        for (const s of v.statuses || []) await setStatus(userKey(s.recipient_id) || userKey(s.recipient_user_id), s.id, s.status);
       }
       // Coexistence: bağlantıdan sonraki ilk 24 saatte bir kez gelen eski sohbetler (son 180 gün). Asistan bunlara cevap vermez.
       if (ch.field === 'history') {
@@ -156,7 +157,7 @@ async function handle(body) {
       if (ch.field === 'smb_message_echoes') {
         for (const m of v.message_echoes || []) {
           if (!(await firstTime(m.id))) continue;
-          const waid = String(m.to || m.recipient_id || '').replace(/\D/g, '');
+          const waid = userKey(m.to) || userKey(m.recipient_id) || userKey(m.recipient_user_id);
           if (!waid) continue;
           // WhatsApp Business uygulamasının otomatik karşılama/uzakta mesajları müşterinin mesajından hemen sonra gider.
           // Bunlar insan cevabı sayılmaz: müşterinin son mesajından 20 sn içinde gelen yankı asistanı susturmaz.

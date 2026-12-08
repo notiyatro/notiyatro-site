@@ -1,10 +1,10 @@
 // Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
 import { adminGate } from './lib/apps.mjs';
-import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, d360Templates, d360CreateTemplate } from './lib/wa.mjs';
+import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, d360Templates, d360CreateTemplate } from './lib/wa.mjs';
 import { templateDefs } from './lib/wanotify.mjs';
 import { botReady, teachText } from './lib/wabot.mjs';
 
-const cleanId = (v) => String(v || '').replace(/\D/g, '').slice(0, 15);
+const cleanId = (v) => userKey(v);
 const summary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt, lastText: c.lastText, lastDir: c.lastDir, unread: c.unread || 0,
   botOff: !!c.botOff, paused: !!(c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()), pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, ticket: c.ticket || null, optOut: !!c.optOut, window: windowOpen(c) });
 
@@ -20,7 +20,7 @@ export default async (req) => {
     }
     const store = waStore();
     const { blobs } = await store.list({ prefix: 'chat/' });
-    const list = (await Promise.all(blobs.map(async (b) => { const c = await store.get(b.key, { type: 'json' }); if (c && !c.waid) c.waid = b.key.slice(5); return c; }))).filter(Boolean).map(summary);
+    const list = (await Promise.all(blobs.map(async (b) => { const c = await store.get(b.key, { type: 'json' }); if (c && !c.waid) c.waid = b.key.slice(5); return c && c.waid !== 'undefined' ? c : null; }))).filter(Boolean).map(summary);
     list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
     return json(200, { chats: list.slice(0, 300), config: await getConfig(), teach: await teachText(), diag: ((await waStore().get('diag', { type: 'json' })) || []).slice(-10), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
   }
