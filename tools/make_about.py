@@ -48,8 +48,6 @@ CSS = ('<style id="ab-css">'
   '.abcard{will-change:transform}.abwhat .abcard:nth-child(odd):hover{transform:translateY(-6px) rotate(-1.4deg)}.abwhat .abcard:nth-child(even):hover{transform:translateY(-6px) rotate(1.4deg)}'
   '.abjs .rv,.abjs .rvs>*{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.abjs .rv.in,.abjs .rvs.in>*{opacity:1;transform:none}'
   '.abjs .rvs.in>*:nth-child(2){transition-delay:.12s}.abjs .rvs.in>*:nth-child(3){transition-delay:.24s}.abjs .rvs.in>*:nth-child(4){transition-delay:.36s}'
-  '.abjs .abscript{clip-path:inset(-20% 100% -20% 0)}.abjs .abscriptw.in .abscript{animation:abwrite 2.6s steps(60,end) .2s forwards}@keyframes abwrite{to{clip-path:inset(-20% -5% -20% 0)}}'
-  '.abjs svg path[pathLength]{stroke-dashoffset:1}.abjs .abscriptw.in svg path[pathLength]{animation:abdraw .9s ease forwards 2.4s}.abjs .abscriptw.in .abarrow path{animation-delay:.1s}@keyframes abdraw{to{stroke-dashoffset:0}}'
   '.abjs .abh1{animation:abpop .9s cubic-bezier(.2,1.4,.4,1) both}@keyframes abpop{from{opacity:0;transform:translateY(30px) rotate(-2deg) scale(.96)}}'
   '.abjs .abcta.in .abhand{animation:abwiggle 2.4s ease-in-out 1s infinite}@keyframes abwiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1.5deg) translateY(-2px)}}'
   '@media(prefers-reduced-motion:reduce){.abjs .rv,.abjs .rvs>*{opacity:1!important;transform:none!important;transition:none}.abjs .abscript{clip-path:none!important;animation:none!important}.abjs svg path[pathLength]{stroke-dashoffset:0!important;animation:none!important}.abjs .abh1,.abjs .abhand{animation:none!important}}'
@@ -94,7 +92,7 @@ def build():
   <a class="pgback" href="{pre(lg)}">{c["back"]}</a>
   <p class="abtag">{c["tag"]}</p>
   <h1 class="abh1">{c["h1"]}</h1>
-  <div class="abscriptw rv"><svg class="abarrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 10 C 40 2, 78 18, 70 46 S 40 76, 96 80" fill="none" stroke="#E4452F" stroke-width="3" stroke-linecap="round" pathLength="1"/><path d="M84 70 L98 80 L84 88" fill="none" stroke="#E4452F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><p class="abscript">{script(c["lead"])}</p></div>
+  <div class="abscriptw"><svg class="abarrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 10 C 40 2, 78 18, 70 46 S 40 76, 96 80" fill="none" stroke="#E4452F" stroke-width="3" stroke-linecap="round" pathLength="1"/><path d="M84 70 L98 80 L84 88" fill="none" stroke="#E4452F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><p class="abscript">{script(c["lead"])}</p></div>
   <div class="abfacts rv">{facts}</div>
 </div></section>
 <section class="band"><div class="wrap abstory"><h2 class="abh2 rv">{c["story_h"]}<span class="abnote">{c["note"]}</span></h2><div>{"".join(f'<p class="rv">{p}</p>' for p in c["story"])}</div></div></section>
