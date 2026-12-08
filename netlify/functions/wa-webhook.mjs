@@ -1,6 +1,6 @@
 // WhatsApp Cloud API webhook: Meta gelen mesajları ve durum bilgilerini buraya gönderir.
 // GET: Meta'nın kurulum doğrulaması. POST: imza kontrolü, kayıt, gerekirse asistan cevabı.
-import { json, validHook, firstTime, addMessage, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore } from './lib/wa.mjs';
+import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore } from './lib/wa.mjs';
 import { botReady, botReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
 
@@ -108,6 +108,28 @@ async function handle(body) {
           if (m.type !== 'reaction' && !c.botOff) jobs.push(maybeReply(waid, m.id));
         }
         for (const s of v.statuses || []) await setStatus(s.recipient_id, s.id, s.status);
+      }
+      // Coexistence: bağlantıdan sonraki ilk 24 saatte bir kez gelen eski sohbetler (son 180 gün). Asistan bunlara cevap vermez.
+      if (ch.field === 'history') {
+        const biz = v.metadata?.display_phone_number ? String(v.metadata.display_phone_number).replace(/\D/g, '') : '';
+        for (const h of v.history || []) {
+          for (const th of h.threads || []) {
+            const waid = String(th.id || '').replace(/\D/g, '');
+            if (!waid) continue;
+            const list = (th.messages || []).map((m) => {
+              const mine = (m.from && m.from !== waid) || (biz && m.from === biz);
+              return { id: m.id, dir: mine ? 'out' : 'in', by: mine ? 'phone' : 'customer', type: m.type, text: textOf(m), at: new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString(), status: mine ? 'sent' : null };
+            });
+            if (list.length) await addHistory(waid, list);
+          }
+        }
+      }
+      // Coexistence: telefondaki rehberden kişi adları
+      if (ch.field === 'smb_app_state_sync') {
+        for (const x of v.state_sync || []) {
+          const c = x.contact || {}; const waid = String(c.phone_number || '').replace(/\D/g, '');
+          if (x.type === 'contact' && waid && c.full_name && x.action !== 'remove') await setContactName(waid, c.full_name);
+        }
       }
       // Telefondaki WhatsApp Business uygulamasından yazılan mesajlar (coexistence): kaydet ve asistanı bir süre sustur.
       if (ch.field === 'smb_message_echoes') {

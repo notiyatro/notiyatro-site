@@ -71,18 +71,56 @@ export async function firstTime(msgId) {
 }
 
 // Sohbete mesaj ekler (yoksa sohbeti oluşturur).
-export async function addMessage(waid, msg, extra = {}) {
+// Telefondaki rehberden gelen isim: sohbet varsa adını günceller, yoksa sonradan açılacak sohbet için saklar.
+export async function setContactName(waid, name) {
+  const c = await getChat(waid);
+  if (c) { if (!c.contactName) { c.contactName = name; if (!c.name) c.name = name; await saveChat(c); } return; }
+  await waStore().set(`contact/${waid}`, String(name).slice(0, 100));
+}
+
+// past=true: geçmiş aktarımı (okunmamış sayılmaz, sıra tarihe göre düzeltilir)
+export async function addMessage(waid, msg, extra = {}, past = false) {
   const now = new Date().toISOString();
-  const c = (await getChat(waid)) || { waid, name: '', createdAt: now, msgs: [], unread: 0, botOff: false, pausedUntil: null, handoff: false };
+  let c = await getChat(waid);
+  if (!c) {
+    const saved = await waStore().get(`contact/${waid}`);
+    c = { waid, name: saved || '', contactName: saved || '', createdAt: now, msgs: [], unread: 0, botOff: false, pausedUntil: null, handoff: false };
+  }
   const m = { id: msg.id || 'local-' + crypto.randomBytes(6).toString('hex'), dir: msg.dir, by: msg.by, type: msg.type || 'text', text: String(msg.text || '').slice(0, 4000), at: msg.at || now, status: msg.status || null };
   if (c.msgs.some((x) => x.id === m.id)) return c;
   c.msgs.push(m);
+  if (past) c.msgs.sort((a, b) => String(a.at).localeCompare(String(b.at)));
   if (c.msgs.length > MAX_MSGS) c.msgs = c.msgs.slice(-MAX_MSGS);
-  c.lastAt = m.at; c.lastText = m.text.slice(0, 140); c.lastDir = m.dir;
-  if (m.dir === 'in') { c.unread = (c.unread || 0) + 1; c.lastInAt = m.at; }
+  const last = c.msgs[c.msgs.length - 1];
+  c.lastAt = last.at; c.lastText = String(last.text).slice(0, 140); c.lastDir = last.dir;
+  if (m.dir === 'in') { if (!past) c.unread = (c.unread || 0) + 1; if (!c.lastInAt || m.at > c.lastInAt) c.lastInAt = m.at; }
+  if (c.contactName && extra.name) extra = { ...extra, name: c.contactName }; // rehberdeki isim öncelikli
   Object.assign(c, extra);
   await saveChat(c);
   return c;
+}
+
+// Geçmiş aktarımı: bir sohbete çok sayıda eski mesajı tek kayıtla ekler (okunmamış sayılmaz).
+export async function addHistory(waid, list) {
+  const now = new Date().toISOString();
+  let c = await getChat(waid);
+  if (!c) {
+    const saved = await waStore().get(`contact/${waid}`);
+    c = { waid, name: saved || '', contactName: saved || '', createdAt: now, msgs: [], unread: 0, botOff: false, pausedUntil: null, handoff: false };
+  }
+  const have = new Set(c.msgs.map((x) => x.id));
+  for (const m of list) {
+    if (!m.id || have.has(m.id)) continue;
+    have.add(m.id);
+    c.msgs.push({ id: m.id, dir: m.dir, by: m.by, type: m.type || 'text', text: String(m.text || '').slice(0, 4000), at: m.at, status: m.status || null });
+    if (m.dir === 'in' && (!c.lastInAt || m.at > c.lastInAt)) c.lastInAt = m.at;
+  }
+  c.msgs.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  if (c.msgs.length > MAX_MSGS) c.msgs = c.msgs.slice(-MAX_MSGS);
+  const last = c.msgs[c.msgs.length - 1];
+  if (last) { c.lastAt = last.at; c.lastText = String(last.text).slice(0, 140); c.lastDir = last.dir; }
+  c.history = true;
+  await saveChat(c);
 }
 
 export async function setStatus(waid, msgId, status) {
