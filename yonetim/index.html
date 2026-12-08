@@ -584,6 +584,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
 .codemsg{font-size:13px;font-weight:700;margin-left:8px}
 .codec .cc{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.05em}.codec.off{opacity:.6}
 .wa-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.wa-tr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.wa-sw{display:flex;gap:8px;align-items:center;font-weight:800;margin:18px 0;white-space:nowrap}.wa-sw input{width:20px;height:20px;accent-color:var(--red)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.remind-note{align-self:center;font-size:12px;color:#777}
 .wa-teach{margin:0 0 16px;border:2px solid #000;border-radius:16px;padding:12px 16px;background:#fff}.wa-teach summary{font-weight:800;cursor:pointer}.wa-teach textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px;border:1.5px solid #bbb;border-radius:12px;margin:8px 0}
 .wa-box{display:grid;grid-template-columns:320px 1fr;border:2px solid #000;border-radius:16px;overflow:hidden;height:min(72vh,720px);background:#fff}
 .wa-list{border-right:2px solid #000;display:flex;flex-direction:column;min-height:0}.wa-list input{margin:10px;padding:10px 12px;border:1.5px solid #ccc;border-radius:10px;font:inherit}
@@ -689,7 +690,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
       </div>
       <div id="v-apps">
         <div class="adm-bar">
-          <select id="ast" aria-label="Durum"><option value="">Tüm durumlar</option><option value="pending">Yeni başvuru</option><option value="approved">Onaylandı · ödeme bekleniyor</option><option value="payment_reported">Ödeme bildirildi</option><option value="paid">Ödendi</option><option value="rejected">Reddedildi</option></select>
+          <select id="ast" aria-label="Durum"><option value="">Tüm durumlar</option><option value="pending">Yeni başvuru</option><option value="approved">Onaylandı · ödeme bekleniyor</option><option value="overdue">24 saati geçti · hatırlatılacaklar</option><option value="payment_reported">Ödeme bildirildi</option><option value="paid">Ödendi</option><option value="rejected">Reddedildi</option></select>
           <select id="apr" aria-label="Program"><option value="">Tüm programlar</option></select>
           <input id="aq" type="search" placeholder="İsim, e-posta, telefon, başvuru no" aria-label="Ara">
           <button class="btn ghost" id="acsv" type="button">CSV indir</button>
@@ -855,19 +856,27 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     renderApps(); renderOrders();
   }
   const filtered = () => { const s = $('ast').value, p = $('apr').value, q = $('aq').value.toLowerCase();
-    return APPS.filter(o => (!s || o.status === s) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
+    return APPS.filter(o => (!s || (s === 'overdue' ? overdue(o) : o.status === s)) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
   function waLink(o) {
     const msg = o.lang === 'en'
       ? `Hi ${o.name.split(' ')[0]}, your application for ${o.program} has been approved! You can complete your registration and see the payment details here: ${o.payLink}`
       : `Merhaba ${o.name.split(' ')[0]}, ${o.program} başvurun onaylandı! Kaydını tamamlamak için ödeme bilgilerine buradan ulaşabilirsin: ${o.payLink}`;
     return 'https://wa.me/' + phoneWa(o.phone) + '?text=' + encodeURIComponent(msg);
   }
+  // Onaydan 24 saat geçti, ödeme yok: hatırlatma düğmesi çıkar.
+  const overdue = (o) => o.status === 'approved' && o.payLink && o.approvedAt && Date.now() - Date.parse(o.approvedAt) > 24 * 3600e3;
   function card(o) {
     const acts = [];
     if (o.status === 'pending') acts.push(`<button class="btn solid" data-act="approve" data-id="${o.id}">Onayla</button>`, `<button class="btn ghost" data-act="reject" data-id="${o.id}">Reddet</button>`);
     if (o.status === 'approved' || o.status === 'payment_reported') acts.push(`<button class="btn solid" data-act="paid" data-id="${o.id}">Ödendi olarak işaretle</button>`);
     if (o.payLink && o.status !== 'paid' && o.status !== 'rejected') acts.push(`<a class="btn ghost" href="${waLink(o)}" target="_blank" rel="noopener">Ödeme linkini WhatsApp'tan gönder</a>`, `<button class="btn ghost" data-copy="${esc(o.payLink)}">Linki kopyala</button>`);
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
+    if (overdue(o)) {
+      const last = (o.reminders || []).slice(-1)[0];
+      const lastTxt = last ? ' · son hatırlatma ' + new Date(last.at).toLocaleString('tr-TR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
+      if (o.lang === 'en') acts.push(`<button class="btn solid red" data-remind="" data-id="${o.id}">Ödeme hatırlatması gönder${lastTxt}</button>`);
+      else acts.push(`<button class="btn solid red" data-remind="Bey" data-id="${o.id}">Hatırlat · ${esc(o.name.split(' ')[0])} Bey</button>`, `<button class="btn solid red" data-remind="Hanım" data-id="${o.id}">Hatırlat · ${esc(o.name.split(' ')[0])} Hanım</button>${lastTxt ? `<small class="remind-note">${esc(lastTxt.slice(3))}</small>` : ''}`);
+    }
     if (o.status === 'rejected' || o.status === 'approved') acts.push(`<button class="btn ghost" data-act="pending" data-id="${o.id}">Geri al</button>`);
     acts.push(`<button class="btn ghost del" data-del="${esc(o.id)}">Sil</button>`);
     const REL = {anne:'Anne', baba:'Baba', vasi:'Yasal vasi', diger:'Diğer yasal temsilci'};
@@ -933,6 +942,19 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
       if (!r || !r.ok) { alert(r && r.status === 404 ? 'Bu başvuru zaten silinmiş.' : 'Silinemedi, tekrar dene.'); del.disabled = false; if (r && r.status === 404) { APPS = APPS.filter(x => x.id !== o.id); renderApps(); } return; }
       APPS = APPS.filter(x => x.id !== o.id); renderApps();
       if ((d.done || []).some(t => t.startsWith('ödeme'))) load();
+      return;
+    }
+    const rb = e.target.closest('[data-remind]');
+    if (rb) {
+      const o = APPS.find(x => x.id === rb.dataset.id); if (!o) return;
+      const who = (o.guardian && o.guardian.name ? o.guardian.name : o.name).split(' ')[0] + (rb.dataset.remind ? ' ' + rb.dataset.remind : '');
+      if (!confirm(who + ' kişisine nazik bir ödeme hatırlatması e-posta' + ' ve WhatsApp ile gönderilsin mi?')) return;
+      rb.disabled = true;
+      const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: o.id, action: 'remind', hon: rb.dataset.remind})}).catch(() => null);
+      const d = r ? await r.json().catch(() => ({})) : {};
+      if (!r || !r.ok) { alert('Hatırlatma gönderilemedi, tekrar dene.'); rb.disabled = false; return; }
+      APPS = APPS.map(x => x.id === d.application.id ? d.application : x); renderApps();
+      alert('Hatırlatma gönderildi: ' + [d.mailed ? 'e-posta ✓' : 'e-posta gönderilemedi', d.wa ? 'WhatsApp ✓' : 'WhatsApp gönderilemedi (şablon henüz onaylanmamış olabilir ya da kişi WhatsApp bildirimi istemiyor)'].join(' · '));
       return;
     }
     const b = e.target.closest('[data-act]'); if (!b) return;

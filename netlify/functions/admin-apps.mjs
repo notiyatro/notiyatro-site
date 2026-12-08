@@ -25,6 +25,18 @@ export default async (req) => {
     const a = await store.get(clean(b.id, 40), { type: 'json' });
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
+    if (action === 'remind') {
+      if (a.status !== 'approved' || !a.token) return json(409, { error: 'not_waiting' });
+      const hon = b.hon === 'Bey' || b.hon === 'Hanım' ? b.hon : '';
+      const link = payLink(req, a);
+      const mailed = await sendMail(a.email, M.reminder(a, link, hon)).catch(() => false);
+      const wa = await waNotify(a, 'reminder', { link, hon });
+      a.reminders = [...(a.reminders || []), { at: now, mail: !!mailed, wa: !!wa, hon }];
+      if (mailed) a.mails = [...(a.mails || []), { at: now, type: 'reminder' }];
+      if (wa) a.waSent = [...(a.waSent || []), { at: now, type: 'reminder' }];
+      await store.setJSON(a.id, a);
+      return json(200, { application: { ...a, payLink: link }, mailed: !!mailed, wa: !!wa });
+    }
     const map = { approve: 'approved', reject: 'rejected', paid: 'paid', pending: 'pending' };
     if (!map[action]) return json(400, { error: 'action' });
     a.status = map[action];

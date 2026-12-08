@@ -29,6 +29,16 @@ function greet(a, lang) {
 }
 
 export const T = {
+  // Ödeme hatırlatması (onaydan 24 saat sonra, panelden elle). hon: 'Bey' | 'Hanım' | '' — kibar, baskısız.
+  reminder(a, link, hon) {
+    const who = a.guardian && a.guardian.name ? a.guardian.name : a.name;
+    const nm = esc(first(who));
+    if (a.lang === 'en') {
+      return { subject: `A gentle reminder · ${a.program}`, ...wrap('en', [`Hello ${nm},`, ...(a.guardian && a.guardian.name ? [`We are writing about the registration of <b>${esc(a.name)}</b>.`] : []), `We were delighted to approve the application for <b>${esc(a.program)}</b>. We noticed the payment has not been completed yet, so we wanted to send a gentle reminder in case the email slipped through.`, 'If you still wish to join, you can secure the place using the link below. If your plans have changed, no problem at all — simply let us know by replying to this email.', 'Warm regards,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Complete payment' }) };
+    }
+    const hitap = hon ? `${nm} ${esc(hon)}` : nm;
+    return { subject: `Küçük bir hatırlatma · ${a.program}`, ...wrap('tr', [`Merhaba ${hitap},`, ...(a.guardian && a.guardian.name ? [`<b>${esc(a.name)}</b> adına yapılan kayıtla ilgili yazıyoruz.`] : []), `<b>${esc(a.program)}</b> başvurunuzu onaylamaktan mutluluk duyduk. Ödemenin henüz tamamlanmadığını gördük; e-posta gözden kaçmış olabilir diye küçük bir hatırlatma yapmak istedik.`, 'Katılmak isterseniz yerinizi aşağıdaki bağlantıdan ayırtabilirsiniz. Planlarınız değiştiyse hiç sorun değil, bu e-postayı yanıtlayarak bize haber vermeniz yeterli.', 'Sevgiyle,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Ödemeyi tamamla' }) };
+  },
   received(a, list) {
     const items = list.map((x) => `<b>${esc(x.program)}</b> (${esc(x.id)})`).join('<br>');
     return a.lang === 'en'
