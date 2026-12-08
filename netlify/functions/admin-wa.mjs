@@ -1,6 +1,6 @@
 // Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
 import { adminGate } from './lib/apps.mjs';
-import { json, waStore, waReady, getChat, saveChat, getConfig, setConfig, sendText, windowOpen } from './lib/wa.mjs';
+import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen } from './lib/wa.mjs';
 import { botReady } from './lib/wabot.mjs';
 
 const cleanId = (v) => String(v || '').replace(/\D/g, '').slice(0, 15);
@@ -21,11 +21,18 @@ export default async (req) => {
     const { blobs } = await store.list({ prefix: 'chat/' });
     const list = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean).map(summary);
     list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
-    return json(200, { chats: list.slice(0, 300), config: await getConfig(), ready: { wa: waReady(), bot: botReady() } });
+    return json(200, { chats: list.slice(0, 300), config: await getConfig(), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b = {}; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   if (b.action === 'config') return json(200, { config: await setConfig({ botEnabled: b.botEnabled !== false }) });
+  if (b.action === 'setup') {
+    if (!via360()) return json(400, { error: 'not_360' });
+    const url = `${process.env.URL || new URL(req.url).origin}/api/wa/webhook`;
+    const r = await setup360Webhook(url);
+    if (r.ok) await setConfig({ webhookAt: new Date().toISOString(), webhookUrl: url });
+    return json(r.ok ? 200 : 502, r.ok ? { ok: true, url } : { error: 'setup_failed', detail: r.detail });
+  }
   const id = cleanId(b.id);
   const c = id && await getChat(id); if (!c) return json(404, { error: 'not_found' });
   if (b.action === 'send') {

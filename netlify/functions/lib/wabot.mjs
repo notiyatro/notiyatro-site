@@ -58,7 +58,7 @@ export async function botReply(history) {
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return null;
   const now = new Date().toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' });
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 7500); // Netlify fonksiyon süresi sınırlı
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,

@@ -583,7 +583,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
 .codeprogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
 .codemsg{font-size:13px;font-weight:700;margin-left:8px}
 .codec .cc{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.05em}.codec.off{opacity:.6}
-.wa-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.wa-sw{display:flex;gap:8px;align-items:center;font-weight:800;margin:18px 0;white-space:nowrap}.wa-sw input{width:20px;height:20px;accent-color:var(--red)}
+.wa-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.wa-tr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.wa-sw{display:flex;gap:8px;align-items:center;font-weight:800;margin:18px 0;white-space:nowrap}.wa-sw input{width:20px;height:20px;accent-color:var(--red)}
 .wa-box{display:grid;grid-template-columns:320px 1fr;border:2px solid #000;border-radius:16px;overflow:hidden;height:min(72vh,720px);background:#fff}
 .wa-list{border-right:2px solid #000;display:flex;flex-direction:column;min-height:0}.wa-list input{margin:10px;padding:10px 12px;border:1.5px solid #ccc;border-radius:10px;font:inherit}
 #wa-chats{overflow-y:auto;flex:1}.wa-it{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:12px 14px;cursor:pointer;font:inherit;position:relative}
@@ -721,7 +721,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
       </div>
       <div id="v-wa" hidden>
         <div class="wa-top"><p class="caphelp" id="wa-help">Müşterilerin NO Tiyatro numarasına yazdığı mesajlar burada. Asistan tüm sohbetlere siteden bildiği bilgilerle kendisi cevap verir. İade soru ve taleplerinde kararı sana bırakır, sohbeti “İade talebi” olarak işaretler ve hello@notiyatro.com adresine e-posta gönderir. Sen panelden ya da telefondaki WhatsApp Business uygulamasından yazınca asistan o sohbette 12 saat susar, ikiniz aynı anda cevap vermezsiniz.</p>
-          <label class="wa-sw"><input type="checkbox" id="wa-bot"> <span>Asistan açık</span></label></div>
+          <div class="wa-tr"><button class="btn ghost" type="button" id="wa-setup" hidden>Bağlantıyı kur</button><label class="wa-sw"><input type="checkbox" id="wa-bot"> <span>Asistan açık</span></label></div></div>
         <p class="pay-alert" id="wa-warn" hidden></p>
         <div class="wa-box">
           <div class="wa-list"><input id="wa-q" type="search" placeholder="İsim ya da numara ara" aria-label="Sohbet ara"><div id="wa-chats"></div></div>
@@ -959,7 +959,10 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     const warn = [];
     if (!d.ready.wa) warn.push('WhatsApp bağlantısı henüz kurulmadı (Netlify\'da WA_TOKEN ve WA_PHONE_ID eksik).');
     if (!d.ready.bot) warn.push('Asistan kapalı: Netlify\'da ANTHROPIC_API_KEY eksik.');
+    if (d.ready.wa && d.ready.via360 && !d.config.webhookAt) warn.push('360dialog anahtarı tanımlı. Mesajların buraya gelmesi için aşağıdaki “Bağlantıyı kur” düğmesine bir kez bas.');
     $('wa-warn').hidden = !warn.length; $('wa-warn').textContent = warn.join(' ');
+    $('wa-setup').hidden = !(d.ready.via360);
+    $('wa-setup').textContent = d.config.webhookAt ? 'Bağlantıyı yenile' : 'Bağlantıyı kur';
     const un = WA_CHATS.reduce((n, c) => n + (c.unread ? 1 : 0), 0); $('n-wa').textContent = un || '';
     renderWaList();
     if (WA_CUR) openWa(WA_CUR, true);
@@ -986,6 +989,14 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     const it = WA_CHATS.find(x => x.waid === id); if (it && it.unread) { it.unread = 0; renderWaList(); $('n-wa').textContent = WA_CHATS.filter(x => x.unread).length || ''; }
     document.querySelectorAll('.wa-it').forEach(b => b.classList.toggle('on', b.dataset.wa === id));
   }
+  $('wa-setup').addEventListener('click', async e => {
+    e.target.disabled = true;
+    const r = await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'setup'})}).catch(() => null);
+    e.target.disabled = false;
+    const d = r ? await r.json().catch(() => ({})) : {};
+    alert(r && r.ok ? 'Bağlantı kuruldu. Artık NO Tiyatro numarasına gelen mesajlar burada görünecek.' : 'Bağlantı kurulamadı. ' + (d.detail || ''));
+    loadWa(true);
+  });
   $('wa-chats').addEventListener('click', e => { const b = e.target.closest('[data-wa]'); if (b) openWa(b.dataset.wa); });
   $('wa-q').addEventListener('input', renderWaList);
   $('wa-bot').addEventListener('change', async e => {

@@ -1,6 +1,6 @@
 // WhatsApp Cloud API webhook: Meta gelen mesajları ve durum bilgilerini buraya gönderir.
 // GET: Meta'nın kurulum doğrulaması. POST: imza kontrolü, kayıt, gerekirse asistan cevabı.
-import { json, validSignature, firstTime, addMessage, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore } from './lib/wa.mjs';
+import { json, validHook, firstTime, addMessage, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore } from './lib/wa.mjs';
 import { botReady, botReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
 
@@ -39,7 +39,7 @@ async function maybeReply(waid, msgId) {
   const cfg = await getConfig();
   if (!cfg.botEnabled || !botReady()) return;
   // Müşteri art arda birkaç mesaj yazarsa yalnızca sonuncusuna, hepsini görerek cevap ver.
-  await new Promise((r) => setTimeout(r, 4000));
+  await new Promise((r) => setTimeout(r, 1500));
   let c = await getChat(waid);
   if (!c || c.botOff) return;
   if (c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()) return;
@@ -80,8 +80,17 @@ export default async (req, context) => {
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   const raw = await req.text();
-  if (!validSignature(raw, req.headers.get('x-hub-signature-256'))) return json(401, { error: 'signature' });
+  if (!validHook(req, raw)) return json(401, { error: 'signature' });
   let body; try { body = JSON.parse(raw); } catch { return json(400, { error: 'bad_json' }); }
+  // Hızlı 200 dönülür (360dialog kısa sürede cevap bekler); işleme arka planda devam eder.
+  const work = handle(body).catch((e) => console.error('wa webhook', e));
+  if (context && typeof context.waitUntil === 'function') context.waitUntil(work); else await work;
+  return json(200, { ok: true });
+};
+
+async function handle(body) {
+  // 360dialog bazı hesaplarda Meta biçimini sarmadan gönderebilir: { messages, contacts, statuses }
+  if (!body.entry && (body.messages || body.statuses)) body = { entry: [{ changes: [{ field: 'messages', value: body }] }] };
 
   const jobs = [];
   for (const entry of body.entry || []) {
@@ -112,10 +121,9 @@ export default async (req, context) => {
     }
   }
   if (jobs.length) {
-    const all = Promise.allSettled(jobs).then((r) => r.forEach((x) => x.status === 'rejected' && console.error('wa reply', x.reason)));
-    if (context && typeof context.waitUntil === 'function') context.waitUntil(all); else await all;
+    const r = await Promise.allSettled(jobs);
+    r.forEach((x) => x.status === 'rejected' && console.error('wa reply', x.reason));
   }
-  return json(200, { ok: true });
-};
+}
 
 export const config = { path: '/api/wa/webhook' };

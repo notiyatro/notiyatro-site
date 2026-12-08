@@ -1,16 +1,31 @@
-// WhatsApp Cloud API: sohbet kaydı, mesaj gönderme, imza doğrulama.
-// Netlify'da gereken anahtarlar (Meta uygulamasından):
-//   WA_TOKEN        kalıcı erişim jetonu (System User token)
-//   WA_PHONE_ID     telefon numarası kimliği (Phone number ID)
-//   WA_APP_SECRET   uygulama gizli anahtarı (App secret) — gelen webhook'ların imzasını doğrular
-//   WA_VERIFY_TOKEN webhook kurulumunda Meta'ya yazılan doğrulama metni
-// İsteğe bağlı: WA_API_VERSION (varsayılan v23.0)
-// Anahtarlar yoksa sistem mesaj göndermez, gelenleri yine de kaydetmez (webhook 503 döner).
+// WhatsApp mesajlaşma: sohbet kaydı, mesaj gönderme, webhook doğrulama.
+// İki bağlantı yolu desteklenir:
+//  1) 360dialog (mevcut WhatsApp Business numarası, "coexistence"): Netlify'da yalnızca WA_360_KEY (360dialog API anahtarı).
+//     Webhook adresi yönetim panelindeki "Bağlantıyı kur" düğmesiyle 360dialog'a kaydedilir; gelen istekler gizli bir başlıkla doğrulanır.
+//  2) Doğrudan Meta Cloud API: WA_TOKEN, WA_PHONE_ID, WA_APP_SECRET, WA_VERIFY_TOKEN (isteğe bağlı WA_API_VERSION).
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
 export const waStore = () => getStore({ name: 'whatsapp', consistency: 'strong' });
-export const waReady = () => !!(process.env.WA_TOKEN && process.env.WA_PHONE_ID);
+export const via360 = () => !!process.env.WA_360_KEY;
+export const waReady = () => via360() || !!(process.env.WA_TOKEN && process.env.WA_PHONE_ID);
+const D360 = 'https://waba-v2.360dialog.io';
+// 360dialog webhook'u için gizli başlık değeri: API anahtarından türetilir, ayrıca bir anahtar girmek gerekmez.
+export const hookSecret = () => process.env.WA_360_KEY ? crypto.createHmac('sha256', process.env.WA_360_KEY).update('notiyatro-webhook').digest('hex').slice(0, 40) : '';
+export function validHook(req, raw) {
+  if (via360()) {
+    const got = String(req.headers.get('x-no-hook') || '');
+    const want = hookSecret();
+    return got.length === want.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want));
+  }
+  return validSignature(raw, req.headers.get('x-hub-signature-256'));
+}
+export async function setup360Webhook(url) {
+  const r = await fetch(`${D360}/v1/configs/webhook`, { method: 'POST', headers: { 'D360-API-KEY': process.env.WA_360_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ url, headers: { 'X-NO-Hook': hookSecret() } }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) console.error('360 webhook setup failed', r.status, JSON.stringify(d).slice(0, 300));
+  return { ok: r.ok, status: r.status, detail: r.ok ? '' : (d.meta?.developer_message || d.error?.message || JSON.stringify(d).slice(0, 200)) };
+}
 const VER = () => process.env.WA_API_VERSION || 'v23.0';
 const MAX_MSGS = 300;
 
@@ -79,10 +94,12 @@ export async function setStatus(waid, msgId, status) {
 
 async function graph(body) {
   if (!waReady()) return { ok: false, error: 'not_configured' };
-  const r = await fetch(`https://graph.facebook.com/${VER()}/${process.env.WA_PHONE_ID}/messages`, {
-    method: 'POST', headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messaging_product: 'whatsapp', ...body }),
-  });
+  const r = via360()
+    ? await fetch(`${D360}/messages`, { method: 'POST', headers: { 'D360-API-KEY': process.env.WA_360_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ messaging_product: 'whatsapp', ...body }) })
+    : await fetch(`https://graph.facebook.com/${VER()}/${process.env.WA_PHONE_ID}/messages`, {
+      method: 'POST', headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', ...body }),
+    });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
     const e = d.error || {};
