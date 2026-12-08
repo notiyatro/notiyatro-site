@@ -957,9 +957,12 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     const d = await r.json(); WA_CHATS = d.chats || [];
     $('wa-bot').checked = d.config.botEnabled !== false;
     const warn = [];
-    if (!d.ready.wa) warn.push('WhatsApp bağlantısı henüz kurulmadı (Netlify\'da WA_TOKEN ve WA_PHONE_ID eksik).');
+    if (!d.ready.wa) warn.push('WhatsApp bağlantısı henüz kurulmadı (Netlify\'da WA_360_KEY eksik).');
     if (!d.ready.bot) warn.push('Asistan kapalı: Netlify\'da ANTHROPIC_API_KEY eksik.');
     if (d.ready.wa && d.ready.via360 && !d.config.webhookAt) warn.push('360dialog anahtarı tanımlı. Mesajların buraya gelmesi için aşağıdaki “Bağlantıyı kur” düğmesine bir kez bas.');
+    const dg = (d.diag || []).filter((x) => x.step !== 'replied').slice(-1)[0];
+    const okLast = (d.diag || []).slice(-1)[0];
+    if (dg && okLast && okLast.step !== 'replied' && Date.now() - Date.parse(dg.at) < 6 * 3600e3) warn.push('Asistanın son durumu (' + new Date(dg.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '): ' + dg.step + ' · ' + dg.info);
     $('wa-warn').hidden = !warn.length; $('wa-warn').textContent = warn.join(' ');
     $('wa-setup').hidden = !(d.ready.via360);
     $('wa-setup').textContent = d.config.webhookAt ? 'Bağlantıyı yenile' : 'Bağlantıyı kur';

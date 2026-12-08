@@ -130,6 +130,16 @@ export async function setStatus(waid, msgId, status) {
   if ((rank[status] || 0) > (rank[m.status] || 0)) { m.status = status; await saveChat(c); }
 }
 
+// Teşhis kaydı: son 30 olay (asistan neden cevap vermedi?) panelde görünür.
+export async function diag(step, info = '') {
+  try {
+    const st = waStore();
+    const cur = (await st.get('diag', { type: 'json' })) || [];
+    cur.push({ at: new Date().toISOString(), step, info: String(info).slice(0, 300) });
+    await st.setJSON('diag', cur.slice(-30));
+  } catch { /* teşhis yazılamazsa sessiz geç */ }
+}
+
 async function graph(body) {
   if (!waReady()) return { ok: false, error: 'not_configured' };
   const r = via360()
@@ -142,6 +152,7 @@ async function graph(body) {
   if (!r.ok) {
     const e = d.error || {};
     console.error('wa send failed', r.status, e.code, e.message);
+    await diag('send_failed', `${r.status} ${e.code || ''} ${e.message || JSON.stringify(d).slice(0, 200)}`);
     // 131047: 24 saatlik pencere kapalı (yalnızca onaylı şablon gönderilebilir)
     return { ok: false, error: e.code === 131047 || e.error_subcode === 2018278 ? 'window_closed' : 'send_failed', detail: e.message || '' };
   }

@@ -1,6 +1,6 @@
 // WhatsApp Cloud API webhook: Meta gelen mesajları ve durum bilgilerini buraya gönderir.
 // GET: Meta'nın kurulum doğrulaması. POST: imza kontrolü, kayıt, gerekirse asistan cevabı.
-import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore } from './lib/wa.mjs';
+import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore, diag } from './lib/wa.mjs';
 import { botReady, botReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
 
@@ -37,24 +37,25 @@ async function bumpGlobal() {
 
 async function maybeReply(waid, msgId) {
   const cfg = await getConfig();
-  if (!cfg.botEnabled || !botReady()) return;
+  if (!cfg.botEnabled || !botReady()) return diag('skip', !botReady() ? 'ANTHROPIC_API_KEY yok' : 'asistan kapalı');
   // Müşteri art arda birkaç mesaj yazarsa yalnızca sonuncusuna, hepsini görerek cevap ver.
   await new Promise((r) => setTimeout(r, 1500));
   let c = await getChat(waid);
-  if (!c || c.botOff) return;
-  if (c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()) return;
+  if (!c || c.botOff) return diag('skip', 'sohbette asistan kapalı');
+  if (c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()) return diag('skip', 'sohbet susturulmuş: ' + c.pausedUntil);
   const last = [...c.msgs].reverse().find((m) => m.dir === 'in');
-  if (!last || last.id !== msgId) return;
-  if (c.msgs[c.msgs.length - 1].dir === 'out') return; // bu arada ekipten biri cevap yazdıysa asistan karışmaz
+  if (!last || last.id !== msgId) return diag('skip', 'daha yeni mesaj var');
+  if (c.msgs[c.msgs.length - 1].dir === 'out') return diag('skip', 'son mesaj bizden'); // bu arada ekipten biri cevap yazdıysa asistan karışmaz
   const d = day();
   const used = c.botDay === d ? c.botCount || 0 : 0;
-  if (used >= CHAT_DAILY) return;
-  if ((await bumpGlobal()) > GLOBAL_DAILY()) return;
+  if (used >= CHAT_DAILY) return diag('skip', 'sohbet günlük sınırı');
+  if ((await bumpGlobal()) > GLOBAL_DAILY()) return diag('skip', 'genel günlük sınır');
   await markRead(msgId, true);
   const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, text: m.text })));
-  if (!r) return;
+  if (!r) return diag('skip', 'Claude cevap üretmedi');
   const sent = await sendText(waid, r.text, 'bot');
-  if (!sent.ok) return;
+  if (!sent.ok) return diag('send_failed', sent.error + ' ' + (sent.detail || ''));
+  await diag('replied', '+' + waid);
   c = await getChat(waid);
   c.botDay = d; c.botCount = used + 1;
   // İade talebi: sohbet işaretlenir, asistan devam eder. Aynı sohbetten 6 saat içinde ikinci e-posta gitmez.
@@ -83,7 +84,7 @@ export default async (req, context) => {
   if (!validHook(req, raw)) return json(401, { error: 'signature' });
   let body; try { body = JSON.parse(raw); } catch { return json(400, { error: 'bad_json' }); }
   // Hızlı 200 dönülür (360dialog kısa sürede cevap bekler); işleme arka planda devam eder.
-  const work = handle(body).catch((e) => console.error('wa webhook', e));
+  const work = handle(body).catch((e) => { console.error('wa webhook', e); return diag('error', e && (e.stack || e.message) || String(e)); });
   if (context && typeof context.waitUntil === 'function') context.waitUntil(work); else await work;
   return json(200, { ok: true });
 };
