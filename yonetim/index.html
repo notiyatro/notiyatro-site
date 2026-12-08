@@ -682,7 +682,8 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     <div id="panel" hidden>
       <div class="tabs adm-tabs" role="tablist">
         <button class="tab" role="tab" data-v="apps" aria-selected="true">Başvurular <span class="n" id="n-apps"></span></button>
-        <button class="tab" role="tab" data-v="orders" aria-selected="false">Kartlı ödemeler · Hediyeler <span class="n" id="n-orders"></span></button>
+        <button class="tab" role="tab" data-v="orders" aria-selected="false">Kartlı ödemeler <span class="n" id="n-orders"></span></button>
+        <button class="tab" role="tab" data-v="gifts" aria-selected="false">Hediyeler <span class="n" id="n-gifts"></span></button>
         <button class="tab" role="tab" data-v="cap" aria-selected="false">Kontenjan</button>
         <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
         <button class="tab" role="tab" data-v="subs" aria-selected="false">Bülten listesi <span class="n" id="n-subs"></span></button>
@@ -744,7 +745,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
       </div>
       <div id="v-orders" hidden>
         <div class="adm-stats" id="stats"></div>
-        <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Sipariş no</th><th>Program</th><th>Ad soyad</th><th>E-posta</th><th>Telefon</th><th>Tutar</th><th>Durum</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Sipariş no</th><th id="othp">Program</th><th>Ad soyad</th><th>E-posta</th><th>Telefon</th><th>Tutar</th><th>Durum</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
         <p style="font-size:13px;color:#666;margin-top:14px">Kartla yapılan ödemelerin banka tarafındaki kesin kaydı Tosla İşim panelindedir. İptal ve iadeyi oradan yaparsın.</p>
       </div>
     </div>
@@ -827,6 +828,8 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 {
   const $ = id => document.getElementById(id);
   const AST = {pending:'Yeni başvuru', approved:'Onaylandı · ödeme bekleniyor', payment_reported:'Ödeme bildirildi', paid:'Ödendi', rejected:'Reddedildi'};
+  let ORD_MODE = 'orders';
+  const isGift = o => o.type === 'gift' || o.type === 'shop';
   const OST = {paid:'Ödendi', pending:'Bekliyor', awaiting_payment:'Hediye · ödeme bekliyor', failed:'Başarısız', hash_error:'Doğrulanamadı'};
   const ENG = {A1:'A1', A2:'A2', B1:'B1', B2:'B2', C1:'C1', C2:'C2'};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -899,11 +902,14 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     $('alist').innerHTML = list.map(card).join('') || '<p>Başvuru yok.</p>';
   }
   function renderOrders() {
-    const paid = ORDERS.filter(o => o.status === 'paid'); const sums = {}; paid.forEach(o => { sums[o.currency] = (sums[o.currency] || 0) + o.amount; });
-    $('n-orders').textContent = ORDERS.length || '';
-    $('stats').innerHTML = `<div><b>${paid.length}</b>kartla ödenen</div>` + Object.entries(sums).map(([c, v]) => `<div><b>${money(v, c)}</b>tahsilat</div>`).join('');
+    const LIST = ORDERS.filter(o => ORD_MODE === 'gifts' ? isGift(o) : !isGift(o));
+    $('n-gifts').textContent = ORDERS.filter(isGift).length || '';
+    $('othp').textContent = ORD_MODE === 'gifts' ? 'Ürün · teslimat' : 'Program';
+    const paid = LIST.filter(o => o.status === 'paid'); const sums = {}; paid.forEach(o => { sums[o.currency] = (sums[o.currency] || 0) + o.amount; });
+    $('n-orders').textContent = ORDERS.filter(o => !isGift(o)).length || '';
+    $('stats').innerHTML = `<div><b>${paid.length}</b>${ORD_MODE === 'gifts' ? 'ödenen hediye siparişi' : 'kartla ödenen'}</div>` + Object.entries(sums).map(([c, v]) => `<div><b>${money(v, c)}</b>tahsilat</div>`).join('');
     const invL = i => (i.type === 'corp' ? `Kurumsal · ${i.title} · VKN ${i.vkn} · ${i.office} VD` : `Bireysel · ${i.name} · ${i.foreign ? 'yabancı uyruklu' : 'TCKN ' + i.tckn}`) + ` · ${i.address}, ${i.district}/${i.city}, ${i.country}`;
-    $('rows').innerHTML = ORDERS.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}${o.minor && o.guardian ? `<br><small><b>18 yaş altı · veli:</b> ${esc(o.guardian.name)} · ${esc(o.guardian.phone)}${o.consent && o.consent.by === 'guardian' ? ' · sözleşmeyi veli onayladı' : ''}</small>` : ''}${o.partner ? `<br><small><b>2. katılımcı:</b> ${esc(o.partner.name)} · ${esc(o.partner.phone)} · ${esc(o.partner.email)}</small>` : ''}${o.member ? `<br><small>Kimlik: ${esc(o.member.idno)} · ${esc(o.member.address)}${o.member.guardian ? ' · Veli: ' + esc(o.member.guardian) : ''}</small>` : ''}${o.invoice ? `<br><small><b>Fatura:</b> ${esc(invL(o.invoice))}</small>` : ''}${o.acceptance ? `<br><small>Sözleşme onayı: ${esc(dt(o.acceptance.at))} · IP ${esc(o.acceptance.ip || '-')}</small>` : ''}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span>${o.needsCheck ? `<br><small class="warn">Kontrol et: ${esc(o.checkReason || 'banka sonucu gelmedi')} · Tosla panelinden bak</small>` : ''}${o.bankMessage && o.status !== 'paid' ? `<br><small>Banka: ${esc(o.bankMessage)}${o.bankCode ? ' (' + esc(o.bankCode) + ')' : ''}</small>` : ''}</td><td>${o.status !== 'paid' && o.status !== 'awaiting_payment' ? `<button class="btn solid" data-opaid="${esc(o.orderId)}" style="padding:6px 14px;font-size:13px;white-space:nowrap;margin-bottom:6px">Ödendi yap</button><br>` : ''}<button class="btn ghost del" data-odel="${esc(o.orderId)}">Sil</button></td></tr>`).join('') || '<tr><td colspan="9">Kartlı ödeme yok.</td></tr>';
+    $('rows').innerHTML = LIST.map(o => `<tr><td>${esc(dt(o.createdAt))}</td><td>${esc(o.orderId)}${o.env === 'test' ? ' <small>(test)</small>' : ''}</td><td>${esc(o.program)}${o.minor && o.guardian ? `<br><small><b>18 yaş altı · veli:</b> ${esc(o.guardian.name)} · ${esc(o.guardian.phone)}${o.consent && o.consent.by === 'guardian' ? ' · sözleşmeyi veli onayladı' : ''}</small>` : ''}${o.partner ? `<br><small><b>2. katılımcı:</b> ${esc(o.partner.name)} · ${esc(o.partner.phone)} · ${esc(o.partner.email)}</small>` : ''}${o.member ? `<br><small>Kimlik: ${esc(o.member.idno)} · ${esc(o.member.address)}${o.member.guardian ? ' · Veli: ' + esc(o.member.guardian) : ''}</small>` : ''}${o.invoice ? `<br><small><b>Fatura:</b> ${esc(invL(o.invoice))}</small>` : ''}${o.acceptance ? `<br><small>Sözleşme onayı: ${esc(dt(o.acceptance.at))} · IP ${esc(o.acceptance.ip || '-')}</small>` : ''}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.phone)}</td><td>${esc(money(o.amount, o.currency))}${o.code ? `<br><small>${esc(o.code)} · −${esc(money(o.discount, o.currency))}</small>` : ''}</td><td><span class="st ${esc(o.status)}">${esc(OST[o.status] || o.status)}</span>${o.needsCheck ? `<br><small class="warn">Kontrol et: ${esc(o.checkReason || 'banka sonucu gelmedi')} · Tosla panelinden bak</small>` : ''}${o.bankMessage && o.status !== 'paid' ? `<br><small>Banka: ${esc(o.bankMessage)}${o.bankCode ? ' (' + esc(o.bankCode) + ')' : ''}</small>` : ''}</td><td>${o.status !== 'paid' && o.status !== 'awaiting_payment' ? `<button class="btn solid" data-opaid="${esc(o.orderId)}" style="padding:6px 14px;font-size:13px;white-space:nowrap;margin-bottom:6px">Ödendi yap</button><br>` : ''}<button class="btn ghost del" data-odel="${esc(o.orderId)}">Sil</button></td></tr>`).join('') || `<tr><td colspan="9">${ORD_MODE === 'gifts' ? 'Hediye siparişi yok.' : 'Kartlı ödeme yok.'}</td></tr>`;
   }
   $('rows').addEventListener('click', async e => {
     const pb = e.target.closest('[data-opaid]');
@@ -975,7 +981,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders'; $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
+    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
   }));
 
   // ---- WhatsApp gelen kutusu
