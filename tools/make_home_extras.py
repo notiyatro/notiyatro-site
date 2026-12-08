@@ -41,6 +41,25 @@ CSS = '''<style id="hx-css">
 .igseal span::after{content:"";display:block;width:70%;height:8px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 12%27%3E%3Cpath d=%27M2 8 C 60 2, 120 11, 180 6 S 270 3, 298 7%27 fill=%27none%27 stroke=%27%23E4452F%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") no-repeat left/100% 100%}
 @keyframes hxnote{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(-.5deg) translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.igseal span{animation:none}}
+/* "One season. One community." el yazısıyla */
+.mdeck .mslogan,.mdeck .mslogan span{font-family:"Caveat",cursive!important;font-weight:600;text-transform:none;font-size:clamp(36px,4.2vw,60px);line-height:.92;color:#000}
+@media (max-width:700px){.mdeck .mslogan{font-size:34px}}
+/* WhatsApp kanalına katıl: dikkat çekici yeşil düğme, nabız halkası ve el yazısı not */
+#sezon .head a[href*="whatsapp.com/channel"]{position:relative;margin-top:34px;background:#25D366;border-color:#25D366;color:#fff;font-weight:800;padding:16px 26px;font-size:16px;box-shadow:0 12px 28px -10px rgba(37,211,102,.85);transition:transform .2s,background .2s}
+#sezon .head a[href*="whatsapp.com/channel"]:hover{background:#1dbf5a;border-color:#1dbf5a;color:#fff;transform:translateY(-2px) scale(1.03)}
+#sezon .head a[href*="whatsapp.com/channel"] svg{stroke:#fff}
+#sezon .head a[href*="whatsapp.com/channel"]::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid #25D366;animation:hxring 2.2s ease-out infinite;pointer-events:none}
+#sezon .head a[href*="whatsapp.com/channel"]::before{position:absolute;right:6px;bottom:calc(100% + 4px);font-family:"Caveat",cursive;font-weight:600;font-size:23px;line-height:1;color:#E4452F;white-space:nowrap;transform:rotate(-4deg);transform-origin:right bottom;animation:hxnote 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes hxring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+:lang(tr) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"yeni atölyeler ilk burada! ↓"}
+:lang(en) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"new workshops land here first! ↓"}
+:lang(de) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"neue Workshops gibt’s hier zuerst! ↓"}
+:lang(ru) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"новые мастер-классы — сначала здесь! ↓"}
+:lang(fr) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"les nouveaux ateliers, ici d’abord ! ↓"}
+:lang(es) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"¡los talleres nuevos, aquí primero! ↓"}
+:lang(it) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"i nuovi workshop arrivano prima qui! ↓"}
+:lang(el) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"τα νέα εργαστήρια πρώτα εδώ! ↓"}
+@media (prefers-reduced-motion:reduce){#sezon .head a[href*="whatsapp.com/channel"]::after,#sezon .head a[href*="whatsapp.com/channel"]::before{animation:none}}
 @media (max-width:600px){.igseal svg{width:96px;height:96px}.igseal span{font-size:19px}}
 /* sıcak krem hero: marka renkleri, büyük kırmızı yıldız */
 section[aria-labelledby="h-hero"]{position:relative;isolation:isolate;background:#F3EFD8;color:#111;padding-top:clamp(36px,5vw,84px);padding-bottom:clamp(40px,6vw,96px);overflow:hidden}
