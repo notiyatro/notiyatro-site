@@ -630,6 +630,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         <div class="fld full whobox"><span class="lbl2" id="l-who">Who is filling in this form?</span><div class="radios wrapr" role="radiogroup" aria-labelledby="l-who"><label><input type="radio" name="who" value="self"> I am the participant</label><label><input type="radio" name="who" value="guardian"> I am the participant’s parent / legal guardian</label></div><div class="msg" id="m-who"></div></div>
         <div class="fld full"><h2 class="fsec">Participant details</h2><p class="hint" id="psec-g" hidden>Enter the participant’s (your child’s) details below. We will ask for your details in the next section.</p></div>
         <div class="fld full"><label for="a-name">Nombre completo</label><input id="a-name" autocomplete="name"><div class="msg" id="m-name"></div></div>
+        <div class="fld full"><span class="lbl2" id="l-hon">How should we address you? <small>(opcional)</small></span><div class="radios wrapr" role="radiogroup" aria-labelledby="l-hon"><label><input type="radio" name="hon" value="Hanım"> Ms</label><label><input type="radio" name="hon" value="Bey"> Mr</label><label><input type="radio" name="hon" value=""> Just my name</label></div></div>
         <div class="fld half-m"><label for="a-birth">Fecha de nacimiento</label><input id="a-birth" type="date" min="1940-01-01" max="2015-12-31"><div class="msg" id="m-birth"></div></div>
         <div class="fld half-m"><label for="a-city">Ciudad de residencia</label><input id="a-city" autocomplete="address-level2"><div class="msg" id="m-city"></div></div>
         <div class="fld half-m"><label for="a-email">Correo electrónico <small class="ifminor" hidden>(opcional)</small></label><input id="a-email" type="email" autocomplete="email" inputmode="email"><div class="msg" id="m-email"></div></div>
@@ -644,6 +645,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         <div class="fld full gsec" id="g-sec" hidden><h2 class="fsec">Parent / legal guardian details</h2><p class="hint" id="g-note">The participant will be under 18 on the programme start date. We send all correspondence and the payment link to the parent or guardian, who accepts the participation agreement at the payment step.</p>
           <div class="fgrid">
             <div class="fld half-m"><label for="g-name">Parent / guardian full name</label><input id="g-name" autocomplete="off" maxlength="100"><div class="msg" id="m-g_name"></div></div>
+            <div class="fld full"><span class="lbl2" id="l-ghon">How should we address the parent or guardian? <small>(opcional)</small></span><div class="radios wrapr" role="radiogroup" aria-labelledby="l-ghon"><label><input type="radio" name="ghon" value="Hanım"> Ms</label><label><input type="radio" name="ghon" value="Bey"> Mr</label><label><input type="radio" name="ghon" value=""> Just my name</label></div></div>
             <div class="fld half-m"><label for="g-rel">Relationship</label><select id="g-rel"><option value=""></option><option value="anne">Mother</option><option value="baba">Father</option><option value="vasi">Legal guardian</option><option value="diger">Other legal representative</option></select><div class="msg" id="m-g_relation"></div></div>
             <div class="fld half-m"><label for="g-phone">Parent / guardian phone (WhatsApp)</label><input id="g-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="25"><div class="msg" id="m-g_phone"></div></div>
             <div class="fld half-m"><label for="g-email">Parent / guardian email</label><input id="g-email" type="email" inputmode="email" autocomplete="off" maxlength="120"><div class="msg" id="m-g_email"></div></div>
@@ -786,7 +788,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     e.preventDefault(); alertBox('');
     const st = document.querySelector('input[name=student]:checked');
     const v = {programs:picked(), name:$('a-name').value.trim(), birth:$('a-birth').value, city:$('a-city').value.trim(), email:$('a-email').value.trim(), phone:$('a-phone').value.trim(),
-      instagram:$('a-ig').value.trim(), english:$('a-english').value, student: st ? st.value : '', school:$('a-school').value.trim(), last:$('a-last').value.trim(), why:$('a-why').value.trim()};
+      instagram:$('a-ig').value.trim(), english:$('a-english').value, student: st ? st.value : '', school:$('a-school').value.trim(), last:$('a-last').value.trim(), why:$('a-why').value.trim(), hon: (document.querySelector('input[name=hon]:checked') || {}).value || ''};
     const er = {};
     if (!v.programs.length) er.program = X.err.program;
     if (v.name.length < 3) er.name = X.err.name;
@@ -796,7 +798,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     if (!who()) er.who = X.err.who;
     if (minor ? (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) er.email = X.err.email;
     if (minor ? (v.phone && v.phone.replace(/\D/g, '').length < 7) : v.phone.replace(/\D/g, '').length < 7) er.phone = X.err.phone;
-    const gv = {name: $('g-name').value.trim(), relation: $('g-rel').value, phone: $('g-phone').value.trim(), email: $('g-email').value.trim()};
+    const gv = {name: $('g-name').value.trim(), relation: $('g-rel').value, phone: $('g-phone').value.trim(), email: $('g-email').value.trim(), hon: (document.querySelector('input[name=ghon]:checked') || {}).value || ''};
     if (minor) {
       if (gv.name.length < 3) er.g_name = X.err.g_name;
       if (!gv.relation) er.g_relation = X.err.g_relation;

@@ -21,7 +21,8 @@ export function readGuardian(g, { needEmail = true } = {}) {
   if (!RELATIONS.includes(relation)) return { error: 'g_relation' };
   if (phone.replace(/\D/g, '').length < 7) return { error: 'g_phone' };
   if ((needEmail || email) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { error: 'g_email' };
-  return { guardian: { name, relation, phone, email } };
+  const hon = ['Bey', 'Hanım'].includes(x.hon) ? x.hon : '';
+  return { guardian: { name, relation, phone, email, hon } };
 }
 
 // Sözleşme onayının kaydı (kim, ne zaman, hangi IP'den).

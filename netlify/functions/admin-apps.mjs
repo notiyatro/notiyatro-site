@@ -27,7 +27,9 @@ export default async (req) => {
     const action = b.action, now = new Date().toISOString();
     if (action === 'remind') {
       if (a.status !== 'approved' || !a.token) return json(409, { error: 'not_waiting' });
-      const hon = b.hon === 'Bey' || b.hon === 'Hanım' ? b.hon : '';
+      // Hitap: başvuruda seçilen (veli varsa velinin); eski başvurularda panelden gelen seçim.
+      const saved = a.guardian && a.guardian.name ? a.guardian.hon : a.hon;
+      const hon = ['Bey', 'Hanım'].includes(saved) ? saved : (b.hon === 'Bey' || b.hon === 'Hanım' ? b.hon : '');
       const link = payLink(req, a);
       const mailed = await sendMail(a.email, M.reminder(a, link, hon)).catch(() => false);
       const wa = await waNotify(a, 'reminder', { link, hon });
