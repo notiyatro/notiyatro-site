@@ -20,7 +20,7 @@ export default async (req) => {
     }
     const list = (await readIndex()).map(summary);
     list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
-    return json(200, { chats: list.slice(0, 300), config: await getConfig(), teach: await teachText(), diag: ((await waStore().get('diag', { type: 'json' })) || []).slice(-10), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
+    return json(200, { chats: list.slice(0, 300), config: await getConfig(), teach: await teachText(), diag: ((await waStore().get('diag', { type: 'json' })) || []).filter((x) => ['claude_failed', 'claude_error', 'send_failed', 'error', 'fallback', 'replied'].includes(x.step) && Date.now() - Date.parse(x.at) < 30 * 60e3).slice(-10), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b = {}; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
