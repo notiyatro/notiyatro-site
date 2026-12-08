@@ -71,7 +71,16 @@ async function maybeReply(waid, msgId) {
   // İade talebi: sohbet işaretlenir, asistan devam eder. Aynı sohbetten 6 saat içinde ikinci e-posta gitmez.
   const mailIt = r.handoff && !(c.handoffAt && Date.now() - Date.parse(c.handoffAt) < 6 * 3600e3);
   if (r.handoff) { c.handoff = true; if (mailIt) c.handoffAt = new Date().toISOString(); }
+  // Bilet paylaşımı: sohbet işaretlenir ve ekibe e-posta gider (kanalda paylaşmak / bitti diye işaretlemek için).
+  if (r.ticket) { c.ticket = r.ticket; c.ticketAt = new Date().toISOString(); }
   await saveChat(c);
+  if (r.ticket) {
+    const lines = c.msgs.slice(-6).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text).replace(/\n/g, '<br>')}</p>`).join('');
+    await sendMail(REFUND_TO(), {
+      subject: r.ticket === 'done' ? `Biletler bitti (WhatsApp): ${c.name || '+' + waid}` : `Yeni bilet paylaşımı (WhatsApp): ${c.name || '+' + waid}`,
+      html: `<p>${r.ticket === 'done' ? 'Bilet paylaşan kişi biletlerin bittiğini yazdı. Kanaldaki paylaşımı "biletler verildi" olarak işaretleyebilirsin.' : 'Biri WhatsApp kanalında paylaşılmak üzere bilet paylaşım şablonunu doldurdu. Kontrol edip kanalda paylaşabilirsin.'}</p><p>+${esc(waid)} · <a href="https://wa.me/${esc(waid)}">WhatsApp'ta aç</a></p>${lines}`,
+    }).catch(() => {});
+  }
   if (mailIt) {
     const lines = c.msgs.slice(-8).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
     await sendMail(REFUND_TO(), {

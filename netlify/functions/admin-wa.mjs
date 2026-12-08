@@ -1,11 +1,11 @@
 // Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
 import { adminGate } from './lib/apps.mjs';
 import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen } from './lib/wa.mjs';
-import { botReady } from './lib/wabot.mjs';
+import { botReady, teachText } from './lib/wabot.mjs';
 
 const cleanId = (v) => String(v || '').replace(/\D/g, '').slice(0, 15);
 const summary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt, lastText: c.lastText, lastDir: c.lastDir, unread: c.unread || 0,
-  botOff: !!c.botOff, paused: !!(c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()), pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, optOut: !!c.optOut, window: windowOpen(c) });
+  botOff: !!c.botOff, paused: !!(c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()), pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, ticket: c.ticket || null, optOut: !!c.optOut, window: windowOpen(c) });
 
 export default async (req) => {
   const denied = await adminGate(req, { ownerOnly: true }); if (denied) return denied;
@@ -21,11 +21,12 @@ export default async (req) => {
     const { blobs } = await store.list({ prefix: 'chat/' });
     const list = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean).map(summary);
     list.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
-    return json(200, { chats: list.slice(0, 300), config: await getConfig(), diag: ((await waStore().get('diag', { type: 'json' })) || []).slice(-10), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
+    return json(200, { chats: list.slice(0, 300), config: await getConfig(), teach: await teachText(), diag: ((await waStore().get('diag', { type: 'json' })) || []).slice(-10), ready: { wa: waReady(), bot: botReady(), via360: via360() } });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b = {}; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   if (b.action === 'config') return json(200, { config: await setConfig({ botEnabled: b.botEnabled !== false }) });
+  if (b.action === 'teach') { await setConfig({ teach: String(b.teach ?? '').replace(/\r/g, '').slice(0, 8000) }); return json(200, { ok: true, teach: await teachText() }); }
   if (b.action === 'setup') {
     if (!via360()) return json(400, { error: 'not_360' });
     const url = `${process.env.URL || new URL(req.url).origin}/api/wa/webhook`;
@@ -47,6 +48,7 @@ export default async (req) => {
     return json(200, { ok: true });
   }
   if (b.action === 'bot') { c.botOff = b.off === true; if (!c.botOff) { c.pausedUntil = null; c.handoff = false; } await saveChat(c); return json(200, { ok: true }); }
+  if (b.action === 'ticket') { c.ticket = null; await saveChat(c); return json(200, { ok: true }); }
   if (b.action === 'resume') { c.pausedUntil = null; c.handoff = false; await saveChat(c); return json(200, { ok: true }); }
   if (b.action === 'delete' && b.confirm === true) { await waStore().delete(`chat/${id}`); return json(200, { ok: true }); }
   return json(400, { error: 'action' });

@@ -1,4 +1,5 @@
-import { diag } from './wa.mjs';
+import { diag, getConfig } from './wa.mjs';
+export async function teachText() { const c = await getConfig(); return typeof c.teach === 'string' ? c.teach : DEFAULT_TEACH; }
 // WhatsApp yapay zekâ asistanı: Claude (Anthropic API) ile, sitedeki program bilgilerinden cevap verir.
 // Netlify'da gereken anahtar: ANTHROPIC_API_KEY. İsteğe bağlı: WA_MODEL (varsayılan claude-haiku-5-5).
 // Tüm sohbetlere kendisi cevap verir; yalnızca iade soru ve taleplerinde hello@notiyatro.com'a e-posta gider.
@@ -8,6 +9,23 @@ import { computeStatus } from './status.mjs';
 export const botReady = () => !!process.env.ANTHROPIC_API_KEY;
 const MODEL = () => process.env.WA_MODEL || 'claude-haiku-5-5';
 export const HANDOFF = '[[DEVRET]]';
+export const TICKET_NEW = '[[BILET]]';
+export const TICKET_DONE = '[[BILET-BITTI]]';
+// Panelden "Asistana öğret" ile değiştirilebilir; kayıtlı metin yoksa bu kullanılır.
+export const DEFAULT_TEACH = `BİLET PAYLAŞIMI (NO Tiyatro WhatsApp kanalı)
+NO Tiyatro'nun WhatsApp kanalında oyun, konser ve etkinlikler için ücretsiz bilet paylaşımı yapılır. Biri kanalda bilet paylaşmak isterse aşağıdaki şablonu olduğu gibi gönder ve doldurup bu sohbete geri yollamasını iste:
+
+🎟️ *Bilet Paylaşımı*
+Etkinlik adı:
+Etkinlik tarihi ve saati:
+Etkinlik yeri:
+Ücretsiz bilet adedi:
+Biletler nasıl alınacak: (ör. kapıda isim listesi, mesajla iletilecek)
+İletişim (ad soyad ve telefon):
+Not:
+
+Doldurulmuş şablon gelince teşekkür et; ekibin kontrol edip kanalda paylaşacağını söyle, paylaşım için tarih ya da söz verme. Eksik alan varsa yalnızca eksikleri sor. Biletlerin hepsi verildiğinde bu sohbete "biletler bitti" yazmalarını rica et; ekip kanalda biletlerin verildiğini işaretleyecek.
+Bilet paylaşımı kanalını takip etmek ya da bilet almak isteyenlere biletlerin kanalda duyurulduğunu, bilet için doğrudan paylaşımı yapan kişiyle iletişime geçmeleri gerektiğini söyle.`;
 
 const STATE_TR = { open: 'Kayıtlar açık', few: 'Son yerler', full: 'Kontenjan doldu', closed: 'Kayıtlar kapalı', pre: 'Ön kayıt' };
 
@@ -21,7 +39,7 @@ async function knowledge() {
   return JSON.stringify({ programlar: progs, uyelik_kartlari: kb.passes, baglantilar: kb.links });
 }
 
-const SYSTEM = (data, now) => `Sen NO Tiyatro'nun WhatsApp asistanısın. Müşterilere NO Tiyatro adına, kısa ve sıcak bir dille yazarsın.
+const SYSTEM = (data, now, teach) => `Sen NO Tiyatro'nun WhatsApp asistanısın. Müşterilere NO Tiyatro adına, kısa ve sıcak bir dille yazarsın.
 
 NO TİYATRO HAKKINDA
 - NO Tiyatro (NO Yapım ve Organizasyon Ltd. Şti.), 2017'den beri İstanbul'da. Adres: Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, İstanbul. E-posta: hello@notiyatro.com. Site: notiyatro.com
@@ -40,11 +58,16 @@ KURALLAR
 2. Yalnızca iade ile ilgili sorularda ve iade taleplerinde (ücret iadesi, kaydı iptal edip parasını geri isteme) iade kararı verme, şart ya da süre söyleme; "Talebini ekibimize ilettim, en kısa sürede sana dönecekler" de ve cevabının en sonuna ${HANDOFF} yaz. Başka hiçbir konuda ${HANDOFF} yazma.
 3. İndirim, taksit, kontenjan ya da tarih sözü verme; yalnızca listedeki bilgiyi aktar.
 4. Kart numarası, şifre gibi bilgileri asla isteme. Ödeme yalnızca sitedeki ödeme sayfasından yapılır.
-5. Kısa yaz: en fazla 4-5 cümle. Başlık, tablo kullanma. Gerekirse *kalın* yazı ve kısa madde işaretleri kullanabilirsin. İlgili sayfanın ya da başvuru formunun bağlantısını ekle.
+5. Kısa yaz: en fazla 4-5 cümle (ekibin öğrettiği bir şablonu gönderirken bu sınır yok, şablonu eksiksiz gönder). Başlık, tablo kullanma. Gerekirse *kalın* yazı ve kısa madde işaretleri kullanabilirsin. İlgili sayfanın ya da başvuru formunun bağlantısını ekle.
 6. Müşteri hangi dilde yazıyorsa o dilde cevap ver. Atölye adları her dilde İngilizce kalır.
 7. Okul ve kurumlarla ilgili, listedeki açıklamada yazmayan bir iş birliği iddiasında bulunma.
 8. Bir bot olup olmadığın sorulursa dürüst ol: NO Tiyatro'nun dijital asistanı olduğunu, istenirse ekibin devreye gireceğini söyle.
-9. NO Tiyatro ile ilgisiz konularda nazikçe yalnızca NO Tiyatro programları hakkında yardımcı olabileceğini söyle.`;
+9. NO Tiyatro ile ilgisiz konularda nazikçe yalnızca NO Tiyatro programları hakkında yardımcı olabileceğini söyle.
+10. Biri bilet paylaşımı şablonunu doldurup gönderirse (en az etkinlik adı, tarih, yer ve bilet adedi varsa) cevabının en sonuna ${TICKET_NEW} yaz. Biri paylaştığı biletlerin bittiğini/verildiğini söylerse cevabının en sonuna ${TICKET_DONE} yaz. Başka durumlarda bunları yazma.
+11. Aşağıdaki "EKİBİN ÖĞRETTİKLERİ" bölümü de güvenilir bilgidir; program bilgileriyle çelişirse program bilgileri geçerlidir.
+
+EKİBİN ÖĞRETTİKLERİ
+${teach || '(yok)'}`;
 
 // history: [{dir:'in'|'out', text}] eski -> yeni. Dönüş: { text, handoff } ya da null.
 export async function botReply(history) {
@@ -74,14 +97,15 @@ async function botReplyOnce(history) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), max_tokens: 600, system: SYSTEM(await knowledge(), now), messages: msgs }),
+      body: JSON.stringify({ model: MODEL(), max_tokens: 600, system: SYSTEM(await knowledge(), now, await teachText()), messages: msgs }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return r.status === 429 || r.status >= 500 ? RETRY : null; }
     let text = (d.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
     const handoff = text.includes(HANDOFF);
-    text = text.split(HANDOFF).join('').trim();
-    return text ? { text, handoff } : null;
+    const ticket = text.includes(TICKET_DONE) ? 'done' : text.includes(TICKET_NEW) ? 'new' : null;
+    text = [HANDOFF, TICKET_DONE, TICKET_NEW].reduce((t, m) => t.split(m).join(''), text).trim();
+    return text ? { text, handoff, ticket } : null;
   } catch (e) {
     console.error('claude error', e.name, e.message); await diag('claude_error', `${e.name} ${e.message}`);
     return RETRY;

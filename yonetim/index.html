@@ -584,6 +584,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
 .codemsg{font-size:13px;font-weight:700;margin-left:8px}
 .codec .cc{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.05em}.codec.off{opacity:.6}
 .wa-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.wa-tr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.wa-sw{display:flex;gap:8px;align-items:center;font-weight:800;margin:18px 0;white-space:nowrap}.wa-sw input{width:20px;height:20px;accent-color:var(--red)}
+.wa-teach{margin:0 0 16px;border:2px solid #000;border-radius:16px;padding:12px 16px;background:#fff}.wa-teach summary{font-weight:800;cursor:pointer}.wa-teach textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px;border:1.5px solid #bbb;border-radius:12px;margin:8px 0}
 .wa-box{display:grid;grid-template-columns:320px 1fr;border:2px solid #000;border-radius:16px;overflow:hidden;height:min(72vh,720px);background:#fff}
 .wa-list{border-right:2px solid #000;display:flex;flex-direction:column;min-height:0}.wa-list input{margin:10px;padding:10px 12px;border:1.5px solid #ccc;border-radius:10px;font:inherit}
 #wa-chats{overflow-y:auto;flex:1}.wa-it{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:12px 14px;cursor:pointer;font:inherit;position:relative}
@@ -723,6 +724,11 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         <div class="wa-top"><p class="caphelp" id="wa-help">Müşterilerin NO Tiyatro numarasına yazdığı mesajlar burada. Asistan tüm sohbetlere siteden bildiği bilgilerle kendisi cevap verir. İade soru ve taleplerinde kararı sana bırakır, sohbeti “İade talebi” olarak işaretler ve hello@notiyatro.com adresine e-posta gönderir. Sen panelden ya da telefondaki WhatsApp Business uygulamasından yazınca asistan o sohbette 12 saat susar, ikiniz aynı anda cevap vermezsiniz.</p>
           <div class="wa-tr"><button class="btn ghost" type="button" id="wa-setup" hidden>Bağlantıyı kur</button><label class="wa-sw"><input type="checkbox" id="wa-bot"> <span>Asistan açık</span></label></div></div>
         <p class="pay-alert" id="wa-warn" hidden></p>
+        <details class="wa-teach"><summary>Asistana öğret</summary>
+          <p class="caphelp">Buraya yazdığın her şeyi asistan doğru bilgi olarak kullanır: kurallar, sık sorulan sorular, müşteriye göndermesini istediğin şablonlar. Program, tarih ve fiyat bilgilerini buraya yazma; onları siteden kendisi okur. Bilet paylaşım şablonunu dolduran ya da “biletler bitti” yazan kişinin sohbeti işaretlenir ve hello@notiyatro.com adresine e-posta gider.</p>
+          <textarea id="wa-teach" rows="14" maxlength="8000"></textarea>
+          <div><button class="btn solid" type="button" id="wa-teach-save">Kaydet</button> <span id="wa-teach-msg" class="codemsg"></span></div>
+        </details>
         <div class="wa-box">
           <div class="wa-list"><input id="wa-q" type="search" placeholder="İsim ya da numara ara" aria-label="Sohbet ara"><div id="wa-chats"></div></div>
           <div class="wa-conv" id="wa-conv"><p class="wa-empty">Soldan bir sohbet seç.</p></div>
@@ -961,6 +967,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     if (!r || !r.ok) { if (!quiet) $('wa-chats').innerHTML = '<p class="wa-empty">Yüklenemedi.</p>'; return; }
     const d = await r.json(); WA_CHATS = d.chats || [];
     $('wa-bot').checked = d.config.botEnabled !== false;
+    if (typeof d.teach === 'string' && document.activeElement !== $('wa-teach') && !$('wa-teach').dataset.dirty) $('wa-teach').value = d.teach;
     const warn = [];
     if (!d.ready.wa) warn.push('WhatsApp bağlantısı henüz kurulmadı (Netlify\'da WA_360_KEY eksik).');
     if (!d.ready.bot) warn.push('Asistan kapalı: Netlify\'da ANTHROPIC_API_KEY eksik.');
@@ -979,7 +986,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
   function renderWaList() {
     const q = $('wa-q').value.toLowerCase();
     const L = WA_CHATS.filter(c => !q || (c.name + ' ' + c.waid).toLowerCase().includes(q));
-    $('wa-chats').innerHTML = L.length ? L.map(c => `<button type="button" class="wa-it${c.waid === WA_CUR ? ' on' : ''}" data-wa="${c.waid}"><span class="wa-n">${esc(c.name || '+' + c.waid)}${c.handoff ? ' <i class="wa-tag">İade talebi</i>' : ''}</span><span class="wa-t">${waTime(c.lastAt)}</span><span class="wa-l">${c.lastDir === 'out' ? '↪ ' : ''}${esc(c.lastText || '')}</span>${c.unread ? `<b class="wa-u">${c.unread}</b>` : ''}</button>`).join('') : '<p class="wa-empty">Henüz mesaj yok.</p>';
+    $('wa-chats').innerHTML = L.length ? L.map(c => `<button type="button" class="wa-it${c.waid === WA_CUR ? ' on' : ''}" data-wa="${c.waid}"><span class="wa-n">${esc(c.name || '+' + c.waid)}${c.handoff ? ' <i class="wa-tag">İade talebi</i>' : ''}${c.ticket === 'new' ? ' <i class="wa-tag">Bilet paylaşımı</i>' : c.ticket === 'done' ? ' <i class="wa-tag">Biletler bitti</i>' : ''}</span><span class="wa-t">${waTime(c.lastAt)}</span><span class="wa-l">${c.lastDir === 'out' ? '↪ ' : ''}${esc(c.lastText || '')}</span>${c.unread ? `<b class="wa-u">${c.unread}</b>` : ''}</button>`).join('') : '<p class="wa-empty">Henüz mesaj yok.</p>';
   }
   async function openWa(id, quiet) {
     WA_CUR = id;
@@ -989,7 +996,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     const box = $('wa-conv'), atBottom = !quiet || box.scrollHeight - box.scrollTop - box.clientHeight < 80;
     const keep = quiet && $('wa-txt') ? $('wa-txt').value : '';
     const state = c.botOff ? 'Asistan bu sohbette kapalı' : c.paused ? 'Asistan ' + waTime(c.pausedUntil) + ' saatine kadar susuyor' : 'Asistan bu sohbette açık';
-    box.innerHTML = `<div class="wa-h"><div><b>${esc(c.name || '+' + c.waid)}</b> <a href="https://wa.me/${c.waid}" target="_blank" rel="noopener">+${c.waid}</a>${c.optOut ? ' <i class="wa-tag">Bildirim istemiyor</i>' : ''}<br><small>${state}</small></div><div class="wa-acts">${c.paused ? '<button class="btn ghost" data-wa-act="resume">Asistanı şimdi devam ettir</button>' : ''}${c.handoff ? '<button class="btn ghost" data-wa-act="resume">İade talebi işaretini kaldır</button>' : ''}<button class="btn ghost" data-wa-act="bot">${c.botOff ? 'Asistanı aç' : 'Asistanı kapat'}</button><button class="btn ghost" data-wa-act="delete">Sil</button></div></div>
+    box.innerHTML = `<div class="wa-h"><div><b>${esc(c.name || '+' + c.waid)}</b> <a href="https://wa.me/${c.waid}" target="_blank" rel="noopener">+${c.waid}</a>${c.optOut ? ' <i class="wa-tag">Bildirim istemiyor</i>' : ''}<br><small>${state}</small></div><div class="wa-acts">${c.paused ? '<button class="btn ghost" data-wa-act="resume">Asistanı şimdi devam ettir</button>' : ''}${c.handoff ? '<button class="btn ghost" data-wa-act="resume">İade talebi işaretini kaldır</button>' : ''}${c.ticket ? '<button class="btn ghost" data-wa-act="ticket">Bilet işaretini kaldır</button>' : ''}<button class="btn ghost" data-wa-act="bot">${c.botOff ? 'Asistanı aç' : 'Asistanı kapat'}</button><button class="btn ghost" data-wa-act="delete">Sil</button></div></div>
       <div class="wa-msgs">${c.msgs.map(m => `<div class="wa-m ${m.dir}${m.by === 'bot' ? ' bot' : ''}"><div>${fmt(m.text)}</div><small>${WHO[m.by] ? WHO[m.by] + ' · ' : ''}${waTime(m.at)}${m.dir === 'out' && m.status ? ' · ' + ({sent:'gönderildi', delivered:'iletildi', read:'okundu', failed:'iletilemedi'}[m.status] || '') : ''}</small></div>`).join('')}</div>
       ${c.window ? `<form class="wa-f" id="wa-f"><textarea id="wa-txt" rows="2" placeholder="Mesaj yaz… (gönderince asistan 12 saat susar)" required></textarea><button class="btn solid" type="submit">Gönder</button></form>` : '<p class="wa-closed">Müşterinin son mesajının üzerinden 24 saat geçti. WhatsApp kuralları gereği artık serbest mesaj gönderilemiyor; müşteri yeniden yazınca buradan cevap verebilirsin ya da telefondaki uygulamadan arayabilirsin.</p>'}`;
     if (keep && $('wa-txt')) $('wa-txt').value = keep;
@@ -997,6 +1004,14 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     const it = WA_CHATS.find(x => x.waid === id); if (it && it.unread) { it.unread = 0; renderWaList(); $('n-wa').textContent = WA_CHATS.filter(x => x.unread).length || ''; }
     document.querySelectorAll('.wa-it').forEach(b => b.classList.toggle('on', b.dataset.wa === id));
   }
+  $('wa-teach').addEventListener('input', () => { $('wa-teach').dataset.dirty = '1'; });
+  $('wa-teach-save').addEventListener('click', async e => {
+    e.target.disabled = true;
+    const r = await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'teach', teach: $('wa-teach').value})}).catch(() => null);
+    e.target.disabled = false;
+    if (r && r.ok) { delete $('wa-teach').dataset.dirty; $('wa-teach-msg').textContent = 'Kaydedildi. Asistan bir sonraki mesajdan itibaren bunu kullanır.'; }
+    else $('wa-teach-msg').textContent = 'Kaydedilemedi, tekrar dene.';
+  });
   $('wa-setup').addEventListener('click', async e => {
     e.target.disabled = true;
     const r = await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'setup'})}).catch(() => null);
