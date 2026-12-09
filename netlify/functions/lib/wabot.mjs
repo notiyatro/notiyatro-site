@@ -98,11 +98,18 @@ async function botReplyOnce(history) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), max_tokens: 600, system: SYSTEM(await knowledge(), now, await teachText()), messages: msgs }),
+      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText()), messages: msgs }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return r.status === 429 || r.status >= 500 ? RETRY : null; }
     let text = (d.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+    // Cevap yarıda kesildiyse (token sınırı) yarım cümle gitmesin: son tam cümleye kadar kırp, hiç yoksa tekrar dene.
+    if (d.stop_reason && d.stop_reason !== 'end_turn') await diag('claude_stop', `${d.stop_reason} · ${text.length} karakter`);
+    if (d.stop_reason === 'max_tokens' || d.stop_reason === 'refusal') {
+      const cut = text.search(/[.!?…)](?=[^.!?…)]*$)/);
+      text = cut > 40 ? text.slice(0, cut + 1).trim() : '';
+      if (!text) return RETRY;
+    }
     const handoff = text.includes(HANDOFF);
     const ticket = text.includes(TICKET_DONE) ? 'done' : text.includes(TICKET_NEW) ? 'new' : null;
     text = [HANDOFF, TICKET_DONE, TICKET_NEW].reduce((t, m) => t.split(m).join(''), text).trim();
