@@ -335,6 +335,7 @@ X = {
 'Animal Body II · Istanbul, 2026': {'de': 'Animal Body II · Istanbul, 2026', 'ru': 'Animal Body II · Стамбул, 2026', 'fr': 'Animal Body II · Istanbul, 2026', 'es': 'Animal Body II · Estambul, 2026', 'it': 'Animal Body II · Istanbul, 2026', 'el': 'Animal Body II · Κωνσταντινούπολη, 2026'},
 'Animal Body on stage': {'de': 'Animal Body auf der Bühne', 'ru': 'Animal Body на сцене', 'fr': 'Animal Body sur scène', 'es': 'Animal Body en escena', 'it': 'Animal Body in scena', 'el': 'Το Animal Body στη σκηνή'},
 'Animal Body in practice': {'de': 'Animal Body in der Praxis', 'ru': 'Animal Body в работе', 'fr': 'Animal Body en pratique', 'es': 'Animal Body en la práctica', 'it': 'Animal Body in pratica', 'el': 'Το Animal Body στην πράξη'},
+'From an Animal Body workshop': {'de': 'Aus einem Animal-Body-Workshop', 'ru': 'С мастер-класса Animal Body', 'fr': 'Lors d’un atelier Animal Body', 'es': 'De un taller de Animal Body', 'it': 'Da un workshop di Animal Body', 'el': 'Από εργαστήριο Animal Body'},
 'Acting / Directing / Playwriting': {'de': 'Schauspiel / Regie / Szenisches Schreiben', 'ru': 'Актёрское мастерство / Режиссура / Драматургия', 'fr': 'Jeu / Mise en scène / Écriture dramatique', 'es': 'Interpretación / Dirección / Dramaturgia', 'it': 'Recitazione / Regia / Drammaturgia', 'el': 'Υποκριτική / Σκηνοθεσία / Θεατρική γραφή'},
 'Acting / Directing': {'de': 'Schauspiel / Regie', 'ru': 'Актёрское мастерство / Режиссура', 'fr': 'Jeu / Mise en scène', 'es': 'Interpretación / Dirección', 'it': 'Recitazione / Regia', 'el': 'Υποκριτική / Σκηνοθεσία'},
 }
