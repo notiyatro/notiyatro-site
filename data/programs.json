@@ -123,6 +123,32 @@
       "vat": 20
     },
     {
+      "id": "moraitis-2027-05",
+      "title": {
+        "tr": "Konstantinos Moraitis — Animal Body III",
+        "en": "Konstantinos Moraitis — Animal Body III"
+      },
+      "date": {
+        "tr": "8–9 Mayıs 2027 · Ankara",
+        "en": "8–9 May 2027 · Ankara"
+      },
+      "price": 9600,
+      "currency": "TRY",
+      "maxInstallment": 1,
+      "type": "atolye",
+      "start": "2027-05-08",
+      "priceText": {
+        "tr": "8.000 TL + KDV",
+        "en": "8,000 TL + VAT"
+      },
+      "open": true,
+      "capacity": 30,
+      "net": 8000,
+      "pair": 18000,
+      "pairNet": 15000,
+      "vat": 20
+    },
+    {
       "id": "isc-summer-2027",
       "title": {
         "tr": "International Stage Camp (ISC) — Summer Edition",
