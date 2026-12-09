@@ -13,11 +13,13 @@ SELLER = '''<dl class="lg-firm">
 <div><dt>Telefon / WhatsApp</dt><dd>+90 530 480 82 92</dd></div>
 </dl>'''
 
+ONE_WS = '''<p>2.4. Kamp programında birden fazla atölyenin (örneğin oyunculuk, yönetmenlik ve yazarlık) eş zamanlı yürütüldüğü hallerde her katılımcı, kamp boyunca yalnızca başvuru sırasında seçtiği ve Organizasyon tarafından onaylanan <b>tek bir atölyeye</b> katılır. Katılım bedeli yalnızca bu atölyeyi kapsar; katılımcı diğer atölyelere katılma, bu atölyeleri izleme veya atölyeler arasında geçiş yapma hakkına sahip değildir. Atölye değişikliği talebi kamp başlangıcından önce yazılı olarak iletilir ve kontenjan durumuna göre Organizasyonun takdirindedir.</p>'''
 def contract(kind):
     camp = kind == 'kamp'
     days = 45
     ev = 'kamp' if camp else 'atölye'
     Ev = 'Kamp' if camp else 'Atölye'
+    one = '\n' + ONE_WS if camp else ''
     return f'''
 <p class="lg-meta">Mesafeli hizmet sözleşmesi · Kendi isteğinle iptalde iade süresi: <b>programdan {days} gün öncesine kadar</b></p>
 <p>No Yapım ve Organizasyon Limited Şirketi tarafından düzenlenen International Stage Lab. programları, uluslararası sanatçılar ile katılımcılar arasında kültürel ve sanatsal paylaşımı teşvik etmeyi amaçlayan eğitim ve etkileşim programlarıdır. İşbu sözleşme, katılımcının kayıt olduğu programa katılımına ilişkin hak ve yükümlülükleri düzenlemektedir.</p>
@@ -31,7 +33,7 @@ def contract(kind):
 <h2>2. Genel katılım koşulları</h2>
 <p>2.1. Katılımcı, etkinlik süresince organizasyon tarafından belirlenen kurallara, çalışma disiplinine ve eğitmenlerin yönlendirmelerine uygun davranacağını kabul eder.</p>
 <p>2.2. Diğer katılımcıların güvenliğini, çalışma ortamını veya etkinliğin düzenini olumsuz etkileyen davranışlarda bulunulması halinde Organizasyon, herhangi bir tazminat yükümlülüğü doğmaksızın katılımcının etkinlikle ilişiğini sonlandırma hakkını saklı tutar.</p>
-<p>2.3. Katılımcı, etkinlik süresince üçüncü kişilerin haklarını ihlal edecek, ayrımcı, saldırgan veya hukuka aykırı davranışlarda bulunmayacağını kabul eder.</p>
+<p>2.3. Katılımcı, etkinlik süresince üçüncü kişilerin haklarını ihlal edecek, ayrımcı, saldırgan veya hukuka aykırı davranışlarda bulunmayacağını kabul eder.</p>{one}
 <h2>3. Program değişikliği, erteleme ve iptal</h2>
 <p>3.1. Organizasyon; eğitmenin sağlık durumu, ulaşım problemleri, vize süreçleri, doğal afet, savaş, salgın hastalık, pandemi, grev, resmi makam kararları, teknik aksaklıklar, mücbir sebepler veya Organizasyonun makul kontrolü dışında gelişen benzeri nedenlerle etkinliğin tarihini değiştirme, erteleme, çevrim içi formata dönüştürme veya iptal etme hakkını saklı tutar.</p>
 <p>3.2. Bu gibi durumlarda Organizasyonun sorumluluğu, katılımcı tarafından ödenmiş olan etkinlik katılım bedeli ile sınırlıdır.</p>

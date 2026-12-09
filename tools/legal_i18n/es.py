@@ -19,7 +19,7 @@ CONTRACT = '''
 <h2>2. Condiciones generales de participación</h2>
 <p>2.1. El participante se compromete a respetar, durante el evento, las normas y la disciplina de trabajo fijadas por la Organización y las indicaciones de los formadores.</p>
 <p>2.2. Si el participante se comporta de forma que perjudique la seguridad de otros participantes, el ambiente de trabajo o el orden del evento, la Organización se reserva el derecho de poner fin a su participación sin obligación de indemnizar.</p>
-<p>2.3. El participante se compromete a no realizar durante el evento conductas que vulneren derechos de terceros o que sean discriminatorias, agresivas o ilícitas.</p>
+<p>2.3. El participante se compromete a no realizar durante el evento conductas que vulneren derechos de terceros o que sean discriminatorias, agresivas o ilícitas.</p>{CAMP_ONE}
 <h2>3. Cambios, aplazamiento y cancelación del programa</h2>
 <p>3.1. La Organización se reserva el derecho de cambiar la fecha del evento, aplazarlo, pasarlo a formato en línea o cancelarlo por motivos como la salud del formador, problemas de transporte, trámites de visado, desastres naturales, guerra, epidemias, pandemias, huelgas, decisiones de las autoridades, fallos técnicos, fuerza mayor u otras causas similares fuera de su control razonable.</p>
 <p>3.2. En tales casos, la responsabilidad de la Organización se limita al precio de participación pagado por el participante.</p>
@@ -264,3 +264,4 @@ MEMBERSHIP = '''
 <h2>12. Aprobación y aceptación</h2>
 <p>Al marcar la casilla de la página de pago, el Miembro declara haber leído, comprendido y aceptado íntegramente este contrato de membresía ISL Community, el contenido del paquete adquirido, la duración y demás condiciones de la membresía y el <a href="../kvkk/">Aviso de privacidad (KVKK)</a>. La aceptación electrónica se registra con la fecha, la hora y la dirección IP, y se envía una copia del Contrato al correo del Miembro. Los Miembros menores de 18 años se inscriben con la aprobación de su representante legal, cuyo nombre se solicita en la página de pago.</p>
 '''
+CAMP_ONE = '''<p>2.4. Cuando durante el campamento se desarrollen varios talleres al mismo tiempo (por ejemplo, interpretación, dirección y dramaturgia), cada participante asiste a <b>un solo taller</b> durante todo el campamento: el elegido en la solicitud y confirmado por la Organización. El precio de participación cubre únicamente ese taller; el participante no tiene derecho a participar en los demás talleres, a observarlos ni a cambiar de uno a otro. La solicitud de cambio de taller se envía por escrito antes del inicio del campamento y queda a criterio de la Organización, según la disponibilidad de plazas.</p>'''

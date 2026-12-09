@@ -19,7 +19,7 @@ CONTRACT = '''
 <h2>2. General conditions of participation</h2>
 <p>2.1. The participant agrees to comply, throughout the event, with the rules and working discipline set by the Organisation and with the instructions of the instructors.</p>
 <p>2.2. If the participant behaves in a way that adversely affects the safety of other participants, the working environment or the order of the event, the Organisation reserves the right to end the participant’s involvement in the event without any obligation to pay compensation.</p>
-<p>2.3. The participant agrees not to engage in any conduct during the event that violates the rights of third parties or is discriminatory, aggressive or unlawful.</p>
+<p>2.3. The participant agrees not to engage in any conduct during the event that violates the rights of third parties or is discriminatory, aggressive or unlawful.</p>{CAMP_ONE}
 <h2>3. Programme changes, postponement and cancellation</h2>
 <p>3.1. The Organisation reserves the right to change the date of the event, postpone it, move it to an online format or cancel it for reasons such as the instructor’s health, transport problems, visa processes, natural disasters, war, epidemics, pandemics, strikes, decisions of official authorities, technical failures, force majeure or similar reasons beyond the Organisation’s reasonable control.</p>
 <p>3.2. In such cases, the Organisation’s liability is limited to the event participation fee paid by the participant.</p>
@@ -264,3 +264,4 @@ MEMBERSHIP = '''
 <p>By ticking the box on the payment page, the Member declares that they have fully read, understood and accepted this ISL Community Membership Agreement, the scope of the package purchased, the membership period and the other membership conditions, and the <a href="../kvkk/">Privacy Notice (KVKK)</a>. The electronic acceptance is recorded with the date, time and IP address, and a copy of the Agreement is sent to the Member’s email address. Members under 18 are registered with the approval of their legal guardian, whose full name is requested on the payment page.</p>
 '''
 M_GUARD = 'Legal guardian (under 18)'
+CAMP_ONE = '''<p>2.4. Where several workshops (for example acting, directing and playwriting) run at the same time during the camp, each participant takes part in <b>one workshop only</b> for the whole camp: the one chosen in the application and confirmed by the Organiser. The participation fee covers that workshop only; the participant has no right to join or observe the other workshops or to switch between them. A request to change workshop must be sent in writing before the camp starts and is at the Organiser’s discretion, subject to availability.</p>'''

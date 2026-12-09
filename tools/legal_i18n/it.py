@@ -19,7 +19,7 @@ CONTRACT = '''
 <h2>2. Condizioni generali di partecipazione</h2>
 <p>2.1. Il partecipante si impegna a rispettare, per tutta la durata dell’evento, le regole e la disciplina di lavoro stabilite dall’Organizzazione e le indicazioni dei docenti.</p>
 <p>2.2. Se il partecipante tiene comportamenti che compromettono la sicurezza degli altri partecipanti, l’ambiente di lavoro o lo svolgimento dell’evento, l’Organizzazione si riserva il diritto di interromperne la partecipazione senza alcun obbligo di indennizzo.</p>
-<p>2.3. Il partecipante si impegna a non tenere durante l’evento comportamenti lesivi dei diritti di terzi o discriminatori, aggressivi o illeciti.</p>
+<p>2.3. Il partecipante si impegna a non tenere durante l’evento comportamenti lesivi dei diritti di terzi o discriminatori, aggressivi o illeciti.</p>{CAMP_ONE}
 <h2>3. Modifica, rinvio e annullamento del programma</h2>
 <p>3.1. L’Organizzazione si riserva il diritto di modificare la data dell’evento, rinviarlo, trasformarlo in formato online o annullarlo per motivi quali lo stato di salute del docente, problemi di trasporto, procedure di visto, calamità naturali, guerre, epidemie, pandemie, scioperi, decisioni delle autorità, guasti tecnici, forza maggiore o altre cause simili al di fuori del suo ragionevole controllo.</p>
 <p>3.2. In tali casi la responsabilità dell’Organizzazione è limitata alla quota di partecipazione versata dal partecipante.</p>
@@ -264,3 +264,4 @@ MEMBERSHIP = '''
 <h2>12. Approvazione e accettazione</h2>
 <p>Spuntando la casella nella pagina di pagamento, il Membro dichiara di aver letto, compreso e accettato integralmente il presente contratto di iscrizione ISL Community, il contenuto del pacchetto acquistato, la durata e le altre condizioni dell’iscrizione e l’<a href="../kvkk/">Informativa sulla privacy (KVKK)</a>. L’accettazione elettronica è registrata con data, ora e indirizzo IP, e una copia del Contratto è inviata all’e-mail del Membro. I Membri minori di 18 anni sono iscritti con l’approvazione del loro rappresentante legale, il cui nome è richiesto nella pagina di pagamento.</p>
 '''
+CAMP_ONE = '''<p>2.4. Quando durante il campo si svolgono contemporaneamente più workshop (ad esempio recitazione, regia e drammaturgia), ogni partecipante frequenta <b>un solo workshop</b> per tutta la durata del campo: quello scelto in fase di candidatura e confermato dall’Organizzazione. La quota di partecipazione copre solo quel workshop; il partecipante non ha diritto di partecipare agli altri workshop, di assistervi o di passare dall’uno all’altro. La richiesta di cambio di workshop va inviata per iscritto prima dell’inizio del campo ed è a discrezione dell’Organizzazione, in base ai posti disponibili.</p>'''
