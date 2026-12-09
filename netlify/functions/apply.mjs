@@ -19,6 +19,8 @@ export default async (req) => {
   const suspect = !!clean(b.website, 50) || (typeof b.t === 'number' && b.t < 2500);
   const ids = [...new Set((Array.isArray(b.programs) ? b.programs : [b.program]).map((x) => clean(x, 60)).filter(Boolean))].slice(0, 10);
   const progs = ids.map(program);
+  // Kamp atölyesi seçimi (ör. ISC Winter: oyunculuk / yönetmenlik / yazarlık); seçenekli programlarda zorunlu
+  const trackOf = (p) => { if (!p || !Array.isArray(p.tracks) || !p.tracks.length) return null; const v = clean((b.tracks || {})[p.id], 30); return p.tracks.find((t) => t.id === v) || false; };
   const f = {
     name: clean(b.name, 100), birth: clean(b.birth, 10), email: clean(b.email, 120).toLowerCase(), phone: clean(b.phone, 25),
     instagram: clean(b.instagram, 60), city: clean(b.city, 60), english: clean(b.english, 2), student: b.student === 'yes' ? 'yes' : b.student === 'no' ? 'no' : '',
@@ -59,6 +61,7 @@ export default async (req) => {
   if (f.school.length < 2) return err('school');
   if (f.why.length < 10) return err('why');
   if (b.kvkk !== true) return err('kvkk');
+  if (progs.some((p) => trackOf(p) === false)) return err('track');
 
   const store = apps();
   const { blobs } = await store.list();
@@ -71,13 +74,14 @@ export default async (req) => {
     if (dup) { out.push({ id: dup.id, program: p.title[lang], duplicate: true }); continue; }
     const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const now = new Date().toISOString();
-    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, waOptIn: b.waOptIn === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
-    out.push({ id, program: p.title[lang], programId: p.id });
+    const tr = trackOf(p) || null;
+    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, track: tr ? tr.id : '', trackLabel: tr ? tr.tr : '', lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, waOptIn: b.waOptIn === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
+    out.push({ id, program: p.title[lang] + (tr ? ' · ' + (tr[lang] || tr.tr) : ''), programId: p.id, track: tr ? tr.tr : '' });
   }
   const fresh = out.filter((x) => !x.duplicate);
   if (fresh.length) {
     const a = { name: f.name, email: minor ? guardian.email : f.email, phone: minor ? guardian.phone : f.phone, lang, guardian, filledBy };
-    await Promise.all([suspect ? null : sendMail(f.email, T.received(a, fresh)), sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', appAdminMail({ ...f, lang, suspect, marketing: b.marketing === true, minor, age: yrs, guardian, filledBy }, fresh.map((x) => ({ id: x.id, program: program(x.programId)?.title?.tr || x.program, p: program(x.programId), st: st[x.programId] }))))]);
+    await Promise.all([suspect ? null : sendMail(f.email, T.received(a, fresh)), sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', appAdminMail({ ...f, lang, suspect, marketing: b.marketing === true, minor, age: yrs, guardian, filledBy }, fresh.map((x) => ({ id: x.id, program: (program(x.programId)?.title?.tr || x.program) + (x.track ? ' · Atölye: ' + x.track : ''), p: program(x.programId), st: st[x.programId] }))))]);
   }
   if (fresh.length && !suspect && b.waOptIn === true) {
     await waNotify({ name: f.name, phone: minor ? guardian.phone : f.phone, lang, minor, guardian, waOptIn: true }, 'received', { program: fresh.map((x) => x.program).join(', ') });
