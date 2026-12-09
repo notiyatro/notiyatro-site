@@ -3,7 +3,11 @@
 import { getStore } from '@netlify/blobs';
 
 export const codes = () => getStore({ name: 'discount-codes', consistency: 'strong' });
-export const norm = (c) => String(c ?? '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+// Türkçe harfler (İ, ı, Ş, Ğ, Ü, Ö, Ç) Latin karşılığına çevrilir: "ISC-AİLE" ile "ISC-AILE" aynı koddur.
+const TRMAP = { İ: 'I', ı: 'I', Ş: 'S', ş: 'S', Ğ: 'G', ğ: 'G', Ü: 'U', ü: 'U', Ö: 'O', ö: 'O', Ç: 'C', ç: 'C', Â: 'A', â: 'A', Î: 'I', î: 'I', Û: 'U', û: 'U' };
+export const norm = (c) => String(c ?? '').replace(/[İıŞşĞğÜüÖöÇçÂâÎîÛû]/g, (x) => TRMAP[x]).toUpperCase().replace(/[–—_\s]/g, (x) => (x === ' ' ? '' : '-')).replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+// Eski kayıtlar: Türkçe harf silinerek kaydedilmiş olabilir (ör. "ISC-AİLE" → "ISC-ALE").
+const legacy = (c) => String(c ?? '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
 const r2 = (n) => Math.round(n * 100) / 100;
 // Kişiye özel kodlar: liste ad soyad, e-posta ya da telefon içerebilir (her satıra bir).
 // Ad soyad büyük/küçük harf ve Türkçe karakter farkı gözetmeden karşılaştırılır; telefonlar son 10 haneyle.
@@ -16,9 +20,10 @@ const listed = (c, email, phone, name) => (c.allow || []).some((x) => (x.startsW
 // Sonuç: { ok:true, code, discount, total, label } ya da { ok:false, reason }
 // reason: invalid | inactive | expired | not_started | used_up | program | used_by_you | min_total | need_contact | not_listed
 export async function evaluate(raw, program, email, phone, name) {
-  const code = norm(raw);
+  let code = norm(raw);
   if (code.length < 3) return { ok: false, reason: 'invalid' };
-  const c = await codes().get(code, { type: 'json' });
+  let c = await codes().get(code, { type: 'json' });
+  if (!c && legacy(raw) !== code && legacy(raw).length >= 3) { const l = legacy(raw); c = await codes().get(l, { type: 'json' }); if (c) code = l; }
   if (!c) return { ok: false, reason: 'invalid' };
   if (!c.active) return { ok: false, reason: 'inactive' };
   const now = Date.now();
