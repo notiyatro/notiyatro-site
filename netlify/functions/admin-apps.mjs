@@ -17,6 +17,13 @@ export default async (req) => {
   }
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
+    if (b.action === 'presetPayment') {
+      const { settings } = await import('./lib/status.mjs');
+      const all = (await settings().get('preset-payments', { type: 'json' })) || [];
+      all.push({ programId: clean(b.programId, 60), name: clean(b.name, 100), amount: Math.max(0, Number(b.amount) || 0), paidBy: 'bank', partnerName: clean(b.partnerName || '', 100) || null, note: clean(b.note || '', 200) || null, at: new Date().toISOString() });
+      await settings().setJSON('preset-payments', all);
+      return json(200, { ok: true, presets: all });
+    }
     if (b.action === 'delete') {
       if (b.confirm !== true) return json(400, { error: 'confirm' });
       const r = await removeApp(clean(b.id, 40));
@@ -39,6 +46,17 @@ export default async (req) => {
       if (wa) a.waSent = [...(a.waSent || []), { at: now, type: 'transferred' }];
       await store.setJSON(a.id, a);
       return json(200, { application: { ...a, payLink: payLink(req, a) }, mailed: ok, consentAsked: ok && needConsent, wa });
+    }
+    // Panelden ödeme kaydı düzeltme (ör. Birlikte Gel'de her biri havaleyle kendi payını ödedi): yöntem + tutar + partner bağı.
+    if (action === 'setPayment') {
+      const now = new Date().toISOString();
+      const by = ['bank', 'card', 'transfer', 'gift', 'pair'].includes(b.paidBy) ? b.paidBy : 'bank';
+      const amt = Math.max(0, Math.round(Number(b.amount) * 100) / 100 || 0);
+      Object.assign(a, { status: 'paid', paidAt: a.paidAt || now, paidBy: by, amountDue: amt || a.amountDue || null, paymentNote: clean(b.note || '', 200) || a.paymentNote || null });
+      if (b.partnerName) Object.assign(a, { pair: true, partner: { ...(a.partner || {}), name: clean(b.partnerName, 100) } });
+      a.history = [...(a.history || []), { at: now, status: 'paid', by: `panel · ödeme kaydı: ${by === 'bank' ? 'havale' : by}${amt ? ' ' + amt + ' TL' : ''}` }];
+      await store.setJSON(a.id, a);
+      return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null } });
     }
     if (action === 'waTransferred') {
       const now = new Date().toISOString();

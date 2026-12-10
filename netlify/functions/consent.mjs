@@ -4,6 +4,21 @@ import { consentRecord, ageAt, readGuardian } from './lib/minor.mjs';
 import { limit } from './lib/guard.mjs';
 import { timeSpan } from './lib/tosla.mjs';
 import { sendMail } from './lib/mail.mjs';
+import { settings } from './lib/status.mjs';
+
+// Panelden önceden girilen ödeme (ör. havaleyle ödedi, onay formunu birazdan dolduracak): ad eşleşince kayda işlenir.
+async function applyPreset(a) {
+  const all = (await settings().get('preset-payments', { type: 'json' })) || [];
+  const nm = (x) => String(x || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü ]/g, '').replace(/\s+/g, ' ').trim();
+  const i = all.findIndex((x) => x.programId === a.programId && nm(x.name) === nm(a.name));
+  if (i < 0) return false;
+  const x = all[i];
+  Object.assign(a, { status: 'paid', paidAt: x.at, paidBy: x.paidBy || 'bank', amountDue: x.amount || null, paymentNote: x.note || null });
+  if (x.partnerName) Object.assign(a, { pair: true, partner: { ...(a.partner || {}), name: x.partnerName } });
+  a.history = [...(a.history || []), { at: new Date().toISOString(), status: 'paid', by: `panel · önceden girilen ödeme: havale ${x.amount || ''} TL` }];
+  all.splice(i, 1); await settings().setJSON('preset-payments', all);
+  return true;
+}
 
 // Açık bağlantı (/onay/royal-central/): önceki kayıtlı katılımcılar, başvuru formu doldurmadan güncel sözleşmeyi onaylar.
 async function openConsent(req, b) {
@@ -36,13 +51,16 @@ async function openConsent(req, b) {
   if (match) {
     if (!(match.consent && match.consent.at)) match.consent = rec;
     if (b.waOptIn === true) match.waOptIn = true;
+    if (match.status !== 'paid') await applyPreset(match);
     match.history = [...(match.history || []), { at: now, status: match.status, by: 'Sözleşme onaylandı (açık onay bağlantısı)' }];
     await store.setJSON(match.id, match);
     return json(200, { ok: true });
   }
   const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const contact = minor ? { email: guardian.email, phone: guardian.phone, participantEmail: f.email || null, participantPhone: f.phone || null } : { email: f.email, phone: f.phone };
-  await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang: b.lang === 'en' ? 'en' : 'tr', name: f.name, birth: f.birth, ...contact, minor, age: yrs, guardian, filledBy: minor ? 'guardian' : 'self', consent: rec, source: 'consent_link', transferClaim: true, waOptIn: b.waOptIn === true, createdAt: now, status: 'pending', history: [{ at: now, status: 'pending', by: 'Açık sözleşme onay bağlantısı · önceki kayıt (aktarım bekliyor)' }] });
+  const fresh = { id, programId: p.id, program: p.title.tr, lang: b.lang === 'en' ? 'en' : 'tr', name: f.name, birth: f.birth, ...contact, minor, age: yrs, guardian, filledBy: minor ? 'guardian' : 'self', consent: rec, source: 'consent_link', transferClaim: true, waOptIn: b.waOptIn === true, createdAt: now, status: 'pending', history: [{ at: now, status: 'pending', by: 'Açık sözleşme onay bağlantısı · önceki kayıt (aktarım bekliyor)' }]  };
+  await applyPreset(fresh);
+  await store.setJSON(id, fresh);
   await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', { subject: `Sözleşme onayı (önceki kayıt) · ${f.name} · ${p.title.tr}`, html: `<p><b>${f.name}</b> ${p.title.tr} için güncel sözleşmeyi onay bağlantısından onayladı${minor ? ` (veli: ${guardian.name})` : ''}. Panelde Başvurular'da bekliyor; önceki kaydı doğruysa "Önceki kayıttan aktar (ödenmiş)" düğmesine basın.</p>`, text: `${f.name} sözleşmeyi onayladı. Panelde Başvurular'da bekliyor.` }).catch(() => {});
   return json(200, { ok: true });
 }
