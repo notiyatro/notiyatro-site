@@ -25,5 +25,6 @@ python3 -c "import make_about as m; print('about nav/footer', m.footer())"
 python3 make_checkout.py
 python3 make_vajra.py
 python3 make_consent.py
+python3 make_consent_open.py
 python3 optimize_html.py
 python3 check_site.py

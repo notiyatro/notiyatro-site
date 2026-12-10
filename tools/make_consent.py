@@ -7,6 +7,8 @@ T = {
     'tr': dict(path='onay', legal='/yasal/', title='Katılım sözleşmesi onayı', h='Sözleşmeni onayla', load='Yükleniyor…',
                lead='<b>{p}</b> kaydının ücreti Birlikte Gel ile ödendi. Kaydının tamamlanması için aşağıdaki sözleşmeyi kendi adına okuyup onaylaman gerekiyor.',
                lead_g='<b>{n}</b> adına <b>{p}</b> kaydının ücreti Birlikte Gel ile ödendi. Katılımcı 18 yaşından küçük olduğu için sözleşmeyi veli / yasal temsilci olarak sizin onaylamanız gerekiyor.',
+               lead_tg='<b>{n}</b> adına yapılan <b>{p}</b> kaydı ve ödemesi yeni tarihlere aktarıldı. Katılımcı 18 yaşından küçük olduğu için güncel sözleşmeyi veli / yasal temsilci olarak sizin onaylamanız gerekiyor.',
+               lead_t='<b>{p}</b> kaydın ve ödemen yeni tarihlere aktarıldı. Program tarihi değiştiği için aşağıdaki güncel sözleşmeyi kendi adına okuyup onaylaman gerekiyor.',
                scroll='Onaylayabilmek için sözleşmeyi sonuna kadar kaydırarak oku.',
                cb='{c}’ni ve <a href="{pre}on-bilgilendirme/" target="_blank" rel="noopener">Ön Bilgilendirme Formu</a>’nu okudum, kabul ediyorum. <a href="{pre}kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum.',
                g='Veli / yasal temsilcinin adı soyadı', btn='Sözleşmeyi onayla', ok='Teşekkürler! Sözleşme onayın kaydedildi. Kaydın tamamlandı; program bilgilerini e-postayla göndereceğiz.',
@@ -16,6 +18,8 @@ T = {
     'en': dict(path='en/consent', legal='/en/legal/', title='Participation agreement', h='Accept your agreement', load='Loading…',
                lead='Your place on <b>{p}</b> has been paid with the Come Together registration. To complete your registration, please read and accept the agreement below in your own name.',
                lead_g='The place of <b>{n}</b> on <b>{p}</b> has been paid with the Come Together registration. As the participant is under 18, the agreement must be accepted by you as parent or legal guardian.',
+               lead_tg='The registration and payment of <b>{n}</b> for <b>{p}</b> have been moved to the new dates. As the participant is under 18, the updated agreement must be accepted by you as parent or legal guardian.',
+               lead_t='Your registration and payment for <b>{p}</b> have been moved to the new dates. As the dates have changed, please read and accept the updated agreement below in your own name.',
                scroll='Please scroll to the end of the agreement to accept it.',
                cb='I have read and accept the {c} and the <a href="{pre}on-bilgilendirme/" target="_blank" rel="noopener">Pre-Information Form</a>. I have read the <a href="{pre}kvkk/" target="_blank" rel="noopener">Privacy Notice</a>.',
                g='Full name of the parent / legal guardian', btn='Accept the agreement', ok='Thank you! Your acceptance has been recorded and your registration is complete. We will email you the programme details.',
@@ -45,7 +49,7 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function fail(m){$('main').innerHTML='<p class="msg err">'+m+'</p>'}
 (async()=>{try{const r=await fetch('/api/consent?b='+encodeURIComponent(b));if(!r.ok)return fail(T.bad);A=await r.json();
 if(A.done){$('main').innerHTML='<div class="okbox">'+T.done+'</div>';return}
-$('lead').innerHTML=(A.minor?T.lead_g:T.lead).replace('{p}',esc(A.program)).replace('{n}',esc(A.name));
+$('lead').innerHTML=(A.reason==='transfer'?(A.minor?T.lead_tg:T.lead_t):A.minor?T.lead_g:T.lead).replace('{p}',esc(A.program)).replace('{n}',esc(A.name));
 const cname=T[A.kind];$('cbt').innerHTML=T.cb.replace('{c}',cname).replace(/\\{pre\\}/g,T.legal);
 if(A.minor)$('gw').hidden=false;
 const h=await (await fetch(T.legal+(A.kind==='kamp'?'kamp':'atolye')+'-sozlesmesi/')).text();const d=new DOMParser().parseFromString(h,'text/html');const m=d.querySelector('main');

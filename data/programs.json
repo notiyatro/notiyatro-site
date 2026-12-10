@@ -95,7 +95,9 @@
       "pairNet": 40000,
       "vat": 20,
       "capacity": 36,
-      "lastSeats": 4
+      "lastSeats": 4,
+      "consentLink": true,
+      "consentSlug": "royal-central"
     },
     {
       "id": "moraitis-2027-05",

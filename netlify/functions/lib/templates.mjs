@@ -66,6 +66,14 @@ export const T = {
       ? { subject: `Your registration is confirmed · ${a.program}`, ...wrap('en', [...greet(a, 'en'), `We have received your payment and your place on <b>${esc(a.program)}</b> is confirmed.`, 'Before the programme starts, we will send you the schedule, venue details and everything you need to know by email and WhatsApp.', 'See you soon,<br>NO Tiyatro &amp; Vajra Theatre'], null) }
       : { subject: `Kaydın kesinleşti · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `Ödemen bize ulaştı; <b>${esc(a.program)}</b> kaydın kesinleşti.`, 'Program başlamadan önce program akışını, mekân bilgilerini ve bilmen gereken her şeyi e-posta ve WhatsApp üzerinden paylaşacağız.', 'Görüşmek üzere,<br>NO Tiyatro &amp; Vajra Theatre'], null) };
   },
+  // Önceki kayıttan yeni tarihe aktarım (ör. Royal Central Şubat → 23–25 Nisan 2027): ödeme geçerli, kayıt onaylı.
+  transferred(a, link) {
+    const en = a.lang === 'en';
+    const c = link ? (en ? ['One last step: as the programme dates have changed, please read and accept the updated participation agreement in your own name. It takes a minute.'] : ['Son bir adım kaldı: Program tarihi değiştiği için güncel katılım sözleşmesini kendi adına okuyup onaylaman gerekiyor. Bir dakikanı alır.']) : [];
+    return en
+      ? { subject: `Your registration has been moved to the new dates · ${a.program}`, ...wrap('en', [...greet(a, 'en'), `Your earlier registration and payment have been carried over to the new dates of <b>${esc(a.program)}</b>, and your place is confirmed. There is nothing more to pay.`, 'The hours, venue and tutors stay exactly the same; only the dates have changed, at Royal Central’s request.', ...c, 'Before the programme starts, we will send you the schedule and everything you need to know by email and WhatsApp.', 'See you soon,<br>NO Tiyatro &amp; Vajra Theatre'], link ? { href: link, label: 'Read and accept the agreement' } : null) }
+      : { subject: `Kaydın yeni tarihe aktarıldı · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `Önceki kaydın ve ödemen <b>${esc(a.program)}</b> programının yeni tarihlerine aktarıldı; kaydın onaylandı. Ek bir ödeme yapmana gerek yok.`, 'Saat, mekân ve eğitmenlerde hiçbir değişiklik yok; yalnızca tarih, Royal Central’ın talebi üzerine değişti.', ...c, 'Program başlamadan önce program akışını ve bilmen gereken her şeyi e-posta ve WhatsApp üzerinden paylaşacağız.', 'Görüşmek üzere,<br>NO Tiyatro &amp; Vajra Theatre'], link ? { href: link, label: 'Sözleşmeyi oku ve onayla' } : null) };
+  },
   // Kart / hediye çekiyle program ödemesi: sipariş bilgileriyle kayıt onayı (makbuz)
   receipt(o) {
     const en = o.lang === 'en';

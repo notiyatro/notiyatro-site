@@ -1,5 +1,5 @@
 // Yönetim paneli: başvuruları listele, onayla/reddet/ödendi işaretle
-import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp, requestPartnerConsent } from './lib/apps.mjs';
+import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp, requestPartnerConsent, consentLink } from './lib/apps.mjs';
 import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 import { removeApp } from './lib/remove.mjs';
@@ -25,10 +25,23 @@ export default async (req) => {
     const a = await store.get(clean(b.id, 40), { type: 'json' });
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
+    // Önceki kayıttan aktarım: ödeme daha önce yapılmış; kayıt "ödendi" olur, onay e-postası (gerekirse sözleşme bağlantısıyla) gider.
+    if (action === 'transfer') {
+      if (a.status === 'paid') return json(409, { error: 'already_paid' });
+      const now = new Date().toISOString();
+      if (!a.token) { a.token = newToken(); await tokens().set(a.token, a.id); }
+      Object.assign(a, { status: 'paid', paidAt: now, paidBy: 'transfer', transferNote: clean(b.note || '', 200) || null });
+      a.history = [...(a.history || []), { at: now, status: 'paid', by: 'panel · önceki kayıttan aktarıldı' }];
+      const needConsent = !(a.consent && a.consent.at);
+      const ok = b.notify === false ? false : await sendMail(a.email, M.transferred(a, needConsent ? consentLink(req, a) : null)).catch(() => false);
+      if (ok) { a.mails = [...(a.mails || []), { at: now, type: 'transfer' }]; if (needConsent) a.consentRequests = [...(a.consentRequests || []), { at: now, mail: true }]; }
+      await store.setJSON(a.id, a);
+      return json(200, { application: { ...a, payLink: payLink(req, a) }, mailed: ok, consentAsked: ok && needConsent });
+    }
     if (action === 'consentRequest') {
       if (a.consent && a.consent.at) return json(409, { error: 'already' });
       const payer = a.pairWith ? await store.get(a.pairWith, { type: 'json' }) : null;
-      const ok = await requestPartnerConsent(req, a, payer ? payer.name : '', sendMail, M);
+      const ok = a.paidBy === 'transfer' ? await (async () => { const r = await sendMail(a.email, M.transferred(a, consentLink(req, a))).catch(() => false); a.consentRequests = [...(a.consentRequests || []), { at: new Date().toISOString(), mail: !!r }]; await store.setJSON(a.id, a); return r; })() : await requestPartnerConsent(req, a, payer ? payer.name : '', sendMail, M);
       return json(ok ? 200 : 502, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, mailed: ok });
     }
     // Birlikte Gel: bu başvurunun ücretini, aynı programda ödemiş olan arkadaşı ikisi adına ödedi.
