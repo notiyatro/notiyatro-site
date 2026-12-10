@@ -8,7 +8,9 @@
 // Şablon henüz onaylanmamışsa gönderim başarısız olur ve sessizce geçilir (e-posta yine gider).
 import { waReady, waId, getChat, sendTemplate } from './wa.mjs';
 
-const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu'], paid: ['WA_TPL_PAID', 'odeme_alindi'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma'] };
+const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v2'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v2'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v2'], paid: ['WA_TPL_PAID', 'odeme_alindi_v2'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma'] };
+// Yeni şablonlar Meta onayını beklerken eski onaylı şablonla gönderilir.
+const LEGACY = { received: 'basvuru_alindi', approved: 'basvuru_onaylandi', rejected: 'basvuru_sonucu', paid: 'odeme_alindi' };
 const PREVIEW = {
   received: (p) => `Başvuru alındı bildirimi: ${p[1]}`,
   approved: (p) => `Başvuru onay bildirimi: ${p[1]} · ${p[2]}`,
@@ -25,11 +27,14 @@ export async function waNotify(app, kind, { program, link, hon } = {}) {
     if (!to) return false;
     const chat = await getChat(to);
     if (chat?.optOut) return false;
-    const first = String((app.guardian?.name && app.minor ? app.guardian.name : app.name) || '').trim().split(/\s+/)[0] || '';
+    const raw = String((app.guardian?.name && app.minor ? app.guardian.name : app.name) || '').trim().split(/\s+/)[0] || '';
+    const w = raw.replace(/[^\p{L}'’-]/gu, '');
+    const first = w ? w.charAt(0).toLocaleUpperCase('tr') + w.slice(1).toLocaleLowerCase('tr') : '';
     const lang = app.lang === 'en' ? 'en' : 'tr';
     const params = [kind === 'reminder' && lang === 'tr' && hon ? `${first} ${hon}` : first, program || app.program || ''];
     if (kind === 'approved' || kind === 'reminder') params.push(link || '');
-    const r = await sendTemplate(to, name, lang, params, 'system', PREVIEW[kind](params));
+    let r = await sendTemplate(to, name, lang, params, 'system', PREVIEW[kind](params));
+    if (!r.ok && LEGACY[kind] && LEGACY[kind] !== name) r = await sendTemplate(to, LEGACY[kind], lang, params, 'system', PREVIEW[kind](params));
     return r.ok;
   } catch (e) {
     console.error('wa notify', kind, e.message);
@@ -41,24 +46,24 @@ export async function waNotify(app, kind, { program, link, hon } = {}) {
 const EX = { tr: ['Ayşe Hanım', 'Prague Film School — Acting for Film', 'https://notiyatro.com/odeme/?b=ornek'], en: ['Ayşe', 'Prague Film School — Acting for Film', 'https://notiyatro.com/en/payment/?b=sample'] };
 export const TEMPLATE_TEXT = {
   received: {
-    tr: 'Merhaba {{1}}, NO Tiyatro’ya {{2}} için yaptığın başvuru bize ulaştı. Ekibimiz başvurunu değerlendirip sana e-posta ve WhatsApp üzerinden dönüş yapacak. Teşekkürler!',
-    en: 'Hi {{1}}, we have received your application for {{2}} at NO Tiyatro. Our team will review it and get back to you by email and WhatsApp. Thank you!',
+    tr: 'Merhaba *{{1}}*,\n\n*{{2}}* başvurun bize ulaştı, teşekkürler!\n\nEkibimiz başvurunu özenle inceliyor. Sonucu birkaç gün içinde e-posta ve WhatsApp üzerinden sana bildireceğiz.\n\nSevgiyle,\n*NO Tiyatro*',
+    en: 'Hello *{{1}}*,\n\nYour application for *{{2}}* has reached us, thank you!\n\nOur team is reviewing it with care. We will let you know the outcome by email and WhatsApp within a few days.\n\nWarm regards,\n*NO Tiyatro*',
   },
   approved: {
-    tr: 'Merhaba {{1}}, {{2}} başvurun onaylandı! Kaydını tamamlamak için ödemeni şu bağlantıdan yapabilirsin: {{3}} Ayrıntılar e-posta adresine de gönderildi.',
-    en: 'Hi {{1}}, your application for {{2}} has been approved! To complete your registration, you can pay here: {{3}} The details have also been sent to your email.',
+    tr: 'Merhaba *{{1}}*,\n\nGüzel bir haberimiz var: *{{2}}* başvurun onaylandı!\n\nYerini kesinleştirmek için ödemeni aşağıdaki bağlantıdan tamamlayabilirsin. Kontenjan ödeme sırasına göre doluyor.\n\n💳 *Ödeme bağlantın*\n{{3}}\n\nTüm ayrıntıları e-posta adresine de gönderdik.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
+    en: 'Hello *{{1}}*,\n\nGood news: your application for *{{2}}* has been approved!\n\nTo secure your place, please complete your payment using the link below. Places are confirmed in order of payment.\n\n💳 *Your payment link*\n{{3}}\n\nWe have also sent all the details to your email.\n\nSee you on stage,\n*NO Tiyatro*',
   },
   rejected: {
-    tr: 'Merhaba {{1}}, {{2}} başvurun için teşekkür ederiz. Programın sınırlı kontenjanı nedeniyle bu dönem başvurunu olumlu değerlendiremedik. Ayrıntıları e-posta adresine gönderdik.',
-    en: 'Hi {{1}}, thank you for applying to {{2}}. Due to the limited number of places, we are unable to offer you a place this time. We have sent the details to your email.',
+    tr: 'Merhaba *{{1}}*,\n\n*{{2}}* için başvurduğun ve bu yolculuğu bizimle paylaşmak istediğin için teşekkür ederiz.\n\nProgramın kontenjanı sınırlı olduğundan bu dönem başvurunu olumlu değerlendiremedik. Yeni atölye ve kamplarımızda seni aramızda görmeyi çok isteriz.\n\nAyrıntıları e-posta adresine gönderdik.\n\nSevgiyle,\n*NO Tiyatro*',
+    en: 'Hello *{{1}}*,\n\nThank you for applying to *{{2}}* and for wanting to share this journey with us.\n\nAs places are limited, we are unable to offer you a place this time. We would love to welcome you to one of our upcoming workshops or camps.\n\nWe have sent the details to your email.\n\nWarm regards,\n*NO Tiyatro*',
   },
   reminder: {
     tr: 'Merhaba *{{1}}*,\n\n*{{2}}* başvurunuzu onaylamaktan mutluluk duyduk. Ödemenin henüz tamamlanmadığını gördük; gözden kaçmış olabilir diye küçük bir hatırlatma yapmak istedik.\n\n💳 *Ödeme bağlantınız*\n{{3}}\n\nPlanlarınız değiştiyse hiç sorun değil, bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*',
     en: 'Hello *{{1}}*,\n\nWe were delighted to approve your application for *{{2}}*. We noticed the payment has not been completed yet, so here is a gentle reminder in case it slipped through.\n\n💳 *Your payment link*\n{{3}}\n\nIf your plans have changed, no problem at all, just reply to this message.\n\nWarm regards,\n*NO Tiyatro*',
   },
   paid: {
-    tr: 'Merhaba {{1}}, {{2}} ödemen alındı ve kaydın tamamlandı. Program bilgileri e-posta adresine gönderildi. Görüşmek üzere!',
-    en: 'Hi {{1}}, we have received your payment for {{2}} and your registration is complete. The programme details have been sent to your email. See you soon!',
+    tr: 'Merhaba *{{1}}*,\n\nÖdemen bize ulaştı, *{{2}}* kaydın kesinleşti. ✓\n\nProgram bilgilerini e-posta adresine gönderdik. Tarih yaklaştığında saat, mekân ve hazırlık notlarını ayrıca paylaşacağız.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
+    en: 'Hello *{{1}}*,\n\nWe have received your payment, and your place on *{{2}}* is confirmed. ✓\n\nWe have sent the programme details to your email. Closer to the date, we will share the schedule, venue and preparation notes.\n\nSee you on stage,\n*NO Tiyatro*',
   },
 };
 export const templateName = (kind) => process.env[TPL[kind][0]] || TPL[kind][1];
