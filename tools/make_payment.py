@@ -1191,8 +1191,9 @@ def admin_page():
     const d = await r.json(); APPS = APPS.map(o => o.id === d.application.id ? d.application : o); renderApps();
     if (act === 'approve') {
       const o = d.application;
-      if (d.mailed) { if (confirm('Onaylandı. Ödeme linki ' + o.email + ' adresine hello@notiyatro.com\'dan e-postayla gönderildi. WhatsApp\'tan da göndermek ister misin?')) window.open(waLink(o), '_blank', 'noopener'); }
-      else if (confirm('Onaylandı. Ödeme linkini şimdi WhatsApp\'tan göndermek ister misin?')) window.open(waLink(o), '_blank', 'noopener');
+      const via = [d.mailed ? 'e-postayla (' + o.email + ')' : '', d.wa ? 'WhatsApp\'tan' : ''].filter(Boolean).join(' ve ');
+      if (d.wa) alert('Onaylandı. Ödeme linki ' + via + ' otomatik olarak gönderildi.');
+      else if (confirm('Onaylandı.' + (d.mailed ? ' Ödeme linki ' + via + ' gönderildi.' : ' E-posta gönderilemedi.') + ' Kişi WhatsApp bildirimlerine izin vermediği için WhatsApp mesajı otomatik gitmedi. Ödeme linkini kendi WhatsApp\'ından göndermek ister misin?')) window.open(waLink(o), '_blank', 'noopener');
     }
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {

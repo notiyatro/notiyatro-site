@@ -44,21 +44,21 @@ export default async (req) => {
     a.status = map[action];
     if (typeof b.note === 'string') a.note = clean(b.note, 500);
     a.history = [...(a.history || []), { at: now, status: a.status, by: 'panel' }];
-    let mailed = false;
+    let mailed = false, waSent = false;
     const notify = b.notify !== false;
     if (action === 'approve') {
       if (!a.token) { a.token = newToken(); await tokens().set(a.token, a.id); }
       a.approvedAt = now;
-      if (notify) { mailed = await sendMail(a.email, M.approved(a, payLink(req, a))); if (await waNotify(a, 'approved', { link: payLink(req, a) })) a.waSent = [...(a.waSent || []), { at: now, type: 'approved' }]; }
+      if (notify) { mailed = await sendMail(a.email, M.approved(a, payLink(req, a))); if ((waSent = await waNotify(a, 'approved', { link: payLink(req, a) }))) a.waSent = [...(a.waSent || []), { at: now, type: 'approved' }]; }
     }
-    if (action === 'reject' && notify) { mailed = await sendMail(a.email, M.rejected(a)); if (await waNotify(a, 'rejected')) a.waSent = [...(a.waSent || []), { at: now, type: 'rejected' }]; }
+    if (action === 'reject' && notify) { mailed = await sendMail(a.email, M.rejected(a)); if ((waSent = await waNotify(a, 'rejected'))) a.waSent = [...(a.waSent || []), { at: now, type: 'rejected' }]; }
     if (action === 'paid') {
-      a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if (await waNotify(a, 'paid')) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
+      a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
       if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, 'panel · Birlikte Gel'); if (p && notify) await sendMail(p.email, M.paid(p)).catch(() => {}); }
     }
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];
     await store.setJSON(a.id, a);
-    return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, mailed });
+    return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, mailed, wa: waSent });
   }
   return json(405, { error: 'method' });
 };
