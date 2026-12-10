@@ -83,3 +83,16 @@ export async function findAppForOrder(order) {
   const m = list.filter(hit);
   return m.length === 1 ? m[0] : null;
 }
+
+// Birlikte Gel: ücreti arkadaşı ödeyen katılımcıya kendi sözleşme onayı için bağlantı gönderilir.
+export const consentLink = (req, a) => `${siteUrl(req)}${a.lang === 'en' ? '/en/consent/' : '/onay/'}?b=${a.token}`;
+export async function requestPartnerConsent(req, a, payerName, sendMail, T) {
+  if (!a || (a.consent && a.consent.at)) return false;
+  if (!a.token) { a.token = newToken(); await tokens().set(a.token, a.id); }
+  const ok = await sendMail(a.email, T.pairConsent(a, consentLink(req, a), payerName)).catch(() => false);
+  const now = new Date().toISOString();
+  a.consentRequests = [...(a.consentRequests || []), { at: now, mail: !!ok }];
+  if (ok) a.mails = [...(a.mails || []), { at: now, type: 'pair_consent' }];
+  await apps().setJSON(a.id, a);
+  return !!ok;
+}

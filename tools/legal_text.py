@@ -13,6 +13,10 @@ SELLER = '''<dl class="lg-firm">
 <div><dt>Telefon / WhatsApp</dt><dd>+90 530 480 82 92</dd></div>
 </dl>'''
 
+PAIR_TR = '''<p>{N}. <b>Birlikte Gel (iki kişilik kayıt).</b> Birlikte Gel, iki katılımcının aynı programa birlikte, iki kişilik indirimli fiyatla kaydolmasını sağlayan kayıt türüdür. Katılım bedeli katılımcılardan biri tarafından ikisi adına ya da her biri tarafından ayrı ayrı ödenebilir.</p>
+<p>{N}.1. İkisi adına ödeme yapan katılımcı, diğer katılımcının ad, e-posta ve telefon bilgilerini onun bilgisi ve izniyle paylaştığını beyan eder. Ödemeyi yapan katılımcının işbu sözleşmeye verdiği onay yalnızca kendisi için geçerlidir.</p>
+<p>{N}.2. Diğer katılımcıya, işbu sözleşmeyi ve Ön Bilgilendirme Formu’nu kendi adına okuyup onaylaması için e-postayla bir onay bağlantısı gönderilir. Her iki katılımcı da sözleşmeyi ayrı ayrı onaylar. Organizasyon, sözleşmeyi onaylamamış katılımcının programa katılımını onay alınana kadar askıya alma hakkını saklı tutar.</p>
+<p>{N}.3. Birlikte Gel fiyatı iki kişilik kayıt için geçerlidir. Katılımcılardan birinin kaydını iptal etmesi halinde iptal, iade ve devir koşulları (madde 4) o katılımcıya düşen pay, yani ödenen toplam bedelin yarısı üzerinden uygulanır; diğer katılımcının kaydı aynı koşullarla devam eder. İade, ödemenin yapıldığı karta ya da havaleyi gönderen hesaba yapılır.</p>'''
 ONE_WS = '''<p>2.4. Kamp programında birden fazla atölyenin (örneğin oyunculuk, yönetmenlik ve yazarlık) eş zamanlı yürütüldüğü hallerde her katılımcı, kamp boyunca yalnızca başvuru sırasında seçtiği ve Organizasyon tarafından onaylanan <b>tek bir atölyeye</b> katılır. Katılım bedeli yalnızca bu atölyeyi kapsar; katılımcı diğer atölyelere katılma, bu atölyeleri izleme veya atölyeler arasında geçiş yapma hakkına sahip değildir. Atölye değişikliği talebi kamp başlangıcından önce yazılı olarak iletilir ve kontenjan durumuna göre Organizasyonun takdirindedir.</p>'''
 def contract(kind):
     camp = kind == 'kamp'
@@ -20,6 +24,7 @@ def contract(kind):
     ev = 'kamp' if camp else 'atölye'
     Ev = 'Kamp' if camp else 'Atölye'
     one = '\n' + ONE_WS if camp else ''
+    one += '\n' + PAIR_TR.replace('{N}', '2.5' if camp else '2.4')
     return f'''
 <p class="lg-meta">Mesafeli hizmet sözleşmesi · Kendi isteğinle iptalde iade süresi: <b>programdan {days} gün öncesine kadar</b></p>
 <p>No Yapım ve Organizasyon Limited Şirketi tarafından düzenlenen International Stage Lab. programları, uluslararası sanatçılar ile katılımcılar arasında kültürel ve sanatsal paylaşımı teşvik etmeyi amaçlayan eğitim ve etkileşim programlarıdır. İşbu sözleşme, katılımcının kayıt olduğu programa katılımına ilişkin hak ve yükümlülükleri düzenlemektedir.</p>

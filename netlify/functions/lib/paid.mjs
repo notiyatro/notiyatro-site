@@ -1,6 +1,6 @@
 // Ödeme tamamlandığında yapılacak işler (kart callback'i ve hediye çekiyle 0 TL'lik kayıtlar ortak kullanır).
 import { orders } from './store.mjs';
-import { apps, syncPartnerApp, findAppForOrder } from './apps.mjs';
+import { apps, syncPartnerApp, findAppForOrder, requestPartnerConsent } from './apps.mjs';
 import { customerMail, adminMail } from './shopmail.mjs';
 import { sendMail } from './mail.mjs';
 import { T } from './templates.mjs';
@@ -38,6 +38,7 @@ export async function afterPaid(order) {
       if (order.partnerAppId) {
         const p = await syncPartnerApp(order.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', orderId, pair: true, pairWith: a.id, program: order.program }, `Birlikte Gel · ${a.name} ödedi`);
         if (p) await sendMail(p.email, T.receipt({ ...order, lang: p.lang || order.lang, name: p.name, partner: { name: a.name } })).catch((e) => console.error('partner mail', e));
+        if (p) await requestPartnerConsent({ url: process.env.URL || 'https://notiyatro.com' }, p, a.name, sendMail, T).catch((e) => console.error('pair consent', e));
       }
     }
   }

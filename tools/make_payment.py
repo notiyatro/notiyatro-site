@@ -1078,7 +1078,7 @@ def admin_page():
   let APP_MODE = 'apps';
   const isBank = o => o.status === 'paid' && !['card', 'gift', 'pair'].includes(o.paidBy);
   const filtered = () => { const s = APP_MODE === 'bank' ? '' : $('ast').value, p = $('apr').value, q = $('aq').value.toLowerCase();
-    return APPS.filter(o => (APP_MODE === 'bank' ? isBank(o) : (s ? (s === 'overdue' ? overdue(o) : o.status === s) : o.status !== 'paid')) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
+    return APPS.filter(o => (APP_MODE === 'bank' ? isBank(o) : (s ? (s === 'overdue' ? overdue(o) : o.status === s) : (q || o.status !== 'paid'))) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
   function waLink(o) {
     const msg = o.lang === 'en'
       ? `Hi ${o.name.split(' ')[0]}, your application for ${o.program} has been approved! You can complete your registration and see the payment details here: ${o.payLink}`
@@ -1110,7 +1110,7 @@ def admin_page():
       : o.pairWith ? [['Birlikte Gel', `Ödemeyi <b>${esc(payer ? payer.name : '')}</b> ikisi adına yaptı${payer ? ' (' + (payer.paidBy === 'card' ? 'kartla' : 'havaleyle') + ')' : ''} · başvuru ${esc(o.pairWith)}`, true]] : [];
     const ckind = o.programId && /^isc-/.test(o.programId) ? 'Kamp Katılım Sözleşmesi' : 'Atölye Katılım Sözleşmesi';
     const consentRow = o.consent && o.consent.at ? [['Sözleşme onayı', `<b style="color:#1d7f4e">✓ ${ckind} ve Ön Bilgilendirme Formu onaylandı</b> · ${esc(dt(o.consent.at))} · ${o.consent.by === 'guardian' ? 'veli: ' : ''}${esc(o.consent.name || '')} · IP ${esc(o.consent.ip || '-')}${o.paidBy === 'card' ? ' · kartlı ödemede' : o.status === 'payment_reported' || (o.status === 'paid' && !['card','pair','gift'].includes(o.paidBy)) ? ' · havale bildiriminde' : ''}`, true]]
-      : o.pairWith ? [['Sözleşme onayı', '<b style="color:#7a5600">Kendi onayı yok</b> · Sözleşmeyi Birlikte Gel ödemesini yapan arkadaşı onayladı. Bu kişinin de onayı gerekirse e-postayla onaylatın.', true]]
+      : o.pairWith ? [['Sözleşme onayı', `<b style="color:#7a5600">Henüz kendi onayı yok</b> · Ücreti Birlikte Gel ile arkadaşı ödedi; sözleşmeyi kendisinin de onaylaması gerekiyor.${(o.consentRequests || []).length ? ` Onay bağlantısı gönderildi: ${esc(dt(o.consentRequests[o.consentRequests.length - 1].at))}${o.consentRequests[o.consentRequests.length - 1].mail ? '' : ' (e-posta gitmedi)'}.` : ' Onay bağlantısı henüz gönderilmedi.'} <button class="btn ghost" data-consentreq="${o.id}" style="margin-left:6px;padding:4px 12px;font-size:12px">Sözleşme onayı iste</button>`, true]]
       : ['paid', 'payment_reported'].includes(o.status) ? [['Sözleşme onayı', '<b style="color:#E4452F">Kayıt yok</b> · Bu ödeme panelden elle işaretlendi ya da onay kaydı tutulmadan önce yapıldı. Gerekirse sözleşmeyi e-postayla onaylatın.', true]] : [];
     const info = [...consentRow, ...pairRows, ...(o.trackLabel ? [['Kamp atölyesi', `<b style="color:#E4452F">${esc(o.trackLabel)}</b>`, true]] : []), ...(o.hon ? [['Hitap', esc(o.name.split(' ')[0] + ' ' + o.hon)]] : []), ...(o.guardian && o.guardian.hon ? [['Veliye hitap', esc(o.guardian.name.split(' ')[0] + ' ' + o.guardian.hon)]] : []), ...(o.guardian ? [['Veli / yasal temsilci', `<b>${esc(o.guardian.name)}</b> · ${esc(REL[o.guardian.relation] || o.guardian.relation || '')} · <a href="https://wa.me/${phoneWa(o.guardian.phone)}" target="_blank" rel="noopener">${esc(o.guardian.phone)}</a> · <a href="mailto:${esc(o.guardian.email)}">${esc(o.guardian.email)}</a>${o.filledBy === 'guardian' ? ' <small>(formu veli doldurdu)</small>' : ' <small>(formu katılımcı doldurdu)</small>'}`, true]] : []), ['Doğum tarihi', o.birth ? `${o.birth} (${age(o.birth)} yaş)` : ''], ['Şehir', o.city], [o.guardian ? 'E-posta (veli · yazışma)' : 'E-posta', `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`, true], ...(o.participantEmail || o.participantPhone ? [['Katılımcının kendi iletişimi', esc([o.participantEmail, o.participantPhone].filter(Boolean).join(' · '))]] : []), [o.guardian ? 'Telefon (veli)' : 'Telefon', `<a href="https://wa.me/${phoneWa(o.phone)}" target="_blank" rel="noopener">${esc(o.phone)}</a>`, true], ['Instagram', o.instagram], ['İngilizce', o.english], ['Öğrenci', o.student === 'yes' ? 'Evet' : o.student === 'no' ? 'Hayır' : ''], ['Okul / bölüm', o.school], ['Katıldığı eğitimler', o.last], ['Bilgilendirme izni', o.marketing ? 'Evet' : 'Hayır']]
       .concat([['Uyarı', o.suspect ? 'Otomatik bot kontrolüne takıldı (gizli alan dolu ya da çok hızlı gönderim). Gerçek biri olabilir, kontrol et.' : '']])
@@ -1129,7 +1129,7 @@ def admin_page():
     if (APP_MODE === 'bank') { const B = APPS.filter(isBank), sum = B.reduce((t, o) => t + (Number(o.amountDue) || 0), 0), miss = B.filter(o => !(Number(o.amountDue) > 0)).length;
       const ppl = B.reduce((t, o) => t + (o.pair ? 2 : 1), 0);
       $('astats').innerHTML = `<div><b>${B.length}</b>havale ödemesi</div><div><b>${ppl}</b>kişi (Birlikte Gel 2 kişi sayılır)</div><div><b>${money(sum, 'TRY')}</b>havale tahsilatı</div>` + (miss ? `<div><b>${miss}</b>tutarı kayıtlı değil (panelden elle ödendi)</div>` : '');
-      $('alist').innerHTML = list.map(card).join('') || '<p>Havale ile ödenmiş başvuru yok.</p>'; return; }
+      $('alist').innerHTML = list.flatMap(o => [o, ...APPS.filter(x => x.pairWith === o.id)]).map(card).join('') || '<p>Havale ile ödenmiş başvuru yok.</p>'; return; }
     $('astats').innerHTML = [['pending','Yeni'],['approved','Ödeme bekleniyor'],['payment_reported','Ödeme bildirildi'],['paid','Ödendi'],['rejected','Reddedildi']].map(([k, l]) => `<div><b>${c(k)}</b>${l}</div>`).join('') + (MAIL ? '<div class="okm">Otomatik e-posta açık · hello@notiyatro.com</div>' : '<div class="warn">Otomatik e-posta henüz kurulmadı: onaydan sonra linki WhatsApp\'tan gönder.</div>');
     $('alist').innerHTML = list.map(card).join('') || '<p>Başvuru yok.</p>';
   }
@@ -1163,6 +1163,10 @@ def admin_page():
     load();
   });
   $('alist').addEventListener('click', async e => {
+    const cr = e.target.closest('[data-consentreq]');
+    if (cr) { cr.disabled = true; const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: cr.dataset.consentreq, action: 'consentRequest'})}).catch(() => null);
+      if (!r || !r.ok) { alert(r && r.status === 409 ? 'Bu kişi sözleşmeyi zaten onaylamış.' : 'E-posta gönderilemedi, tekrar dene.'); cr.disabled = false; return; }
+      const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x); renderApps(); alert('Sözleşme onay bağlantısı e-postayla gönderildi.'); return; }
     const pp = e.target.closest('[data-pairpaid]');
     if (pp) {
       const o = APPS.find(x => x.id === pp.dataset.pairpaid); if (!o) return;
@@ -1174,7 +1178,7 @@ def admin_page():
       const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: o.id, action: 'pairPaid', payerId: pick.id})}).catch(() => null);
       if (!r || !r.ok) { alert('Eşleştirme yapılamadı, tekrar dene.'); pp.disabled = false; return; }
       const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x.id === d.payer.id ? { ...d.payer, payLink: x.payLink } : x); renderApps();
-      alert(`${o.name} ödendi olarak işaretlendi ve ${pick.name} ile Birlikte Gel olarak eşleşti.` + (d.wa ? ' WhatsApp bildirimi gönderildi.' : '') + (d.mailed ? ' E-posta gönderildi.' : ''));
+      alert(`${o.name} ödendi olarak işaretlendi ve ${pick.name} ile Birlikte Gel olarak eşleşti.` + (d.wa ? ' WhatsApp bildirimi gönderildi.' : '') + (d.mailed ? ' E-posta gönderildi.' : '') + (d.consentAsked ? ' Sözleşme onay bağlantısı da e-postayla gönderildi.' : ''));
       return;
     }
     const cvb = e.target.closest('[data-cv]');

@@ -29,6 +29,12 @@ function greet(a, lang) {
 }
 
 export const T = {
+  // Birlikte Gel: ücreti arkadaşı ödeyen katılımcıdan kendi sözleşme onayı istenir.
+  pairConsent(a, link, payerName) {
+    return a.lang === 'en'
+      ? { subject: `Please accept your participation agreement · ${a.program}`, ...wrap('en', [...greet(a, 'en'), `Your place on <b>${esc(a.program)}</b> has been paid by <b>${esc(payerName)}</b> with the Come Together registration. Welcome!`, 'To complete your registration, the participation agreement must also be accepted in your own name. It takes a minute: open the link, read the agreement and confirm.', 'Thank you,<br>NO Tiyatro'], { href: link, label: 'Read and accept the agreement' }) }
+      : { subject: `Katılım sözleşmeni onaylar mısın? · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `<b>${esc(a.program)}</b> kaydının ücretini Birlikte Gel ile <b>${esc(payerName)}</b> ödedi. Aramıza hoş geldin!`, 'Kaydının tamamlanması için katılım sözleşmesinin senin adına da onaylanması gerekiyor. Bir dakikanı alır: bağlantıyı aç, sözleşmeyi oku ve onayla.', 'Teşekkürler,<br>NO Tiyatro'], { href: link, label: 'Sözleşmeyi oku ve onayla' }) };
+  },
   // Ödeme hatırlatması (onaydan 24 saat sonra, panelden elle). hon: 'Bey' | 'Hanım' | '' — kibar, baskısız.
   reminder(a, link, hon) {
     const who = a.guardian && a.guardian.name ? a.guardian.name : a.name;

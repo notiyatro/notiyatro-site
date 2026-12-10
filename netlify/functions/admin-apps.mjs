@@ -1,5 +1,5 @@
 // Yönetim paneli: başvuruları listele, onayla/reddet/ödendi işaretle
-import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp } from './lib/apps.mjs';
+import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp, requestPartnerConsent } from './lib/apps.mjs';
 import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 import { removeApp } from './lib/remove.mjs';
@@ -25,6 +25,12 @@ export default async (req) => {
     const a = await store.get(clean(b.id, 40), { type: 'json' });
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
+    if (action === 'consentRequest') {
+      if (a.consent && a.consent.at) return json(409, { error: 'already' });
+      const payer = a.pairWith ? await store.get(a.pairWith, { type: 'json' }) : null;
+      const ok = await requestPartnerConsent(req, a, payer ? payer.name : '', sendMail, M);
+      return json(ok ? 200 : 502, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, mailed: ok });
+    }
     // Birlikte Gel: bu başvurunun ücretini, aynı programda ödemiş olan arkadaşı ikisi adına ödedi.
     if (action === 'pairPaid') {
       const payer = await store.get(clean(b.payerId, 40), { type: 'json' });
@@ -44,7 +50,8 @@ export default async (req) => {
       if (notify) { mailed = await sendMail(a.email, M.paid(a)).catch(() => false); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
       if (mailed) a.mails = [...(a.mails || []), { at: now, type: 'paid' }];
       await store.setJSON(a.id, a);
-      return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, payer, mailed, wa: waSent });
+      const consentAsked = notify ? await requestPartnerConsent(req, a, payer.name, sendMail, M).catch(() => false) : false;
+      return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, payer, mailed, wa: waSent, consentAsked });
     }
     if (action === 'remind') {
       if (a.status !== 'approved' || !a.token) return json(409, { error: 'not_waiting' });
@@ -75,7 +82,7 @@ export default async (req) => {
     if (action === 'reject' && notify) { mailed = await sendMail(a.email, M.rejected(a)); if ((waSent = await waNotify(a, 'rejected'))) a.waSent = [...(a.waSent || []), { at: now, type: 'rejected' }]; }
     if (action === 'paid') {
       a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
-      if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, 'panel · Birlikte Gel'); if (p && notify) await sendMail(p.email, M.paid(p)).catch(() => {}); }
+      if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, 'panel · Birlikte Gel'); if (p && notify) { await sendMail(p.email, M.paid(p)).catch(() => {}); await requestPartnerConsent(req, p, a.name, sendMail, M).catch(() => {}); } }
     }
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];
     await store.setJSON(a.id, a);

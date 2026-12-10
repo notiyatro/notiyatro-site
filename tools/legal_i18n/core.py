@@ -12,7 +12,7 @@ def seller(lg):
 def fill(lg, s, kind=None):
     m = mod(lg)
     s = s.replace('{SELLER}', seller(lg)).replace('{RETURN_ADDR}', RETURN_ADDR).replace('{days}', '45')
-    s = s.replace('{CAMP_ONE}', ('\n' + m.CAMP_ONE) if kind == 'kamp' else '')
+    s = s.replace('{CAMP_ONE}', (('\n' + m.CAMP_ONE) if kind == 'kamp' else '') + ('\n' + m.PAIR.replace('{N}', '2.5' if kind == 'kamp' else '2.4') if kind in ('kamp', 'atolye') else ''))
     if kind: s = s.replace('{ev}', m.UI['ev'][kind]).replace('{Ev}', m.UI['Ev'][kind])
     return s
 def membership(lg, mb=None):
