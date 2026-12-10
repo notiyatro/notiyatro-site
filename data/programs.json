@@ -94,7 +94,8 @@
       "pair": 48000,
       "pairNet": 40000,
       "vat": 20,
-      "capacity": 36
+      "capacity": 36,
+      "lastSeats": 4
     },
     {
       "id": "moraitis-2027-05",

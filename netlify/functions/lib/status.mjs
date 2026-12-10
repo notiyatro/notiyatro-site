@@ -32,7 +32,10 @@ export async function computeStatus() {
     else if (p.pre === true) state = 'pre';
     else if (cap && left === 0) state = 'full';
     else if (cap && left <= Math.max(3, Math.ceil(cap * 0.2))) state = 'few';
-    out[p.id] = { state, left: state === 'few' && mode === 'auto' ? left : null, cap, paid, held, offline, taken, mode };
+    // programs.json "lastSeats": sitede en fazla bu kadar yer kaldığını gösterir (ör. Royal Central "Son 4 yer").
+    let shown = left;
+    if (mode === 'auto' && p.lastSeats && (state === 'open' || state === 'few') && left > 0) { shown = Math.min(left, p.lastSeats); state = 'few'; }
+    out[p.id] = { state, left: state === 'few' && mode === 'auto' ? shown : null, cap, paid, held, offline, taken, mode };
   }
   return out;
 }
