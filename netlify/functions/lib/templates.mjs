@@ -1,7 +1,7 @@
 // E-posta metinleri (TR / EN). Hepsi hello@notiyatro.com'dan gider.
 const WA = '+90 530 480 82 92';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const first = (n) => String(n || '').trim().split(/\s+/)[0];
+const first = (n) => String(n || '').trim().split(/\s+/)[0].replace(/[.,;:!?]+$/, '');
 
 function wrap(lang, paras, button) {
   const html = `<!doctype html><html><body style="margin:0;background:#f4f2ea;font-family:Helvetica,Arial,sans-serif;color:#111">
