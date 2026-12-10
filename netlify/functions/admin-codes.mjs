@@ -18,7 +18,7 @@ export default async (req) => {
     else {
       if (b.isNew && old) return json(409, { error: 'exists' });
       // Hediye çekinin tutarı/bakiyesi panelden değişmez; yalnızca bitiş tarihi, not ve durum düzenlenir.
-      if (old && old.type === 'gift') { await s.setJSON(code, { ...old, until: day(b.until) || old.until, note: clean(b.note, 120) || old.note, active: b.active !== false }); return json(200, { ok: true }); }
+      if (old && old.type === 'gift') { const types = Array.isArray(b.types) ? b.types.filter((x) => ['atolye', 'kamp'].includes(x)) : old.types; await s.setJSON(code, { ...old, until: day(b.until) || old.until, note: clean(b.note, 120) || old.note, active: b.active !== false, ...(types ? { types } : {}) }); return json(200, { ok: true }); }
       // Panelden tanımlanan hediye çeki: bakiyeli, birden fazla ödemede kullanılabilir.
       if (b.isNew && b.type === 'gift') {
         const amt = Math.round(Number(b.value));

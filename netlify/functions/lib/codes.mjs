@@ -31,6 +31,7 @@ export async function evaluate(raw, program, email, phone, name) {
   if (c.until && now > new Date(c.until + 'T23:59:59+03:00').getTime()) return { ok: false, reason: 'expired' };
   if (c.maxUses && (c.uses || 0) >= c.maxUses) return { ok: false, reason: 'used_up' };
   if (Array.isArray(c.programs) && c.programs.length && !c.programs.includes(program.id)) return { ok: false, reason: 'program' };
+  if (Array.isArray(c.types) && c.types.length && !c.types.includes(program.type || 'atolye')) return { ok: false, reason: 'program' };
   if (Array.isArray(c.allow) && c.allow.length) {
     if (!email && !phone && !name) return { ok: false, reason: 'need_contact' };
     if (!listed(c, email, phone, name)) return { ok: false, reason: 'not_listed' };
