@@ -31,7 +31,7 @@ export async function afterPaid(order) {
     if (a && a.status !== 'paid') {
       const now = new Date().toISOString(), by = order.amount > 0 ? 'card' : 'gift';
       const pairFields = order.pair ? { pair: true, partner: order.partner, partnerAppId: order.partnerAppId || null, seats: order.partnerAppId ? 1 : 2, program: order.program } : {};
-      await apps().setJSON(a.id, { ...a, ...pairFields, status: 'paid', paidAt: now, paidBy: by, orderId, consent: a.consent || order.consent || null, history: [...(a.history || []), { at: now, status: 'paid', by }] });
+      await apps().setJSON(a.id, { ...a, ...pairFields, status: 'paid', paidAt: now, paidBy: by, orderId, consent: a.consent || order.consent || (order.acceptance && order.acceptance.at ? { by: 'participant', name: order.name, at: order.acceptance.at, ip: order.acceptance.ip || null, orderId } : null), history: [...(a.history || []), { at: now, status: 'paid', by }] });
       await sendMail(a.email, T.receipt({ ...order, lang: order.lang || a.lang, program: order.program || a.program, name: order.name || a.name })).catch((e) => console.error('paid mail', e));
       await waNotify({ ...a, lang: order.lang || a.lang }, 'paid', { program: order.program || a.program });
       // Birlikte Gel: arkadaşın başvurusu da ödendi olur, ona da onay e-postası gider
