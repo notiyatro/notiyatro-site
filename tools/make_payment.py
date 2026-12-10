@@ -1091,6 +1091,7 @@ def admin_page():
     const acts = [];
     if (o.status === 'pending') acts.push(`<button class="btn solid" data-act="approve" data-id="${o.id}">Onayla</button>`, `<button class="btn ghost" data-act="reject" data-id="${o.id}">Reddet</button>`);
     if (o.status === 'approved' || o.status === 'payment_reported') acts.push(`<button class="btn solid" data-act="paid" data-id="${o.id}">Ödendi olarak işaretle</button>`);
+    if ((o.status === 'approved' || o.status === 'payment_reported' || o.status === 'pending') && APPS.some(x => x.id !== o.id && x.programId === o.programId && x.status === 'paid' && !x.partnerAppId && !x.pairWith)) acts.push(`<button class="btn ghost" data-pairpaid="${o.id}">Birlikte Gel · ücretini arkadaşı ödedi</button>`);
     if (o.payLink && o.status !== 'paid' && o.status !== 'rejected') acts.push(`<a class="btn ghost" href="${waLink(o)}" target="_blank" rel="noopener">Ödeme linkini WhatsApp'tan gönder</a>`, `<button class="btn ghost" data-copy="${esc(o.payLink)}">Linki kopyala</button>`);
     if (o.cv) acts.push(`<button class="btn ghost" data-cv="${esc(o.cv)}">CV'yi aç${o.cvName ? ' · ' + esc(o.cvName) : ''}</button>`);
     if (overdue(o)) {
@@ -1158,6 +1159,20 @@ def admin_page():
     load();
   });
   $('alist').addEventListener('click', async e => {
+    const pp = e.target.closest('[data-pairpaid]');
+    if (pp) {
+      const o = APPS.find(x => x.id === pp.dataset.pairpaid); if (!o) return;
+      const C = APPS.filter(x => x.id !== o.id && x.programId === o.programId && x.status === 'paid' && !x.partnerAppId && !x.pairWith);
+      const pick = C.length === 1 ? (confirm(`${o.name} için ücreti ${C[0].name} mi ödedi?\n\n${o.name} "Ödendi" olacak, ${C[0].name} ile Birlikte Gel olarak eşleşecek ve ${o.name} kişisine "kaydın kesinleşti" bildirimi gidecek.`) ? C[0] : null)
+        : (() => { const n = parseInt(prompt(`${o.name} için ücreti kim ödedi? Numarasını yaz:\n\n` + C.map((x, i) => `${i + 1}. ${x.name} · ${x.email}`).join('\n')), 10); return C[n - 1] || null; })();
+      if (!pick) return;
+      pp.disabled = true;
+      const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: o.id, action: 'pairPaid', payerId: pick.id})}).catch(() => null);
+      if (!r || !r.ok) { alert('Eşleştirme yapılamadı, tekrar dene.'); pp.disabled = false; return; }
+      const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x.id === d.payer.id ? { ...d.payer, payLink: x.payLink } : x); renderApps();
+      alert(`${o.name} ödendi olarak işaretlendi ve ${pick.name} ile Birlikte Gel olarak eşleşti.` + (d.wa ? ' WhatsApp bildirimi gönderildi.' : '') + (d.mailed ? ' E-posta gönderildi.' : ''));
+      return;
+    }
     const cvb = e.target.closest('[data-cv]');
     if (cvb) {
       const w = window.open('', '_blank');

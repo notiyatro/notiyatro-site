@@ -25,6 +25,27 @@ export default async (req) => {
     const a = await store.get(clean(b.id, 40), { type: 'json' });
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
+    // Birlikte Gel: bu başvurunun ücretini, aynı programda ödemiş olan arkadaşı ikisi adına ödedi.
+    if (action === 'pairPaid') {
+      const payer = await store.get(clean(b.payerId, 40), { type: 'json' });
+      if (!payer || payer.id === a.id) return json(404, { error: 'payer' });
+      if (payer.programId !== a.programId) return json(409, { error: 'program' });
+      if (payer.status !== 'paid') return json(409, { error: 'payer_unpaid' });
+      if (payer.partnerAppId && payer.partnerAppId !== a.id) return json(409, { error: 'payer_has_partner' });
+      if (a.status === 'paid') return json(409, { error: 'already_paid' });
+      const notify = b.notify !== false;
+      payer.pair = true; payer.partnerAppId = a.id; payer.seats = 1;
+      payer.partner = { name: a.name, email: a.email, phone: a.phone, appId: a.id };
+      payer.history = [...(payer.history || []), { at: now, status: 'paid', by: `panel · Birlikte Gel ${a.name} bağlandı` }];
+      await store.setJSON(payer.id, payer);
+      Object.assign(a, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: payer.id, program: payer.program || a.program });
+      a.history = [...(a.history || []), { at: now, status: 'paid', by: `panel · Birlikte Gel · ${payer.name} ödedi` }];
+      let mailed = false, waSent = false;
+      if (notify) { mailed = await sendMail(a.email, M.paid(a)).catch(() => false); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
+      if (mailed) a.mails = [...(a.mails || []), { at: now, type: 'paid' }];
+      await store.setJSON(a.id, a);
+      return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, payer, mailed, wa: waSent });
+    }
     if (action === 'remind') {
       if (a.status !== 'approved' || !a.token) return json(409, { error: 'not_waiting' });
       // Hitap: başvuruda seçilen (veli varsa velinin); eski başvurularda panelden gelen seçim.
