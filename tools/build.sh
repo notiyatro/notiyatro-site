@@ -2,6 +2,9 @@
 # Tüm siteyi baştan üretir. Sıra önemli.
 set -e
 cd /home/claude/build
+# TR ana sayfa hem kaynak hem çıktı: önceki derlemede iletişim sayfasına çevrilen menü bağlantısını kaynak hâline döndür
+# (make_en.py ve make_about.py "#iletisim" arar; make_contact.py derlemenin sonunda yeniden çevirir).
+sed -i 's|href="/iletisim/"|href="#iletisim"|g' /home/claude/notiyatro/index.html
 python3 make_payment.py --patch
 python3 make_en.py
 python3 make_workshops.py && python3 make_wa_kb.py
@@ -24,6 +27,7 @@ python3 make_home_extras.py
 python3 -c "import make_about as m; print('about nav/footer', m.footer())"
 python3 make_checkout.py
 python3 make_vajra.py
+python3 make_contact.py
 python3 make_consent.py
 python3 make_consent_open.py
 python3 optimize_html.py
