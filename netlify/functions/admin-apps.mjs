@@ -4,6 +4,7 @@ import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 import { removeApp } from './lib/remove.mjs';
 import { waNotify } from './lib/wanotify.mjs';
+import { logEvidence } from './lib/evidence.mjs';
 
 
 export default async (req) => {
@@ -32,6 +33,7 @@ export default async (req) => {
     const a = await store.get(clean(b.id, 40), { type: 'json' });
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
+    if (['transfer', 'setPayment', 'paid', 'pairPaid', 'consentRequest', 'approve', 'reject', 'waTransferred'].includes(action)) await logEvidence('admin_' + action, a.id, { action, by: 'panel', body: { ...b, id: undefined }, before: { status: a.status, paidBy: a.paidBy || null, amountDue: a.amountDue || null } }, req);
     // Önceki kayıttan aktarım: ödeme daha önce yapılmış; kayıt "ödendi" olur, onay e-postası (gerekirse sözleşme bağlantısıyla) gider.
     if (action === 'transfer') {
       if (a.status === 'paid') return json(409, { error: 'already_paid' });

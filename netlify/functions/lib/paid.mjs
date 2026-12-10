@@ -1,3 +1,4 @@
+import { logEvidence } from './evidence.mjs';
 // Ödeme tamamlandığında yapılacak işler (kart callback'i ve hediye çekiyle 0 TL'lik kayıtlar ortak kullanır).
 import { orders } from './store.mjs';
 import { apps, syncPartnerApp, findAppForOrder, requestPartnerConsent } from './apps.mjs';
@@ -12,6 +13,7 @@ import { waNotify } from './wanotify.mjs';
 const ADMIN = () => process.env.ADMIN_EMAIL || 'hello@notiyatro.com';
 
 export async function afterPaid(order) {
+  await logEvidence('payment', order.orderId, { appId: order.appId || null, programId: order.programId, program: order.program, name: order.name, email: order.email, amount: order.amount, installment: order.installment, paidBy: order.paidBy || 'card', bankCode: order.bankCode || null, mdStatus: order.mdStatus || null, acceptance: order.acceptance || null, consent: order.consent || null });
   const orderId = order.orderId;
   if (order.code) await markUsed(order.code, order.email, order.discount, order.orderId).catch((e) => console.error('code use', e));
   if (order.type === 'uyelik') {

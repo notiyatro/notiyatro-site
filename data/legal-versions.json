@@ -1,0 +1,296 @@
+{
+  "atolye-sozlesmesi": {
+    "tr": {
+      "hash": "176e4863d70d0b034dad541675b278c6a54bec71ee957e21c0c1c4dd39d3b71e",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/tr-176e4863d70d.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "en": {
+      "hash": "109c55445dfa2807e0efafd3056976144b222eeb33e5ef3c53f596f346b5da79",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/en-109c55445dfa.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "de": {
+      "hash": "94377fc96fbbf5b67891597b648c775defe9430a2282e4198a82c77b0137ea88",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/de-94377fc96fbb.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "ru": {
+      "hash": "51c1a98d1bf51055f53a17f0985d0edbbf16996485c2312ae5efb70483a658d9",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/ru-51c1a98d1bf5.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "fr": {
+      "hash": "60766913a384487a0fcfa289faad8961e9d210e5c6bed65b9a20b228796a90eb",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/fr-60766913a384.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "es": {
+      "hash": "9c512d0196a889f38885298b5c0be67429438da5bf9d0ca2a5a9c24db381dbd6",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/es-9c512d0196a8.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "it": {
+      "hash": "dcd364ee91a092fe6fb6613cc5e1b091decc0eaa5d4b3185d7b7ac4dfb9e1dff",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/it-dcd364ee91a0.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "el": {
+      "hash": "ffdf80869759bda808d969307704b3d7c2729399ca430d70782ac739be0d8265",
+      "path": "/yasal/arsiv/atolye-sozlesmesi/el-ffdf80869759.html",
+      "at": "2026-12-10T14:52:49Z"
+    }
+  },
+  "kamp-sozlesmesi": {
+    "tr": {
+      "hash": "6c6eeb1fe594869641f45ee6593c125c2930456bf23f7089fdbb2024de115c13",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/tr-6c6eeb1fe594.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "en": {
+      "hash": "9da6cb5571607bf56156e0f30d39366388d7b79a14e18a302e4b95ad4a0c029f",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/en-9da6cb557160.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "de": {
+      "hash": "dd3fa2271e6b49429493447f73a29f47af8b5325721370122ae0e728cba671f6",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/de-dd3fa2271e6b.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "ru": {
+      "hash": "ac0546f49a6816b89b1aa8d206146fff9f0a59e3aeb385eeea5ac6cb36f98a6c",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/ru-ac0546f49a68.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "fr": {
+      "hash": "faa7e01f2c57b962688de7d7de8a62272de78607c5fdf6e8117307cab94d4a80",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/fr-faa7e01f2c57.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "es": {
+      "hash": "2a15517e43b7d917a3f8ffe601f7a14bc1afdbc0d9efd719d4d9fedf43145c50",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/es-2a15517e43b7.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "it": {
+      "hash": "1637629812dfe1b2501b5f2dc33d2a5d2a49ad27e28b3859b134d44ed894a453",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/it-1637629812df.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "el": {
+      "hash": "762d7c564a55efd2915b728a798592957127d5f9b124943ff19f3ff5a5cb1645",
+      "path": "/yasal/arsiv/kamp-sozlesmesi/el-762d7c564a55.html",
+      "at": "2026-12-10T14:52:49Z"
+    }
+  },
+  "kvkk": {
+    "tr": {
+      "hash": "85af59a9531673cfd3221f9e2658e1a1e3e59f82f7e4598cca9bad963c6c5cef",
+      "path": "/yasal/arsiv/kvkk/tr-85af59a95316.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "en": {
+      "hash": "bc9f6c9da935d50d16770ffc990b4743bd19bef619963e5f7266c10d8459a1dc",
+      "path": "/yasal/arsiv/kvkk/en-bc9f6c9da935.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "de": {
+      "hash": "ecb649b1474629aa1be9fba03d7d3e8649b6d55202d34f06d3507d7fc651ba2b",
+      "path": "/yasal/arsiv/kvkk/de-ecb649b14746.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "ru": {
+      "hash": "4ad5b1b4fa9107eb2b137fcfa26699fbbb648e827847d5b982a32d4424b32779",
+      "path": "/yasal/arsiv/kvkk/ru-4ad5b1b4fa91.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "fr": {
+      "hash": "c8dec4b7c43da2f9abcdf2961d3aa6f244791cf6ed4eca0a653f8c534f028400",
+      "path": "/yasal/arsiv/kvkk/fr-c8dec4b7c43d.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "es": {
+      "hash": "da5ef871a9aa039b9d950fe50c8098ca64b4f7b72e4c359cce3b4c7dbe010ea0",
+      "path": "/yasal/arsiv/kvkk/es-da5ef871a9aa.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "it": {
+      "hash": "9e3d3f7a4b677c378300596cc7b3ba2f67bee56820074163789538190bdd798a",
+      "path": "/yasal/arsiv/kvkk/it-9e3d3f7a4b67.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "el": {
+      "hash": "b891598b77e060de6ef2457f0576d786f00ecb5c55b12135cf0f3f800e8f80a0",
+      "path": "/yasal/arsiv/kvkk/el-b891598b77e0.html",
+      "at": "2026-12-10T14:52:49Z"
+    }
+  },
+  "mesafeli-satis-sozlesmesi": {
+    "tr": {
+      "hash": "83849e951410517178afd4987c9f13162f5cb02999251c963ef9119cb45a0582",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/tr-83849e951410.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "en": {
+      "hash": "c7d46306e157d87398514b54ac5014b9875e7eb03c522e55a4e3402825b2fa36",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/en-c7d46306e157.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "de": {
+      "hash": "b9e207b82743d515359d37a0813e35b633d5d5e8d47b3bb6ce9505d9dae0170b",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/de-b9e207b82743.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "ru": {
+      "hash": "bb9776885cfda714b490ac3b39d4a869cd8483cace9f40c22cfc47f904f56ded",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/ru-bb9776885cfd.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "fr": {
+      "hash": "d8470c5199b19de13798ebb99843756929f08f105ed694830b99ea070b6412d8",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/fr-d8470c5199b1.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "es": {
+      "hash": "60838863f895b5228b57cb308acdffda09878e4c1dff78c4b664748ca31a5af5",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/es-60838863f895.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "it": {
+      "hash": "535d430ec6cd276945bb9f066697708a6da5239985fb162d32f63236d61de557",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/it-535d430ec6cd.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "el": {
+      "hash": "34387d8d3c87f1d29a13eab3c970f7e3f895c9aa3b4a1538c0ef36a35a509c03",
+      "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/el-34387d8d3c87.html",
+      "at": "2026-12-10T14:52:49Z"
+    }
+  },
+  "on-bilgilendirme": {
+    "tr": {
+      "hash": "f9e7cb1ab040c8c47302ab8fc800fddda27c8e81c97f0875cc0dc37579ddda32",
+      "path": "/yasal/arsiv/on-bilgilendirme/tr-f9e7cb1ab040.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "en": {
+      "hash": "882103719a7c02e4a685e88bd1ff8feb0eddd2f17d60130e367e09c6640ac36e",
+      "path": "/yasal/arsiv/on-bilgilendirme/en-882103719a7c.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "de": {
+      "hash": "16c6d7f14f61db5dd0d3e4b613a2587a9bc94923d799b16fa6f30734c502fd61",
+      "path": "/yasal/arsiv/on-bilgilendirme/de-16c6d7f14f61.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "ru": {
+      "hash": "44d2bbe61bdc14cedae6dc6424c3fe755046ceb84bac8087f6f19264bb74b049",
+      "path": "/yasal/arsiv/on-bilgilendirme/ru-44d2bbe61bdc.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "fr": {
+      "hash": "613e35495ea1bc10f0b8ae0c8c59f394d28551275b0858f1920382a6ea1c889e",
+      "path": "/yasal/arsiv/on-bilgilendirme/fr-613e35495ea1.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "es": {
+      "hash": "7a2c539c8d7a310c290f3f533d6b3c9da4190d131c5a259a183a5e7babf7c7d2",
+      "path": "/yasal/arsiv/on-bilgilendirme/es-7a2c539c8d7a.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "it": {
+      "hash": "af5af661e23060e9e421457e963b25e434139256fbbf19eb43cbbb23f290aeb0",
+      "path": "/yasal/arsiv/on-bilgilendirme/it-af5af661e230.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "el": {
+      "hash": "1d8e3388944dd2e0a43bdb53093aa53ac83e2e1048f07040da8bdd1d339191ba",
+      "path": "/yasal/arsiv/on-bilgilendirme/el-1d8e3388944d.html",
+      "at": "2026-12-10T14:52:49Z"
+    }
+  },
+  "urun-on-bilgilendirme": {
+    "tr": {
+      "hash": "0819d332b28dfec455f301acf23b4cfa730a3a34b1d8f17dcee62977392ee656",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/tr-0819d332b28d.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "en": {
+      "hash": "8e8387581a8063570effbe1220e2854fadb262b88c3e526ec202df3c7aef8317",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/en-8e8387581a80.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "de": {
+      "hash": "95483e7fa3bc7c0e8a7d5bef4fa619f81000eeadac3c2475ec44a16bd2c04592",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/de-95483e7fa3bc.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "ru": {
+      "hash": "98f06e91b825385830b859a704bd7b6ce5548da2cd2f037b6c692d828d5b08fc",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/ru-98f06e91b825.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "fr": {
+      "hash": "a6a3324c9e4ef3a11ffba854c424cafe7a578bb7e841c92c7c62c238bc4ca37d",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/fr-a6a3324c9e4e.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "es": {
+      "hash": "87bae507aa27ef13c376b4e0dc98e37af1ebf3881248274c73c55fb256bfde2d",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/es-87bae507aa27.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "it": {
+      "hash": "111d142ab820e413cfc7faa643ca69697c325431a9a8640d9e62f3c51549574a",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/it-111d142ab820.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "el": {
+      "hash": "99a39e02f2e647b9f6238aeaa8c81c728072e500eb190d8397b4d1a9dcfeb919",
+      "path": "/yasal/arsiv/urun-on-bilgilendirme/el-99a39e02f2e6.html",
+      "at": "2026-12-10T14:52:49Z"
+    }
+  },
+  "uyelik-sozlesmesi": {
+    "tr": {
+      "hash": "23ffb2f7bd8126b201cc723dd85272e004ebe3862ddb4c0c992744dcd4384b8c",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/tr-23ffb2f7bd81.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "en": {
+      "hash": "df2a795df905dde20b9989922223db2fd445d5ae0c211c136ad82ce80b8620b7",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/en-df2a795df905.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "de": {
+      "hash": "d7acdcc5f8c7d6819adbd20540e046e33c475bc87c8d2891606dc679c2b04d24",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/de-d7acdcc5f8c7.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "ru": {
+      "hash": "014e5284115b99aff826b2ad94d7378a17645a8fd6c482a6f08879e40bbc7786",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/ru-014e5284115b.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "fr": {
+      "hash": "12f7815ebbe8a647c7e371c1ccadfb742a4b463c17f95b7a53a4b0033281a912",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/fr-12f7815ebbe8.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "es": {
+      "hash": "ce1258b2a76e70bede869bc53cc91528162a495ba46a4509d6b6610d0964d03e",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/es-ce1258b2a76e.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "it": {
+      "hash": "e2a8d7d2ce1987394549f46eca7775c59cc4213b9f6e8bf63435c29097007532",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/it-e2a8d7d2ce19.html",
+      "at": "2026-12-10T14:52:49Z"
+    },
+    "el": {
+      "hash": "48bea40d714e991fbee19539ce6a14280d18698772fa0d1ff0aedd838a2eaca7",
+      "path": "/yasal/arsiv/uyelik-sozlesmesi/el-48bea40d714e.html",
+      "at": "2026-12-10T14:52:49Z"
+    }
+  }
+}

@@ -7,6 +7,7 @@ import { evaluate, markUsed } from './lib/codes.mjs';
 import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs';
 import { limit } from './lib/guard.mjs';
 import { consentRecord, REL_TR } from './lib/minor.mjs';
+import { legalBundle, logEvidence } from './lib/evidence.mjs';
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -38,6 +39,9 @@ export default async (req) => {
     const gname = String(b.guardianName || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 100);
     if (a.minor && (b.guardianConsent !== true || gname.length < 3)) return json(400, { error: 'g_consent' });
     a.consent = consentRecord(req, a.minor ? 'guardian' : 'participant', a.minor ? gname : a.name);
+    a.consent.texts = legalBundle(/^isc-/.test(a.programId || '') ? 'kamp' : 'atolye', a.lang === 'en' ? 'en' : 'tr');
+    a.consent.ua = String(req.headers.get('user-agent') || '').slice(0, 300);
+    await logEvidence('consent_bank', a.id, { programId: a.programId, program: a.program, name: a.name, email: a.email, phone: a.phone, minor: !!a.minor, guardian: a.guardian || null, consent: a.consent, pair: b.pair === true }, req);
     // Havale + indirim kodu: kod yeniden doğrulanır, indirimli tutar başvuruya yazılır.
     const single = findProgram(a.programId);
     const progB = b.pair === true ? pairOf(single) : single;

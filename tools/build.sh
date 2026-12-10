@@ -27,4 +27,5 @@ python3 make_vajra.py
 python3 make_consent.py
 python3 make_consent_open.py
 python3 optimize_html.py
+python3 make_legal_versions.py
 python3 check_site.py

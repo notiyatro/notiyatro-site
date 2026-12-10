@@ -11,6 +11,7 @@ import { MEMBERSHIP } from './lib/contracts.mjs';
 import { afterPaid } from './lib/paid.mjs';
 import { limit } from './lib/guard.mjs';
 import { readInvoice } from './lib/invoice.mjs';
+import { legalBundle, logEvidence } from './lib/evidence.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -90,7 +91,9 @@ export default async (req) => {
     ua: clean(req.headers.get('user-agent'), 300),
     doc: program.type === 'uyelik' ? 'uyelik-sozlesmesi' : program.type === 'kamp' ? 'kamp-sozlesmesi' : 'atolye-sozlesmesi',
     version: program.type === 'uyelik' ? MEMBERSHIP.version : null, lang,
+    texts: legalBundle(program.type || 'atolye', lang),
   };
+  if (consent) consent.texts = acceptance.texts;
 
   // İndirim kodu: sunucuda yeniden doğrulanır; geçersizse ödeme başlamaz, kullanıcı uyarılır.
   let disc = null;
@@ -114,6 +117,7 @@ export default async (req) => {
     if (!(await holdGift(disc.code, orderId, disc.discount))) return json(400, { error: 'code', reason: 'used_up' });
     const o = record(orderId, { installment: 1, instRate: 0, status: 'paid', paidBy: 'gift', updatedAt: new Date().toISOString() });
     await orders().setJSON(orderId, o);
+    await logEvidence('order_acceptance', orderId, { appId: o.appId, programId: o.programId, program: o.program, name, email, phone, minor, guardian, consent, acceptance, amount: 0, paidBy: 'gift', pair: wantPair, partner }, req);
     await afterPaid(o).catch((e) => console.error('afterPaid gift', orderId, e));
     const path = lang === 'en' ? '/en/payment/result/' : '/odeme/sonuc/';
     return json(200, { orderId, free: true, redirect: `${path}?${new URLSearchParams({ status: 'ok', order: orderId, p: program.id })}` });
@@ -141,6 +145,7 @@ export default async (req) => {
   }
 
   await orders().setJSON(orderId, record(orderId, { status: 'pending', env: c.env }));
+  await logEvidence('order_acceptance', orderId, { appId: app ? app.id : null, programId: program.id, program: program.title.tr, name, email, phone, minor, guardian, consent, acceptance, amount: total, installment, pair: wantPair, partner }, req);
 
   return json(200, { orderId, sessionId: res.ThreeDSessionId, gateway: `${c.base}/ProcessCardForm` });
 };
