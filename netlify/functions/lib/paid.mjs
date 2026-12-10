@@ -1,6 +1,6 @@
 // Ödeme tamamlandığında yapılacak işler (kart callback'i ve hediye çekiyle 0 TL'lik kayıtlar ortak kullanır).
 import { orders } from './store.mjs';
-import { apps, syncPartnerApp } from './apps.mjs';
+import { apps, syncPartnerApp, findAppForOrder } from './apps.mjs';
 import { customerMail, adminMail } from './shopmail.mjs';
 import { sendMail } from './mail.mjs';
 import { T } from './templates.mjs';
@@ -17,6 +17,14 @@ export async function afterPaid(order) {
   if (order.type === 'uyelik') {
     await sendMail(order.email, memberMail(order)).catch((e) => console.error('member mail', e));
     await sendMail(ADMIN(), memberAdminMail(order)).catch((e) => console.error('member admin mail', e));
+  }
+  if (!order.appId && order.type !== 'uyelik' && order.type !== 'gift' && order.programId) {
+    const m = await findAppForOrder(order).catch(() => null);
+    if (m) {
+      order = { ...order, appId: m.id, appMatched: true };
+      const cur = (await orders().get(orderId, { type: 'json' })) || {};
+      await orders().setJSON(orderId, { ...cur, appId: m.id, appMatched: true }).catch(() => {});
+    }
   }
   if (order.appId) {
     const a = await apps().get(order.appId, { type: 'json' });

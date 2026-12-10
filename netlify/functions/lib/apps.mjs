@@ -70,3 +70,16 @@ export async function syncPartnerApp(partnerAppId, patch, by) {
   await apps().setJSON(p.id, next);
   return next;
 }
+
+// Başvuru bağlantısı (?b=) olmadan genel ödeme sayfasından ödenen siparişi, aynı programdaki onaylı başvuruyla eşleştirir.
+export async function findAppForOrder(order) {
+  if (!order?.programId) return null;
+  const e = String(order.email || '').trim().toLowerCase();
+  const ph = String(order.phone || '').replace(/\D/g, '').slice(-10);
+  const store = apps();
+  const { blobs } = await store.list();
+  const list = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter((a) => a && a.programId === order.programId && a.status === 'approved' && !a.pairWith);
+  const hit = (a) => (e && String(a.email || '').toLowerCase() === e) || (ph.length >= 10 && String(a.phone || '').replace(/\D/g, '').slice(-10) === ph);
+  const m = list.filter(hit);
+  return m.length === 1 ? m[0] : null;
+}
