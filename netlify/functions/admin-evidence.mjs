@@ -5,6 +5,10 @@ import { adminGate, apps, clean, siteUrl } from './lib/apps.mjs';
 import { orders } from './lib/store.mjs';
 import { evidenceFor, legalBundle, logEvidence, evidence } from './lib/evidence.mjs';
 import { REL_TR } from './lib/minor.mjs';
+import history from '../../data/legal-history.json' with { type: 'json' };
+
+// Parmak izi kaydından önceki onaylar: onay anında yürürlükte olan sürüm git geçmişinden bulunur.
+const inForce = (doc, lang, at) => { const seq = (history[doc] || {})[lang] || (history[doc] || {}).tr || []; let v = null; for (const x of seq) { if (new Date(x.from) <= new Date(at)) v = x; } return v ? { doc, lang: (history[doc] || {})[lang] ? lang : 'tr', ...v } : null; };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const dt = (s) => { if (!s) return '-'; const d = new Date(s); return Number.isNaN(d.getTime()) ? esc(s) : d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' (TSİ) · ' + d.toISOString(); };
@@ -34,6 +38,11 @@ export default async (req) => {
   const kind = /^isc-/.test((a && a.programId) || (ords[0] && ords[0].programId) || '') ? 'kamp' : 'atolye';
   const texts = (c) => {
     const t = (c && c.texts && c.texts.length) ? c.texts : null;
+    if (!t && c && c.at) {
+      const main = (c.doc) || (kind === 'kamp' ? 'kamp-sozlesmesi' : 'atolye-sozlesmesi');
+      const r = [inForce(main, c.lang || 'tr', c.at), inForce('on-bilgilendirme', c.lang || 'tr', c.at), inForce('kvkk', c.lang || 'tr', c.at)].filter(Boolean);
+      if (r.length) return `<p class="m">Bu onay, parmak izinin onayla birlikte kaydedilmeye başlamasından önce alındı. Onay anında sitede yayında olan sürümler, sitenin sürüm geçmişinden (git) belirlendi:</p><table><tr><th>Metin</th><th>Dil</th><th>SHA-256 parmak izi</th><th>Yayın zamanı</th><th>Arşiv kopyası</th></tr>${r.map((x) => `<tr><td>${esc(DOC[x.doc] || x.doc)}</td><td>${esc(x.lang)}</td><td><code>${esc(x.hash)}</code></td><td>${dt(x.from)} · git ${esc(x.commit)}</td><td><a href="${base}${esc(x.path)}">${base}${esc(x.path)}</a></td></tr>`).join('')}</table>`;
+    }
     if (!t) return `<p class="w">Bu onay, sürüm parmak izi kaydı başlamadan önce (10 Aralık 2026 öncesi) alındı. Onay tarihinde yürürlükte olan metin, sitenin sürüm geçmişinden (git) belirlenebilir. Bugünkü sürümler: ${legalBundle(kind, 'tr').map((x) => `${esc(DOC[x.doc] || x.doc)} <code>${x.hash.slice(0, 16)}…</code>`).join(', ')}</p>`;
     return `<table><tr><th>Metin</th><th>Dil</th><th>SHA-256 parmak izi</th><th>Arşiv kopyası</th></tr>${t.map((x) => `<tr><td>${esc(DOC[x.doc] || x.doc)}</td><td>${esc(x.lang)}</td><td><code>${esc(x.hash)}</code></td><td><a href="${base}${esc(x.path)}">${base}${esc(x.path)}</a></td></tr>`).join('')}</table>`;
   };
@@ -45,7 +54,7 @@ export default async (req) => {
   const accept = (o) => !o.acceptance ? '' : `<h3>Ödeme sayfasında elektronik onay · sipariş ${esc(o.orderId)}</h3><table>
     <tr><th>Sözleşme</th><td>${esc(DOC[o.acceptance.doc] || o.acceptance.doc)} (${esc(o.acceptance.lang || '')})</td></tr><tr><th>Tarih ve saat</th><td>${dt(o.acceptance.at)}</td></tr>
     <tr><th>IP adresi</th><td>${esc(o.acceptance.ip || '-')}</td></tr><tr><th>Cihaz / tarayıcı</th><td>${esc(o.acceptance.ua || '-')}</td></tr>
-    ${o.consent && o.consent.by === 'guardian' ? `<tr><th>Veli onayı</th><td>${esc(o.consent.name)}</td></tr>` : ''}</table>${texts(o.acceptance.texts ? o.acceptance : o.consent)}`;
+    ${o.consent && o.consent.by === 'guardian' ? `<tr><th>Veli onayı</th><td>${esc(o.consent.name)}</td></tr>` : ''}</table>${texts(o.acceptance)}`;
   const pay = (o) => `<tr><td>${esc(o.orderId)}</td><td>${dt(o.createdAt)}</td><td>${esc(o.status)}${o.paidManually ? ' (panelden işaretlendi ' + dt(o.paidManually) + ')' : ''}</td><td>${esc(o.amount)} ${esc(o.currency || 'TL')}</td><td>${esc(o.installment || 1)} taksit</td><td>${esc(o.bankCode ?? '-')} ${esc(o.bankMessage || '')}</td><td>${esc(o.code || '-')}</td></tr>`;
   const g = a && a.guardian;
   const body = `<h1>Delil dosyası</h1>

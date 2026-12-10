@@ -1,0 +1,1286 @@
+{
+ "atolye-sozlesmesi": {
+  "tr": [
+   {
+    "hash": "57d12ba9c8f94a3857cb285c3cc962cfbc888230035e6fcda4c6ece3d1362ab3",
+    "from": "2026-11-26T21:25:01+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-57d12ba9c8f9.html",
+    "commit": "d6b6572a9f"
+   },
+   {
+    "hash": "2f756bd098a23c72f8b93ec396900e9494daca779b0cffcc8a70cb7565d9e8d1",
+    "from": "2026-11-26T22:40:10+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-2f756bd098a2.html",
+    "commit": "fec060ffef"
+   },
+   {
+    "hash": "a8824cc35d13153092840b142aba88e9fa2e2130457df57108598c3f453b8da0",
+    "from": "2026-11-27T03:19:04+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-a8824cc35d13.html",
+    "commit": "1df5ddc3b1"
+   },
+   {
+    "hash": "1b08568563df186c716e3d22e447e669f9c3dbfef1686110ee7306e1445f1494",
+    "from": "2026-11-27T03:24:57+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-1b08568563df.html",
+    "commit": "66d3aec4e6"
+   },
+   {
+    "hash": "3a01a78f2ee934798cb5e72e54dc0142ff546cbf7987573004f3e09a2c3d67b4",
+    "from": "2026-12-03T01:11:24+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-3a01a78f2ee9.html",
+    "commit": "fb50c81026"
+   },
+   {
+    "hash": "ab11c4119def1191a9b0802aada9c2b4d0c447936884262f481890820ff5dad5",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-ab11c4119def.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "ebd6e75f9dfe1b5a0f10557adfeeb65ec5a0d6c01cdc84b697b94a3c1d6ef9d8",
+    "from": "2026-12-06T17:11:03+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-ebd6e75f9dfe.html",
+    "commit": "a6edede744"
+   },
+   {
+    "hash": "176e4863d70d0b034dad541675b278c6a54bec71ee957e21c0c1c4dd39d3b71e",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/tr-176e4863d70d.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "en": [
+   {
+    "hash": "8e96a3368a2a8101c17f8de5cf0ebca2388ee585e10fd8886ca18a6c63d474e7",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/en-8e96a3368a2a.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "afacd42a66aceef8c2dd63b07b86bdf380dde020e820e6b33a28b242c551c95d",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/en-afacd42a66ac.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "109c55445dfa2807e0efafd3056976144b222eeb33e5ef3c53f596f346b5da79",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/en-109c55445dfa.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "de": [
+   {
+    "hash": "4f73f96ee240cda8c045d41c1d414cbaa53f119a9440f34510161c982c8786d0",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/de-4f73f96ee240.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "13ec6d2ec81391fc4e49553e32a17e9a96044adf0ff44f33c88f82b2941c26c8",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/de-13ec6d2ec813.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "94377fc96fbbf5b67891597b648c775defe9430a2282e4198a82c77b0137ea88",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/de-94377fc96fbb.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "ru": [
+   {
+    "hash": "b372162583b4b8d73f6e9e8ca7d2bcc4c4beb758dcb262a84a77be27657fd62a",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/ru-b372162583b4.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "478f1c67b61b725894fdff6755864f912410f8862fd74aeee08aa4bc21a2f050",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/ru-478f1c67b61b.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "51c1a98d1bf51055f53a17f0985d0edbbf16996485c2312ae5efb70483a658d9",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/ru-51c1a98d1bf5.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "fr": [
+   {
+    "hash": "84d79e1703e8d9903c4b2506de1f1fdbe8227343a6543b34607c1a77f392d896",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/fr-84d79e1703e8.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "b8e43a5995ca0f8fcd1eb9ca80e843bb36431f7c33f317acafea345eab979457",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/fr-b8e43a5995ca.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "60766913a384487a0fcfa289faad8961e9d210e5c6bed65b9a20b228796a90eb",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/fr-60766913a384.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "es": [
+   {
+    "hash": "a1d8bb4c79ae5906da69a4a76671c5e0aadf590f921d9cb49530025a489e788d",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/es-a1d8bb4c79ae.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "e9f3c6ad3d04a61c096c636f9e2bbc4530cf005b73f0df45373b5262ccd4b13e",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/es-e9f3c6ad3d04.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "9c512d0196a889f38885298b5c0be67429438da5bf9d0ca2a5a9c24db381dbd6",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/es-9c512d0196a8.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "it": [
+   {
+    "hash": "891343dc70a95563a1fb009b28e2b8f97ae90a9b3100a2af785c46792f533149",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/it-891343dc70a9.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "50cd38c1c19f34e2d667334ad118254f168e675d7f77908e1eabfaef0cc76e63",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/it-50cd38c1c19f.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "dcd364ee91a092fe6fb6613cc5e1b091decc0eaa5d4b3185d7b7ac4dfb9e1dff",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/it-dcd364ee91a0.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "el": [
+   {
+    "hash": "900e7f1ba17a212a65a89ef72aecf1b6a21a099bc81fc8aaf2e2904f86c39b3c",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/el-900e7f1ba17a.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "357339b021407bc0dca90be3bdc512e6013753e9550a241db582ad4db5ea588c",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/el-357339b02140.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "ffdf80869759bda808d969307704b3d7c2729399ca430d70782ac739be0d8265",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/atolye-sozlesmesi/el-ffdf80869759.html",
+    "commit": "72ad7b8509"
+   }
+  ]
+ },
+ "kamp-sozlesmesi": {
+  "tr": [
+   {
+    "hash": "b6a42e1a7e1f2d71dd5af366d01ad9d30d39c893ecbd14b12864ccaa9aa9d854",
+    "from": "2026-11-26T21:25:01+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-b6a42e1a7e1f.html",
+    "commit": "d6b6572a9f"
+   },
+   {
+    "hash": "0dab5d6461c9e508442b47b5dcba8bb512b51e5ba7ad6ca65a5e4701691ebee6",
+    "from": "2026-11-26T22:40:10+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-0dab5d6461c9.html",
+    "commit": "fec060ffef"
+   },
+   {
+    "hash": "b453f7b3317c953218eeac3b33b3d6f20170ff6fba94bf758b6c210246a2d9d6",
+    "from": "2026-11-27T01:45:39+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-b453f7b3317c.html",
+    "commit": "7393e724ba"
+   },
+   {
+    "hash": "a9476980d7f49cd147c348672215783581ea08757a77e717731850a2c18f164d",
+    "from": "2026-11-27T03:19:04+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-a9476980d7f4.html",
+    "commit": "1df5ddc3b1"
+   },
+   {
+    "hash": "ea236e22d695e49d49342db568f32a0528695bbbf3da6fcb2fe4bbe076d55088",
+    "from": "2026-11-27T03:24:57+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-ea236e22d695.html",
+    "commit": "66d3aec4e6"
+   },
+   {
+    "hash": "2f3ae90ba0ab958da741bbe34972acfab9871ef77d8e1685ff058696ce1f3f62",
+    "from": "2026-12-03T01:11:24+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-2f3ae90ba0ab.html",
+    "commit": "fb50c81026"
+   },
+   {
+    "hash": "92e79a93e0f408efc91ec9e907384e8062752361ed080dee56d9ee4b34c4ad8d",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-92e79a93e0f4.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "71044371dfa2a2f5313dbcc20de23f8d27aa46c9be15c9eb7ee0a1498d804c03",
+    "from": "2026-12-06T17:11:03+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-71044371dfa2.html",
+    "commit": "a6edede744"
+   },
+   {
+    "hash": "f67792a5728a5d2147526aa6e8ea7fd1bb4f019e368b2409a7626f7f5d6601af",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-f67792a5728a.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "6c6eeb1fe594869641f45ee6593c125c2930456bf23f7089fdbb2024de115c13",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/tr-6c6eeb1fe594.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "en": [
+   {
+    "hash": "97450f660ead45526f8304a7a176e278bf226a6f60337a51af1f0dfd653969de",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/en-97450f660ead.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "f3e2ea95814bcd8160e349f30d9ba82ce366e600bc51506c3a29eba25faa6ae2",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/en-f3e2ea95814b.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "9b0f48be10e46ca1dcce10586e84bfecff2071ffb991a10b99a69f5622111c1f",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/en-9b0f48be10e4.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "9da6cb5571607bf56156e0f30d39366388d7b79a14e18a302e4b95ad4a0c029f",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/en-9da6cb557160.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "de": [
+   {
+    "hash": "d1b350fbda5abfa7bf64f88f034c16ca6aa410c58efe3b550fca51bff81f754f",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/de-d1b350fbda5a.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "d12c422caa6bc2a420ecbd39401d17898369a1aaebd2bebe1ed1f084bc6c7963",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/de-d12c422caa6b.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "53631f56441ba8fc4285735dcea99008c559dd4ec8dc9ca662660df3831ca5a5",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/de-53631f56441b.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "dd3fa2271e6b49429493447f73a29f47af8b5325721370122ae0e728cba671f6",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/de-dd3fa2271e6b.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "ru": [
+   {
+    "hash": "661d30fe2aa2ca0747b846922669b198d9c58cd97164c904269b37d5ad829689",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/ru-661d30fe2aa2.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "2011c7ea125fda1840832e2f48f89dec99850b2295e8d105d54a6f4bb2c73fb5",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/ru-2011c7ea125f.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "e204267046e667c414cb2caaafd176e7e1c5f76dc31f0788857f39afd3da3571",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/ru-e204267046e6.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "ac0546f49a6816b89b1aa8d206146fff9f0a59e3aeb385eeea5ac6cb36f98a6c",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/ru-ac0546f49a68.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "fr": [
+   {
+    "hash": "c4084d9944ab5ef55fae56b80d3e564e97b3e35309f27919a5eefcc778468694",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/fr-c4084d9944ab.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "65e55993403e8dd169e1a4d11b97cc5056ac94d8466b8fd5262eda00705dc448",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/fr-65e55993403e.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "52ab6e0b4bf7e702135efda6a4a6689a03e0935c229052cc095264627e88bbef",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/fr-52ab6e0b4bf7.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "faa7e01f2c57b962688de7d7de8a62272de78607c5fdf6e8117307cab94d4a80",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/fr-faa7e01f2c57.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "es": [
+   {
+    "hash": "bad754e2483eae3c9378e4519e92539d1b3f1a060c06871c8221bccf0595f151",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/es-bad754e2483e.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "924453c0dc7e399f25b612d6538080ee54345c2ecf5ad7723674cd7064cccc04",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/es-924453c0dc7e.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "511253f6f19f22c60cf97be7a4daa03b06306d3cf2e2f84b23f5854f86604344",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/es-511253f6f19f.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "2a15517e43b7d917a3f8ffe601f7a14bc1afdbc0d9efd719d4d9fedf43145c50",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/es-2a15517e43b7.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "it": [
+   {
+    "hash": "fd74a25f1d272178c94c9c185686dd4901b5a7a3ee03c05f1723cd26004fb69b",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/it-fd74a25f1d27.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "440cbd74214872e165db4ea15e21a39b631d5cea8bf1e489822434cfedd809e6",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/it-440cbd742148.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "02edf3e0f24b0ebb239a306f079a2ca807faca1a39fdf934c612d36b5063c5c6",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/it-02edf3e0f24b.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "1637629812dfe1b2501b5f2dc33d2a5d2a49ad27e28b3859b134d44ed894a453",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/it-1637629812df.html",
+    "commit": "72ad7b8509"
+   }
+  ],
+  "el": [
+   {
+    "hash": "0a130066a8aa7d1d5c3bab28c58249e3a9477d247336f17e8f594a187429501f",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/el-0a130066a8aa.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "d6b938af1b5506b4ee63639b62ade0c79f32e6be03751e32c710b113a1328a45",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/el-d6b938af1b55.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "82cbb63ead7e93938ed71be466476accaed044b53c86bac8321a800288a9f5a7",
+    "from": "2026-12-09T16:46:49+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/el-82cbb63ead7e.html",
+    "commit": "752fe4d555"
+   },
+   {
+    "hash": "762d7c564a55efd2915b728a798592957127d5f9b124943ff19f3ff5a5cb1645",
+    "from": "2026-12-10T14:46:05+03:00",
+    "path": "/yasal/arsiv/kamp-sozlesmesi/el-762d7c564a55.html",
+    "commit": "72ad7b8509"
+   }
+  ]
+ },
+ "kvkk": {
+  "tr": [
+   {
+    "hash": "8753c42af7ba65459705d3c1dc11f3568787cca64c19b75536637a9cc0328326",
+    "from": "2026-11-26T21:25:01+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-8753c42af7ba.html",
+    "commit": "d6b6572a9f"
+   },
+   {
+    "hash": "39d8b929be1da80a8f6b24288b190df47f80d05228633ff61d3e374462a0ccdf",
+    "from": "2026-11-27T03:19:04+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-39d8b929be1d.html",
+    "commit": "1df5ddc3b1"
+   },
+   {
+    "hash": "12e82efdab23b1a7c14e993bf504e122c56d61738e8a47c7d62a08f25e1303ed",
+    "from": "2026-11-27T03:24:57+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-12e82efdab23.html",
+    "commit": "66d3aec4e6"
+   },
+   {
+    "hash": "a076187ef88961f283ba1d3536620f73cfc9e94f93a0132ca826c8d8b023aaf4",
+    "from": "2026-12-03T01:11:24+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-a076187ef889.html",
+    "commit": "fb50c81026"
+   },
+   {
+    "hash": "3b2d31e7255727f893969f76cad98d39b0cd6ee934029cd0fae4d3c52b370456",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-3b2d31e72557.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "9fadb878d054f43dd07b951755eaa4cb33df008ec253131bc4219de6b7e6150c",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-9fadb878d054.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "8a7f25055b623841d16bc91efe33cd3af3f901d23f6269eca1c2acb59348d11d",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-8a7f25055b62.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "85af59a9531673cfd3221f9e2658e1a1e3e59f82f7e4598cca9bad963c6c5cef",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/tr-85af59a95316.html",
+    "commit": "45cb75723b"
+   }
+  ],
+  "en": [
+   {
+    "hash": "07370312529d027e0030d0c23aa34f7d8f400b5823a20643b17308b7a40f4a1b",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kvkk/en-07370312529d.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "36f5efe99cd685c51cfe73ca436623cc2f4c4f7290acda21924ccefd1062caca",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/en-36f5efe99cd6.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "4974e2e6bb9dad56de9b428959ae967dd74f25340e4e8edaca57a9343619ad0e",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/en-4974e2e6bb9d.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "b04f82970847e5e55840b87f0d23238b45f1ac2702a9b73564db057d571b9f01",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/en-b04f82970847.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "bc9f6c9da935d50d16770ffc990b4743bd19bef619963e5f7266c10d8459a1dc",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/en-bc9f6c9da935.html",
+    "commit": "45cb75723b"
+   }
+  ],
+  "de": [
+   {
+    "hash": "84ab218473338a59a6b61460126c99c25ab2b2277e8eda04a7907b9989018aff",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kvkk/de-84ab21847333.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "6b14f27dbcaf4adff1cd44ea88ea1dd6e7d23c1b157fed115a5fce06625a2d3f",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/de-6b14f27dbcaf.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "4ba8d7155df0b07b9ae5d8954fb0fee1de308d20d42c668a69b0a21b4c5c3681",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/de-4ba8d7155df0.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "00196477bd96ba34cfb17651c8bb98d43420e77087faffd93680b55ae36a6e4e",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/de-00196477bd96.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "ecb649b1474629aa1be9fba03d7d3e8649b6d55202d34f06d3507d7fc651ba2b",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/de-ecb649b14746.html",
+    "commit": "45cb75723b"
+   }
+  ],
+  "ru": [
+   {
+    "hash": "7232050dc5d91843c9d84a0e5fbd6ed10a75c1b754a8ab53373544126a53fe2a",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kvkk/ru-7232050dc5d9.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "c7ac8a806a20ae527cf554892bdf1a341dbf566c9d8e4536f3b9762aa9f5ec43",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/ru-c7ac8a806a20.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "b59ad171913da7591adc8ff9f8cb7896c826adb7442e7bd591aa4abc82db4f6d",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/ru-b59ad171913d.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "365e38265d060871ee65657daaea7c230d56474184221d1352e1c227343adeff",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/ru-365e38265d06.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "4ad5b1b4fa9107eb2b137fcfa26699fbbb648e827847d5b982a32d4424b32779",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/ru-4ad5b1b4fa91.html",
+    "commit": "45cb75723b"
+   }
+  ],
+  "fr": [
+   {
+    "hash": "d3f89b20c58ad8dbb083b328c8633c9dc0455c1082c2aade77a5cbafde13d76e",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kvkk/fr-d3f89b20c58a.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "0d8304186a0f2347ca9cae4aadcbfedf2a37b049ff2b56d5bbc360e5f351df49",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/fr-0d8304186a0f.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "650bc01f52d493d74941ad1643eb659599aa3f1960828ef5fcb429cc52fdf7e3",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/fr-650bc01f52d4.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "fe314a285b9df71df9aa0167f549ad3fe6f81a8877144fe6b967390ec2cfc65a",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/fr-fe314a285b9d.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "c8dec4b7c43da2f9abcdf2961d3aa6f244791cf6ed4eca0a653f8c534f028400",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/fr-c8dec4b7c43d.html",
+    "commit": "45cb75723b"
+   }
+  ],
+  "es": [
+   {
+    "hash": "2bd2abc26623d7fdbb25d76a2dacae3f13b9eec09b2cc2efb6eaaa86fe35645a",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kvkk/es-2bd2abc26623.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "9d0db531a24dfef88c30d8f5a279bde1025de6fd106ebe7bf0ea705f1f414b04",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/es-9d0db531a24d.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "4c9a68d7aaa60df2028d6e154989fe2c7a75683a8f50cb820f651d027c1c0425",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/es-4c9a68d7aaa6.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "2701ac9045302e9d542f37aecf29743bde08d81341ddfd264d6428db54dd0ad1",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/es-2701ac904530.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "da5ef871a9aa039b9d950fe50c8098ca64b4f7b72e4c359cce3b4c7dbe010ea0",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/es-da5ef871a9aa.html",
+    "commit": "45cb75723b"
+   }
+  ],
+  "it": [
+   {
+    "hash": "7bdf36f365a1c3a17a925596d234ce37b55b5f67226bb77975c8ce91c6007377",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kvkk/it-7bdf36f365a1.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "19d6e45a3289fa0faf6b085f107a65d161296b07390bb369400e197cb35640d5",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/it-19d6e45a3289.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "189d0b95e4f883f706815e54795f337b1bb5a93c2961c34494288f93c29944f1",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/it-189d0b95e4f8.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "0fb58327df536c28aa6fa23265c6095a97ec44cf4f3d426abaf3f7b175015dd2",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/it-0fb58327df53.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "9e3d3f7a4b677c378300596cc7b3ba2f67bee56820074163789538190bdd798a",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/it-9e3d3f7a4b67.html",
+    "commit": "45cb75723b"
+   }
+  ],
+  "el": [
+   {
+    "hash": "b87914f300018351d632572ebe5040925eeb4c364b8d6c02f7d3b177bf9950b8",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/kvkk/el-b87914f30001.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "5605dbc774915b59ad8b6b60983461d26b8dfe936563f47598ac99de8524ec0b",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/kvkk/el-5605dbc77491.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "546512f7b53433dd1720e71c1c8126ae1613f56703eb7382cf8945cd71ed77f0",
+    "from": "2026-12-08T01:00:54+03:00",
+    "path": "/yasal/arsiv/kvkk/el-546512f7b534.html",
+    "commit": "1f66a787f4"
+   },
+   {
+    "hash": "02efc468d13aace8b008b5f01bd2994f23da884c8249903d571b7707ea806e30",
+    "from": "2026-12-08T11:17:56+03:00",
+    "path": "/yasal/arsiv/kvkk/el-02efc468d13a.html",
+    "commit": "b832ad6d68"
+   },
+   {
+    "hash": "b891598b77e060de6ef2457f0576d786f00ecb5c55b12135cf0f3f800e8f80a0",
+    "from": "2026-12-08T12:39:41+03:00",
+    "path": "/yasal/arsiv/kvkk/el-b891598b77e0.html",
+    "commit": "45cb75723b"
+   }
+  ]
+ },
+ "mesafeli-satis-sozlesmesi": {
+  "tr": [
+   {
+    "hash": "3f768a4fce25e19291a1d2e50aa3ec8205fc56b161d2510ae48648335aaed30b",
+    "from": "2026-11-27T03:19:04+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/tr-3f768a4fce25.html",
+    "commit": "1df5ddc3b1"
+   },
+   {
+    "hash": "32a09c6ef07ff9f9caa94c9ea30821bda323c89c1d04980f3bc6d747b3071eea",
+    "from": "2026-11-27T03:23:31+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/tr-32a09c6ef07f.html",
+    "commit": "8a854e757d"
+   },
+   {
+    "hash": "2eba2d013b41bdb3b3c3b80b3f65cf6e052394fac646caaca9861b833cb46457",
+    "from": "2026-11-27T03:24:57+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/tr-2eba2d013b41.html",
+    "commit": "66d3aec4e6"
+   },
+   {
+    "hash": "355a397600a7c81eea0c3eb5e599a9a759c400d92073b851b90e4a8da7a5392a",
+    "from": "2026-12-03T01:11:24+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/tr-355a397600a7.html",
+    "commit": "fb50c81026"
+   },
+   {
+    "hash": "83849e951410517178afd4987c9f13162f5cb02999251c963ef9119cb45a0582",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/tr-83849e951410.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "en": [
+   {
+    "hash": "db13175a5cb54a87ff68a0a4dd56b415d03953ae792af4d513be6b7fd92a7a4b",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/en-db13175a5cb5.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "c7d46306e157d87398514b54ac5014b9875e7eb03c522e55a4e3402825b2fa36",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/en-c7d46306e157.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "de": [
+   {
+    "hash": "2ea929f3445f25b639ae1a567a6d3536e87c1d0236946b038296988cadd0f4d3",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/de-2ea929f3445f.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "b9e207b82743d515359d37a0813e35b633d5d5e8d47b3bb6ce9505d9dae0170b",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/de-b9e207b82743.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "ru": [
+   {
+    "hash": "164ef7b52e72f715d4738b295bbc90ef3b0e58a3a98f60ce071e38d6263d0767",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/ru-164ef7b52e72.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "bb9776885cfda714b490ac3b39d4a869cd8483cace9f40c22cfc47f904f56ded",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/ru-bb9776885cfd.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "fr": [
+   {
+    "hash": "cd05c1746c9855903d48b52d112e1e10ff5bb9a92506194cc90dedd704d4df25",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/fr-cd05c1746c98.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "d8470c5199b19de13798ebb99843756929f08f105ed694830b99ea070b6412d8",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/fr-d8470c5199b1.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "es": [
+   {
+    "hash": "fdb64dc189cf9d53c47ce2109b510d999571e77d5bdb56072675d9d3e522196d",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/es-fdb64dc189cf.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "60838863f895b5228b57cb308acdffda09878e4c1dff78c4b664748ca31a5af5",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/es-60838863f895.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "it": [
+   {
+    "hash": "d339286469346c9f5523c126be9d9296b31e34f400666545cb4584c76956839f",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/it-d33928646934.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "535d430ec6cd276945bb9f066697708a6da5239985fb162d32f63236d61de557",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/it-535d430ec6cd.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "el": [
+   {
+    "hash": "78ad85241d6be7e120e5a5d533cf1a3d8c2308305a56e1bb5ceaeb4bf1bbab31",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/el-78ad85241d6b.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "34387d8d3c87f1d29a13eab3c970f7e3f895c9aa3b4a1538c0ef36a35a509c03",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/mesafeli-satis-sozlesmesi/el-34387d8d3c87.html",
+    "commit": "69e4c85e5c"
+   }
+  ]
+ },
+ "on-bilgilendirme": {
+  "tr": [
+   {
+    "hash": "dc48d0b5712b6cea4329d2649c8923d408b9d2fa345ddebe9b01037d845e6adf",
+    "from": "2026-11-26T21:25:01+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-dc48d0b5712b.html",
+    "commit": "d6b6572a9f"
+   },
+   {
+    "hash": "e82b6b80908eda5be6eba2044517a5bf5b49f971aef0ffa99e81199162a36494",
+    "from": "2026-11-26T22:40:10+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-e82b6b80908e.html",
+    "commit": "fec060ffef"
+   },
+   {
+    "hash": "9f443885053dab3832bc0ac67d02c505bcd9386fb17c59915d475c598cb19091",
+    "from": "2026-11-27T01:45:39+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-9f443885053d.html",
+    "commit": "7393e724ba"
+   },
+   {
+    "hash": "7a0a611f47850c697ef8c4cbb40f45d7348452494cd671296decb60ad6565082",
+    "from": "2026-11-27T03:19:04+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-7a0a611f4785.html",
+    "commit": "1df5ddc3b1"
+   },
+   {
+    "hash": "d6eba3ec609b1f51f95a5f3104c3493cf00e974c6565dc076c243cfa5c5da76c",
+    "from": "2026-11-27T03:24:57+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-d6eba3ec609b.html",
+    "commit": "66d3aec4e6"
+   },
+   {
+    "hash": "694a74005ef37a6a09ba6a45a532870ac229d6baff3e4aca7dc50c2ff3a0b9e4",
+    "from": "2026-12-03T01:11:24+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-694a74005ef3.html",
+    "commit": "fb50c81026"
+   },
+   {
+    "hash": "480e7bb9687088128f6bea1a101dc4275a445fd046120f9861e1b7676eab6193",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-480e7bb96870.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "f9e7cb1ab040c8c47302ab8fc800fddda27c8e81c97f0875cc0dc37579ddda32",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/tr-f9e7cb1ab040.html",
+    "commit": "5a70a8940b"
+   }
+  ],
+  "en": [
+   {
+    "hash": "8f6e06db159638863afc0f74d9b68ca238fc3320a71deeec85c5b381c9137472",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/en-8f6e06db1596.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "6392f0252c78b40781eaaaf9b257433cacaf336cc6e41696e57f9720f9daa5bc",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/en-6392f0252c78.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "882103719a7c02e4a685e88bd1ff8feb0eddd2f17d60130e367e09c6640ac36e",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/en-882103719a7c.html",
+    "commit": "5a70a8940b"
+   }
+  ],
+  "de": [
+   {
+    "hash": "0716f5d3426a7962500d9a3a43de852b805f5fd8a8781bc06f10442de7a3eb3a",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/de-0716f5d3426a.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "604b8283f11511ee26336db2fa0cc4adb4e385a9a361594ff5d58518c58de8c5",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/de-604b8283f115.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "16c6d7f14f61db5dd0d3e4b613a2587a9bc94923d799b16fa6f30734c502fd61",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/de-16c6d7f14f61.html",
+    "commit": "5a70a8940b"
+   }
+  ],
+  "ru": [
+   {
+    "hash": "8fa6de843ed5f085ea72f4e00210c859a941c6d8a94a9580d62a440cde195bf9",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/ru-8fa6de843ed5.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "0b0fb3477669c66cc85f433f386041837815a91b2d4f79749785a8dd11df05ab",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/ru-0b0fb3477669.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "44d2bbe61bdc14cedae6dc6424c3fe755046ceb84bac8087f6f19264bb74b049",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/ru-44d2bbe61bdc.html",
+    "commit": "5a70a8940b"
+   }
+  ],
+  "fr": [
+   {
+    "hash": "83668a4d868679e18495f9033591b8f496b1840f7cc83ca212f885b85aa07936",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/fr-83668a4d8686.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "e5c43135a8b165bd21f51417021a7cec5d2d04ba00b725d97e95e8f2741ce193",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/fr-e5c43135a8b1.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "613e35495ea1bc10f0b8ae0c8c59f394d28551275b0858f1920382a6ea1c889e",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/fr-613e35495ea1.html",
+    "commit": "5a70a8940b"
+   }
+  ],
+  "es": [
+   {
+    "hash": "6751145163e4c29f4c0cd9b75078c894e42c56ffbad52ca22a60bfead4a30b30",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/es-6751145163e4.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "3c8d60986f9c9d0efabcf718e8fc2b89e7073d80ab6948dff9360f50ec2f3da7",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/es-3c8d60986f9c.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "7a2c539c8d7a310c290f3f533d6b3c9da4190d131c5a259a183a5e7babf7c7d2",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/es-7a2c539c8d7a.html",
+    "commit": "5a70a8940b"
+   }
+  ],
+  "it": [
+   {
+    "hash": "f16e262e06de81341a2fd2bcd095bc7c22dfd08b824e1c72f325d4519304f004",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/it-f16e262e06de.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "39e8e856955e8c17dd94f4bcf4f9df84e8c75b8d73bd0e8fd101885bc859abb2",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/it-39e8e856955e.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "af5af661e23060e9e421457e963b25e434139256fbbf19eb43cbbb23f290aeb0",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/it-af5af661e230.html",
+    "commit": "5a70a8940b"
+   }
+  ],
+  "el": [
+   {
+    "hash": "73d584489cf9dfa00e4f1b9a5fd902d65193c980e8295e328092d2169efa5aec",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/el-73d584489cf9.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "b29c975e9221b4cc4929ba79c08ef17ef0e415cf5af35f7ff79b4c5ab4ead719",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/el-b29c975e9221.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "1d8e3388944dd2e0a43bdb53093aa53ac83e2e1048f07040da8bdd1d339191ba",
+    "from": "2026-12-07T16:50:53+03:00",
+    "path": "/yasal/arsiv/on-bilgilendirme/el-1d8e3388944d.html",
+    "commit": "5a70a8940b"
+   }
+  ]
+ },
+ "urun-on-bilgilendirme": {
+  "tr": [
+   {
+    "hash": "ee989093469ae08b4f6873117294346a1cb8d1e5304a7c0f9465dd11a172fda9",
+    "from": "2026-11-27T03:19:04+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/tr-ee989093469a.html",
+    "commit": "1df5ddc3b1"
+   },
+   {
+    "hash": "c416af06448fdd5a2f78cfe5fb1b8e95739ab66b15e8ac631b22e3716d02ffeb",
+    "from": "2026-11-27T03:23:31+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/tr-c416af06448f.html",
+    "commit": "8a854e757d"
+   },
+   {
+    "hash": "4aa8e9251762fa669a9189e6970f1d69dd8f14bc307b17d37e0ad4cf2dd0ed9b",
+    "from": "2026-11-27T03:24:57+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/tr-4aa8e9251762.html",
+    "commit": "66d3aec4e6"
+   },
+   {
+    "hash": "1e2151f5fcedeaae09a9b1bc37b4d874475d5094c52d931ceaf210b114ca1c11",
+    "from": "2026-12-03T01:11:24+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/tr-1e2151f5fced.html",
+    "commit": "fb50c81026"
+   },
+   {
+    "hash": "0819d332b28dfec455f301acf23b4cfa730a3a34b1d8f17dcee62977392ee656",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/tr-0819d332b28d.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "en": [
+   {
+    "hash": "d98ad5dfb83d382b5d3ed675adcbb37fb40ba29f43e4745d7d39c30cdc5d285e",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/en-d98ad5dfb83d.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "8e8387581a8063570effbe1220e2854fadb262b88c3e526ec202df3c7aef8317",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/en-8e8387581a80.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "de": [
+   {
+    "hash": "788b3b1f15e3067e4ca2ad4f55f80e2268b8d21ad8408093c567f84c66b2bd29",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/de-788b3b1f15e3.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "95483e7fa3bc7c0e8a7d5bef4fa619f81000eeadac3c2475ec44a16bd2c04592",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/de-95483e7fa3bc.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "ru": [
+   {
+    "hash": "26cef63dfdc67c5a1148d66553f4bbf9112a35fc2997e856b785d5ad4a86c5e3",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/ru-26cef63dfdc6.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "98f06e91b825385830b859a704bd7b6ce5548da2cd2f037b6c692d828d5b08fc",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/ru-98f06e91b825.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "fr": [
+   {
+    "hash": "7736c371971004a81d87f39e8078ecbe8844393d9df226fc2c278ad71ffdf8ee",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/fr-7736c3719710.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "a6a3324c9e4ef3a11ffba854c424cafe7a578bb7e841c92c7c62c238bc4ca37d",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/fr-a6a3324c9e4e.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "es": [
+   {
+    "hash": "a30482f2da6819b354da79f9846e7ccafffd0c539e57a58c7fe29b05acfc64e8",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/es-a30482f2da68.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "87bae507aa27ef13c376b4e0dc98e37af1ebf3881248274c73c55fb256bfde2d",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/es-87bae507aa27.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "it": [
+   {
+    "hash": "9efef98084806940d39d2f4922a84134ff43bac3e12aeb168a2c25c406fdff2b",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/it-9efef9808480.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "111d142ab820e413cfc7faa643ca69697c325431a9a8640d9e62f3c51549574a",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/it-111d142ab820.html",
+    "commit": "69e4c85e5c"
+   }
+  ],
+  "el": [
+   {
+    "hash": "35c860f226bb9337e199023a8fb5f6bd44566d4759602eb7568f0bf126e13f29",
+    "from": "2026-12-03T17:10:46+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/el-35c860f226bb.html",
+    "commit": "2c4859bfe8"
+   },
+   {
+    "hash": "99a39e02f2e647b9f6238aeaa8c81c728072e500eb190d8397b4d1a9dcfeb919",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/urun-on-bilgilendirme/el-99a39e02f2e6.html",
+    "commit": "69e4c85e5c"
+   }
+  ]
+ },
+ "uyelik-sozlesmesi": {
+  "tr": [
+   {
+    "hash": "bd029f04d2fa536c68b60e5ea77ad5941e397b65b3861ee908e152d3ba004bab",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/tr-bd029f04d2fa.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "23ffb2f7bd8126b201cc723dd85272e004ebe3862ddb4c0c992744dcd4384b8c",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/tr-23ffb2f7bd81.html",
+    "commit": "0ab83b87b5"
+   }
+  ],
+  "en": [
+   {
+    "hash": "018e454081bd0f60f249b9beee527e9c8213eae5e5e3221f3f8c4bf04a07e35d",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/en-018e454081bd.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "df2a795df905dde20b9989922223db2fd445d5ae0c211c136ad82ce80b8620b7",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/en-df2a795df905.html",
+    "commit": "0ab83b87b5"
+   }
+  ],
+  "de": [
+   {
+    "hash": "a0df4f287ce1f482415ee705a71452a12a62a45740e54e51b45df6056539aaa7",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/de-a0df4f287ce1.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "d7acdcc5f8c7d6819adbd20540e046e33c475bc87c8d2891606dc679c2b04d24",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/de-d7acdcc5f8c7.html",
+    "commit": "0ab83b87b5"
+   }
+  ],
+  "ru": [
+   {
+    "hash": "30f423598c0e839057ac9585d9c71ba1c65682cb8891f24ac610cd566035721f",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/ru-30f423598c0e.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "014e5284115b99aff826b2ad94d7378a17645a8fd6c482a6f08879e40bbc7786",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/ru-014e5284115b.html",
+    "commit": "0ab83b87b5"
+   }
+  ],
+  "fr": [
+   {
+    "hash": "ec6ad5f19fd5cda6afb5cf5b6e4f102cf1e5fa2d19b4bf8e3093d6d5029cebf8",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/fr-ec6ad5f19fd5.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "12f7815ebbe8a647c7e371c1ccadfb742a4b463c17f95b7a53a4b0033281a912",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/fr-12f7815ebbe8.html",
+    "commit": "0ab83b87b5"
+   }
+  ],
+  "es": [
+   {
+    "hash": "c5a26158469ba2275fbe2e46244ee650108667d797c58b178308f42f74620d96",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/es-c5a26158469b.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "ce1258b2a76e70bede869bc53cc91528162a495ba46a4509d6b6610d0964d03e",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/es-ce1258b2a76e.html",
+    "commit": "0ab83b87b5"
+   }
+  ],
+  "it": [
+   {
+    "hash": "f0ea6dae518e691b6de5c1443a2b922fdb5ea8dbc603ca01973c0e2e9ecdfcb9",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/it-f0ea6dae518e.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "e2a8d7d2ce1987394549f46eca7775c59cc4213b9f6e8bf63435c29097007532",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/it-e2a8d7d2ce19.html",
+    "commit": "0ab83b87b5"
+   }
+  ],
+  "el": [
+   {
+    "hash": "7f6c5b8b1794df2707e340304391cf6875a630070b4669097ed906b90eb7260a",
+    "from": "2026-12-03T17:45:47+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/el-7f6c5b8b1794.html",
+    "commit": "69e4c85e5c"
+   },
+   {
+    "hash": "48bea40d714e991fbee19539ce6a14280d18698772fa0d1ff0aedd838a2eaca7",
+    "from": "2026-12-03T17:48:19+03:00",
+    "path": "/yasal/arsiv/uyelik-sozlesmesi/el-48bea40d714e.html",
+    "commit": "0ab83b87b5"
+   }
+  ]
+ }
+}
