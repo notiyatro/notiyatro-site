@@ -9,7 +9,7 @@ ns = {}
 exec(src[:src.index('MON={')], ns)
 items = ns['items']
 P = {p['id']: p for p in json.load(open(f'{ROOT}/data/programs.json'))['programs']}
-SOON_NET = {'guildhall-2027-02': 22000, 'glass-2027-03': 8000, 'globe-ankara-2027-08': 30000}
+SOON_NET = {'guildhall-2027-02': 22000, 'globe-ankara-2027-08': 30000}
 
 def tl(n): return f'{n:,}'.replace(',', '.') + ' TL + KDV'
 

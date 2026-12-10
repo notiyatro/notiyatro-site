@@ -149,6 +149,31 @@
       "vat": 20
     },
     {
+      "id": "glass-2027-03",
+      "title": {
+        "tr": "David Glass Ensemble — Physical Theatre and Devising",
+        "en": "David Glass Ensemble — Physical Theatre and Devising"
+      },
+      "date": {
+        "tr": "3–4 Nisan 2027 · Ankara",
+        "en": "3–4 April 2027 · Ankara"
+      },
+      "price": 9600,
+      "currency": "TRY",
+      "maxInstallment": 1,
+      "type": "atolye",
+      "start": "2027-04-03",
+      "priceText": {
+        "tr": "8.000 TL + KDV",
+        "en": "8,000 TL + VAT"
+      },
+      "open": true,
+      "net": 8000,
+      "pair": 18000,
+      "pairNet": 15000,
+      "vat": 20
+    },
+    {
       "id": "isc-summer-2027",
       "title": {
         "tr": "International Stage Camp (ISC) — Summer Edition",

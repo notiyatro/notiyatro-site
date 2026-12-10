@@ -178,7 +178,7 @@ PAY_LOGOS = ('<span class="pl visa" aria-label="Visa"><svg viewBox="0 0 64 22" a
   '<span class="pl troy" aria-label="Troy"><svg viewBox="0 0 60 22" aria-hidden="true"><text x="30" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="#00264D">tr<tspan fill="#00B6C8">o</tspan>y</text></svg></span>')
 PAY_CSS = '<style id="pay-css">.paylogos{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px auto 0;padding:14px max(5vw,18px) 4px;max-width:1240px;font-size:12px;opacity:.85}.paylogos .pl{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;height:30px;padding:0 8px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.paylogos .pl svg{height:20px;width:auto}.paylogos .pl.mc svg{height:22px}.paylogos small{font-weight:700;letter-spacing:.02em}.prcrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.prcrow .prc{margin-right:0}.prc{display:inline-flex;align-items:center;font-weight:800;font-size:14px;white-space:nowrap;margin-right:auto}.prc small{font-weight:600;opacity:.7;margin-left:4px;font-size:12px}</style>'
 # Kayıtları henüz açılmamış (soon) programlar: kartta yalnızca fiyat görünür, Bilgi/Başvur pasif kalır.
-SOON_NET = {'guildhall-2027-02': 22000, 'glass-2027-03': 8000, 'globe-ankara-2027-08': 30000}
+SOON_NET = {'guildhall-2027-02': 22000, 'globe-ankara-2027-08': 30000}
 VAT_W = {'tr':'KDV','en':'VAT','de':'MwSt.','ru':'НДС','fr':'TVA','es':'IVA','it':'IVA','el':'ΦΠΑ'}
 def price_js(cur, root):
     import json as _j
