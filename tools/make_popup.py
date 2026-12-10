@@ -1,142 +1,149 @@
-# "Birlikte Gel" kampanya pop-up'ı: ana sayfa, atölye/kamp listeleri ve kampanyalı program sayfaları (8 dil).
-# Idempotent: önceki pop-up bloğunu silip yeniden ekler.
-import re, shutil
+# "Birlikte Gel · Kış kampı" pop-up'ı (ISC Winter Edition 2027): ana sayfa, atölye/kamp listeleri ve program sayfaları (8 dil).
+# Idempotent: önceki pop-up bloğunu (bgpop-css / bgpop / bgpop-js) silip yenisini ekler.
+import os, re
 from pathlib import Path
-ROOT = Path('/home/claude/notiyatro')
+ROOT = Path(os.environ.get('NO_ROOT') or (Path(__file__).resolve().parents[1]))
 LANGS = ['tr', 'en', 'de', 'ru', 'fr', 'es', 'it', 'el']
-PROGS = sorted(d.name for d in (ROOT / 'program').iterdir() if d.is_dir())
-WA = '905304808292'
+PID = 'isc-winter-2027'
 
+MON = {'tr': '28–31 Ocak 2027', 'en': '28–31 January 2027', 'de': '28.–31. Januar 2027', 'ru': '28–31 января 2027',
+       'fr': '28–31 janvier 2027', 'es': '28–31 de enero de 2027', 'it': '28–31 gennaio 2027', 'el': '28–31 Ιανουαρίου 2027'}
 C = {
- 'tr': dict(name='Birlikte Gel', h='Bir arkadaşınla gel, ikiniz de kazanın.',
-   p='Arkadaşınla birlikte kayıt olduğunda ikiniz de kişi başı daha avantajlı bir fiyattan katılırsınız. Tüm atölye ve kamplarımızda geçerli.',
-   lst='Kampanyadaki programlar', cta='Programları gör', wa='WhatsApp’tan yaz',
-   wamsg='Merhaba, Birlikte Gel kampanyasıyla 2 kişi kayıt olmak istiyoruz.', close='Kapat',
-   note='Birlikte Gel fiyatları her programın sayfasında yazar.'),
- 'en': dict(name='Come Together', h='Bring a friend and you both save.',
-   p='Sign up together with a friend and you each join at a better price. Valid for all our workshops and camps.',
-   lst='Programmes in the offer', cta='See programmes', wa='Message us on WhatsApp',
-   wamsg='Hello, we would like to register as two people with the Come Together offer.', close='Close',
-   note='Come Together prices are listed on each programme page.'),
- 'de': dict(name='Gemeinsam kommen', h='Bring eine Freundin oder einen Freund mit – ihr spart beide.',
-   p='Wenn ihr euch zu zweit anmeldet, nehmt ihr beide zu einem günstigeren Preis pro Person teil. Gilt für alle unsere Workshops und Camps.',
-   lst='Programme im Angebot', cta='Programme ansehen', wa='Per WhatsApp schreiben',
-   wamsg='Hallo, wir möchten uns zu zweit mit dem Angebot „Gemeinsam kommen“ anmelden.', close='Schließen',
-   note='Die Preise für „Gemeinsam kommen“ stehen auf der Seite jedes Programms.'),
- 'ru': dict(name='Вместе', h='Приходите с другом — выгодно обоим.',
-   p='Записываясь вдвоём, каждый из вас участвует по более выгодной цене. Действует для всех наших мастер-классов и лагерей.',
-   lst='Программы акции', cta='Смотреть программы', wa='Написать в WhatsApp',
-   wamsg='Здравствуйте, мы хотим записаться вдвоём по акции «Вместе».', close='Закрыть',
-   note='Цены по акции «Вместе» указаны на странице каждой программы.'),
- 'fr': dict(name='Venez à deux', h='Venez avec un ami, vous y gagnez tous les deux.',
-   p='En vous inscrivant à deux, chacun participe à un tarif plus avantageux. Valable pour tous nos ateliers et stages.',
-   lst='Programmes concernés', cta='Voir les programmes', wa='Écrire sur WhatsApp',
-   wamsg='Bonjour, nous souhaitons nous inscrire à deux avec l’offre « Venez à deux ».', close='Fermer',
-   note='Les tarifs « Venez à deux » figurent sur la page de chaque programme.'),
- 'es': dict(name='Ven acompañado', h='Ven con un amigo y ahorráis los dos.',
-   p='Si os inscribís en pareja, cada uno participa a un precio más ventajoso. Válido en todos nuestros talleres y campamentos.',
-   lst='Programas de la oferta', cta='Ver programas', wa='Escríbenos por WhatsApp',
-   wamsg='Hola, queremos inscribirnos dos personas con la oferta «Ven acompañado».', close='Cerrar',
-   note='Los precios de «Ven acompañado» aparecen en la página de cada programa.'),
- 'it': dict(name='Vieni in due', h='Porta un amico: risparmiate entrambi.',
-   p='Iscrivendovi in due, ognuno partecipa a un prezzo più vantaggioso. Valido per tutti i nostri workshop e campus.',
-   lst='Programmi in offerta', cta='Vedi i programmi', wa='Scrivici su WhatsApp',
-   wamsg='Ciao, vorremmo iscriverci in due con l’offerta «Vieni in due».', close='Chiudi',
-   note='I prezzi «Vieni in due» sono indicati nella pagina di ogni programma.'),
- 'el': dict(name='Ελάτε μαζί', h='Φέρτε έναν φίλο και κερδίζετε και οι δύο.',
-   p='Όταν εγγράφεστε δύο μαζί, ο καθένας συμμετέχει σε πιο συμφέρουσα τιμή. Ισχύει για όλα τα εργαστήρια και τις κατασκηνώσεις μας.',
-   lst='Προγράμματα της προσφοράς', cta='Δείτε τα προγράμματα', wa='Γράψτε μας στο WhatsApp',
-   wamsg='Γεια σας, θέλουμε να εγγραφούμε δύο άτομα με την προσφορά «Ελάτε μαζί».', close='Κλείσιμο',
-   note='Οι τιμές «Ελάτε μαζί» αναγράφονται στη σελίδα κάθε προγράμματος.'),
+ 'tr': dict(name='Birlikte Gel', h='Kış kampına <em>birlikte</em> gel', cv='Tek başına da güzel, birlikte daha güzel.',
+   lead='Narköy’de dört gün, iki usta, bir sürü kar tanesi. Arkadaşını da al gel; ikinize birden daha iyi bir fiyat yapalım.',
+   two='2 kişi', price='60.000 TL', vat='+ KDV', save='Kişi başı 30.000 TL · Tek kişilik kayda göre ikinize 10.000 TL avantaj',
+   inc='Konaklama ve 3 öğün dahil', a='Birlikte başvur', b='Programa bak',
+   how='İkiniz de başvurursunuz; başvurular onaylanınca tek ödemeyle ikinizin kaydını birden tamamlarsınız. Fiyat kontenjan doldukça artar, en avantajlısı ilk kayıtların.',
+   no='Bugün bir daha gösterme', close='Kapat'),
+ 'en': dict(name='Come Together', h='Come to the winter camp <em>together</em>', cv='Good on your own, better together.',
+   lead='Four days in Narköy, two masters and plenty of snowflakes. Bring a friend and we’ll give you both a better price.',
+   two='2 people', price='60,000 TL', vat='+ VAT', save='30,000 TL per person · 10,000 TL less for the two of you than two single registrations',
+   inc='Accommodation and 3 meals included', a='Apply together', b='See the programme',
+   how='You both apply; once your applications are approved, a single payment completes both registrations. The price rises as places fill, so early registrations get the best price.',
+   no='Don’t show again today', close='Close'),
+ 'de': dict(name='Gemeinsam kommen', h='Komm <em>gemeinsam</em> ins Wintercamp', cv='Allein schön, zu zweit schöner.',
+   lead='Vier Tage in Narköy, zwei Meister und jede Menge Schneeflocken. Bring jemanden mit – dann bekommt ihr beide einen besseren Preis.',
+   two='2 Personen', price='60.000 TL', vat='+ MwSt.', save='30.000 TL pro Person · zusammen 10.000 TL weniger als zwei Einzelanmeldungen',
+   inc='Unterkunft und 3 Mahlzeiten inklusive', a='Gemeinsam bewerben', b='Zum Programm',
+   how='Ihr bewerbt euch beide; sobald die Bewerbungen bestätigt sind, schließt eine einzige Zahlung beide Anmeldungen ab. Der Preis steigt, je mehr Plätze vergeben sind – den besten Preis bekommen die ersten Anmeldungen.',
+   no='Heute nicht mehr anzeigen', close='Schließen'),
+ 'ru': dict(name='Вместе', h='Приезжайте в зимний лагерь <em>вместе</em>', cv='Одному хорошо, вдвоём — лучше.',
+   lead='Четыре дня в Наркёе, два мастера и много снежинок. Приходите с другом — и мы сделаем цену выгоднее для обоих.',
+   two='2 человека', price='60 000 TL', vat='+ НДС', save='30 000 TL с человека · на двоих на 10 000 TL меньше, чем две отдельные записи',
+   inc='Проживание и трёхразовое питание включены', a='Подать заявку вдвоём', b='Смотреть программу',
+   how='Вы оба подаёте заявки; после их одобрения одна оплата оформляет обе записи. Цена растёт по мере заполнения мест — самая выгодная у первых.',
+   no='Не показывать сегодня', close='Закрыть'),
+ 'fr': dict(name='Venez à deux', h='Venez <em>à deux</em> au stage d’hiver', cv='Seul, c’est bien ; à deux, c’est mieux.',
+   lead='Quatre jours à Narköy, deux maîtres et beaucoup de flocons. Venez avec un ami : on vous fait un meilleur prix à tous les deux.',
+   two='2 personnes', price='60 000 TL', vat='+ TVA', save='30 000 TL par personne · 10 000 TL de moins à deux que deux inscriptions individuelles',
+   inc='Hébergement et 3 repas inclus', a='Postuler à deux', b='Voir le programme',
+   how='Vous postulez tous les deux ; une fois vos candidatures acceptées, un seul paiement valide vos deux inscriptions. Le prix augmente à mesure que les places partent : le meilleur tarif revient aux premiers inscrits.',
+   no='Ne plus afficher aujourd’hui', close='Fermer'),
+ 'es': dict(name='Ven acompañado', h='Ven al campamento de invierno <em>acompañado</em>', cv='Solo está bien; acompañado, mejor.',
+   lead='Cuatro días en Narköy, dos maestros y muchos copos de nieve. Ven con un amigo y os hacemos un precio mejor a los dos.',
+   two='2 personas', price='60.000 TL', vat='+ IVA', save='30.000 TL por persona · 10.000 TL menos para los dos que dos inscripciones individuales',
+   inc='Alojamiento y 3 comidas incluidos', a='Inscribirse juntos', b='Ver el programa',
+   how='Los dos enviáis la solicitud; cuando se aprueben, un solo pago completa ambas inscripciones. El precio sube a medida que se llenan las plazas: el mejor es para las primeras inscripciones.',
+   no='No mostrar más hoy', close='Cerrar'),
+ 'it': dict(name='Vieni in due', h='Vieni <em>in due</em> al campus invernale', cv='Da soli è bello, in due è meglio.',
+   lead='Quattro giorni a Narköy, due maestri e tanti fiocchi di neve. Porta un amico e facciamo a entrambi un prezzo migliore.',
+   two='2 persone', price='60.000 TL', vat='+ IVA', save='30.000 TL a persona · in due 10.000 TL in meno rispetto a due iscrizioni singole',
+   inc='Alloggio e 3 pasti inclusi', a='Candidatevi in due', b='Vedi il programma',
+   how='Vi candidate entrambi; una volta approvate le candidature, un solo pagamento completa entrambe le iscrizioni. Il prezzo sale man mano che i posti si riempiono: il migliore è per le prime iscrizioni.',
+   no='Non mostrare più oggi', close='Chiudi'),
+ 'el': dict(name='Ελάτε μαζί', h='Ελάτε <em>μαζί</em> στη χειμερινή κατασκήνωση', cv='Μόνος είναι ωραία, μαζί είναι καλύτερα.',
+   lead='Τέσσερις μέρες στο Narköy, δύο δάσκαλοι και πολλές νιφάδες χιονιού. Φέρτε έναν φίλο και σας κάνουμε καλύτερη τιμή και στους δύο.',
+   two='2 άτομα', price='60.000 TL', vat='+ ΦΠΑ', save='30.000 TL ανά άτομο · 10.000 TL λιγότερα για τους δύο σε σχέση με δύο ατομικές εγγραφές',
+   inc='Διαμονή και 3 γεύματα περιλαμβάνονται', a='Κάντε αίτηση μαζί', b='Δείτε το πρόγραμμα',
+   how='Κάνετε αίτηση και οι δύο· μόλις εγκριθούν, μία πληρωμή ολοκληρώνει και τις δύο εγγραφές. Η τιμή ανεβαίνει όσο γεμίζουν οι θέσεις — η καλύτερη είναι για τις πρώτες εγγραφές.',
+   no='Να μην εμφανιστεί ξανά σήμερα', close='Κλείσιμο'),
 }
-MON = {'tr': ['Ocak', 'Şubat', 'Mart', 'Nisan'], 'en': ['January', 'February', 'March', 'April'], 'de': ['Januar', 'Februar', 'März', 'April'],
- 'ru': ['января', 'февраля', 'марта', 'апреля'], 'fr': ['janvier', 'février', 'mars', 'avril'], 'es': ['de enero', 'de febrero', 'de marzo', 'de abril'],
- 'it': ['gennaio', 'febbraio', 'marzo', 'aprile'], 'el': ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου']}
-TITLES = {
- 'pfs-2027-01': ('Prague Film School — Acting for Film', ('22–24', 0)),
- 'isc-winter-2027': ('International Stage Camp (ISC) — Winter Edition', ('28–31', 0)),
- 'frantic-2027-03': ('Frantic Assembly — Scott Graham', ('20–21', 2)),
- 'central-2027-02': ('Royal Central School of Speech and Drama — Audition Bootcamp', ('23–25', 3)),
-}
-def dstr(l, d):
-    days, m = d
-    if l == 'de': days = days.replace('–', '.–') + '.'
-    return f'{days} {MON[l][m]} 2027'
-
-def pre(l): return '/' if l == 'tr' else f'/{l}/'
-def prog(l, pid): return f'/program/{pid}/' if l == 'tr' else f'/{l}/program/{pid}/'
-def wsurl(l): return '/atolyeler/' if l == 'tr' else f'/{l}/workshops/'
+def prog(l): return f'/program/{PID}/' if l == 'tr' else f'/{l}/program/{PID}/'
+def apply(l): return f'/basvuru/?ref=bgpop&p={PID}' if l == 'tr' else f'/{l}/apply/?ref=bgpop&p={PID}'
 
 CSS = '''<style id="bgpop-css">
-@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(/img/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(/img/fonts/bricolage-grotesque-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-#bgpop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62)}
-#bgpop.on{display:flex}
-#bgpop .bgbox{position:relative;max-width:460px;width:100%;max-height:92vh;overflow:auto;background:#000;color:#E0DBBA;border:1px solid #2a2a2a;border-radius:18px;padding:30px 26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-family:Urbanist,"Gilroy",system-ui,sans-serif;animation:bgin .28s ease-out}
-@keyframes bgin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
-#bgpop .bgx{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#E0DBBA;font-size:26px;line-height:1;cursor:pointer}
-#bgpop .bgx:hover{background:#1c1c1c}
-#bgpop .bglogo{display:block;width:230px;max-width:80%;height:auto;margin:0 0 16px}
-#bgpop .bghead{display:flex;align-items:center;gap:12px;margin:0 0 16px}
-#bgpop .bghead img{width:64px;height:auto}
-#bgpop .bghead b{font-family:"Bricolage Grotesque",Urbanist,system-ui,sans-serif;text-transform:uppercase;font-size:28px;font-weight:600;line-height:1.05;color:#E0DBBA}
-#bgpop h3{margin:0 0 8px;font-size:21px;line-height:1.25;color:#fff}
-#bgpop p{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:#E0DBBA}
-#bgpop .bgl{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E4452F;font-weight:800}
-#bgpop ul{list-style:none;margin:0 0 10px;padding:0}
-#bgpop li a{display:block;padding:9px 0;border-bottom:1px solid #222;color:#E0DBBA;text-decoration:none;font-size:14.5px}
-#bgpop li a span{display:block;margin-top:2px;color:#9a9580;font-size:12.5px}
-#bgpop li a:hover{color:#fff}
-#bgpop small{display:block;margin:4px 0 16px;color:#9a9580;font-size:12.5px}
-#bgpop .bga{display:flex;flex-wrap:wrap;gap:10px}
-#bgpop .bga a{flex:1 1 160px;text-align:center;padding:12px 14px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}
-#bgpop .bga .s{background:#E4452F;color:#fff}
-#bgpop .bga .g{border:1.5px solid #E0DBBA;color:#E0DBBA}
+@font-face{font-family:"BG Bricolage";font-weight:600 800;font-display:swap;src:url(/img/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"BG Bricolage";font-weight:600 800;font-display:swap;src:url(/img/fonts/bricolage-grotesque-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"BG Caveat";font-display:swap;src:url(/img/fonts/caveat-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"BG Caveat";font-display:swap;src:url(/img/fonts/caveat-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:"BG Caveat";font-display:swap;src:url(/img/fonts/caveat-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+#bgpop{--r:#E4452F;--c:#E0DBBA;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#bgpop.on{opacity:1;visibility:visible;transition:opacity .35s}
+#bgpop *{box-sizing:border-box}
+#bgpop .bgbox{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;background:#0d0d0d;color:var(--c);border-radius:22px;padding:34px 34px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55);font-family:Gilroy,Urbanist,system-ui,sans-serif;text-align:left;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
+#bgpop.on .bgbox{transform:none}
+#bgpop .bgx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--c);font-size:26px;line-height:1;cursor:pointer}
+#bgpop .bgx:hover,#bgpop .bgx:focus-visible{background:#222;outline:none}
+#bgpop .bgmk{position:absolute;top:22px;right:60px;width:78px;height:auto;transform:rotate(-8deg)}
+#bgpop .bgk{padding-right:130px;margin:0;font:600 13px/1.35 "BG Bricolage",Urbanist,system-ui,sans-serif;color:#aaa8a0}
+#bgpop h3{margin:12px 0 0;font:800 clamp(34px,8vw,56px)/.95 "BG Bricolage",Urbanist,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--c)}
+#bgpop h3 em{font-style:normal;color:var(--r)}
+#bgpop .bgcv{margin:12px 0 0;font:600 28px/1.1 "BG Caveat","Segoe Print",cursive;color:var(--c);transform:rotate(-1.5deg);transform-origin:left}
+#bgpop .bgld{margin:16px 0 0;font-size:16.5px;line-height:1.5;color:#d6d2b4}
+#bgpop .bgtk{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;margin:22px 0 0;padding:18px 22px;background:var(--c);color:#0d0d0d;border-radius:14px;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+#bgpop .bgtk .l{font:600 13px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#55524a}
+#bgpop .bgtk .p{font:800 32px/1 "BG Bricolage",Urbanist,system-ui,sans-serif;white-space:nowrap}
+#bgpop .bgtk .p small{font-size:14px;font-weight:600;color:#55524a}
+#bgpop .bgtk .x2{grid-row:1/3;grid-column:2;font:600 54px/1 "BG Caveat","Segoe Print",cursive;color:var(--r);transform:rotate(-10deg)}
+#bgpop .bgtk .s{grid-column:1/3;font:600 14px/1.35 "BG Bricolage",Urbanist,system-ui,sans-serif;color:var(--r);border-top:2px dashed rgba(0,0,0,.18);padding-top:10px;margin-top:4px}
+#bgpop .bgm{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font:600 14px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#d6d2b4}
+#bgpop .bgm span{white-space:nowrap}
+#bgpop .bga{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+#bgpop .bga a{flex:1 1 200px;display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:12px 20px;border-radius:999px;font:800 17px "BG Bricolage",Urbanist,system-ui,sans-serif;text-decoration:none;text-align:center;border:2px solid var(--r)}
+#bgpop .bga .s{background:var(--r);color:#fff}
+#bgpop .bga .g{color:var(--c);border-color:#444}
+#bgpop .bga a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+#bgpop .bgh{margin:14px 0 0;font-size:13.5px;line-height:1.45;color:#9a978a}
+#bgpop .bgno{display:block;margin:10px auto 0;min-height:36px;background:none;border:0;color:#8a877c;font:13px Gilroy,Urbanist,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){#bgpop{place-items:end center;padding:0}#bgpop .bgbox{border-radius:22px 22px 0 0;padding:28px 22px 18px;max-height:92vh;max-height:92dvh;transform:translateY(100%)}#bgpop .bgmk{width:58px;right:56px;top:18px}#bgpop .bgk{padding-right:110px}}
+#bgpop .bgk,#bgpop h3,#bgpop h3 *,#bgpop .bgtk .l,#bgpop .bgtk .p,#bgpop .bgtk .p small,#bgpop .bgtk .s,#bgpop .bgm,#bgpop .bgm span,#bgpop .bga a{font-family:"BG Bricolage",Urbanist,system-ui,sans-serif!important}
+#bgpop .bgcv,#bgpop .bgtk .x2{font-family:"BG Caveat","Segoe Print",cursive!important}
+@media(prefers-reduced-motion:reduce){#bgpop,#bgpop .bgbox{transition:none!important}}
 </style>'''
+
+JS = '''<script id="bgpop-js">(function(){var el=document.getElementById('bgpop');if(!el)return;var S='bgpop-isc27',D='bgpop-isc27-day',last=null;
+function today(){return new Date().toDateString()}
+function seen(){try{return sessionStorage.getItem(S)==='1'||localStorage.getItem(D)===today()}catch(e){return false}}
+function mark(){try{sessionStorage.setItem(S,'1')}catch(e){}}
+function close(){el.classList.remove('on');mark();document.removeEventListener('keydown',esc);if(last&&last.focus)try{last.focus()}catch(e){}}
+function esc(e){if(e.key==='Escape')close()}
+function open(){if(seen()||el.classList.contains('on'))return;last=document.activeElement;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');setTimeout(function(){x&&x.focus()},60)}
+el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('.bgno')){try{localStorage.setItem(D,today())}catch(_){}close()}else if(e.target.closest('a'))mark()});
+if(!seen())setTimeout(open,1500)})();</script>'''
 
 def block(l):
     c = C[l]
-    items = ''.join(f'<li><a href="{prog(l, pid)}">{t}<span>{dstr(l, d)}</span></a></li>' for pid, (t, d) in TITLES.items())
-    head = ('<img class="bglogo" src="/img/birlikte-gel-web.svg" alt="Birlikte Gel">' if l == 'tr'
-            else f'<div class="bghead"><img src="/img/birlikte-gel-mark.svg" alt=""><b>{c["name"]}</b></div>')
-    from urllib.parse import quote
-    js = '''<script id="bgpop-js">(function(){var K='bgpop-seen',el=document.getElementById('bgpop');if(!el)return;
-function seen(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}}
-function mark(){try{sessionStorage.setItem(K,'1')}catch(e){}}
-function close(){el.classList.remove('on');mark();document.removeEventListener('keydown',esc)}
-function esc(e){if(e.key==='Escape')close()}
-function open(){if(seen()||el.classList.contains('on'))return;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');x&&x.focus()}
-el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('a'))close()});
-if(!seen())setTimeout(open,1200)})();</script>'''
-    return (f'<div id="bgpop" role="dialog" aria-modal="true" aria-label="{c["name"]}"><div class="bgbox">'
-            f'<button class="bgx" type="button" aria-label="{c["close"]}">×</button>{head}'
-            f'<h3>{c["h"]}</h3><p>{c["p"]}</p><small>{c["note"]}</small>'
-            f'<div class="bga"><a class="s" href="{pre(l)}#sezon">{c["cta"]}</a>'
-            f'</div>'
-            f'</div></div>{js}')
-
-def pages(l):
-    p = ROOT if l == 'tr' else ROOT / l
-    out = [p / 'index.html']
-    out += [ROOT / 'atolyeler/index.html', ROOT / 'kamplar/index.html'] if l == 'tr' else [p / 'workshops/index.html', p / 'camps/index.html']
-    out += [(ROOT / 'program' / pid / 'index.html') if l == 'tr' else (p / 'program' / pid / 'index.html') for pid in PROGS]
-    return out
+    return (f'<div id="bgpop" role="dialog" aria-modal="true" aria-labelledby="bgpopT"><div class="bgbox">'
+            f'<button class="bgx" type="button" aria-label="{c["close"]}">×</button>'
+            f'<img class="bgmk" src="/img/birlikte-gel-mark.svg" alt="" width="78" height="68">'
+            f'<p class="bgk">International Stage Camp (ISC) · Winter Edition</p>'
+            f'<h3 id="bgpopT">{c["h"]}</h3><p class="bgcv">{c["cv"]}</p><p class="bgld">{c["lead"]}</p>'
+            f'<div class="bgtk"><span class="l">{c["name"]} · {c["two"]}</span><span class="x2" aria-hidden="true">×2</span>'
+            f'<span class="p">{c["price"]} <small>{c["vat"]}</small></span><span class="s">{c["save"]}</span></div>'
+            f'<div class="bgm"><span>{MON[l]}</span><span>Narköy, Kandıra</span><span>Max Webster · Giles Terera</span><span>{c["inc"]}</span></div>'
+            f'<div class="bga"><a class="s" href="{apply(l)}">{c["a"]}</a><a class="g" href="{prog(l)}">{c["b"]}</a></div>'
+            f'<p class="bgh">{c["how"]}</p><button class="bgno" type="button">{c["no"]}</button>'
+            f'</div></div>{JS}')
 
 RX = re.compile(r'<style id="bgpop-css">.*?</style>|<div id="bgpop".*?<script id="bgpop-js">.*?</script>', re.S)
 
+def files():
+    for f in ROOT.rglob('index.html'):
+        if any(p in f.parts for p in ('node_modules', 'dist', '.git', 'tools', 'netlify', 'data')): continue
+        yield f
+
+def lang_of(f):
+    rel = f.relative_to(ROOT).parts
+    return rel[0] if rel and rel[0] in LANGS[1:] else 'tr'
+
 def main():
-    (ROOT / 'img').mkdir(exist_ok=True)
-    for f in ['birlikte-gel-web.svg', 'birlikte-gel-mark.svg']:
-        shutil.copy(f'/home/claude/build/assets/{f}', ROOT / 'img' / f)
-    for f in ['bricolage-grotesque-latin-600-normal.woff2', 'bricolage-grotesque-latin-ext-600-normal.woff2']:
-        shutil.copy(f'/home/claude/build/assets/{f}', ROOT / 'img' / 'fonts' / f)
     n = 0
-    for l in LANGS:
-        for f in pages(l):
-            if not f.exists(): print('yok:', f); continue
-            s = RX.sub('', f.read_text())
-            s = s.replace('</head>', CSS + '</head>', 1).replace('</body>', block(l) + '</body>', 1)
-            f.write_text(s); n += 1
+    for f in files():
+        s = f.read_text()
+        if 'id="bgpop"' not in s: continue
+        s = RX.sub('', s)
+        s = s.replace('</head>', CSS + '</head>', 1).replace('</body>', block(lang_of(f)) + '</body>', 1)
+        f.write_text(s); n += 1
     print('popup', n)
 
 if __name__ == '__main__':
