@@ -42,6 +42,9 @@ label.cb{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin:6px 
 button{background:#E4452F;color:#fff;border:0;border-radius:999px;font:800 16px Gilroy,Arial,sans-serif;padding:15px 28px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
 .msg{margin-top:14px;font-weight:800}.msg.err{color:#E4452F}.okbox{background:#E9FAF2;border:2px solid #1d7f4e;border-radius:14px;padding:18px;font-weight:800}'''
 
+MEDIA = {'tr': '<b>İsteğe bağlı:</b> Program sırasında çekilen ve benim (veli isem katılımcının) yer aldığım fotoğraf ve videoların tanıtım amacıyla kullanılmasına açık rıza veriyorum. Bu onayı her zaman geri alabilirim.',
+         'en': '<b>Optional:</b> I consent to photos and videos of me (of the participant, if I am the parent / guardian) taken during the programme being used for promotional purposes. I can withdraw this at any time.'}
+
 def page(l):
     t = T[l]
     js = '''const T=%s;const $=i=>document.getElementById(i);const b=new URLSearchParams(location.search).get('b')||'';let A=null,READ=false;
@@ -58,7 +61,7 @@ const chk=()=>{const x=$('box');if(x.scrollTop+x.clientHeight>=x.scrollHeight-24
 }catch(e){fail(T.err)}})();
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('msg').textContent='';$('msg').className='msg err';
 if(!$('cb').checked)return $('msg').textContent=T.need;const g=$('gn').value.trim();if(A.minor&&g.length<3)return $('msg').textContent=T.gneed;
-$('go').disabled=true;try{const r=await fetch('/api/consent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({b,consent:true,guardianName:g||undefined})});
+$('go').disabled=true;try{const r=await fetch('/api/consent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({b,consent:true,media:$('media').checked,guardianName:g||undefined})});
 if(!r.ok)throw 0;$('main').innerHTML='<div class="okbox">'+T.ok+'</div>'}catch(_){$('go').disabled=false;$('msg').textContent=T.err}});''' % json.dumps(t, ensure_ascii=False)
     return f'''<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>{t["title"]} — NO Tiyatro</title><link rel="icon" href="/favicon.svg"><style>{CSS}</style></head><body>
@@ -67,6 +70,7 @@ if(!r.ok)throw 0;$('main').innerHTML='<div class="okbox">'+T.ok+'</div>'}catch(_
 <form id="form" hidden novalidate><div class="box" id="box" tabindex="0"></div><p class="hint" id="hint">{t["scroll"]}</p>
 <label class="cb"><input type="checkbox" id="cb" disabled><span id="cbt"></span></label>
 <label class="g" id="gw" hidden>{t["g"]}<input id="gn" autocomplete="name"></label>
+<label class="cb"><input type="checkbox" id="media"><span>{MEDIA[l]}</span></label>
 <button id="go" type="submit">{t["btn"]}</button><p class="msg" id="msg"></p></form></div>
 <script>{js}</script></body></html>'''
 

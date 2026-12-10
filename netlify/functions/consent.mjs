@@ -41,6 +41,7 @@ async function openConsent(req, b) {
   if (b.consent !== true) return err('consent');
   const rec = minor ? consentRecord(req, 'guardian', guardian.name) : consentRecord(req, 'participant', f.name);
   rec.via = 'open_link';
+  rec.media = b.media === true;
   rec.texts = legalBundle(p.type === 'kamp' ? 'kamp' : 'atolye', b.lang === 'en' ? 'en' : 'tr');
   rec.ua = String(req.headers.get('user-agent') || '').slice(0, 300);
   const email = minor ? guardian.email : f.email, phone = minor ? guardian.phone : f.phone;
@@ -54,6 +55,7 @@ async function openConsent(req, b) {
   if (match) {
     if (!(match.consent && match.consent.at)) match.consent = rec;
     if (b.waOptIn === true) match.waOptIn = true;
+    match.media = b.media === true;
     if (match.status !== 'paid') await applyPreset(match);
     match.history = [...(match.history || []), { at: now, status: match.status, by: 'Sözleşme onaylandı (açık onay bağlantısı)' }];
     await store.setJSON(match.id, match);
@@ -62,7 +64,7 @@ async function openConsent(req, b) {
   }
   const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const contact = minor ? { email: guardian.email, phone: guardian.phone, participantEmail: f.email || null, participantPhone: f.phone || null } : { email: f.email, phone: f.phone };
-  const fresh = { id, programId: p.id, program: p.title.tr, lang: b.lang === 'en' ? 'en' : 'tr', name: f.name, birth: f.birth, ...contact, minor, age: yrs, guardian, filledBy: minor ? 'guardian' : 'self', consent: rec, source: 'consent_link', transferClaim: true, waOptIn: b.waOptIn === true, createdAt: now, status: 'pending', history: [{ at: now, status: 'pending', by: 'Açık sözleşme onay bağlantısı · önceki kayıt (aktarım bekliyor)' }]  };
+  const fresh = { id, programId: p.id, program: p.title.tr, lang: b.lang === 'en' ? 'en' : 'tr', name: f.name, birth: f.birth, ...contact, minor, age: yrs, guardian, filledBy: minor ? 'guardian' : 'self', consent: rec, source: 'consent_link', transferClaim: true, waOptIn: b.waOptIn === true, media: b.media === true, createdAt: now, status: 'pending', history: [{ at: now, status: 'pending', by: 'Açık sözleşme onay bağlantısı · önceki kayıt (aktarım bekliyor)' }]  };
   await applyPreset(fresh);
   await store.setJSON(id, fresh);
   await logEvidence('consent_open_link', id, { programId: p.id, program: p.title.tr, form: { ...f, guardian }, consent: rec }, req);
@@ -92,6 +94,7 @@ export default async (req) => {
     rec.via = a.paidBy === 'transfer' ? 'transfer_link' : 'pair_link';
     rec.texts = legalBundle(/^isc-/.test(a.programId || '') ? 'kamp' : 'atolye', a.lang === 'en' ? 'en' : 'tr');
     rec.ua = String(req.headers.get('user-agent') || '').slice(0, 300);
+    rec.media = b.media === true; a.media = b.media === true;
     a.consent = rec;
     await logEvidence('consent_' + rec.via, a.id, { programId: a.programId, program: a.program, name: a.name, email: a.email, minor: !!a.minor, consent: rec }, req);
     a.history = [...(a.history || []), { at: rec.at, status: a.status, by: a.paidBy === 'transfer' ? 'Sözleşme onaylandı (aktarım bağlantısı)' : 'Sözleşme onaylandı (Birlikte Gel bağlantısı)' }];

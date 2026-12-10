@@ -41,6 +41,7 @@ export default async (req) => {
     a.consent = consentRecord(req, a.minor ? 'guardian' : 'participant', a.minor ? gname : a.name);
     a.consent.texts = legalBundle(/^isc-/.test(a.programId || '') ? 'kamp' : 'atolye', a.lang === 'en' ? 'en' : 'tr');
     a.consent.ua = String(req.headers.get('user-agent') || '').slice(0, 300);
+    a.consent.media = b.media === true; a.media = b.media === true;
     await logEvidence('consent_bank', a.id, { programId: a.programId, program: a.program, name: a.name, email: a.email, phone: a.phone, minor: !!a.minor, guardian: a.guardian || null, consent: a.consent, pair: b.pair === true }, req);
     // Havale + indirim kodu: kod yeniden doğrulanır, indirimli tutar başvuruya yazılır.
     const single = findProgram(a.programId);

@@ -27,12 +27,15 @@ export function giftMail(o) {
   return { subject: en ? `A gift for you: NO Tiyatro voucher (${tl(o.amount)})` : `Sana bir hediye var: NO Tiyatro hediye çeki (${tl(o.amount)})`,
     html: `<div style="${CSS}">${p}${card(o, en)}${how(en)}<p>NO Tiyatro · notiyatro.com · WhatsApp +90 530 480 82 92</p></div>` };
 }
+// Onaylanan koşulların onay anındaki sürümü (cayma hakkı: kullanılmamışsa 14 gün)
+const terms = (o, en) => { const t = ((o.acceptance && o.acceptance.texts) || []).find((x) => x.doc === 'hediye-ceki'); const site = process.env.URL || 'https://notiyatro.com';
+  return `<p style="font-size:13px;color:#555">${en ? 'You may withdraw within 14 days of purchase if the voucher is unused, by writing to hello@notiyatro.com.' : 'Çek hiç kullanılmamışsa satın almadan itibaren 14 gün içinde hello@notiyatro.com adresine yazarak cayabilirsin.'}${t ? `<br><a href="${site}${esc(t.path)}" style="color:#555">${en ? 'Gift Voucher Terms you accepted' : 'Onayladığın Hediye Çeki Koşulları'}</a> · SHA-256 ${esc(String(t.hash).slice(0, 16))}…` : ''}</p>`; };
 export function giftBuyerMail(o) {
   const en = o.lang === 'en', g = o.gift || {}, sent = g.toEmail && g.toEmail !== o.email;
   const p = en
     ? `<p>Hi ${esc(String(o.name).split(' ')[0])},</p><p>Thank you! Your payment of ${tl(o.amount)} has been received (order ${esc(o.orderId)}).${sent ? ` We have emailed the voucher to ${esc(g.toEmail)}.` : ' You can forward this email or print the voucher below.'}</p>`
     : `<p>Merhaba ${esc(String(o.name).split(' ')[0])},</p><p>Teşekkürler! ${tl(o.amount)} tutarındaki ödemen alındı (sipariş ${esc(o.orderId)}).${sent ? ` Hediye çekini ${esc(g.toEmail)} adresine gönderdik.` : ' Bu e-postayı iletebilir ya da aşağıdaki çeki yazdırabilirsin.'}</p>`;
-  return { subject: en ? `Your NO Tiyatro gift voucher (${o.orderId})` : `NO Tiyatro hediye çekin (${o.orderId})`, html: `<div style="${CSS}">${p}${card(o, en)}${how(en)}<p>NO Tiyatro · notiyatro.com</p></div>` };
+  return { subject: en ? `Your NO Tiyatro gift voucher (${o.orderId})` : `NO Tiyatro hediye çekin (${o.orderId})`, html: `<div style="${CSS}">${p}${card(o, en)}${how(en)}${terms(o, en)}<p>NO Tiyatro · notiyatro.com</p></div>` };
 }
 export function giftAdminMail(o) {
   const g = o.gift || {};

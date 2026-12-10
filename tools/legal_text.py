@@ -18,6 +18,8 @@ PAIR_TR = '''<p>{N}. <b>Birlikte Gel (iki kişilik kayıt).</b> Birlikte Gel, ik
 <p>{N}.2. Diğer katılımcıya, işbu sözleşmeyi ve Ön Bilgilendirme Formu’nu kendi adına okuyup onaylaması için e-postayla bir onay bağlantısı gönderilir. Her iki katılımcı da sözleşmeyi ayrı ayrı onaylar. Organizasyon, sözleşmeyi onaylamamış katılımcının programa katılımını onay alınana kadar askıya alma hakkını saklı tutar.</p>
 <p>{N}.3. Birlikte Gel fiyatı iki kişilik kayıt için geçerlidir. Katılımcılardan birinin kaydını iptal etmesi halinde iptal, iade ve devir koşulları (madde 4) o katılımcıya düşen pay, yani ödenen toplam bedelin yarısı üzerinden uygulanır; diğer katılımcının kaydı aynı koşullarla devam eder. İade, ödemenin yapıldığı karta ya da havaleyi gönderen hesaba yapılır.</p>'''
 ONE_WS = '''<p>2.4. Kamp programında birden fazla atölyenin (örneğin oyunculuk, yönetmenlik ve yazarlık) eş zamanlı yürütüldüğü hallerde her katılımcı, kamp boyunca yalnızca başvuru sırasında seçtiği ve Organizasyon tarafından onaylanan <b>tek bir atölyeye</b> katılır. Katılım bedeli yalnızca bu atölyeyi kapsar; katılımcı diğer atölyelere katılma, bu atölyeleri izleme veya atölyeler arasında geçiş yapma hakkına sahip değildir. Atölye değişikliği talebi kamp başlangıcından önce yazılı olarak iletilir ve kontenjan durumuna göre Organizasyonun takdirindedir.</p>'''
+import legal_upd as _upd
+
 def contract(kind):
     camp = kind == 'kamp'
     days = 45
@@ -297,11 +299,12 @@ def membership(m=None):
 """
 
 PAGES = {
-    'atolye-sozlesmesi': ('Atölye Katılım Sözleşmesi', lambda: contract('atolye')),
-    'kamp-sozlesmesi': ('Kamp Katılım Sözleşmesi', lambda: contract('kamp')),
-    'on-bilgilendirme': ('Ön Bilgilendirme Formu', lambda: PREINFO),
+    'atolye-sozlesmesi': ('Atölye Katılım Sözleşmesi', lambda: _upd.contract('tr', contract('atolye'), 'atolye')),
+    'kamp-sozlesmesi': ('Kamp Katılım Sözleşmesi', lambda: _upd.contract('tr', contract('kamp'), 'kamp')),
+    'on-bilgilendirme': ('Ön Bilgilendirme Formu', lambda: _upd.preinfo('tr', PREINFO)),
     'mesafeli-satis-sozlesmesi': ('Mesafeli Satış Sözleşmesi (Ürünler)', lambda: SALES_CONTRACT),
     'urun-on-bilgilendirme': ('Ürün Satışı Ön Bilgilendirme Formu', lambda: PRODUCT_PREINFO),
-    'kvkk': ('KVKK Aydınlatma Metni', lambda: KVKK),
+    'hediye-ceki': ('Hediye Çeki Satış ve Kullanım Koşulları', lambda: _upd.gift('tr', SELLER)),
+    'kvkk': ('KVKK Aydınlatma Metni', lambda: _upd.kvkk('tr', KVKK)),
     'uyelik-sozlesmesi': ('ISL Community Üyelik Sözleşmesi', lambda: membership()),
 }

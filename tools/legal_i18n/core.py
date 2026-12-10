@@ -2,8 +2,13 @@ import importlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from legal_text import RETURN_ADDR
 LANGS = ('en','de','ru','fr','es','it','el')
-SLUGS = ('atolye-sozlesmesi','kamp-sozlesmesi','on-bilgilendirme','mesafeli-satis-sozlesmesi','urun-on-bilgilendirme','kvkk','uyelik-sozlesmesi')
-def mod(lg): return importlib.import_module('legal_i18n.' + lg)
+SLUGS = ('atolye-sozlesmesi','kamp-sozlesmesi','on-bilgilendirme','mesafeli-satis-sozlesmesi','urun-on-bilgilendirme','hediye-ceki','kvkk','uyelik-sozlesmesi')
+import legal_upd as _upd
+def mod(lg):
+    m = importlib.import_module('legal_i18n.' + lg)
+    m.TITLES.setdefault('hediye-ceki', _upd.U[lg]['GT'])
+    m.UI['updated'] = _upd.UPDATED[lg]
+    return m
 def seller(lg):
     m = mod(lg); L = m.SELLER_L
     v = ('NO Yapım ve Organizasyon Limited Şirketi', m.ADDR, 'Beyoğlu / 6311925259', '0631192525900001',
@@ -24,7 +29,9 @@ def membership(lg, mb=None):
 def body(lg, slug):
     m = mod(lg)
     if slug == 'uyelik-sozlesmesi': return membership(lg)
-    if slug == 'atolye-sozlesmesi': return fill(lg, m.CONTRACT, 'atolye')
-    if slug == 'kamp-sozlesmesi': return fill(lg, m.CONTRACT, 'kamp')
-    return fill(lg, {'on-bilgilendirme': m.PREINFO, 'mesafeli-satis-sozlesmesi': m.SALES_CONTRACT,
-                     'urun-on-bilgilendirme': m.PRODUCT_PREINFO, 'kvkk': m.KVKK}[slug])
+    if slug == 'atolye-sozlesmesi': return _upd.contract(lg, fill(lg, m.CONTRACT, 'atolye'), 'atolye')
+    if slug == 'kamp-sozlesmesi': return _upd.contract(lg, fill(lg, m.CONTRACT, 'kamp'), 'kamp')
+    if slug == 'on-bilgilendirme': return _upd.preinfo(lg, fill(lg, m.PREINFO))
+    if slug == 'kvkk': return _upd.kvkk(lg, fill(lg, m.KVKK))
+    if slug == 'hediye-ceki': return _upd.gift(lg, seller(lg))
+    return fill(lg, {'mesafeli-satis-sozlesmesi': m.SALES_CONTRACT, 'urun-on-bilgilendirme': m.PRODUCT_PREINFO}[slug])

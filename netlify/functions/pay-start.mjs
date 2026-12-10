@@ -93,7 +93,8 @@ export default async (req) => {
     version: program.type === 'uyelik' ? MEMBERSHIP.version : null, lang,
     texts: legalBundle(program.type || 'atolye', lang),
   };
-  if (consent) consent.texts = acceptance.texts;
+  acceptance.media = b.media === true; // tanıtım amaçlı görüntü kullanımı için ayrı, isteğe bağlı açık rıza
+  if (consent) { consent.texts = acceptance.texts; consent.media = acceptance.media; }
 
   // İndirim kodu: sunucuda yeniden doğrulanır; geçersizse ödeme başlamaz, kullanıcı uyarılır.
   let disc = null;

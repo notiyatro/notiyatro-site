@@ -15,6 +15,7 @@ T = {
                scroll='Onaylayabilmek için sözleşmeyi sonuna kadar kaydırarak oku.',
                cb='Atölye Katılım Sözleşmesi’ni ve <a href="/yasal/on-bilgilendirme/" target="_blank" rel="noopener">Ön Bilgilendirme Formu</a>’nu okudum, kabul ediyorum. <a href="/yasal/kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum.',
                cbg='Velisi / yasal temsilcisi olduğum katılımcı adına Atölye Katılım Sözleşmesi’ni ve <a href="/yasal/on-bilgilendirme/" target="_blank" rel="noopener">Ön Bilgilendirme Formu</a>’nu okudum, kabul ediyorum. <a href="/yasal/kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum.',
+               media='<b>İsteğe bağlı:</b> Program sırasında çekilen ve benim (veli isem katılımcının) yer aldığım fotoğraf ve videoların tanıtım amacıyla kullanılmasına açık rıza veriyorum. Bu onayı her zaman geri alabilirim.',
                wa='Kaydımın durumuyla ilgili bildirimleri WhatsApp’tan da almak istiyorum.',
                btn='Sözleşmeyi onayla', ok='Teşekkürler! Sözleşme onayın kaydedildi. Kaydını yeni tarihlere aktarıp onay e-postasını göndereceğiz.',
                err='Bir sorun oldu, lütfen tekrar dene.', bad='Bu bağlantı geçersiz.',
@@ -30,6 +31,7 @@ T = {
                scroll='Please scroll to the end of the agreement to accept it.',
                cb='I have read and accept the Workshop Participation Agreement and the <a href="/en/legal/on-bilgilendirme/" target="_blank" rel="noopener">Pre-Information Form</a>. I have read the <a href="/en/legal/kvkk/" target="_blank" rel="noopener">Privacy Notice</a>.',
                cbg='On behalf of the participant I am the parent / legal guardian of, I have read and accept the Workshop Participation Agreement and the <a href="/en/legal/on-bilgilendirme/" target="_blank" rel="noopener">Pre-Information Form</a>. I have read the <a href="/en/legal/kvkk/" target="_blank" rel="noopener">Privacy Notice</a>.',
+               media='<b>Optional:</b> I consent to photos and videos of me (of the participant, if I am the parent / guardian) taken during the programme being used for promotional purposes. I can withdraw this at any time.',
                wa='I would like to receive updates about my registration on WhatsApp too.',
                btn='Accept the agreement', ok='Thank you! Your acceptance has been recorded. We will move your registration to the new dates and email you a confirmation.',
                err='Something went wrong, please try again.', bad='This link is invalid.',
@@ -52,7 +54,7 @@ $('birth').addEventListener('change',upd);$('birth').addEventListener('input',up
 const chk=()=>{const x=$('box');if(x.scrollTop+x.clientHeight>=x.scrollHeight-24&&!READ){READ=true;$('cb').disabled=false;$('hint').classList.add('ok');$('hint').textContent='✓'}};$('box').addEventListener('scroll',chk);chk()}catch(e){$('box').textContent=T.err}})();
 $('form').addEventListener('submit',async e=>{e.preventDefault();const M=$('msg');M.className='msg err';M.textContent='';
 if(!READ)return M.textContent=T.errs.read;if(!$('cb').checked)return M.textContent=T.errs.consent;
-const v=i=>$(i).value.trim();const body={p:T.pid,lang:T.base==='onay'?'tr':'en',name:v('name'),birth:v('birth'),email:v('email'),phone:v('phone'),consent:true,waOptIn:$('wa').checked};
+const v=i=>$(i).value.trim();const body={p:T.pid,lang:T.base==='onay'?'tr':'en',name:v('name'),birth:v('birth'),email:v('email'),phone:v('phone'),consent:true,waOptIn:$('wa').checked,media:$('media').checked};
 if(MINOR)body.guardian={name:v('gname'),relation:$('grel').value,phone:v('gphone'),email:v('gemail')};
 $('go').disabled=true;try{const r=await fetch('/api/consent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
 if(!r.ok){$('go').disabled=false;M.textContent=T.errs[d.error]||T.err;return}$('main').innerHTML='<div class="okbox">'+T.ok+'</div>';window.scrollTo(0,0)}catch(_){$('go').disabled=false;M.textContent=T.err}});''' % tj
@@ -73,6 +75,7 @@ if(!r.ok){$('go').disabled=false;M.textContent=T.errs[d.error]||T.err;return}$('
 </div>
 <div class="box" id="box" tabindex="0"></div><p class="hint" id="hint">{t["scroll"]}</p>
 <label class="cb"><input type="checkbox" id="cb" disabled><span id="cbt"></span></label>
+<label class="cb"><input type="checkbox" id="media"><span>{t["media"]}</span></label>
 <label class="cb"><input type="checkbox" id="wa" checked><span>{t["wa"]}</span></label>
 <button id="go" type="submit">{t["btn"]}</button><p class="msg" id="msg"></p></form></div>
 <script>{js}</script></body></html>'''

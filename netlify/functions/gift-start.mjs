@@ -3,6 +3,7 @@
 import { config as tosla, post, signed, CURRENCY, timeSpan } from './lib/tosla.mjs';
 import { orders } from './lib/store.mjs';
 import { limit } from './lib/guard.mjs';
+import { legalVersion, logEvidence } from './lib/evidence.mjs';
 
 const json = (s, b) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -29,10 +30,12 @@ export default async (req) => {
   const origin = process.env.URL || new URL(req.url).origin;
   const res = await post(c, 'threeDPayment', signed(c, { callbackUrl: `${origin}/api/pay-callback?o=${encodeURIComponent(orderId)}`, orderId, amount: amount * 100, currency: CURRENCY.TRY, installmentCount: 0 })).catch((e) => ({ Code: -1, Message: String(e) }));
   if (res.Code !== 0 || !res.ThreeDSessionId) { console.error('gift threeDPayment failed', orderId, res.Code, res.Message); return json(502, { error: 'gateway' }); }
+  const acceptance = { at: new Date().toISOString(), ip: req.headers.get('x-nf-client-connection-ip') || null, ua: clean(req.headers.get('user-agent'), 300), doc: 'hediye-ceki', lang, texts: [legalVersion('hediye-ceki', lang), legalVersion('kvkk', lang)].filter(Boolean) };
+  await logEvidence('order_acceptance', orderId, { type: 'gift', amount, name, email, phone, acceptance }, req);
   await orders().setJSON(orderId, {
     orderId, type: 'gift', program: `Hediye çeki · ${amount.toLocaleString('tr-TR')} TL`, amount, listPrice: amount, currency: 'TRY', installment: 1, name, email, phone, lang,
     gift: { to, toEmail: b.send === 'recipient' ? toEmail : '', from, message }, marketing: b.marketing === true, status: 'pending', env: c.env, createdAt: new Date().toISOString(),
-    acceptance: { at: new Date().toISOString(), ip: req.headers.get('x-nf-client-connection-ip') || null, ua: clean(req.headers.get('user-agent'), 300), doc: 'mesafeli-satis', lang },
+    acceptance,
   });
   return json(200, { orderId, sessionId: res.ThreeDSessionId, gateway: `${c.base}/ProcessCardForm` });
 };

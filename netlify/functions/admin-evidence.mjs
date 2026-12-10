@@ -12,7 +12,7 @@ const inForce = (doc, lang, at) => { const seq = (history[doc] || {})[lang] || (
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const dt = (s) => { if (!s) return '-'; const d = new Date(s); return Number.isNaN(d.getTime()) ? esc(s) : d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' (TSİ) · ' + d.toISOString(); };
-const DOC = { 'atolye-sozlesmesi': 'Atölye Katılım Sözleşmesi', 'kamp-sozlesmesi': 'Kamp Katılım Sözleşmesi', 'uyelik-sozlesmesi': 'ISL Community Üyelik Sözleşmesi', 'on-bilgilendirme': 'Ön Bilgilendirme Formu', kvkk: 'KVKK Aydınlatma Metni', 'mesafeli-satis-sozlesmesi': 'Mesafeli Satış Sözleşmesi' };
+const DOC = { 'atolye-sozlesmesi': 'Atölye Katılım Sözleşmesi', 'kamp-sozlesmesi': 'Kamp Katılım Sözleşmesi', 'uyelik-sozlesmesi': 'ISL Community Üyelik Sözleşmesi', 'on-bilgilendirme': 'Ön Bilgilendirme Formu', kvkk: 'KVKK Aydınlatma Metni', 'mesafeli-satis-sozlesmesi': 'Mesafeli Satış Sözleşmesi', 'hediye-ceki': 'Hediye Çeki Satış ve Kullanım Koşulları' };
 
 export default async (req) => {
   const denied = await adminGate(req); if (denied) return denied;
