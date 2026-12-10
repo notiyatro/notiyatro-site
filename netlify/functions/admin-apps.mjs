@@ -60,6 +60,12 @@ export default async (req) => {
       await store.setJSON(a.id, a);
       return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null } });
     }
+    if (action === 'mailTransferred') {
+      const now = new Date().toISOString();
+      const ok = await sendMail(a.email, M.transferred(a, null)).catch(() => false);
+      if (ok) { a.mails = [...(a.mails || []), { at: now, type: 'transfer' }]; await store.setJSON(a.id, a); }
+      return json(ok ? 200 : 502, { mailed: ok });
+    }
     if (action === 'waTransferred') {
       const now = new Date().toISOString();
       const wa = await waNotify({ ...a, waOptIn: a.waOptIn === true || b.force === true }, 'transferred').catch(() => false);

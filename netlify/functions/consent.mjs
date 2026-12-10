@@ -6,6 +6,8 @@ import { timeSpan } from './lib/tosla.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { settings } from './lib/status.mjs';
 import { legalBundle, logEvidence } from './lib/evidence.mjs';
+import { T } from './lib/templates.mjs';
+import { waNotify } from './lib/wanotify.mjs';
 
 // Panelden önceden girilen ödeme (ör. havaleyle ödedi, onay formunu birazdan dolduracak): ad eşleşince kayda işlenir.
 async function applyPreset(a) {
@@ -19,6 +21,14 @@ async function applyPreset(a) {
   a.history = [...(a.history || []), { at: new Date().toISOString(), status: 'paid', by: `panel · önceden girilen ödeme: havale ${x.amount || ''} TL` }];
   all.splice(i, 1); await settings().setJSON('preset-payments', all);
   return true;
+}
+// Önceden girilen ödeme işlendiyse kişiye kayıt onayı (e-posta + izin verdiyse WhatsApp) gider.
+async function notifyPreset(a) {
+  const now = new Date().toISOString();
+  const ok = await sendMail(a.email, T.transferred(a, null)).catch(() => false);
+  if (ok) a.mails = [...(a.mails || []), { at: now, type: 'transfer' }];
+  const wa = await waNotify(a, 'transferred').catch(() => false);
+  if (wa) a.waSent = [...(a.waSent || []), { at: now, type: 'transferred' }];
 }
 
 // Açık bağlantı (/onay/royal-central/): önceki kayıtlı katılımcılar, başvuru formu doldurmadan güncel sözleşmeyi onaylar.
@@ -56,7 +66,7 @@ async function openConsent(req, b) {
     if (!(match.consent && match.consent.at)) match.consent = rec;
     if (b.waOptIn === true) match.waOptIn = true;
     match.media = b.media === true;
-    if (match.status !== 'paid') await applyPreset(match);
+    if (match.status !== 'paid' && await applyPreset(match)) await notifyPreset(match);
     match.history = [...(match.history || []), { at: now, status: match.status, by: 'Sözleşme onaylandı (açık onay bağlantısı)' }];
     await store.setJSON(match.id, match);
     await logEvidence('consent_open_link', match.id, { programId: p.id, program: p.title.tr, form: { ...f, guardian }, consent: rec }, req);
@@ -65,7 +75,7 @@ async function openConsent(req, b) {
   const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const contact = minor ? { email: guardian.email, phone: guardian.phone, participantEmail: f.email || null, participantPhone: f.phone || null } : { email: f.email, phone: f.phone };
   const fresh = { id, programId: p.id, program: p.title.tr, lang: b.lang === 'en' ? 'en' : 'tr', name: f.name, birth: f.birth, ...contact, minor, age: yrs, guardian, filledBy: minor ? 'guardian' : 'self', consent: rec, source: 'consent_link', transferClaim: true, waOptIn: b.waOptIn === true, media: b.media === true, createdAt: now, status: 'pending', history: [{ at: now, status: 'pending', by: 'Açık sözleşme onay bağlantısı · önceki kayıt (aktarım bekliyor)' }]  };
-  await applyPreset(fresh);
+  if (await applyPreset(fresh)) await notifyPreset(fresh);
   await store.setJSON(id, fresh);
   await logEvidence('consent_open_link', id, { programId: p.id, program: p.title.tr, form: { ...f, guardian }, consent: rec }, req);
   await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', { subject: `Sözleşme onayı (önceki kayıt) · ${f.name} · ${p.title.tr}`, html: `<p><b>${f.name}</b> ${p.title.tr} için güncel sözleşmeyi onay bağlantısından onayladı${minor ? ` (veli: ${guardian.name})` : ''}. Panelde Başvurular'da bekliyor; önceki kaydı doğruysa "Önceki kayıttan aktar (ödenmiş)" düğmesine basın.</p>`, text: `${f.name} sözleşmeyi onayladı. Panelde Başvurular'da bekliyor.` }).catch(() => {});
