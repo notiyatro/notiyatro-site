@@ -35,8 +35,16 @@ export default async (req) => {
       const needConsent = !(a.consent && a.consent.at);
       const ok = b.notify === false ? false : await sendMail(a.email, M.transferred(a, needConsent ? consentLink(req, a) : null)).catch(() => false);
       if (ok) { a.mails = [...(a.mails || []), { at: now, type: 'transfer' }]; if (needConsent) a.consentRequests = [...(a.consentRequests || []), { at: now, mail: true }]; }
+      const wa = b.notify === false ? false : await waNotify(a, 'transferred').catch(() => false);
+      if (wa) a.waSent = [...(a.waSent || []), { at: now, type: 'transferred' }];
       await store.setJSON(a.id, a);
-      return json(200, { application: { ...a, payLink: payLink(req, a) }, mailed: ok, consentAsked: ok && needConsent });
+      return json(200, { application: { ...a, payLink: payLink(req, a) }, mailed: ok, consentAsked: ok && needConsent, wa });
+    }
+    if (action === 'waTransferred') {
+      const now = new Date().toISOString();
+      const wa = await waNotify({ ...a, waOptIn: a.waOptIn === true || b.force === true }, 'transferred').catch(() => false);
+      if (wa) { a.waSent = [...(a.waSent || []), { at: now, type: 'transferred' }]; await store.setJSON(a.id, a); }
+      return json(wa ? 200 : 502, { wa });
     }
     if (action === 'consentRequest') {
       if (a.consent && a.consent.at) return json(409, { error: 'already' });

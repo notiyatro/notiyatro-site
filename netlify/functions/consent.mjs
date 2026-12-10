@@ -35,13 +35,14 @@ async function openConsent(req, b) {
   const now = rec.at;
   if (match) {
     if (!(match.consent && match.consent.at)) match.consent = rec;
+    if (b.waOptIn === true) match.waOptIn = true;
     match.history = [...(match.history || []), { at: now, status: match.status, by: 'Sözleşme onaylandı (açık onay bağlantısı)' }];
     await store.setJSON(match.id, match);
     return json(200, { ok: true });
   }
   const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const contact = minor ? { email: guardian.email, phone: guardian.phone, participantEmail: f.email || null, participantPhone: f.phone || null } : { email: f.email, phone: f.phone };
-  await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang: b.lang === 'en' ? 'en' : 'tr', name: f.name, birth: f.birth, ...contact, minor, age: yrs, guardian, filledBy: minor ? 'guardian' : 'self', consent: rec, source: 'consent_link', transferClaim: true, createdAt: now, status: 'pending', history: [{ at: now, status: 'pending', by: 'Açık sözleşme onay bağlantısı · önceki kayıt (aktarım bekliyor)' }] });
+  await store.setJSON(id, { id, programId: p.id, program: p.title.tr, lang: b.lang === 'en' ? 'en' : 'tr', name: f.name, birth: f.birth, ...contact, minor, age: yrs, guardian, filledBy: minor ? 'guardian' : 'self', consent: rec, source: 'consent_link', transferClaim: true, waOptIn: b.waOptIn === true, createdAt: now, status: 'pending', history: [{ at: now, status: 'pending', by: 'Açık sözleşme onay bağlantısı · önceki kayıt (aktarım bekliyor)' }] });
   await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', { subject: `Sözleşme onayı (önceki kayıt) · ${f.name} · ${p.title.tr}`, html: `<p><b>${f.name}</b> ${p.title.tr} için güncel sözleşmeyi onay bağlantısından onayladı${minor ? ` (veli: ${guardian.name})` : ''}. Panelde Başvurular'da bekliyor; önceki kaydı doğruysa "Önceki kayıttan aktar (ödenmiş)" düğmesine basın.</p>`, text: `${f.name} sözleşmeyi onayladı. Panelde Başvurular'da bekliyor.` }).catch(() => {});
   return json(200, { ok: true });
 }

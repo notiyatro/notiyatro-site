@@ -8,14 +8,15 @@
 // Şablon henüz onaylanmamışsa gönderim başarısız olur ve sessizce geçilir (e-posta yine gider).
 import { waReady, waId, getChat, sendTemplate } from './wa.mjs';
 
-const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v2'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v2'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v2'], paid: ['WA_TPL_PAID', 'odeme_alindi_v2'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma'] };
+const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v2'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v2'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v2'], paid: ['WA_TPL_PAID', 'odeme_alindi_v2'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma'] };
 // Yeni şablonlar Meta onayını beklerken eski onaylı şablonla gönderilir.
-const LEGACY = { received: 'basvuru_alindi', approved: 'basvuru_onaylandi', rejected: 'basvuru_sonucu', paid: 'odeme_alindi' };
+const LEGACY = { received: 'basvuru_alindi', approved: 'basvuru_onaylandi', rejected: 'basvuru_sonucu', paid: 'odeme_alindi', transferred: 'odeme_alindi_v2' };
 const PREVIEW = {
   received: (p) => `Başvuru alındı bildirimi: ${p[1]}`,
   approved: (p) => `Başvuru onay bildirimi: ${p[1]} · ${p[2]}`,
   rejected: (p) => `Başvuru sonuç bildirimi (olumsuz): ${p[1]}`,
   paid: (p) => `Ödeme onay bildirimi: ${p[1]}`,
+  transferred: (p) => `Kayıt aktarım bildirimi: ${p[1]}`,
   reminder: (p) => `Ödeme hatırlatması: ${p[1]}`,
 };
 
@@ -60,6 +61,10 @@ export const TEMPLATE_TEXT = {
   reminder: {
     tr: 'Merhaba *{{1}}*,\n\n*{{2}}* başvurunuzu onaylamaktan mutluluk duyduk. Ödemenin henüz tamamlanmadığını gördük; gözden kaçmış olabilir diye küçük bir hatırlatma yapmak istedik.\n\n💳 *Ödeme bağlantınız*\n{{3}}\n\nPlanlarınız değiştiyse hiç sorun değil, bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*',
     en: 'Hello *{{1}}*,\n\nWe were delighted to approve your application for *{{2}}*. We noticed the payment has not been completed yet, so here is a gentle reminder in case it slipped through.\n\n💳 *Your payment link*\n{{3}}\n\nIf your plans have changed, no problem at all, just reply to this message.\n\nWarm regards,\n*NO Tiyatro*',
+  },
+  transferred: {
+    tr: 'Merhaba *{{1}}*,\n\nÖnceki kaydın ve ödemen *{{2}}* programının yeni tarihlerine aktarıldı; kaydın onaylandı. ✓\n\nEk bir ödeme yapmana gerek yok. Saat, mekân ve eğitmenlerde değişiklik yok. Ayrıntıları e-posta adresine de gönderdik.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
+    en: 'Hello *{{1}}*,\n\nYour earlier registration and payment have been moved to the new dates of *{{2}}*, and your place is confirmed. ✓\n\nThere is nothing more to pay. The hours, venue and tutors stay the same. We have also sent the details to your email.\n\nSee you on stage,\n*NO Tiyatro*',
   },
   paid: {
     tr: 'Merhaba *{{1}}*,\n\nÖdemen bize ulaştı, *{{2}}* kaydın kesinleşti. ✓\n\nProgram bilgilerini e-posta adresine gönderdik. Tarih yaklaştığında saat, mekân ve hazırlık notlarını ayrıca paylaşacağız.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
