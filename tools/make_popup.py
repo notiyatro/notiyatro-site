@@ -8,6 +8,11 @@ PID = 'isc-winter-2027'
 
 MON = {'tr': '28–31 Ocak 2027', 'en': '28–31 January 2027', 'de': '28.–31. Januar 2027', 'ru': '28–31 января 2027',
        'fr': '28–31 janvier 2027', 'es': '28–31 de enero de 2027', 'it': '28–31 gennaio 2027', 'el': '28–31 Ιανουαρίου 2027'}
+# Pop-up'ta fiyat gösterilmez; yalnızca Birlikte Gel avantajı anılır (fiyat program sayfasında).
+PERK = {'tr': 'Birlikte gelenlere özel fiyat · ayrıntılar program sayfasında', 'en': 'Special price for two · details on the programme page',
+        'de': 'Sonderpreis zu zweit · Details auf der Programmseite', 'ru': 'Специальная цена для двоих · подробности на странице программы',
+        'fr': 'Tarif spécial à deux · détails sur la page du programme', 'es': 'Precio especial para dos · detalles en la página del programa',
+        'it': 'Prezzo speciale in due · dettagli nella pagina del programma', 'el': 'Ειδική τιμή για δύο · λεπτομέρειες στη σελίδα του προγράμματος'}
 C = {
  'tr': dict(name='Birlikte Gel', h='Kış kampına <em>birlikte</em> gel', cv='Tek başına da güzel, birlikte daha güzel.',
    lead='Narköy’de dört gün, iki usta, bir sürü kar tanesi. Arkadaşını da al gel; ikinize birden daha iyi bir fiyat yapalım.',
@@ -67,34 +72,34 @@ CSS = '''<style id="bgpop-css">
 @font-face{font-family:"BG Caveat";font-display:swap;src:url(/img/fonts/caveat-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 @font-face{font-family:"BG Caveat";font-display:swap;src:url(/img/fonts/caveat-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF}
 @font-face{font-family:"BG Caveat";font-display:swap;src:url(/img/fonts/caveat-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-#bgpop{--r:#E4452F;--c:#E0DBBA;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#bgpop{--r:#55D8CA;--c:#EAF6FB;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #bgpop.on{opacity:1;visibility:visible;transition:opacity .35s}
 #bgpop *{box-sizing:border-box}
-#bgpop .bgbox{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;background:#0d0d0d;color:var(--c);border-radius:22px;padding:34px 34px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55);font-family:Gilroy,Urbanist,system-ui,sans-serif;text-align:left;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
+#bgpop .bgbox{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.35) 0 1.2px,transparent 2px) 0 0/97px 89px,radial-gradient(circle at 64% 71%,rgba(255,255,255,.22) 0 1px,transparent 1.8px) 13px 29px/131px 113px,linear-gradient(160deg,#0f2a44 0%,#17466b 55%,#1d6f8a 100%);color:var(--c);border-radius:22px;padding:34px 34px 22px;border:1px solid rgba(85,216,202,.35);box-shadow:0 30px 80px rgba(0,0,0,.55);font-family:Gilroy,Urbanist,system-ui,sans-serif;text-align:left;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
 #bgpop.on .bgbox{transform:none}
 #bgpop .bgx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--c);font-size:26px;line-height:1;cursor:pointer}
-#bgpop .bgx:hover,#bgpop .bgx:focus-visible{background:#222;outline:none}
+#bgpop .bgx:hover,#bgpop .bgx:focus-visible{background:rgba(255,255,255,.12);outline:none}
 #bgpop .bgmk{position:absolute;top:22px;right:60px;width:78px;height:auto;transform:rotate(-8deg)}
-#bgpop .bgk{padding-right:130px;margin:0;font:600 13px/1.35 "BG Bricolage",Urbanist,system-ui,sans-serif;color:#aaa8a0}
+#bgpop .bgk{padding-right:130px;margin:0;font:600 13px/1.35 "BG Bricolage",Urbanist,system-ui,sans-serif;color:#9fd9e6}
 #bgpop h3{margin:12px 0 0;font:800 clamp(34px,8vw,56px)/.95 "BG Bricolage",Urbanist,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--c)}
 #bgpop h3 em{font-style:normal;color:var(--r)}
 #bgpop .bgcv{margin:12px 0 0;font:600 28px/1.1 "BG Caveat","Segoe Print",cursive;color:var(--c);transform:rotate(-1.5deg);transform-origin:left}
-#bgpop .bgld{margin:16px 0 0;font-size:16.5px;line-height:1.5;color:#d6d2b4}
-#bgpop .bgtk{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;margin:22px 0 0;padding:18px 22px;background:var(--c);color:#0d0d0d;border-radius:14px;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-#bgpop .bgtk .l{font:600 13px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#55524a}
-#bgpop .bgtk .p{font:800 32px/1 "BG Bricolage",Urbanist,system-ui,sans-serif;white-space:nowrap}
+#bgpop .bgld{margin:16px 0 0;font-size:16.5px;line-height:1.5;color:#d5eaf2}
+#bgpop .bgtk{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;margin:22px 0 0;padding:18px 22px;background:#E6F6F8;color:#0f2a44;border-radius:14px;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+#bgpop .bgtk .l{font:600 13px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#3d6a80}
+#bgpop .bgtk .p{font:800 20px/1.25 "BG Bricolage",Urbanist,system-ui,sans-serif;color:#0f2a44}
 #bgpop .bgtk .p small{font-size:14px;font-weight:600;color:#55524a}
-#bgpop .bgtk .x2{grid-row:1/3;grid-column:2;font:600 54px/1 "BG Caveat","Segoe Print",cursive;color:var(--r);transform:rotate(-10deg)}
+#bgpop .bgtk .x2{grid-row:1/3;grid-column:2;font:600 54px/1 "BG Caveat","Segoe Print",cursive;color:#1d9e94;transform:rotate(-10deg)}
 #bgpop .bgtk .s{grid-column:1/3;font:600 14px/1.35 "BG Bricolage",Urbanist,system-ui,sans-serif;color:var(--r);border-top:2px dashed rgba(0,0,0,.18);padding-top:10px;margin-top:4px}
-#bgpop .bgm{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font:600 14px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#d6d2b4}
+#bgpop .bgm{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font:600 14px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#d5eaf2}
 #bgpop .bgm span{white-space:nowrap}
 #bgpop .bga{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 #bgpop .bga a{flex:1 1 200px;display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:12px 20px;border-radius:999px;font:800 17px "BG Bricolage",Urbanist,system-ui,sans-serif;text-decoration:none;text-align:center;border:2px solid var(--r)}
-#bgpop .bga .s{background:var(--r);color:#fff}
-#bgpop .bga .g{color:var(--c);border-color:#444}
+#bgpop .bga .s{background:var(--r);color:#0f2a44}
+#bgpop .bga .g{color:var(--c);border-color:rgba(234,246,251,.4)}
 #bgpop .bga a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-#bgpop .bgh{margin:14px 0 0;font-size:13.5px;line-height:1.45;color:#9a978a}
-#bgpop .bgno{display:block;margin:10px auto 0;min-height:36px;background:none;border:0;color:#8a877c;font:13px Gilroy,Urbanist,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+#bgpop .bgh{margin:14px 0 0;font-size:13.5px;line-height:1.45;color:#a9cbd8}
+#bgpop .bgno{display:block;margin:10px auto 0;min-height:36px;background:none;border:0;color:#a9cbd8;font:13px Gilroy,Urbanist,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 @media(max-width:600px){#bgpop{place-items:end center;padding:0}#bgpop .bgbox{border-radius:22px 22px 0 0;padding:28px 22px 18px;max-height:92vh;max-height:92dvh;transform:translateY(100%)}#bgpop .bgmk{width:58px;right:56px;top:18px}#bgpop .bgk{padding-right:110px}}
 #bgpop .bgk,#bgpop h3,#bgpop h3 *,#bgpop .bgtk .l,#bgpop .bgtk .p,#bgpop .bgtk .p small,#bgpop .bgtk .s,#bgpop .bgm,#bgpop .bgm span,#bgpop .bga a{font-family:"BG Bricolage",Urbanist,system-ui,sans-serif!important}
 #bgpop .bgcv,#bgpop .bgtk .x2{font-family:"BG Caveat","Segoe Print",cursive!important}
@@ -119,7 +124,7 @@ def block(l):
             f'<p class="bgk">International Stage Camp (ISC) · Winter Edition</p>'
             f'<h3 id="bgpopT">{c["h"]}</h3><p class="bgcv">{c["cv"]}</p><p class="bgld">{c["lead"]}</p>'
             f'<div class="bgtk"><span class="l">{c["name"]} · {c["two"]}</span><span class="x2" aria-hidden="true">×2</span>'
-            f'<span class="p">{c["price"]} <small>{c["vat"]}</small></span><span class="s">{c["save"]}</span></div>'
+            f'<span class="p">{PERK[l]}</span></div>'
             f'<div class="bgm"><span>{MON[l]}</span><span>Narköy, Kandıra</span><span>Max Webster · Giles Terera</span><span>{c["inc"]}</span></div>'
             f'<div class="bga"><a class="s" href="{apply(l)}">{c["a"]}</a><a class="g" href="{prog(l)}">{c["b"]}</a></div>'
             f'<p class="bgh">{c["how"]}</p><button class="bgno" type="button">{c["no"]}</button>'
