@@ -16,25 +16,25 @@ DESC = {
  'el': 'Παραγωγές του NO Theatre: οι παραστάσεις που ανέβασε και παρήγαγε η NO Yapım.',
 }
 CSS = """<style id="pr-css">body.prpage main>*:not(#oyunlar){display:none!important}body.prpage #bgpop{display:none!important}
-body.prpage main{background:#000}
-body.prpage #oyunlar{background:#000;color:#E0DBBA;padding:clamp(56px,8vw,120px) 0 clamp(64px,9vw,130px);min-height:calc(100vh - 80px);position:relative;overflow:hidden}
-body.prpage #oyunlar::before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(228,69,47,.22),rgba(228,69,47,0) 65%);pointer-events:none}
+body.prpage main{background:#F3EFD8}
+body.prpage #oyunlar{background:#F3EFD8;color:#000;padding:clamp(56px,8vw,120px) 0 clamp(64px,9vw,130px);min-height:calc(100vh - 80px);position:relative;overflow:hidden}
+body.prpage #oyunlar::before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(228,69,47,.12),rgba(228,69,47,0) 65%);pointer-events:none}
 body.prpage #oyunlar .head{margin-bottom:clamp(36px,5vw,64px)}
 body.prpage #oyunlar .kick2{font-family:Caveat,cursive!important;font-weight:600;font-size:clamp(28px,3vw,38px);letter-spacing:0;text-transform:none;color:#E4452F;margin:0 0 6px;transform:rotate(-2deg);display:inline-block}
-body.prpage #oyunlar h2{font-family:"Trim Web",Gilroy,sans-serif!important;font-weight:700;font-size:clamp(52px,8.5vw,118px);line-height:.9;letter-spacing:-.025em;color:#E0DBBA;margin:0}
-body.prpage #oyunlar .lede{font-family:Gilroy,sans-serif;font-weight:400;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:rgba(224,219,186,.78);max-width:58ch;margin-top:20px!important}
+body.prpage #oyunlar h2{font-family:"Trim Web",Gilroy,sans-serif!important;font-weight:700;font-size:clamp(52px,8.5vw,118px);line-height:.9;letter-spacing:-.025em;color:#000;margin:0}
+body.prpage #oyunlar .lede{font-family:Gilroy,sans-serif;font-weight:400;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#333;max-width:58ch;margin-top:20px!important}
 body.prpage .plays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
-body.prpage .play{margin:0;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(18px,2vw,28px);align-items:start;background:#0d0d0d;border:1px solid rgba(224,219,186,.14);border-radius:26px;padding:clamp(16px,1.8vw,24px);transition:border-color .25s,transform .25s}
+body.prpage .play{margin:0;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(18px,2vw,28px);align-items:start;background:#fff;border:2px solid #000;border-radius:26px;padding:clamp(16px,1.8vw,24px);transition:border-color .25s,transform .25s}
 body.prpage .play:hover{border-color:#E4452F;transform:translateY(-3px)}
-body.prpage .play img{border-radius:16px;box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+body.prpage .play img{border-radius:16px;box-shadow:0 18px 36px -22px rgba(0,0,0,.55)}
 body.prpage .play:hover img{transform:none}
 body.prpage .play figcaption{margin:4px 0 0;display:flex;flex-direction:column;gap:0}
-body.prpage .play b{font-family:"Trim Web",Gilroy,sans-serif!important;font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.015em;color:#E0DBBA}
+body.prpage .play b{font-family:"Trim Web",Gilroy,sans-serif!important;font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.015em;color:#000}
 body.prpage .play .yr{font-family:Gilroy,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;color:#E4452F;margin-top:10px}
-body.prpage .play .plot{font-family:Gilroy,sans-serif;font-weight:400;font-size:15px;line-height:1.62;color:rgba(224,219,186,.82);margin:16px 0 0}
-body.prpage .play .credits{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(224,219,186,.16);font-family:Gilroy,sans-serif}
-body.prpage .play .credits dt{font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(224,219,186,.5);padding-top:3px}
-body.prpage .play .credits dd{margin:0;font-size:14px;line-height:1.45;color:#E0DBBA}
+body.prpage .play .plot{font-family:Gilroy,sans-serif;font-weight:400;font-size:15px;line-height:1.62;color:#333;margin:16px 0 0}
+body.prpage .play .credits{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(0,0,0,.14);font-family:Gilroy,sans-serif}
+body.prpage .play .credits dt{font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#777;padding-top:3px}
+body.prpage .play .credits dd{margin:0;font-size:14px;line-height:1.45;color:#000}
 body.prpage .play .credits dt:first-of-type{color:#E4452F}
 body.prpage .play .credits dd:first-of-type{font-weight:800;color:#E4452F}
 @media(max-width:1100px){body.prpage .play{grid-template-columns:1fr}body.prpage .play img{max-width:360px}}
