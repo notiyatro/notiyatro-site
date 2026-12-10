@@ -5,7 +5,10 @@
 import os, re
 
 ROOT = '/home/claude/notiyatro'
-GF_RE = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">')
+# <noscript> içindeki yedek bağlantı yeniden sarılmasın (önceden her derlemede bir kat daha iç içe noscript ekleniyordu).
+GF_RE = re.compile(r'(?<!<noscript>)<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">')
+# Eski derlemelerden kalan iç içe katları tek bir düzgün yapıya indirger.
+NEST_RE = re.compile(r'(?:<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet" media="print" onload="this\.media=\'all\'"><noscript>)+<link href="\1" rel="stylesheet">(?:</noscript>)+')
 PRELOAD = ('<link rel="preload" href="/img/fonts/gilroy-extrabold.woff2" as="font" type="font/woff2" crossorigin>'
            '<link rel="preload" href="/img/fonts/trim-web-bold.woff2" as="font" type="font/woff2" crossorigin>')
 
@@ -22,6 +25,7 @@ for d, ds, fs in os.walk(ROOT):
     p = os.path.join(d, 'index.html')
     s = open(p, encoding='utf-8').read()
     o = s
+    s = NEST_RE.sub(gf, s)
     s = GF_RE.sub(gf, s)
     if 'gilroy-extrabold.woff2' in s and 'rel="preload" href="/img/fonts/gilroy-extrabold.woff2"' not in s:
         s = s.replace('</title>', '</title>' + PRELOAD, 1)
