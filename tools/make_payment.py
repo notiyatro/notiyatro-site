@@ -972,6 +972,7 @@ def admin_page():
       <div class="tabs adm-tabs" role="tablist">
         <button class="tab" role="tab" data-v="apps" aria-selected="true">Başvurular <span class="n" id="n-apps"></span></button>
         <button class="tab" role="tab" data-v="orders" aria-selected="false">Kartlı ödemeler <span class="n" id="n-orders"></span></button>
+        <button class="tab" role="tab" data-v="bank" aria-selected="false">Havale ile ödenenler <span class="n" id="n-bank"></span></button>
         <button class="tab" role="tab" data-v="gifts" aria-selected="false">Hediyeler <span class="n" id="n-gifts"></span></button>
         <button class="tab" role="tab" data-v="cap" aria-selected="false">Kontenjan</button>
         <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
@@ -980,7 +981,7 @@ def admin_page():
       </div>
       <div id="v-apps">
         <div class="adm-bar">
-          <select id="ast" aria-label="Durum"><option value="">Tüm durumlar</option><option value="pending">Yeni başvuru</option><option value="approved">Onaylandı · ödeme bekleniyor</option><option value="overdue">24 saati geçti · hatırlatılacaklar</option><option value="payment_reported">Ödeme bildirildi</option><option value="paid">Ödendi</option><option value="rejected">Reddedildi</option></select>
+          <select id="ast" aria-label="Durum"><option value="">Tüm başvurular (ödenenler hariç)</option><option value="pending">Yeni başvuru</option><option value="approved">Onaylandı · ödeme bekleniyor</option><option value="overdue">24 saati geçti · hatırlatılacaklar</option><option value="payment_reported">Ödeme bildirildi</option><option value="paid">Ödendi</option><option value="rejected">Reddedildi</option></select>
           <select id="apr" aria-label="Program"><option value="">Tüm programlar</option></select>
           <input id="aq" type="search" placeholder="İsim, e-posta, telefon, başvuru no" aria-label="Ara">
           <button class="btn ghost" id="acsv" type="button">CSV indir</button>
@@ -1074,8 +1075,10 @@ def admin_page():
     $('apr').innerHTML = '<option value="">Tüm programlar</option>' + progs.map(p => `<option${p === cur ? ' selected' : ''}>${esc(p)}</option>`).join('');
     renderApps(); renderOrders();
   }
-  const filtered = () => { const s = $('ast').value, p = $('apr').value, q = $('aq').value.toLowerCase();
-    return APPS.filter(o => (!s || (s === 'overdue' ? overdue(o) : o.status === s)) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
+  let APP_MODE = 'apps';
+  const isBank = o => o.status === 'paid' && !['card', 'gift', 'pair'].includes(o.paidBy);
+  const filtered = () => { const s = APP_MODE === 'bank' ? '' : $('ast').value, p = $('apr').value, q = $('aq').value.toLowerCase();
+    return APPS.filter(o => (APP_MODE === 'bank' ? isBank(o) : (s ? (s === 'overdue' ? overdue(o) : o.status === s) : o.status !== 'paid')) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
   function waLink(o) {
     const msg = o.lang === 'en'
       ? `Hi ${o.name.split(' ')[0]}, your application for ${o.program} has been approved! You can complete your registration and see the payment details here: ${o.payLink}`
@@ -1114,6 +1117,10 @@ def admin_page():
   function renderApps() {
     const list = filtered(); const c = s => APPS.filter(o => o.status === s).length;
     $('n-apps').textContent = c('pending') || '';
+    $('n-bank').textContent = APPS.filter(isBank).length || ''; $('ast').hidden = APP_MODE === 'bank';
+    if (APP_MODE === 'bank') { const B = APPS.filter(isBank), sum = B.reduce((t, o) => t + (Number(o.amountDue) || 0), 0), miss = B.filter(o => !(Number(o.amountDue) > 0)).length;
+      $('astats').innerHTML = `<div><b>${B.length}</b>havale ile ödenen</div><div><b>${money(sum, 'TRY')}</b>havale tahsilatı</div>` + (miss ? `<div><b>${miss}</b>tutarı kayıtlı değil (panelden elle ödendi)</div>` : '');
+      $('alist').innerHTML = list.map(card).join('') || '<p>Havale ile ödenmiş başvuru yok.</p>'; return; }
     $('astats').innerHTML = [['pending','Yeni'],['approved','Ödeme bekleniyor'],['payment_reported','Ödeme bildirildi'],['paid','Ödendi'],['rejected','Reddedildi']].map(([k, l]) => `<div><b>${c(k)}</b>${l}</div>`).join('') + (MAIL ? '<div class="okm">Otomatik e-posta açık · hello@notiyatro.com</div>' : '<div class="warn">Otomatik e-posta henüz kurulmadı: onaydan sonra linki WhatsApp\'tan gönder.</div>');
     $('alist').innerHTML = list.map(card).join('') || '<p>Başvuru yok.</p>';
   }
@@ -1198,7 +1205,7 @@ def admin_page():
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    $('v-apps').hidden = t.dataset.v !== 'apps'; $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
+    $('v-apps').hidden = t.dataset.v !== 'apps' && t.dataset.v !== 'bank'; if (t.dataset.v === 'apps' || t.dataset.v === 'bank') { APP_MODE = t.dataset.v; renderApps(); } $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
   }));
 
   // ---- WhatsApp gelen kutusu
