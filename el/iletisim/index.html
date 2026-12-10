@@ -225,7 +225,7 @@ h1{font-size:clamp(38px,5vw,64px);overflow-wrap:break-word}
 .play figcaption{margin-top:14px;display:grid;gap:2px}
 .play b{font-size:20px;font-weight:900}
 .play .yr{font-weight:800;color:var(--red);font-size:14px}
-.play .cr{font-size:14px;color:#555}
+.play .cr{font-size:14px;color:#555}.play .plot{font-size:14px;line-height:1.5;color:#333;margin:8px 0 4px;font-weight:400}
 #oyunlar{border-top:1px solid var(--lineK)}
 @media(max-width:820px){.plays{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.play img{transition:none}}
@@ -674,7 +674,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     <nav class="main" aria-label="Κύριο μενού">
       <a href="/el/workshops/">Εργαστήρια</a>
       <a href="/el/camps/">Κατασκηνώσεις</a>
-      <a href="#oyunlar">Παραγωγές</a>
+      <a href="/el/produksiyonlar/">Παραγωγές</a>
       <a href="#pass">Συνδρομή</a>
       <a href="/el/study-abroad/">Σπουδές στο εξωτερικό</a>
       <a href="#sertifika">Έλεγχος πιστοποιητικού</a><a class="ftsup" href="/el/support/">Στηρίξτε μας</a>
@@ -789,10 +789,10 @@ if(r.ok){m.className='msg ok';m.textContent=M.ok;f.reset()}else{const d=await r.
       </div>
     </div>
     <div class="plays">
-      <figure class="play"><img decoding="async" src="/img/afis-baska-hayat.jpg" alt="Αφίσα της παράστασης Başka Hayat" loading="lazy" width="800" height="1120"><figcaption><b>Başka Hayat</b><span class="yr">2025</span><dl class="credits"><dt>Συγγραφέας</dt><dd>Cem Uslu</dd><dt>Σκηνοθεσία</dt><dd>Cem Uslu</dd><dt>Διανομή</dt><dd>Cem Uslu</dd></dl></figcaption></figure>
-      <figure class="play"><img decoding="async" src="/img/afis-kucuk-balkon.jpg" alt="Αφίσα της παράστασης Küçük Balkon" loading="lazy" width="800" height="1120"><figcaption><b>Küçük Balkon</b><span class="yr">2025</span><dl class="credits"><dt>Συγγραφέας</dt><dd>Can Kılcıoğlu</dd><dt>Σκηνοθεσία</dt><dd>Can Kılcıoğlu</dd><dt>Διανομή</dt><dd>Vildan Atasever, Nazlı Senem Ünal, Deniz Karaoğlu</dd></dl></figcaption></figure>
-      <figure class="play"><img decoding="async" src="/img/afis-loop.jpg" alt="Αφίσα της παράστασης Loop" loading="lazy" width="800" height="1120"><figcaption><b>Loop</b><span class="yr">2024</span><dl class="credits"><dt>Συγγραφέας</dt><dd>Ebru Nihan Celkan</dd><dt>Σκηνοθεσία</dt><dd>Nagihan Gürkan</dd><dt>Διανομή</dt><dd>Berfu Öngören, Uğur Karabulut, Bora Çınar</dd></dl></figcaption></figure>
-      <figure class="play"><img decoding="async" src="/img/afis-parlak-fikirler.jpg" alt="Αφίσα της παράστασης Parlak Fikirler" loading="lazy" width="800" height="1120"><figcaption><b>Parlak Fikirler</b><span class="yr">2024</span><dl class="credits"><dt>Συγγραφέας</dt><dd>Eric Coble</dd><dt>Σκηνοθεσία</dt><dd>Buket Gülbeyaz</dd><dt>Διανομή</dt><dd>Ceren Taşçı, Ünal Yeter, Dila Yağcı, Uğur Baran, Kiraz Tosun</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-baska-hayat.jpg" alt="Αφίσα της παράστασης Başka Hayat" loading="lazy" width="800" height="1120"><figcaption><b>Başka Hayat</b><span class="yr">2025</span><p class="plot">Μία ώρα πριν από την ανατολή, σε μια έρημη πλαγιά. Ο Κιαμίλ Οσμάν Ντιλέκ άφησε τη γραφειοκρατική δουλειά και τη μεγάλη πόλη για «μια άλλη ζωή» στην εξοχή· πριν γυρίσει σελίδα, αφηγείται από πού ήρθε και γιατί βρίσκεται εκεί. Μια τραγικωμωδία ενός ηθοποιού για την πίστη, το πείσμα και την ελπίδα, όπου όνειρο και πραγματικότητα, πόνος και χιούμορ μπλέκονται. Μία πράξη, 75 λεπτά.</p><dl class="credits"><dt>Παραγωγός</dt><dd>NO Yapım</dd><dt>Συγγραφέας</dt><dd>Cem Uslu</dd><dt>Σκηνοθεσία</dt><dd>Cem Uslu</dd><dt>Διανομή</dt><dd>Cem Uslu</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-kucuk-balkon.jpg" alt="Αφίσα της παράστασης Küçük Balkon" loading="lazy" width="800" height="1120"><figcaption><b>Küçük Balkon</b><span class="yr">2025</span><p class="plot">Ένα σαλόνι με την ανακαίνιση στη μέση. Όταν η μητέρα αρρωσταίνει, όλα σταματούν απότομα· η ιστορία που ξεκινά με δύο πρόσωπα γίνεται, με τον ερχομό της μεγάλης αδελφής, ένας λογαριασμός ανάμεσα σε δύο αδελφές, και όσα δεν ειπώθηκαν για χρόνια βγαίνουν ένα ένα στην επιφάνεια. Μία πράξη, 80 λεπτά.</p><dl class="credits"><dt>Παραγωγός</dt><dd>NO Yapım</dd><dt>Συγγραφέας</dt><dd>Can Kılcıoğlu</dd><dt>Σκηνοθεσία</dt><dd>Can Kılcıoğlu</dd><dt>Διανομή</dt><dd>Vildan Atasever, Nazlı Senem Ünal, Deniz Karaoğlu</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-loop.jpg" alt="Αφίσα της παράστασης Loop" loading="lazy" width="800" height="1120"><figcaption><b>Loop</b><span class="yr">2024</span><p class="plot">Ο Ουμούτ μετακομίζει από την Κωνσταντινούπολη στο Βερολίνο με τον σύντροφό του, τον Αλί· η μετακόμιση θα ήταν ένα τέλος και μια νέα αρχή μαζί. Δεν είναι. Ο Ουμούτ δεν σταματά να πίνει, ο κόσμος που έχτισαν καταρρέει σιγά σιγά και μεγαλώνει η αίσθηση αποσύνδεσης που τον ακολουθεί από παιδί. Αφού για χρόνια προσπάθησαν να τον «διορθώσουν» με φάρμακα και θεραπείες, ο Ουμούτ το αναγνωρίζει ως παγίδα και αποφασίζει να σταματήσει τον κύκλο. Ένα έργο για την ψυχική υγεία, το ανήκειν και την αβεβαιότητα. Μία πράξη, 80 λεπτά.</p><dl class="credits"><dt>Εκτελεστικός παραγωγός</dt><dd>NO Yapım</dd><dt>Συγγραφέας</dt><dd>Ebru Nihan Celkan</dd><dt>Σκηνοθεσία</dt><dd>Nagihan Gürkan</dd><dt>Διανομή</dt><dd>Berfu Öngören, Uğur Karabulut, Bora Çınar</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-parlak-fikirler.jpg" alt="Αφίσα της παράστασης Parlak Fikirler" loading="lazy" width="800" height="1120"><figcaption><b>Parlak Fikirler</b><span class="yr">2024</span><p class="plot">Μια μαύρη κωμωδία βασισμένη στον Μάκβεθ. Η Γκιουλντερέν και ο Τζοσκούν Μπιριτζίκ κάνουν τα πάντα για να μπει ο γιος τους, ο Τζεβαχίρ, που σε λίγο κλείνει τα τέσσερα, στο πιο περιζήτητο νηπιαγωγείο της πόλης, την Ακαδημία Parlak Fikirler· το μόνο εμπόδιο είναι η συνάδελφος της Γκιουλντερέν, η Ντενίζ. Ένα έργο για τη φιλοδοξία, την κοινωνική θέση και τη γονική πίεση. Μία πράξη, 85 λεπτά.</p><dl class="credits"><dt>Εκτελεστικός παραγωγός</dt><dd>NO Yapım</dd><dt>Συγγραφέας</dt><dd>Eric Coble</dd><dt>Σκηνοθεσία</dt><dd>Buket Gülbeyaz</dd><dt>Διανομή</dt><dd>Ceren Taşçı, Ünal Yeter, Dila Yağcı, Uğur Baran, Kiraz Tosun</dd></dl></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1001,7 +1001,7 @@ if(r.ok){m.className='msg ok';m.textContent=M.ok;f.reset()}else{const d=await r.
         <a href="/el/acting-training/">Υποκριτική εκπαίδευση</a>
         <a href="/el/workshops/">Εργαστήρια</a>
         <a href="/el/camps/">Κατασκηνώσεις</a>
-        <a href="#oyunlar">Παραγωγές</a>
+        <a href="/el/produksiyonlar/">Παραγωγές</a>
         <a href="#pass">Συνδρομή</a>
         <a href="/el/study-abroad/">Σπουδές στο εξωτερικό</a>
         <a href="/vajra/">Vajra Theatre</a>

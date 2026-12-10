@@ -225,7 +225,7 @@ h1{font-size:clamp(38px,5vw,64px);overflow-wrap:break-word}
 .play figcaption{margin-top:14px;display:grid;gap:2px}
 .play b{font-size:20px;font-weight:900}
 .play .yr{font-weight:800;color:var(--red);font-size:14px}
-.play .cr{font-size:14px;color:#555}
+.play .cr{font-size:14px;color:#555}.play .plot{font-size:14px;line-height:1.5;color:#333;margin:8px 0 4px;font-weight:400}
 #oyunlar{border-top:1px solid var(--lineK)}
 @media(max-width:820px){.plays{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.play img{transition:none}}
@@ -674,7 +674,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     <nav class="main" aria-label="Главное меню">
       <a href="/ru/workshops/">Мастер-классы</a>
       <a href="/ru/camps/">Лагеря</a>
-      <a href="#oyunlar">Постановки</a>
+      <a href="/ru/produksiyonlar/">Постановки</a>
       <a href="#pass">Членство</a>
       <a href="/ru/study-abroad/">Учёба за рубежом</a>
       <a href="#sertifika">Проверка сертификата</a><a class="ftsup" href="/ru/support/">Поддержите нас</a>
@@ -789,10 +789,10 @@ if(r.ok){m.className='msg ok';m.textContent=M.ok;f.reset()}else{const d=await r.
       </div>
     </div>
     <div class="plays">
-      <figure class="play"><img decoding="async" src="/img/afis-baska-hayat.jpg" alt="Афиша спектакля Başka Hayat" loading="lazy" width="800" height="1120"><figcaption><b>Başka Hayat</b><span class="yr">2025</span><dl class="credits"><dt>Автор</dt><dd>Cem Uslu</dd><dt>Режиссёр</dt><dd>Cem Uslu</dd><dt>В ролях</dt><dd>Cem Uslu</dd></dl></figcaption></figure>
-      <figure class="play"><img decoding="async" src="/img/afis-kucuk-balkon.jpg" alt="Афиша спектакля Küçük Balkon" loading="lazy" width="800" height="1120"><figcaption><b>Küçük Balkon</b><span class="yr">2025</span><dl class="credits"><dt>Автор</dt><dd>Can Kılcıoğlu</dd><dt>Режиссёр</dt><dd>Can Kılcıoğlu</dd><dt>В ролях</dt><dd>Vildan Atasever, Nazlı Senem Ünal, Deniz Karaoğlu</dd></dl></figcaption></figure>
-      <figure class="play"><img decoding="async" src="/img/afis-loop.jpg" alt="Афиша спектакля Loop" loading="lazy" width="800" height="1120"><figcaption><b>Loop</b><span class="yr">2024</span><dl class="credits"><dt>Автор</dt><dd>Ebru Nihan Celkan</dd><dt>Режиссёр</dt><dd>Nagihan Gürkan</dd><dt>В ролях</dt><dd>Berfu Öngören, Uğur Karabulut, Bora Çınar</dd></dl></figcaption></figure>
-      <figure class="play"><img decoding="async" src="/img/afis-parlak-fikirler.jpg" alt="Афиша спектакля Parlak Fikirler" loading="lazy" width="800" height="1120"><figcaption><b>Parlak Fikirler</b><span class="yr">2024</span><dl class="credits"><dt>Автор</dt><dd>Eric Coble</dd><dt>Режиссёр</dt><dd>Buket Gülbeyaz</dd><dt>В ролях</dt><dd>Ceren Taşçı, Ünal Yeter, Dila Yağcı, Uğur Baran, Kiraz Tosun</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-baska-hayat.jpg" alt="Афиша спектакля Başka Hayat" loading="lazy" width="800" height="1120"><figcaption><b>Başka Hayat</b><span class="yr">2025</span><p class="plot">За час до рассвета, на пустынном склоне. Кямиль Осман Дилек, оставивший офисную работу и большой город ради «другой жизни» в деревне, рассказывает, откуда он пришёл и почему оказался здесь, прежде чем открыть новую страницу. Трагикомедия одного актёра о вере, упрямстве и надежде, где мечта и реальность, боль и юмор переплетаются. Один акт, 75 минут.</p><dl class="credits"><dt>Продюсер</dt><dd>NO Yapım</dd><dt>Автор</dt><dd>Cem Uslu</dd><dt>Режиссёр</dt><dd>Cem Uslu</dd><dt>В ролях</dt><dd>Cem Uslu</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-kucuk-balkon.jpg" alt="Афиша спектакля Küçük Balkon" loading="lazy" width="800" height="1120"><figcaption><b>Küçük Balkon</b><span class="yr">2025</span><p class="plot">Гостиная с незаконченным ремонтом. Когда мать заболевает, всё разом останавливается; история, начавшаяся с двух героев, с приездом старшей сестры превращается в выяснение отношений двух сестёр, и годами невысказанное выходит наружу. Один акт, 80 минут.</p><dl class="credits"><dt>Продюсер</dt><dd>NO Yapım</dd><dt>Автор</dt><dd>Can Kılcıoğlu</dd><dt>Режиссёр</dt><dd>Can Kılcıoğlu</dd><dt>В ролях</dt><dd>Vildan Atasever, Nazlı Senem Ünal, Deniz Karaoğlu</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-loop.jpg" alt="Афиша спектакля Loop" loading="lazy" width="800" height="1120"><figcaption><b>Loop</b><span class="yr">2024</span><p class="plot">Умут вместе с партнёром Али переезжает из Стамбула в Берлин; переезд должен стать и концом, и новым началом. Не становится. Умут не может бросить пить, построенный ими мир постепенно рушится, а чувство оторванности, преследующее его с детства, растёт. Его долго пытались «исправить» лекарствами и терапией; Умут понимает, что это ловушка, и решает остановить петлю. Пьеса о психическом здоровье, принадлежности и неопределённости. Один акт, 80 минут.</p><dl class="credits"><dt>Исполнительный продюсер</dt><dd>NO Yapım</dd><dt>Автор</dt><dd>Ebru Nihan Celkan</dd><dt>Режиссёр</dt><dd>Nagihan Gürkan</dd><dt>В ролях</dt><dd>Berfu Öngören, Uğur Karabulut, Bora Çınar</dd></dl></figcaption></figure>
+      <figure class="play"><img decoding="async" src="/img/afis-parlak-fikirler.jpg" alt="Афиша спектакля Parlak Fikirler" loading="lazy" width="800" height="1120"><figcaption><b>Parlak Fikirler</b><span class="yr">2024</span><p class="plot">Чёрная комедия по мотивам «Макбета». Гюльдерен и Джошкун Бириджик готовы на всё, чтобы их сын Джевахир, которому вот-вот исполнится четыре, попал в самый престижный детский сад города — Академию развития «Парлак Фикирлер»; единственное препятствие — коллега Гюльдерен по имени Дениз. Пьеса об амбициях, статусе и родительском давлении. Один акт, 85 минут.</p><dl class="credits"><dt>Исполнительный продюсер</dt><dd>NO Yapım</dd><dt>Автор</dt><dd>Eric Coble</dd><dt>Режиссёр</dt><dd>Buket Gülbeyaz</dd><dt>В ролях</dt><dd>Ceren Taşçı, Ünal Yeter, Dila Yağcı, Uğur Baran, Kiraz Tosun</dd></dl></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1001,7 +1001,7 @@ if(r.ok){m.className='msg ok';m.textContent=M.ok;f.reset()}else{const d=await r.
         <a href="/ru/acting-training/">Актёрское обучение</a>
         <a href="/ru/workshops/">Мастер-классы</a>
         <a href="/ru/camps/">Лагеря</a>
-        <a href="#oyunlar">Постановки</a>
+        <a href="/ru/produksiyonlar/">Постановки</a>
         <a href="#pass">Членство</a>
         <a href="/ru/study-abroad/">Учёба за рубежом</a>
         <a href="/vajra/">Vajra Theatre</a>

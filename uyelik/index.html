@@ -225,7 +225,7 @@ h1{font-size:clamp(38px,5vw,64px);overflow-wrap:break-word}
 .play figcaption{margin-top:14px;display:grid;gap:2px}
 .play b{font-size:20px;font-weight:900}
 .play .yr{font-weight:800;color:var(--red);font-size:14px}
-.play .cr{font-size:14px;color:#555}
+.play .cr{font-size:14px;color:#555}.play .plot{font-size:14px;line-height:1.5;color:#333;margin:8px 0 4px;font-weight:400}
 #oyunlar{border-top:1px solid var(--lineK)}
 @media(max-width:820px){.plays{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.play img{transition:none}}
@@ -664,7 +664,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     <nav class="main" aria-label="Ana menü">
       <a href="/atolyeler/">Atölyeler</a>
       <a href="/kamplar/">Kamplar</a>
-      <a href="/#oyunlar">Prodüksiyonlar</a>
+      <a href="/produksiyonlar/">Prodüksiyonlar</a>
       <a href="/#pass">Üyelik Programı</a>
       <a href="/yurt-disi-egitim/">Yurt Dışı Eğitim</a>
       <a href="/#sertifika">Sertifika doğrulama</a><a class="ftsup" href="/destek/">Bizi destekleyin</a>
@@ -769,7 +769,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         <a href="/oyunculuk-egitimi/">Oyunculuk Eğitimi</a>
         <a href="/atolyeler/">Atölyeler</a>
         <a href="/kamplar/">Kamplar</a>
-        <a href="/#oyunlar">Prodüksiyonlar</a>
+        <a href="/produksiyonlar/">Prodüksiyonlar</a>
         <a href="/#pass">Üyelik Programı</a>
         <a href="/yurt-disi-egitim/">Yurt Dışı Eğitim</a>
         <a href="/vajra/">Vajra Theatre</a>
