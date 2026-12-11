@@ -6,6 +6,7 @@ from pathlib import Path
 F = Path('/home/claude/notiyatro/yonetim/index.html')
 
 CSS = r'''<style id="a2-css">
+@font-face{font-family:"Caveat";font-weight:600;font-display:swap;src:url(/img/fonts/caveat-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}@font-face{font-family:"Caveat";font-weight:600;font-display:swap;src:url(/img/fonts/caveat-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Caveat";font-weight:600;font-display:swap;src:url(/img/fonts/caveat-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 body.a2in{background:#FBF9F1}
 body:not(.a2in) #a2{display:none!important}
 body:not(.a2in) main>.band>.wrap{max-width:480px!important}
@@ -41,7 +42,10 @@ body.a2in #out{display:none!important}
 #a2head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
 #a2head h2{font:700 34px/1.05 "Trim Web",Gilroy,sans-serif;margin:0}
 #a2head p{margin:6px 0 0;color:#555;font-size:14px;max-width:720px}
-#a2head .who{font-size:12px;color:#777;white-space:nowrap}
+#a2head .who{text-align:right;white-space:nowrap;line-height:1.15}
+#a2head .who .g{display:block;font:600 32px/1 Caveat,cursive!important;color:#E4452F}
+#a2head .who .d{display:block;font:600 13px Gilroy,system-ui,sans-serif;color:#555;margin-top:4px}
+#a2head .who .t{font-variant-numeric:tabular-nums;color:#111;font-weight:800}
 body.a2in #panel>[id^="v-"]{background:#fff;border-radius:18px;padding:20px 22px}
 body.a2in #panel>#v-home,body.a2in #panel>#v-vis,body.a2in #panel>#v-tix{background:none;padding:0;border:0!important;box-shadow:none!important}
 .tk{background:#fff;border:1px solid #ECE6CC;border-radius:16px;margin-bottom:12px;overflow:hidden}.tkh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #f1ecd6}.tkh b{font-size:16px}.tks{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.tkd{color:#666;font-size:13px}.tka{margin-left:auto;color:#999;font-size:12px}
@@ -112,7 +116,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
  #a2side .grp,#a2side .foot,#a2side .ic{display:none!important}
  #a2side .tab{white-space:nowrap;width:auto;padding:8px 12px!important;font-size:14px!important}
  #a2main{padding:18px 14px 50px}
- #a2head h2{font-size:26px}#a2head .who{display:none}
+ #a2head{flex-direction:column-reverse;align-items:flex-start}#a2head h2{font-size:26px}#a2head .who{text-align:left}#a2head .who .g{font-size:26px!important}
  body.a2in #panel>[id^="v-"]{padding:14px}
  #v-home .pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  #v-home .pipe button{border-radius:12px!important}#v-home .pipe button:after{display:none}
@@ -192,7 +196,7 @@ const todo=[[pend,"Yeni başvuru","Onayla ya da reddet","apps","pending",true],[
 const live=rv&&rv.live?rv.live.n:0,vis=rv&&rv.total?rv.total.uv:0;
 const progs=((rs&&rs.programs)||[]).filter(p=>p.cap||p.paid||p.held).sort((a,b)=>(b.paid+b.held)-(a.paid+a.held));
 const recent=pay.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,7);
-const h=new Date().getHours();$("a2who").textContent=(h<12?"Günaydın":h<18?"İyi günler":"İyi akşamlar")+" · "+new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
+
 hv.innerHTML=`<div class="hk"><div><b>${TL(tD)}</b><span>Bugün gelen ödeme</span><small>${nD} ödeme</small></div><div><b>${TL(tW)}</b><span>Son 7 gün</span></div><div><b>${TL(tM)}</b><span>Bu ay</span></div><div class="live"><b>${live}</b><span>Şu an sitede</span><small>Bugün ${vis} ziyaretçi</small></div></div>
 <div class="hg"><div class="hc"><h3>Yapılacaklar</h3><p class="sub">Dokun, ilgili listeye filtreli olarak gider.</p><div class="todo">${todo.length?todo.map(x=>`<button type="button" class="${x[5]?"hot":""}" data-go="${x[3]}" data-f="${x[4]}"><span class="c">${x[0]}</span><span class="t"><b>${x[1]}</b><span>${x[2]}</span></span><span class="go">Aç →</span></button>`).join(""):'<div class="done">Bekleyen iş yok. Her şey güncel.</div>'}</div></div>
 <div class="hc"><h3>Kayıt aşamaları</h3><p class="sub">Başvurudan kesin kayda kadar kim nerede.</p><div class="pipe"><button type="button" data-go="apps" data-f="pending"><b>${pend}</b><span>Başvuru<br>onay bekliyor</span></button><button type="button" data-go="apps" data-f="approved"><b>${appr}</b><span>Onaylandı<br>ödeme bekleniyor</span></button><button type="button" data-go="apps" data-f="payment_reported"><b>${rep}</b><span>Ödeme<br>bildirildi</span></button><button type="button" data-go="apps" data-f="paid"><b>${paid}</b><span>Kesin<br>kayıt</span></button></div></div>
@@ -215,6 +219,13 @@ tv.innerHTML=L.length?L.map(t=>{const s=TST[t.status]||[t.status,"#555","#eee"],
 tv.querySelectorAll("[data-tcopy]").forEach(b=>b.addEventListener("click",()=>{const t=L.find(x=>x.id===b.dataset.tcopy);navigator.clipboard.writeText(t.post).then(()=>{b.textContent="Kopyalandı ✓"})}));
 tv.querySelectorAll("[data-tact]").forEach(b=>b.addEventListener("click",async()=>{await fetch("/api/admin/tickets",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({id:b.dataset.id,action:b.dataset.tact})});loadTix()}))}
 setTimeout(()=>get("/api/admin/tickets").then(d=>{if(d)$("n-tix").textContent=(d.tickets||[]).filter(t=>t.status==="ready"||t.status==="review").length||""}),2500);
+// Selam ve canlı Türkiye saati
+const GREET=[[5,["Günaydın ☀︎","Günaydın, perde açılıyor","Sabah provası başlasın","Günaydın, kahveler hazır mı?"]],[9,["Günaydın","Kolay gelsin","Güzel bir gün olsun","Günaydın, sahne bizim"]],[12,["İyi öğlenler","Afiyet olsun","Öğle arası mı, sahne arası mı?","Kolay gelsin"]],[14,["Tünaydın","İyi günler","Kolay gelsin","İkinci perde başlıyor"]],[18,["İyi akşamlar","Perde vakti, iyi akşamlar","Akşamın hayırlı olsun","Işıklar kararıyor, iyi akşamlar"]],[22,["İyi geceler","Gece mesaisi mi?","Kulis ışıkları hâlâ yanıyor","İyi geceler, son bir bakış"]],[24,[]]];
+const NIGHT=["Bu saatte sahne bizim","Geç oldu, kolay gelsin","Gece yarısı provası","Herkes uyurken biz buradayız"];
+function trNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"long",day:"numeric",month:"long",year:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p}
+function greet(){const p=trNow(),h=+p.hour;let pool=NIGHT;for(let i=0;i<GREET.length-1;i++)if(h>=GREET[i][0]&&h<GREET[i+1][0])pool=GREET[i][1];
+const seed=(+p.day*7+h)%pool.length,w=$("a2who");if(w)w.innerHTML=`<span class="g">${pool[seed]}</span><span class="d">${p.weekday}, ${p.day} ${p.month} · <span class="t">${p.hour}:${p.minute}</span> TSİ</span>`}
+greet();setInterval(greet,15000);
 // Panel açılınca Özet ile başla
 let first=true;const start=()=>{if(!P.hidden&&first){first=false;ht.click()}};new MutationObserver(start).observe(P,{attributes:true,attributeFilter:["hidden"]});setTimeout(start,50);
 setInterval(()=>{if(!hv.hidden&&!document.hidden)loadHome()},120000);
