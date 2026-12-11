@@ -681,12 +681,14 @@ body.a2in #out{display:none!important}
 #a2side .foot a,#a2side .foot button{all:unset;cursor:pointer;color:#555;font:700 14px Gilroy,system-ui,sans-serif;padding:8px 12px;border-radius:10px}
 #a2side .foot a:hover,#a2side .foot button:hover{background:#E0DBBA;color:#000}
 #a2main{padding:28px 34px 60px;min-width:0}
-#a2head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
-#a2head h2{font:700 34px/1.05 "Trim Web",Gilroy,sans-serif;margin:0}
-#a2head p{margin:6px 0 0;color:#555;font-size:14px;max-width:720px}
-#a2head .who{text-align:right;white-space:nowrap;line-height:1.15}
-#a2head .who .g{display:block;font:600 32px/1 Caveat,cursive!important;color:#E4452F}
-#a2head .who .d{display:block;font:600 13px Gilroy,system-ui,sans-serif;color:#555;margin-top:4px}
+#a2head{display:flex;flex-direction:column;gap:2px;margin-bottom:20px}
+#a2head h2{font:700 30px/1.05 "Trim Web",Gilroy,sans-serif;margin:10px 0 0}
+#a2head p{margin:6px 0 0;color:#555;font-size:14px;max-width:760px}
+#a2head .who{order:-1;line-height:1.05}
+#a2head .who .g{display:block;font:600 34px/1 Caveat,cursive!important;color:#E4452F}
+#a2head.big .who .g{font-size:clamp(44px,5vw,64px)!important}
+#a2head .who .d{display:block;font:600 13px Gilroy,system-ui,sans-serif;color:#555;margin-top:6px}
+#a2head.big h2{font-size:22px;color:#333;margin-top:18px}
 #a2head .who .t{font-variant-numeric:tabular-nums;color:#111;font-weight:800}
 body.a2in #panel>[id^="v-"]{background:#fff;border-radius:18px;padding:20px 22px}
 body.a2in #panel>#v-home,body.a2in #panel>#v-vis,body.a2in #panel>#v-tix{background:none;padding:0;border:0!important;box-shadow:none!important}
@@ -758,7 +760,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
  #a2side .grp,#a2side .foot,#a2side .ic{display:none!important}
  #a2side .tab{white-space:nowrap;width:auto;padding:8px 12px!important;font-size:14px!important}
  #a2main{padding:18px 14px 50px}
- #a2head{flex-direction:column-reverse;align-items:flex-start}#a2head h2{font-size:26px}#a2head .who{text-align:left}#a2head .who .g{font-size:26px!important}
+ #a2head h2{font-size:24px}#a2head.big .who .g{font-size:38px!important}#a2head .who .g{font-size:26px!important}
  body.a2in #panel>[id^="v-"]{padding:14px}
  #v-home .pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  #v-home .pipe button{border-radius:12px!important}#v-home .pipe button:after{display:none}
@@ -1413,7 +1415,7 @@ main.innerHTML='<div id="a2head"><div><h2 id="a2t">Özet</h2><p id="a2d"></p></d
 P.parentNode.insertBefore(a2,P);side.append(tabs);side.insertAdjacentHTML("beforeend",'<div class="foot"><a href="/" target="_blank" rel="noopener">Siteyi aç ↗</a><button type="button" id="a2out">Çıkış</button></div>');
 a2.append(side,main);main.append(P);
 $("a2out").addEventListener("click",()=>{const o=$("out");o&&o.click()});
-const setHead=v=>{const m=META[v]||[v,""];$("a2t").textContent=m[0];$("a2d").textContent=m[1]};
+const setHead=v=>{const m=META[v]||[v,""];$("a2t").textContent=m[0];$("a2d").textContent=m[1];$("a2head").classList.toggle("big",v==="home")};
 const sync=()=>document.body.classList.toggle("a2in",!P.hidden);new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["hidden"]});sync();
 Object.values(byV).forEach(t=>t.addEventListener("click",()=>{setHead(t.dataset.v);const on=t.dataset.v==="home";hv.hidden=!on;const ont=t.dataset.v==="tix";tv.hidden=!ont;if(ont){P.querySelectorAll(":scope>[id^='v-']").forEach(v=>{v.hidden=v!==tv});tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===tt));loadTix()}if(on){P.querySelectorAll(":scope>[id^='v-']").forEach(v=>{v.hidden=v!==hv});tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===ht));loadHome()}window.scrollTo({top:0})}));
 const go=(v,filter)=>{const t=byV[v];if(!t)return;t.click();if(filter!=null){const s=$("ast");if(s){s.value=filter;s.dispatchEvent(new Event("change"))}}};
@@ -1474,8 +1476,8 @@ tv.querySelectorAll("[data-tcopy]").forEach(b=>b.addEventListener("click",()=>{c
 tv.querySelectorAll("[data-tact]").forEach(b=>b.addEventListener("click",async()=>{await fetch("/api/admin/tickets",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({id:b.dataset.id,action:b.dataset.tact})});loadTix()}))}
 setTimeout(()=>get("/api/admin/tickets").then(d=>{if(d)$("n-tix").textContent=(d.tickets||[]).filter(t=>t.status==="ready"||t.status==="review").length||""}),2500);
 // Selam ve canlı Türkiye saati
-const GREET=[[5, ["Sahne tozu henüz uyanmadı", "İlk kahve, ilk replik", "Erken kalkan oyuncu rolü kapar", "Perde aralandı, sabah başladı", "Güneş ışık masasında", "Günaydın, prova saati"]], [9, ["Bugünün sahnesi senin", "Replikler hazır, gün hazır", "Kulis kapısı açık, buyur", "Bugün kimler alkış alacak?", "Mizansen kuruldu, başlayalım", "Sabah ışığı tam isabet"]], [12, ["Antrakt, ama kısa olsun", "Öğlen sahnesi, tam ortası", "Bir çay, bir başvuru", "Güneş tepede, spot üstünde", "Yarı yol, yarı perde", "Kostümü çıkarmadan öğle arası"]], [14, ["İkinci perde başladı", "Öğleden sonra matinesi", "Bu saatler sufle saatleri", "Matine kalabalık, kayıtlar akıyor", "Tempo yükseliyor", "Enerji düşmesin, sahne bekliyor"]], [18, ["Işıklar kararıyor, perde açılıyor", "Seyirci yerini aldı", "Gong çaldı, salona buyur", "Alkış saati yaklaşıyor", "Bu akşam kapalı gişe olsun", "Akşam gösterisi başlasın"]], [22, ["Gösteri bitti, kulis hâlâ canlı", "Selamlaşma bitti, kayıtlar devam", "Son seyirci de çıktı", "Gece ekibi iş başında", "Dekor sökülürken bir bakış", "Kulis ışıkları hâlâ yanıyor"]], [24, []]];
-const NIGHT=["Bu saatte sahne bizim", "Gece yarısı provası", "Herkes uyurken biz buradayız", "Boş salonda tek spot", "Hayalet ışığı yanık, korkma", "Sabaha karşı yazılan oyunlar en iyisidir"];
+const GREET=[[5, ["Bugün sahne bizim, hadi başlayalım", "Erken kalkan oyuncu rolü kapar", "Yeni bir gün, yeni bir perde", "Bugün birinin hayatı bir atölyeyle değişecek", "İlk kahve, ilk zafer", "Güne alkışla başla"]], [9, ["Bugünün sahnesi senin", "Her başvuru bir hikâyenin ilk sahnesi", "Bugün kapalı gişe bir gün olacak", "Işıklar yandı, tempo bizde", "Bugün birini sahneye çıkaracağız", "Hazırız, perde!"]], [12, ["Yarı yoldayız, en güzel sahne şimdi", "Antrakt kısa, enerji yüksek", "Bir çay al, ikinci perde daha güçlü", "Bugün iyi gidiyor, devam", "Durmak yok, sahne sıcak", "Öğleden sonra da alkış bizim"]], [14, ["İkinci perde her zaman daha güçlüdür", "Tempo yüksek, alkış yakın", "Bu saatler kayıt saatleri, hadi", "Bugünü kapalı gişe kapatalım", "Sahnede kalan kazanır", "Bir mesaj, bir başvuru, bir hayal"]], [18, ["Işıklar kararıyor, bizim saatimiz geldi", "Gün güzel geçti, final daha güzel olsun", "Alkış saati yaklaşıyor", "Bu akşam da sahne bizim", "Perde kapanmadan son bir hamle", "Bugün iyi oynadık"]], [22, ["Gösteri bitti, emeğin sahnede kaldı", "Yarının kayıtları bu gece hazırlanır", "Kulis ışıkları hâlâ yanıyor, sen de", "Bugün harikaydık, yarın daha iyi", "Gece ekibine alkış", "Son bir bakış, sonra dinlen"]], [24, []]];
+const NIGHT=["Bu saatte sahne bizim", "Hayalet ışığı yanık, korkma", "Herkes uyurken biz büyüyoruz", "Büyük oyunlar gece yazılır", "Boş salonda tek spot: sen", "Yarın bu emeğin alkışını alacağız"];
 function trNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"long",day:"numeric",month:"long",year:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p}
 function greet(){const p=trNow(),h=+p.hour;let pool=NIGHT;for(let i=0;i<GREET.length-1;i++)if(h>=GREET[i][0]&&h<GREET[i+1][0])pool=GREET[i][1];
 const seed=(+p.day*7+h)%pool.length,w=$("a2who");if(w)w.innerHTML=`<span class="g">${pool[seed]}</span><span class="d">${p.weekday}, ${p.day} ${p.month} · <span class="t">${p.hour}:${p.minute}</span> TSİ</span>`}
