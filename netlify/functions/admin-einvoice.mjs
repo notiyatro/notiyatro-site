@@ -11,6 +11,7 @@ import { tcOk, vknOk } from './lib/invoice.mjs';
 import { elogoReady, withSession, sendEArchive, status, pdf, isEInvoiceUser } from './lib/elogo.mjs';
 import { buildEArchive, SUPPLIER } from './lib/ubl.mjs';
 import { sendMail } from './lib/mail.mjs';
+import { invoiceMail } from './lib/invoicemail.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
 
 const inv = () => getStore({ name: 'invoices', consistency: 'strong' });
@@ -60,7 +61,7 @@ function prepare({ o, a }) {
   const notes = type === 'shop' ? [`Sipariş No: ${o.orderId}`] : [`${label} Adı: ${title}`, ...(dateText(p) && type !== 'uyelik' ? [`${label} Tarihleri: ${dateText(p)}`] : []), `${label} Katılımcısı: ${participant}`];
   return {
     ref: o ? { kind: 'order', id: o.orderId } : { kind: 'app', id: a.id },
-    type, buyer, lines, notes, currency: r.currency || (p && p.currency) || 'TRY', missing: !fi,
+    type, buyer, lines, notes, lang: r.lang === 'en' ? 'en' : 'tr', currency: r.currency || (p && p.currency) || 'TRY', missing: !fi,
     payment: { method: o ? (o.paidBy === 'gift' ? 'gift' : 'card') : a.paidBy === 'card' ? 'card' : 'bank', date: paidAt },
     event: { start: p && p.start, end, text: dateText(p) }, deadline: addDays(base, 7),
   };
@@ -93,11 +94,8 @@ async function pull(rec) {
 
 async function mailBuyer(rec, buf) {
   if (!rec.email || !buf || rec.mailedAt) return rec;
-  await sendMail(rec.email, {
-    subject: `Faturanız · ${rec.no || ''} · NO Tiyatro`,
-    text: `Merhaba ${rec.name},\n\n${rec.desc || 'Hizmet'} için e-Arşiv faturanız ektedir.\nFatura No: ${rec.no}\nTutar: ${rec.amount.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} ${rec.currency === 'TRY' ? 'TL' : rec.currency}\n\nFaturanızı ayrıca https://faturasorgulama.elogo.com.tr adresinden ETTN ile görüntüleyebilirsiniz: ${rec.ettn}\n\nSevgiyle,\nNO Tiyatro\nhello@notiyatro.com`,
-    attachments: [{ filename: `${rec.no || 'fatura'}.pdf`, content: buf, contentType: 'application/pdf' }],
-  });
+  const m = invoiceMail(rec);
+  await sendMail(rec.email, { subject: m.subject, html: m.html, text: m.text, attachments: [{ filename: `${rec.no || 'fatura'}.pdf`, content: buf, contentType: 'application/pdf' }] });
   rec.mailedAt = new Date().toISOString();
   return rec;
 }
@@ -146,7 +144,7 @@ export default async (req) => {
   const now = trNow(), uuid = crypto.randomUUID().toUpperCase(), id = `F${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
   const ubl = buildEArchive({ uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: base.payment.method === 'bank' ? '42' : '48', date: base.payment.date, note: base.payment.method === 'bank' ? 'Havale/EFT' : 'Kredi kartı (notiyatro.com, Akbank Tosla)' } });
   const total = form.lines.reduce((s, l) => s + l.total, 0), vat = form.lines.reduce((s, l) => s + (l.total - Math.round(l.total / (1 + l.vatRate / 100) * 100) / 100), 0);
-  const rec = { id, no: '', ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
+  const rec = { id, no: '', ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
 
   try {
     await withSession(async (sid) => {
