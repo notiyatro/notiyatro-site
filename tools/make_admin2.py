@@ -35,7 +35,10 @@ body.a2in #out{display:none!important}
 #a2head p{margin:6px 0 0;color:#555;font-size:14px;max-width:720px}
 #a2head .who{font-size:12px;color:#777;white-space:nowrap}
 body.a2in #panel>[id^="v-"]{background:#fff;border-radius:18px;padding:20px 22px}
-body.a2in #panel>#v-home,body.a2in #panel>#v-vis{background:none;padding:0}
+body.a2in #panel>#v-home,body.a2in #panel>#v-vis,body.a2in #panel>#v-tix{background:none;padding:0;border:0!important;box-shadow:none!important}
+.tk{background:#fff;border:1px solid #ECE6CC;border-radius:16px;margin-bottom:12px;overflow:hidden}.tkh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #f1ecd6}.tkh b{font-size:16px}.tks{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.tkd{color:#666;font-size:13px}.tka{margin-left:auto;color:#999;font-size:12px}
+.tkb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:14px 18px}.tkb pre{margin:0;white-space:pre-wrap;font:14px/1.5 Gilroy,system-ui,sans-serif;background:#faf7e8;border-radius:12px;padding:12px 14px}.tkm p{margin:0 0 8px;font-size:13px;overflow-wrap:anywhere}.tkx{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tkx .btn{min-height:38px;font-size:13px}
+@media(max-width:860px){.tkb{grid-template-columns:1fr}}
 body.a2in .adm-bar{gap:8px!important}
 body.a2in .adm-stats>div,body.a2in .adm-stats>*{border-radius:14px}
 body.a2in .acard{border-radius:14px!important;border:1px solid #ebe6cc!important;margin-bottom:10px!important;background:#fffdf5}
@@ -111,7 +114,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 </style>'''
 
 JS = r'''<script id="a2-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P)return;
-const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16" stroke-dasharray="2 2"/>'};
 const META={home:["Özet","Bugün ne yapman gerektiği, gelen para, programların doluluğu ve sitedeki hareket tek bakışta."],
 apps:["Başvurular","Sitedeki başvuru formundan gelenler. Her kartta kişinin hangi aşamada olduğu görünür: Başvuru → Onay → Ödeme."],
 orders:["Kartlı ödemeler","Sitede kartla yapılan atölye, kamp ve ürün ödemeleri; Tosla linkiyle alınanlar da burada."],
@@ -121,12 +124,15 @@ cap:["Kontenjan","Her programın kapasitesi ve sitede görünen 'Son yerler' eti
 codes:["İndirim kodları","Kişiye özel ya da genel indirim kodları ve kullanım durumları."],
 subs:["Bülten listesi","E-bültene kaydolanlar."],
 wa:["WhatsApp","Gelen WhatsApp mesajları ve otomatik asistanın konuşmaları."],
+tix:["Bilet paylaşımları","WhatsApp'tan gelen ücretsiz bilet paylaşımları. Asistan etkinliği bilet sitelerinde doğrular, kanal metnini hazırlar; paylaşan kişi 'bitti' yazınca işaretlenir."],
 vis:["Ziyaretçiler","Siteye kimin, nereden geldiği ve başvuru hunisi. Çerezsiz sayım, kişisel veri tutulmaz."]};
-const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts"]],["Programlar",["cap","codes"]],["İletişim",["wa","subs"]],["Analiz",["vis"]]];
+const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts"]],["Programlar",["cap","codes"]],["İletişim",["wa","tix","subs"]],["Analiz",["vis"]]];
 const tabs=P.querySelector(".adm-tabs");if(!tabs||$("a2"))return;
 // Özet sekmesi ve görünümü
 const ht=document.createElement("button");ht.className="tab";ht.setAttribute("role","tab");ht.dataset.v="home";ht.setAttribute("aria-selected","false");ht.innerHTML='Özet <span class="n" id="n-home"></span>';tabs.prepend(ht);
 const hv=document.createElement("div");hv.id="v-home";hv.hidden=true;hv.innerHTML='<p class="sub">Yükleniyor…</p>';tabs.after(hv);
+const tt=document.createElement("button");tt.className="tab";tt.setAttribute("role","tab");tt.dataset.v="tix";tt.setAttribute("aria-selected","false");tt.innerHTML='Bilet paylaşımları <span class="n" id="n-tix"></span>';tabs.append(tt);
+const tv=document.createElement("div");tv.id="v-tix";tv.hidden=true;tv.innerHTML='<p class="sub">Yükleniyor…</p>';hv.after(tv);
 // Menü: gruplar + ikonlar
 const byV={};tabs.querySelectorAll(".tab").forEach(t=>{byV[t.dataset.v]=t;if(ICON[t.dataset.v]&&!t.querySelector(".ic"))t.insertAdjacentHTML("afterbegin",'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[t.dataset.v]+'</svg>')});
 tabs.innerHTML="";GROUPS.forEach(([g,vs])=>{if(g)tabs.insertAdjacentHTML("beforeend",'<div class="grp">'+g+'</div>');vs.forEach(v=>byV[v]&&tabs.append(byV[v]))});
@@ -139,7 +145,7 @@ a2.append(side,main);main.append(P);
 $("a2out").addEventListener("click",()=>{const o=$("out");o&&o.click()});
 const setHead=v=>{const m=META[v]||[v,""];$("a2t").textContent=m[0];$("a2d").textContent=m[1]};
 const sync=()=>document.body.classList.toggle("a2in",!P.hidden);new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["hidden"]});sync();
-Object.values(byV).forEach(t=>t.addEventListener("click",()=>{setHead(t.dataset.v);const on=t.dataset.v==="home";hv.hidden=!on;if(on){P.querySelectorAll(":scope>[id^='v-']").forEach(v=>{v.hidden=v!==hv});tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===ht));loadHome()}window.scrollTo({top:0})}));
+Object.values(byV).forEach(t=>t.addEventListener("click",()=>{setHead(t.dataset.v);const on=t.dataset.v==="home";hv.hidden=!on;const ont=t.dataset.v==="tix";tv.hidden=!ont;if(ont){P.querySelectorAll(":scope>[id^='v-']").forEach(v=>{v.hidden=v!==tv});tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===tt));loadTix()}if(on){P.querySelectorAll(":scope>[id^='v-']").forEach(v=>{v.hidden=v!==hv});tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===ht));loadHome()}window.scrollTo({top:0})}));
 const go=(v,filter)=>{const t=byV[v];if(!t)return;t.click();if(filter!=null){const s=$("ast");if(s){s.value=filter;s.dispatchEvent(new Event("change"))}}};
 // Başvuru kartlarına aşama çizgisi
 const STEP={pending:1,approved:2,payment_reported:2,paid:3};
@@ -182,6 +188,15 @@ hv.innerHTML=`<div class="hk"><div><b>${TL(tD)}</b><span>Bugün gelen ödeme</sp
 <div class="hc"><h3>Son ödemeler</h3><p class="sub">Kart, havale ve hediye çeki.</p><div class="recent">${recent.length?recent.map(p=>`<div><span><b>${E(p.name)}</b>${E(p.what)} · ${E(p.how)}</span><em>${p.amt?TL(p.amt):"—"}<small>${ago(p.at)}</small></em></div>`).join(""):'<p class="sub">Henüz ödeme yok.</p>'}</div></div></div>`;
 hv.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go,b.dataset.f)));
 }finally{busy=false}}
+// Bilet paylaşımları
+const TST={checking:["Kontrol ediliyor","#7a5600","#fff4d6"],ready:["Doğrulandı · kanala hazır","#1a4fa0","#e4efff"],posted:["Kanalda yayında","#1d7a46","#e7f4ea"],done:["Bitti ❌","#555","#eee"],unverified:["Doğrulanamadı · bağlantı istendi","#9a3324","#f3e3e0"],review:["Kontrol gerekiyor","#9a3324","#f3e3e0"],rejected:["Paylaşılmadı","#777","#eee"]};
+async function loadTix(){const d=await get("/api/admin/tickets");const L=(d&&d.tickets)||[];$("n-tix").textContent=L.filter(t=>t.status==="ready"||t.status==="review").length||"";
+tv.innerHTML=L.length?L.map(t=>{const s=TST[t.status]||[t.status,"#555","#eee"],f=t.fields||{};return `<div class="tk"><div class="tkh"><span class="tks" style="color:${s[1]};background:${s[2]}">${s[0]}</span><b>${E(f.event||"(etkinlik adı yok)")}</b><span class="tkd">${E(f.when||"")}${f.venue?" · "+E(f.venue):""}</span><span class="tka">${ago(t.createdAt)}</span></div>
+<div class="tkb"><pre>${E(t.post||t.raw)}</pre><div class="tkm">${t.reason?`<p><b>Asistanın notu:</b> ${E(t.reason)}</p>`:""}${t.source?`<p><b>Kaynak:</b> <a href="${E(t.source)}" target="_blank" rel="noopener">${E(t.source.replace(/^https?:\/\//,"").slice(0,60))}</a></p>`:""}<p><b>Paylaşan:</b> ${E(t.name||"")} · <a href="https://wa.me/${E(t.waid)}" target="_blank" rel="noopener">WhatsApp</a></p>
+<div class="tkx">${t.post?`<button class="btn solid" data-tcopy="${E(t.id)}">Kanal metnini kopyala</button>`:""}${["ready","review","unverified"].includes(t.status)?`<button class="btn ghost" data-tact="posted" data-id="${E(t.id)}">Kanalda paylaştım</button>`:""}${t.status==="review"||t.status==="unverified"?`<button class="btn ghost" data-tact="approve" data-id="${E(t.id)}">Yine de onayla</button>`:""}${t.status!=="done"?`<button class="btn ghost" data-tact="done" data-id="${E(t.id)}">Bitti olarak işaretle</button>`:""}</div></div></div></div>`}).join(""):'<p class="sub">Henüz bilet paylaşımı yok. Biri WhatsApp\'tan bilet paylaşmak istediğinde burada görünecek.</p>';
+tv.querySelectorAll("[data-tcopy]").forEach(b=>b.addEventListener("click",()=>{const t=L.find(x=>x.id===b.dataset.tcopy);navigator.clipboard.writeText(t.post).then(()=>{b.textContent="Kopyalandı ✓"})}));
+tv.querySelectorAll("[data-tact]").forEach(b=>b.addEventListener("click",async()=>{await fetch("/api/admin/tickets",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({id:b.dataset.id,action:b.dataset.tact})});loadTix()}))}
+setTimeout(()=>get("/api/admin/tickets").then(d=>{if(d)$("n-tix").textContent=(d.tickets||[]).filter(t=>t.status==="ready"||t.status==="review").length||""}),2500);
 // Panel açılınca Özet ile başla
 let first=true;const start=()=>{if(!P.hidden&&first){first=false;ht.click()}};new MutationObserver(start).observe(P,{attributes:true,attributeFilter:["hidden"]});setTimeout(start,50);
 setInterval(()=>{if(!hv.hidden&&!document.hidden)loadHome()},120000);

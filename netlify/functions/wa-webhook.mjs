@@ -3,6 +3,8 @@
 import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore, diag, userKey } from './lib/wa.mjs';
 import { botReady, botReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
+import { newTicket, saveTicket, latestTicketOf, markChannelDone } from './lib/tickets.mjs';
+import { sig as ticketSig } from './ticket-check-background.mjs';
 
 const REFUND_TO = () => process.env.WA_REFUND_EMAIL || 'hello@notiyatro.com';
 const CHAT_DAILY = 25;
@@ -72,15 +74,20 @@ async function maybeReply(waid, msgId) {
   // İade talebi: sohbet işaretlenir, asistan devam eder. Aynı sohbetten 6 saat içinde ikinci e-posta gitmez.
   const mailIt = r.handoff && !(c.handoffAt && Date.now() - Date.parse(c.handoffAt) < 6 * 3600e3);
   if (r.handoff) { c.handoff = true; if (mailIt) c.handoffAt = new Date().toISOString(); }
-  // Bilet paylaşımı: sohbet işaretlenir ve ekibe e-posta gider (kanalda paylaşmak / bitti diye işaretlemek için).
+  // Bilet paylaşımı: e-posta yok. Yeni paylaşım arka planda web'de doğrulanır ve kanala hazırlanır; "bitti" kanalda işaretlenir.
   if (r.ticket) { c.ticket = r.ticket; c.ticketAt = new Date().toISOString(); }
   await saveChat(c);
-  if (r.ticket) {
-    const lines = c.msgs.slice(-6).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text).replace(/\n/g, '<br>')}</p>`).join('');
-    await sendMail(REFUND_TO(), {
-      subject: r.ticket === 'done' ? `Biletler bitti (WhatsApp): ${c.name || '+' + waid}` : `Yeni bilet paylaşımı (WhatsApp): ${c.name || '+' + waid}`,
-      html: `<p>${r.ticket === 'done' ? 'Bilet paylaşan kişi biletlerin bittiğini yazdı. Kanaldaki paylaşımı "biletler verildi" olarak işaretleyebilirsin.' : 'Biri WhatsApp kanalında paylaşılmak üzere bilet paylaşım şablonunu doldurdu. Kontrol edip kanalda paylaşabilirsin.'}</p><p>+${esc(waid)} · <a href="https://wa.me/${esc(waid)}">WhatsApp'ta aç</a></p>${lines}`,
-    }).catch(() => {});
+  if (r.ticket === 'new') {
+    const recent = c.msgs.filter((m) => m.dir === 'in').slice(-4).map((m) => m.text).join('\n');
+    const prev = await latestTicketOf(waid);
+    const t = prev && ['unverified', 'review', 'checking'].includes(prev.status) ? { ...prev, raw: (prev.raw + '\n' + recent).slice(-2000), status: 'checking' } : newTicket(waid, c.name, recent);
+    await saveTicket(t);
+    const base = process.env.URL || 'https://notiyatro.com';
+    await fetch(`${base}/.netlify/functions/ticket-check-background`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: t.id, sig: ticketSig(t.id) }) }).catch((e) => diag('ticket', 'tetiklenemedi ' + e.message));
+  }
+  if (r.ticket === 'done') {
+    const t = await latestTicketOf(waid);
+    if (t) { const m = await markChannelDone(t); t.status = 'done'; t.doneAt = new Date().toISOString(); t.doneMarked = !!m.ok; await saveTicket(t); }
   }
   if (mailIt) {
     const lines = c.msgs.slice(-8).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
