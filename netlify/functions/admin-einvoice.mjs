@@ -116,6 +116,7 @@ export default async (req) => {
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   if (!elogoReady()) return json(503, { error: 'eLogo bağlantısı kurulmadı (ELOGO_USER / ELOGO_PASS).' });
 
+  if (b.action === 'ping') { try { await withSession(async () => true); return json(200, { ok: true }); } catch (e) { return json(502, { error: e.message }); } }
   if (b.action === 'refresh') {
     const id = clean(b.id, 40); const rec = await inv().get(`i/${id}`, { type: 'json' }); if (!rec || !rec.ettn) return json(404, { error: 'not_found' });
     try { await pull(rec); } catch (e) { return json(502, { error: e.message }); }
