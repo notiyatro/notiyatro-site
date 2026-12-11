@@ -789,5 +789,5 @@ function close(){el.classList.remove('on');mark();document.removeEventListener('
 function esc(e){if(e.key==='Escape')close()}
 function open(){if(seen()||el.classList.contains('on'))return;last=document.activeElement;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');setTimeout(function(){x&&x.focus()},60)}
 el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('.bgno')){try{localStorage.setItem(D,today())}catch(_){}close()}else if(e.target.closest('a'))mark()});
-if(!seen())setTimeout(open,1500)})();</script></body>
+if(!seen())setTimeout(open,1500)})();</script><script id="na-js">(()=>{try{if(localStorage.getItem("no-me")||navigator.webdriver)return}catch(_){}const U="/api/hit",B=()=>({p:location.pathname,l:(document.documentElement.lang||"").slice(0,2),w:screen.width}),S=o=>{try{const j=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([j],{type:"text/plain"}))))fetch(U,{method:"POST",body:j,keepalive:true})}catch(_){}};S(Object.assign(B(),{t:"pv",r:document.referrer,q:location.search.slice(0,200)}));const o=window.noTrack;window.noTrack=(n,p)=>{if(!(n==="apply"&&p&&p.dup))S(Object.assign(B(),{t:"ev",e:n}));if(o)return o(n,p)}})()</script></body>
 </html>

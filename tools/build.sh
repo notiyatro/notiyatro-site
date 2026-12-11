@@ -31,6 +31,7 @@ python3 make_contact.py
 python3 make_productions.py
 python3 make_consent.py
 python3 make_consent_open.py
+python3 make_analytics.py
 python3 optimize_html.py
 python3 make_legal_versions.py
 python3 check_site.py
