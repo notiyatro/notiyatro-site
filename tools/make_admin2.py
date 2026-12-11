@@ -6,7 +6,7 @@ from pathlib import Path
 F = Path('/home/claude/notiyatro/yonetim/index.html')
 
 CSS = r'''<style id="a2-css">
-body.a2in{background:#F3EFD8}
+body.a2in{background:#FBF9F1}
 body.a2in main>.band{padding:0!important;background:none}
 body.a2in main>.band>.wrap{max-width:none!important;padding:0!important;margin:0!important}
 body.a2in .kick2,body.a2in main h1{display:none}
@@ -15,20 +15,20 @@ body.a2in footer,body.a2in #nocb,body.a2in .wa-float,body.a2in #wa-fab{display:n
 body.a2in #top.admhead .bar{max-width:none!important;padding-left:24px!important;padding-right:24px!important}
 body.a2in #out{display:none!important}
 #a2{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 72px)}
-#a2side{background:#000;color:#F3EFD8;padding:22px 14px 24px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto;display:flex;flex-direction:column}
+#a2side{background:#F3EFD8;color:#111;border-right:1px solid #E0DBBA;padding:22px 14px 24px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto;display:flex;flex-direction:column}
 #a2side .adm-tabs{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:2px!important;border:0!important;margin:0!important;overflow:visible!important}
-#a2side .grp{font:800 11px Gilroy,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8d8a78;margin:18px 10px 6px}
+#a2side .grp{font:800 11px Gilroy,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a8466;margin:18px 10px 6px}
 #a2side .grp:first-child{margin-top:0}
-#a2side .tab{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;color:#e9e5cc!important;font:700 15px Gilroy,system-ui,sans-serif!important;padding:10px 12px!important;border:0!important;border-radius:10px;margin:0!important;background:none}
-#a2side .tab:hover{background:#1c1c1c}
+#a2side .tab{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;color:#1a1a1a!important;font:700 15px Gilroy,system-ui,sans-serif!important;padding:10px 12px!important;border:0!important;border-radius:10px;margin:0!important;background:none}
+#a2side .tab:hover{background:#E0DBBA}
 #a2side .tab[aria-selected="true"]{background:#E4452F;color:#fff!important}
 #a2side .tab .n{margin-left:auto;background:#E4452F;color:#fff;border-radius:999px;font-size:11px;padding:2px 7px;min-width:20px;text-align:center}
 #a2side .tab[aria-selected="true"] .n{background:#fff;color:#E4452F}
 #a2side .tab .n:empty{display:none}
 #a2side .ic{width:18px;height:18px;flex:none;opacity:.9}
-#a2side .foot{margin-top:auto;padding-top:18px;border-top:1px solid #222;display:flex;flex-direction:column;gap:4px}
-#a2side .foot a,#a2side .foot button{all:unset;cursor:pointer;color:#bdb9a3;font:700 14px Gilroy,system-ui,sans-serif;padding:8px 12px;border-radius:10px}
-#a2side .foot a:hover,#a2side .foot button:hover{background:#1c1c1c;color:#fff}
+#a2side .foot{margin-top:auto;padding-top:18px;border-top:1px solid #E0DBBA;display:flex;flex-direction:column;gap:4px}
+#a2side .foot a,#a2side .foot button{all:unset;cursor:pointer;color:#555;font:700 14px Gilroy,system-ui,sans-serif;padding:8px 12px;border-radius:10px}
+#a2side .foot a:hover,#a2side .foot button:hover{background:#E0DBBA;color:#000}
 #a2main{padding:28px 34px 60px;min-width:0}
 #a2head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
 #a2head h2{font:700 34px/1.05 "Trim Web",Gilroy,sans-serif;margin:0}
@@ -91,6 +91,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 #v-home .recent em{font-style:normal;font-weight:800;text-align:right}
 #v-home .recent em small{display:block;font-weight:600;color:#888;font-size:11px}
 #v-home .full{grid-column:1/-1}
+#v-home .hk div,#v-home .hc,body.a2in #panel>[id^="v-"]:not(#v-home):not(#v-vis),body.a2in #v-vis .vc,body.a2in #v-vis .vk div{border:1px solid #ECE6CC;box-shadow:0 1px 2px rgba(0,0,0,.03)}
 @media(max-width:1100px){#v-home .hk{grid-template-columns:repeat(2,minmax(0,1fr))}#v-home .hg{grid-template-columns:1fr}}
 @media(max-width:860px){
  #a2{grid-template-columns:1fr}
