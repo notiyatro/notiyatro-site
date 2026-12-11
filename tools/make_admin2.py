@@ -188,6 +188,12 @@ hv.innerHTML=`<div class="hk"><div><b>${TL(tD)}</b><span>Bugün gelen ödeme</sp
 <div class="hc"><h3>Son ödemeler</h3><p class="sub">Kart, havale ve hediye çeki.</p><div class="recent">${recent.length?recent.map(p=>`<div><span><b>${E(p.name)}</b>${E(p.what)} · ${E(p.how)}</span><em>${p.amt?TL(p.amt):"—"}<small>${ago(p.at)}</small></em></div>`).join(""):'<p class="sub">Henüz ödeme yok.</p>'}</div></div></div>`;
 hv.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go,b.dataset.f)));
 }finally{busy=false}}
+// Kartlı ödemeler / hediyeler: her satıra "Delil dosyası"
+const rows=$("rows");
+const evBtn=()=>rows&&rows.querySelectorAll("tr").forEach(tr=>{if(tr.querySelector("[data-oev]"))return;const del=tr.querySelector("[data-odel]");let q="";if(del)q="order="+encodeURIComponent(del.dataset.odel);else{const m=tr.textContent.match(/\bB\d{6}[A-Z0-9]{4}\b/);if(m)q="id="+m[0]}if(!q)return;const td=tr.lastElementChild;td&&td.insertAdjacentHTML("afterbegin",`<button class="btn ghost" data-oev="${q}" style="padding:6px 14px;font-size:13px;white-space:nowrap;margin-bottom:6px">Delil dosyası</button><br>`)});
+rows&&new MutationObserver(evBtn).observe(rows,{childList:true});
+rows&&rows.addEventListener("click",async e=>{const b=e.target.closest("[data-oev]");if(!b)return;e.stopPropagation();const w=window.open("","_blank");if(w)w.document.write('<p style="font:14px Arial;padding:20px">Delil dosyası hazırlanıyor…</p>');
+const r=await fetch("/api/admin/evidence?"+b.dataset.oev,{headers:{Authorization:"Bearer "+tok()}}).catch(()=>null);if(!r||!r.ok){if(w)w.close();alert("Delil dosyası hazırlanamadı.");return}const h=await r.text();if(w){w.document.open();w.document.write(h);w.document.close()}},true);
 // Bilet paylaşımları
 const TST={checking:["Kontrol ediliyor","#7a5600","#fff4d6"],ready:["Doğrulandı · kanala hazır","#1a4fa0","#e4efff"],posted:["Kanalda yayında","#1d7a46","#e7f4ea"],done:["Bitti ❌","#555","#eee"],unverified:["Doğrulanamadı · bağlantı istendi","#9a3324","#f3e3e0"],review:["Kontrol gerekiyor","#9a3324","#f3e3e0"],rejected:["Paylaşılmadı","#777","#eee"]};
 async function loadTix(){const d=await get("/api/admin/tickets");const L=(d&&d.tickets)||[];$("n-tix").textContent=L.filter(t=>t.status==="ready"||t.status==="review").length||"";
