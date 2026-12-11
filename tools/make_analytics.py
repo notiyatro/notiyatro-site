@@ -17,7 +17,7 @@ PANEL_VIEW = '''<div id="v-vis" hidden>
   <div class="adm-bar"><select id="vdays" aria-label="Dönem"><option value="1">Bugün</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option></select><button type="button" id="vref">Yenile</button><span class="vnote">Çerezsiz sayım · kişisel veri tutulmaz · panelin açık olduğu tarayıcı sayılmaz</span></div>
   <div id="vbox"><p class="vnote">Yükleniyor…</p></div>
 </div>'''
-PANEL_CSS = ('<style id="na-css">#v-vis .vnote{font-size:12px;color:#777;margin-left:8px}'
+PANEL_CSS = ('<style id="na-css">.adm-tabs{flex-wrap:wrap!important;overflow:visible!important;row-gap:2px}#v-vis .vnote{font-size:12px;color:#777;margin-left:8px}'
   '#v-vis .vk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}'
   '#v-vis .vk div{background:#fff;border-radius:14px;padding:14px 16px}#v-vis .vk b{display:block;font:700 30px/1.1 "Trim Web",Gilroy,sans-serif}#v-vis .vk span{font-size:13px;color:#555}'
   '#v-vis .vk .live b{color:#E4452F}#v-vis .vk .live b:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#E4452F;margin-right:8px;vertical-align:middle;animation:vpl 1.6s infinite}'
