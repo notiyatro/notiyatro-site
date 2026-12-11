@@ -25,6 +25,7 @@ function shape(b, prev = {}) {
     email: clean(b.email ?? prev.email, 120),
     taxTail: clean(b.taxTail ?? prev.taxTail, 4).replace(/\D/g, ''),
     amount, vatRate: rate, vat,
+    currency: ['TRY', 'EUR', 'USD', 'GBP'].includes(b.currency) ? b.currency : prev.currency || 'TRY',
     desc: clean(b.desc ?? prev.desc, 200),
     note: clean(b.note ?? prev.note, 300),
     ref: ref && ref.id ? ref : null,
