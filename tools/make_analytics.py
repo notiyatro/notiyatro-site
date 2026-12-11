@@ -62,9 +62,22 @@ new MutationObserver(()=>{if(!L.hidden){let t="";try{t=sessionStorage.getItem("n
 if(!P.hidden)renew();const o=$("out");o&&o.addEventListener("click",drop)})()</script>''')
 
 
+# Panelin üst çubuğu: site menüsü yerine sade bir yönetim başlığı (logo + siteye dön).
+ADM_HEADER = ('<header id="top" class="admhead"><div class="bar"><a class="logo" href="/" aria-label="NO Tiyatro ana sayfa">'
+  '<svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a><span class="admtag">Yönetim paneli</span>'
+  '<a class="btn ghost admsite" href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div></header>')
+ADM_HEAD_CSS = ('<style id="admhead-css">#top.admhead .bar{display:flex;align-items:center;gap:16px}#top.admhead .admtag{font:700 15px "Trim Web",Gilroy,sans-serif;'
+  'color:#555;border-left:1.5px solid #000;padding-left:14px}#top.admhead .admsite{margin-left:auto;white-space:nowrap}'
+  '#top.admhead nav,#top.admhead .portals,#top.admhead .langs,#top.admhead .menu{display:none!important}</style>')
+
+
 def patch_panel():
     f = ROOT / 'yonetim' / 'index.html'
     s = f.read_text()
+    s = re.sub(r'<style id="admhead-css">.*?</style>', '', s, flags=re.S)
+    i = s.index('<header id="top"'); j = s.index('</header>', i) + len('</header>')
+    s = s[:i] + ADM_HEADER + s[j:]
+    s = s.replace('</head>', ADM_HEAD_CSS + '</head>', 1)
     s = re.sub(r'<button class="tab" role="tab" data-v="vis".*?</button>\s*', '', s, flags=re.S)
     s = re.sub(r'<div id="v-vis" hidden>.*?\n</div>\s*', '', s, flags=re.S)
     s = re.sub(r'<style id="na-css">.*?</style>|<script id="na-adm">.*?</script>|<script id="keep-(?:head|js)">.*?</script>', '', s, flags=re.S)
