@@ -29,6 +29,10 @@ function greet(a, lang) {
 }
 
 export const T = {
+  // Panelden serbest metinli, markalı e-posta (paragraflar düz metin; satır sonları korunur).
+  custom(lang, subject, paras, button) {
+    return { subject, ...wrap(lang === 'en' ? 'en' : 'tr', paras.map((x) => esc(x).replace(/\n/g, '<br>')), button || null) };
+  },
   // Birlikte Gel: ücreti arkadaşı ödeyen katılımcıdan kendi sözleşme onayı istenir.
   pairConsent(a, link, payerName) {
     return a.lang === 'en'
