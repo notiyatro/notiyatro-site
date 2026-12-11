@@ -1,9 +1,10 @@
-// Haftalık yedek: başvurular, siparişler, silinemeyen delil arşivi, kodlar ve ayarlar sıkıştırılmış JSON olarak
+// Haftalık yedek: başvurular, siparişler, silinemeyen delil arşivi, kodlar, ayarlar ve ziyaretçi özetleri sıkıştırılmış JSON olarak
 // e-postayla gönderilir (BACKUP_EMAIL, yoksa ADMIN_EMAIL, yoksa hello@). Her pazartesi 06:10 (TSİ).
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { sendMail } from './lib/mail.mjs';
+import { summaries } from './lib/analytics.mjs';
 
 const dump = async (name) => {
   const st = getStore({ name, consistency: 'strong' });
@@ -17,6 +18,7 @@ export default async () => {
   const at = new Date().toISOString();
   const data = { at, site: 'notiyatro.com' };
   for (const n of ['applications', 'orders', 'evidence', 'discount-codes', 'settings', 'subscribers']) data[n] = await dump(n).catch((e) => ({ error: e.message }));
+  data.analytics = await summaries(8).catch((e) => ({ error: e.message })); // ziyaretçi sayacı: günlük özetler (kişisel veri yok)
   const json = JSON.stringify(data);
   const gz = zlib.gzipSync(Buffer.from(json));
   const sha = crypto.createHash('sha256').update(gz).digest('hex');
