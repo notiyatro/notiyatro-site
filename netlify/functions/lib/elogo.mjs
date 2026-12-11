@@ -86,6 +86,20 @@ export async function pdf(sid, uuid) {
 }
 
 import zlib from 'node:zlib';
+// Portalda kesilmiş bir faturanın UBL'ini indirip içindeki görsel tasarımı (XSLT, base64) çıkarır.
+export async function designFrom(sid, ettn) {
+  for (const dt of ['EARCHIVE', 'EARCHIVETYPE2']) {
+    try {
+      const x = await call('GetDocumentData', `<tem:GetDocumentData><tem:sessionID>${esc(sid)}</tem:sessionID><tem:uuid>${esc(ettn)}</tem:uuid>${params([`DOCUMENTTYPE=${dt}`, 'DATAFORMAT=UBL'])}</tem:GetDocumentData>`);
+      const v = (tag(x, 'Value') || '').replace(/\s+/g, ''); if (v.length < 40) continue;
+      let buf = Buffer.from(v, 'base64'); if (buf[0] === 0x50 && buf[1] === 0x4b) buf = unzipFirst(buf); if (!buf) continue;
+      const ubl = buf.toString('utf8');
+      const m = ubl.match(/<cbc:EmbeddedDocumentBinaryObject[^>]*filename="([^"]+\.xslt?)"[^>]*>([\s\S]*?)<\/cbc:EmbeddedDocumentBinaryObject>/i) || ubl.match(/<cbc:EmbeddedDocumentBinaryObject[^>]*mimeCode="application\/xml"[^>]*>([\s\S]*?)<\/cbc:EmbeddedDocumentBinaryObject>/i);
+      if (m) return { filename: m.length > 2 ? m[1] : 'tasarim.xslt', b64: (m.length > 2 ? m[2] : m[1]).replace(/\s+/g, '') };
+    } catch { /* bir sonraki tipi dene */ }
+  }
+  return null;
+}
 function unzipFirst(b) {
   if (b.readUInt32LE(0) !== 0x04034b50) return null;
   const method = b.readUInt16LE(8); let csize = b.readUInt32LE(18); const nlen = b.readUInt16LE(26), xlen = b.readUInt16LE(28);

@@ -8,7 +8,17 @@ import { adminGate, json, clean, apps, program } from './lib/apps.mjs';
 import { orders } from './lib/store.mjs';
 import { logEvidence } from './lib/evidence.mjs';
 import { tcOk, vknOk } from './lib/invoice.mjs';
-import { elogoReady, withSession, sendEArchive, status, pdf, isEInvoiceUser } from './lib/elogo.mjs';
+import { elogoReady, withSession, sendEArchive, status, pdf, isEInvoiceUser, designFrom } from './lib/elogo.mjs';
+// Görsel tasarım kaynağı: portalda kesilmiş, görünümü onaylı bir e-Arşiv faturası (NOA2026000000005).
+const DESIGN_ETTN = process.env.ELOGO_DESIGN_ETTN || '4BB7C93B-129C-4B96-91E1-8B7105298F0A';
+async function design(sid) {
+  let d = await inv().get('cfg/design', { type: 'json' }).catch(() => null);
+  if (d && d.b64) return d;
+  d = await designFrom(sid, DESIGN_ETTN);
+  if (!d) throw new Error('Görsel tasarım eLogo\'dan alınamadı.');
+  await inv().setJSON('cfg/design', { ...d, from: DESIGN_ETTN, at: new Date().toISOString() });
+  return d;
+}
 import { buildEArchive, SUPPLIER } from './lib/ubl.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { invoiceMail } from './lib/invoicemail.mjs';
@@ -114,7 +124,7 @@ export default async (req) => {
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   if (!elogoReady()) return json(503, { error: 'eLogo bağlantısı kurulmadı (ELOGO_USER / ELOGO_PASS).' });
 
-  if (b.action === 'ping') { try { await withSession(async () => true); return json(200, { ok: true }); } catch (e) { return json(502, { error: e.message }); } }
+  if (b.action === 'ping') { try { const d = await withSession((sid) => design(sid)); return json(200, { ok: true, design: d.filename, size: d.b64.length }); } catch (e) { return json(502, { error: e.message }); } }
   if (b.action === 'refresh') {
     const id = clean(b.id, 40); const rec = await inv().get(`i/${id}`, { type: 'json' }); if (!rec || !rec.ettn) return json(404, { error: 'not_found' });
     try { await pull(rec); } catch (e) { return json(502, { error: e.message }); }
@@ -148,13 +158,17 @@ export default async (req) => {
   const last = all.filter((i) => typeof i.no === 'string' && i.no.startsWith(serie) && i.status !== 'failed').reduce((m, i) => Math.max(m, Number(i.no.slice(7)) || 0), 0);
   const docNo = serie + String(last + 1).padStart(9, '0');
   const now = now0, uuid = crypto.randomUUID().toUpperCase(), id = `F${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-  const ubl = buildEArchive({ no: docNo, uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: base.payment.method === 'bank' ? '42' : '48', date: base.payment.date, note: base.payment.method === 'bank' ? 'Havale/EFT' : 'Kredi kartı (notiyatro.com, Akbank Tosla)' } });
+  const ublArgs = { no: docNo, uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: base.payment.method === 'bank' ? '42' : '48', date: base.payment.date, note: base.payment.method === 'bank' ? 'Havale/EFT' : 'Kredi kartı (notiyatro.com, Akbank Tosla)' } };
+  let ubl = buildEArchive(ublArgs);
   const total = form.lines.reduce((s, l) => s + l.total, 0), vat = form.lines.reduce((s, l) => s + (l.total - Math.round(l.total / (1 + l.vatRate / 100) * 100) / 100), 0);
   const rec = { id, no: docNo, ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
 
   try {
     await withSession(async (sid) => {
       if (buyer.kind === 'corp' && buyer.id.length === 10 && await isEInvoiceUser(sid, buyer.id)) throw Object.assign(new Error('Bu şirket e-Fatura mükellefi: e-Arşiv değil e-Fatura kesilmeli. Bu faturayı eLogo portalından e-Fatura olarak kes, sonra "Fatura ekle" ile panele işle.'), { code: 409 });
+      const dsg = await design(sid);
+      ubl = buildEArchive({ ...ublArgs, design: dsg });
+      rec.ublHash = crypto.createHash('sha256').update(ubl).digest('hex');
       const sent = await sendEArchive(sid, uuid, ubl);
       rec.refId = sent.refId; rec.draft = sent.draft; rec.status = sent.draft ? 'draft' : 'sending';
     });
