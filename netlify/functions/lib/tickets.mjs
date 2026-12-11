@@ -28,7 +28,7 @@ export function postText(t) {
   if (f.count) L.push(`*Ücretsiz bilet:* ${f.count}`);
   if (f.how) L.push(`*Biletler için:* ${f.how}`);
   if (f.note) L.push(`*Not:* ${f.note}`);
-  L.push('', '_Biletler paylaşan kişi tarafından verilir; NO Tiyatro aracılık eder._');
+  L.push('', '_Ücretsiz paylaşımdır. NO Tiyatro yalnızca duyurur; biletlerin verilmesinden paylaşan kişi sorumludur._');
   return L.join('\n');
 }
 
