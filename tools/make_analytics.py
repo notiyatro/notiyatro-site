@@ -56,7 +56,8 @@ KEEP_HEAD = ('<script id="keep-head">try{if(!sessionStorage.getItem("no_adm")){c
 KEEP_JS = (r'''<script id="keep-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P||!L)return;
 const drop=()=>{try{localStorage.removeItem("no_adm_keep")}catch(_){}};
 const renew=()=>{let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)return;
-fetch("/api/admin/session",{method:"POST",headers:{Authorization:"Bearer "+t}}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.token){try{localStorage.setItem("no_adm_keep",d.token);sessionStorage.setItem("no_adm",d.token)}catch(_){}}}).catch(()=>{})};
+let rem=true;try{rem=localStorage.getItem("no_adm_rem")!=="0"}catch(_){}
+fetch("/api/admin/session",{method:"POST",headers:{Authorization:"Bearer "+t}}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.token){try{sessionStorage.setItem("no_adm",d.token);if(rem)localStorage.setItem("no_adm_keep",d.token);else localStorage.removeItem("no_adm_keep")}catch(_){}}}).catch(()=>{})};
 let was=P.hidden;new MutationObserver(()=>{if(was&&!P.hidden)renew();was=P.hidden;if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(P,{attributes:true,attributeFilter:["hidden"]});
 new MutationObserver(()=>{if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(L,{attributes:true,attributeFilter:["hidden"]});
 if(!P.hidden)renew();const o=$("out");o&&o.addEventListener("click",drop)})()</script>''')

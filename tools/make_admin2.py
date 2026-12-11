@@ -7,6 +7,14 @@ F = Path('/home/claude/notiyatro/yonetim/index.html')
 
 CSS = r'''<style id="a2-css">
 body.a2in{background:#FBF9F1}
+body:not(.a2in) #a2{display:none!important}
+body:not(.a2in) main>.band>.wrap{max-width:480px!important}
+body:not(.a2in) main h1{font-size:clamp(34px,5vw,48px)!important;margin-bottom:22px!important}
+#login.adm-login{background:#fff;border:1px solid #ECE6CC;border-radius:20px;padding:26px 26px 22px;box-shadow:0 8px 30px rgba(0,0,0,.05);max-width:440px}
+#login.adm-login input#pw{width:100%}
+#login .rem{display:flex;align-items:center;gap:10px;margin:14px 0 18px;font:600 14px Gilroy,system-ui,sans-serif;cursor:pointer}
+#login .rem input{width:18px;height:18px;accent-color:#E4452F;margin:0}
+#login .btn{width:100%}
 body.a2in main>.band{padding:0!important;background:none}
 body.a2in main>.band>.wrap{max-width:none!important;padding:0!important;margin:0!important}
 body.a2in .kick2,body.a2in main h1{display:none}
@@ -127,6 +135,10 @@ wa:["WhatsApp","Gelen WhatsApp mesajları ve otomatik asistanın konuşmaları."
 tix:["Bilet paylaşımları","WhatsApp'tan gelen ücretsiz bilet paylaşımları. Asistan etkinliği bilet sitelerinde doğrular, kanal metnini hazırlar; paylaşan kişi 'bitti' yazınca işaretlenir."],
 vis:["Ziyaretçiler","Siteye kimin, nereden geldiği ve başvuru hunisi. Çerezsiz sayım, kişisel veri tutulmaz."]};
 const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts"]],["Programlar",["cap","codes"]],["İletişim",["wa","tix","subs"]],["Analiz",["vis"]]];
+// Giriş ekranı: başlık ve "Beni hatırla"
+{const h=document.querySelector("main h1");if(h)h.textContent="Yönetim paneline giriş";const L=$("login"),btn=L&&L.querySelector("button[type=submit]");
+if(L&&btn&&!$("rem")){let on=true;try{on=localStorage.getItem("no_adm_rem")!=="0"}catch(_){}btn.insertAdjacentHTML("beforebegin",'<label class="rem"><input type="checkbox" id="rem"'+(on?" checked":"")+'> Beni hatırla <span style="font-weight:500;color:#888">(30 gün)</span></label>');
+L.addEventListener("submit",()=>{try{localStorage.setItem("no_adm_rem",$("rem").checked?"1":"0");if(!$("rem").checked)localStorage.removeItem("no_adm_keep")}catch(_){}},true)}}
 const tabs=P.querySelector(".adm-tabs");if(!tabs||$("a2"))return;
 // Özet sekmesi ve görünümü
 const ht=document.createElement("button");ht.className="tab";ht.setAttribute("role","tab");ht.dataset.v="home";ht.setAttribute("aria-selected","false");ht.innerHTML='Özet <span class="n" id="n-home"></span>';tabs.prepend(ht);
