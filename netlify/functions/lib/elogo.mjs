@@ -55,10 +55,10 @@ export async function isEInvoiceUser(sid, vkn) {
   return new RegExp(`>\\s*${vkn}\\s*<`).test(x) && /urn:mail:/i.test(x);
 }
 
-// e-Arşiv gönderimi. Fatura numarasını eLogo verir (NOA serisi; portalda kesilenlerle çakışmaz).
-export async function sendEArchive(sid, uuid, ublXml) {
+// e-Arşiv gönderimi.
+export async function sendEArchive(sid, uuid, ublXml) { // fatura numarası UBL içinde (cbc:ID) gelir
   const zip = zipOne(`${uuid}.xml`, Buffer.from(ublXml, 'utf8'));
-  const p = ['DOCUMENTTYPE=EARCHIVE', 'SIGNED=0', 'SETDOCUMENTNUMBER=1', 'DOCUMENTNUMBERTYPE=SERIALCODE', `DOCUMENTNUMBERPREFIX=${process.env.ELOGO_PREFIX || 'NOA'}`];
+  const p = ['DOCUMENTTYPE=EARCHIVE', 'SIGNED=0'];
   if (process.env.ELOGO_DRAFT === '1') p.push('DRAFT=1');
   if (process.env.ELOGO_XSLT) p.push(`XSLTUUID=${process.env.ELOGO_XSLT}`);
   const x = await call('SendDocument', `<tem:SendDocument><tem:sessionID>${esc(sid)}</tem:sessionID>${params(p)}<tem:document><efat:binaryData><efat:Value>${zip.toString('base64')}</efat:Value><efat:contentType>base64</efat:contentType></efat:binaryData><efat:currentDate>${new Date().toISOString().slice(0, 10)}</efat:currentDate><efat:fileName>${uuid}.zip</efat:fileName><efat:hash>${crypto.createHash('md5').update(zip).digest('hex').toUpperCase()}</efat:hash></tem:document></tem:SendDocument>`);

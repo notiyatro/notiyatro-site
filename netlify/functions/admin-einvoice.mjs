@@ -83,7 +83,7 @@ async function pull(rec) {
   return withSession(async (sid) => {
     const st = await status(sid, rec.ettn);
     if (st.done) {
-      rec.status = 'issued'; if (st.no) rec.no = st.no;
+      rec.status = 'issued'; if (st.no && st.no.length === 16) rec.no = st.no;
       if (!rec.pdfHash) { const buf = await pdf(sid, rec.ettn); if (buf) { await inv().set(`pdf/${rec.id}`, buf); rec.pdf = true; rec.pdfHash = crypto.createHash('sha256').update(buf).digest('hex'); rec.pdfAt = new Date().toISOString(); rec._pdf = buf; } }
     } else if (st.failed) { rec.status = 'failed'; rec.error = st.message || 'eLogo belgeyi reddetti.'; }
     else rec.status = rec.draft ? 'draft' : 'sending';
@@ -141,10 +141,16 @@ export default async (req) => {
   const form = { buyer, lines: (f.lines || base.lines).map((l) => ({ name: clean(l.name, 250), total: Math.round(Number(l.total) * 100) / 100, vatRate: [0, 1, 10, 20].includes(Number(l.vatRate)) ? Number(l.vatRate) : 20 })), notes: (f.notes || base.notes).map((n) => clean(n, 250)).filter(Boolean).slice(0, 8), currency: base.currency, fx: Number(f.fx) || null };
   const bad = validate(form); if (bad) return json(400, { error: bad });
 
-  const now = trNow(), uuid = crypto.randomUUID().toUpperCase(), id = `F${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-  const ubl = buildEArchive({ uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: base.payment.method === 'bank' ? '42' : '48', date: base.payment.date, note: base.payment.method === 'bank' ? 'Havale/EFT' : 'Kredi kartı (notiyatro.com, Akbank Tosla)' } });
+  // Site faturaları kendi serisinden gider (varsayılan NOW = notiyatro web): portalda elle kesilen NOA serisiyle asla çakışmaz.
+  // Sıra, bu seride gönderilmiş (reddedilmemiş) son numaranın bir fazlası; eLogo'ya ulaşmayan deneme numara harcamaz.
+  const prefix = (process.env.ELOGO_PREFIX || 'NOW').toUpperCase().slice(0, 3);
+  const now0 = trNow(), serie = prefix + now0.date.slice(0, 4);
+  const last = all.filter((i) => typeof i.no === 'string' && i.no.startsWith(serie) && i.status !== 'failed').reduce((m, i) => Math.max(m, Number(i.no.slice(7)) || 0), 0);
+  const docNo = serie + String(last + 1).padStart(9, '0');
+  const now = now0, uuid = crypto.randomUUID().toUpperCase(), id = `F${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+  const ubl = buildEArchive({ no: docNo, uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: base.payment.method === 'bank' ? '42' : '48', date: base.payment.date, note: base.payment.method === 'bank' ? 'Havale/EFT' : 'Kredi kartı (notiyatro.com, Akbank Tosla)' } });
   const total = form.lines.reduce((s, l) => s + l.total, 0), vat = form.lines.reduce((s, l) => s + (l.total - Math.round(l.total / (1 + l.vatRate / 100) * 100) / 100), 0);
-  const rec = { id, no: '', ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
+  const rec = { id, no: docNo, ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
 
   try {
     await withSession(async (sid) => {
