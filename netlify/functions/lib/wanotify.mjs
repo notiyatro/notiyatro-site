@@ -8,9 +8,9 @@
 // Şablon henüz onaylanmamışsa gönderim başarısız olur ve sessizce geçilir (e-posta yine gider).
 import { waReady, waId, getChat, sendTemplate } from './wa.mjs';
 
-const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v2'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v2'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v2'], paid: ['WA_TPL_PAID', 'odeme_alindi_v2'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma'], expired: ['WA_TPL_EXPIRED', 'basvuru_iptal'] };
+const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v3'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v3'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v3'], paid: ['WA_TPL_PAID', 'odeme_alindi_v3'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi_v3'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma_v3'], expired: ['WA_TPL_EXPIRED', 'basvuru_iptal_v3'] };
 // Yeni şablonlar Meta onayını beklerken eski onaylı şablonla gönderilir.
-const LEGACY = { received: 'basvuru_alindi', approved: 'basvuru_onaylandi', rejected: 'basvuru_sonucu', paid: 'odeme_alindi', transferred: 'odeme_alindi_v2' };
+const LEGACY = { received: 'basvuru_alindi_v2', approved: 'basvuru_onaylandi_v2', rejected: 'basvuru_sonucu_v2', paid: 'odeme_alindi_v2', transferred: 'kayit_aktarildi', reminder: 'odeme_hatirlatma', expired: 'basvuru_iptal' };
 const PREVIEW = {
   received: (p) => `Başvuru alındı bildirimi: ${p[1]}`,
   approved: (p) => `Başvuru onay bildirimi: ${p[1]} · ${p[2]}`,
@@ -48,32 +48,32 @@ export async function waNotify(app, kind, { program, link, hon } = {}) {
 const EX = { tr: ['Ayşe Hanım', 'Prague Film School — Acting for Film', 'https://notiyatro.com/odeme/?b=ornek'], en: ['Ayşe', 'Prague Film School — Acting for Film', 'https://notiyatro.com/en/payment/?b=sample'] };
 export const TEMPLATE_TEXT = {
   received: {
-    tr: 'Merhaba *{{1}}*,\n\n*{{2}}* başvurun bize ulaştı, teşekkürler!\n\nEkibimiz başvurunu özenle inceliyor. Sonucu birkaç gün içinde e-posta ve WhatsApp üzerinden sana bildireceğiz.\n\nSevgiyle,\n*NO Tiyatro*',
-    en: 'Hello *{{1}}*,\n\nYour application for *{{2}}* has reached us, thank you!\n\nOur team is reviewing it with care. We will let you know the outcome by email and WhatsApp within a few days.\n\nWarm regards,\n*NO Tiyatro*',
+    tr: "Merhaba {{1}},\n\n*{{2}}* başvurun bize ulaştı, teşekkür ederiz.\n\nEkibimiz başvurunu özenle inceliyor. Sonucu *birkaç gün içinde* e-posta ve WhatsApp üzerinden bildireceğiz.\n\nSevgiyle,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nThank you, your application for *{{2}}* has reached us.\n\nOur team is reviewing it with care. We will share the outcome *within a few days* by email and WhatsApp.\n\nWarm regards,\n*NO Tiyatro*",
   },
   approved: {
-    tr: 'Merhaba *{{1}}*,\n\nGüzel bir haberimiz var: *{{2}}* başvurun onaylandı!\n\nYerini kesinleştirmek için ödemeni aşağıdaki bağlantıdan tamamlayabilirsin. Kontenjan ödeme sırasına göre doluyor.\n\n💳 *Ödeme bağlantın*\n{{3}}\n\nTüm ayrıntıları e-posta adresine de gönderdik.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
-    en: 'Hello *{{1}}*,\n\nGood news: your application for *{{2}}* has been approved!\n\nTo secure your place, please complete your payment using the link below. Places are confirmed in order of payment.\n\n💳 *Your payment link*\n{{3}}\n\nWe have also sent all the details to your email.\n\nSee you on stage,\n*NO Tiyatro*',
+    tr: "Merhaba {{1}},\n\nGüzel bir haberimiz var: *{{2}}* başvurun *onaylandı.*\n\nYerini kesinleştirmek için ödemeni aşağıdaki bağlantıdan tamamlayabilirsin. Kontenjan *ödeme sırasına göre* doluyor.\n\n*Ödeme bağlantısı*\n{{3}}\n\nTüm ayrıntılar e-posta adresinde.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nGood news: your application for *{{2}}* has been *approved.*\n\nTo secure your place, please complete your payment using the link below. Places are confirmed *in order of payment.*\n\n*Payment link*\n{{3}}\n\nAll the details are in your inbox.\n\nSee you on stage,\n*NO Tiyatro*",
   },
   rejected: {
-    tr: 'Merhaba *{{1}}*,\n\n*{{2}}* için başvurduğun ve bu yolculuğu bizimle paylaşmak istediğin için teşekkür ederiz.\n\nProgramın kontenjanı sınırlı olduğundan bu dönem başvurunu olumlu değerlendiremedik. Yeni atölye ve kamplarımızda seni aramızda görmeyi çok isteriz.\n\nAyrıntıları e-posta adresine gönderdik.\n\nSevgiyle,\n*NO Tiyatro*',
-    en: 'Hello *{{1}}*,\n\nThank you for applying to *{{2}}* and for wanting to share this journey with us.\n\nAs places are limited, we are unable to offer you a place this time. We would love to welcome you to one of our upcoming workshops or camps.\n\nWe have sent the details to your email.\n\nWarm regards,\n*NO Tiyatro*',
+    tr: "Merhaba {{1}},\n\n*{{2}}* için başvurduğun ve bu yolculuğu bizimle paylaşmak istediğin için teşekkür ederiz.\n\nKontenjan sınırlı olduğundan bu dönem başvurunu olumlu değerlendiremedik. *Yeni atölye ve kamplarımızda* seni aramızda görmeyi çok isteriz.\n\nSevgiyle,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nThank you for applying to *{{2}}* and for wanting to share this journey with us.\n\nAs places are limited, we are unable to offer you a place this time. We would love to welcome you to one of our *upcoming workshops or camps.*\n\nWarm regards,\n*NO Tiyatro*",
   },
   reminder: {
-    tr: 'Merhaba *{{1}}*,\n\n*{{2}}* başvurunuzu onaylamaktan mutluluk duyduk. Ödemenin henüz tamamlanmadığını gördük; gözden kaçmış olabilir diye küçük bir hatırlatma yapmak istedik.\n\n💳 *Ödeme bağlantınız*\n{{3}}\n\nPlanlarınız değiştiyse hiç sorun değil, bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*',
-    en: 'Hello *{{1}}*,\n\nWe were delighted to approve your application for *{{2}}*. We noticed the payment has not been completed yet, so here is a gentle reminder in case it slipped through.\n\n💳 *Your payment link*\n{{3}}\n\nIf your plans have changed, no problem at all, just reply to this message.\n\nWarm regards,\n*NO Tiyatro*',
+    tr: "Merhaba {{1}},\n\n*{{2}}* başvurunuz onaylanmıştı; ödemenin henüz tamamlanmadığını gördük. Gözden kaçmış olabilir diye kısa bir hatırlatma yapmak istedik.\n\n*Ödeme bağlantısı*\n{{3}}\n\nKontenjan sınırlı olduğu için yerinizi *48 saat* daha ayırabiliyoruz. Planlarınız değiştiyse bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nYour application for *{{2}}* was approved, but the payment has not been completed yet, so here is a short reminder in case it slipped through.\n\n*Payment link*\n{{3}}\n\nAs places are limited, we can hold your place for *48 more hours.* If your plans have changed, simply reply to this message.\n\nWarm regards,\n*NO Tiyatro*",
   },
   transferred: {
-    tr: 'Merhaba *{{1}}*,\n\nÖnceki kaydın ve ödemen *{{2}}* programının yeni tarihlerine aktarıldı; kaydın onaylandı. ✓\n\nEk bir ödeme yapmana gerek yok. Saat, mekân ve eğitmenlerde değişiklik yok. Ayrıntıları e-posta adresine de gönderdik.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
-    en: 'Hello *{{1}}*,\n\nYour earlier registration and payment have been moved to the new dates of *{{2}}*, and your place is confirmed. ✓\n\nThere is nothing more to pay. The hours, venue and tutors stay the same. We have also sent the details to your email.\n\nSee you on stage,\n*NO Tiyatro*',
+    tr: "Merhaba {{1}},\n\nÖnceki kaydın ve ödemen *{{2}}* programının yeni tarihlerine aktarıldı. Kaydın *onaylandı.*\n\nEk bir ödeme yapmana gerek yok; saat, mekân ve eğitmenlerde değişiklik yok. Ayrıntılar e-posta adresinde.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nYour earlier registration and payment have been moved to the new dates of *{{2}}*, and your place is *confirmed.*\n\nThere is nothing more to pay; the hours, venue and tutors stay the same. The details are in your inbox.\n\nSee you on stage,\n*NO Tiyatro*",
   },
   expired: {
-    tr: 'Merhaba *{{1}}*,\n\n*{{2}}* başvurunuz onaylanmıştı; ancak ödeme 72 saat içinde tamamlanmadığı için başvurunuzu iptal ettik ve yerinizi bekleyenlere açtık.\n\nHâlâ katılmak isterseniz kontenjan elverdiği sürece notiyatro.com üzerinden yeniden başvurabilirsiniz. Ödemeyi zaten yaptıysanız bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*',
-    en: 'Hello *{{1}}*,\n\nYour application for *{{2}}* had been approved, but as the payment was not completed within 72 hours, we have cancelled it and released the place.\n\nIf you would still like to join, you are welcome to apply again on notiyatro.com, subject to availability. If you have already paid, just reply to this message.\n\nWarm regards,\n*NO Tiyatro*',
+    tr: "Merhaba {{1}},\n\n*{{2}}* başvurunuz onaylanmıştı; ancak ödeme *72 saat* içinde tamamlanmadığı için başvurunuzu iptal ettik ve yerinizi bekleyenlere açtık.\n\nHâlâ katılmak isterseniz *kontenjan elverdiği sürece* notiyatro.com üzerinden yeniden başvurabilirsiniz. Ödemeyi zaten yaptıysanız bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nYour application for *{{2}}* had been approved, but as the payment was not completed within *72 hours,* we have cancelled it and released the place.\n\nIf you would still like to join, you are welcome to apply again on notiyatro.com, *subject to availability.* If you have already paid, simply reply to this message.\n\nWarm regards,\n*NO Tiyatro*",
   },
   paid: {
-    tr: 'Merhaba *{{1}}*,\n\nÖdemen bize ulaştı, *{{2}}* kaydın kesinleşti. ✓\n\nProgram bilgilerini e-posta adresine gönderdik. Tarih yaklaştığında saat, mekân ve hazırlık notlarını ayrıca paylaşacağız.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
-    en: 'Hello *{{1}}*,\n\nWe have received your payment, and your place on *{{2}}* is confirmed. ✓\n\nWe have sent the programme details to your email. Closer to the date, we will share the schedule, venue and preparation notes.\n\nSee you on stage,\n*NO Tiyatro*',
+    tr: "Merhaba {{1}},\n\nÖdemen bize ulaştı; *{{2}}* kaydın *kesinleşti.*\n\nProgram bilgilerini e-posta adresine gönderdik. Tarih yaklaştığında saat, mekân ve hazırlık notlarını ayrıca paylaşacağız.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nWe have received your payment; your place on *{{2}}* is *confirmed.*\n\nThe programme details are in your inbox. Closer to the date, we will share the schedule, venue and preparation notes.\n\nSee you on stage,\n*NO Tiyatro*",
   },
 };
 export const templateName = (kind) => process.env[TPL[kind][0]] || TPL[kind][1];
