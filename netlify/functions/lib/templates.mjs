@@ -40,14 +40,26 @@ export const T = {
       : { subject: `Katılım sözleşmeni onaylar mısın? · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `<b>${esc(a.program)}</b> kaydının ücretini Birlikte Gel ile <b>${esc(payerName)}</b> ödedi. Aramıza hoş geldin!`, 'Kaydının tamamlanması için katılım sözleşmesinin senin adına da onaylanması gerekiyor. Bir dakikanı alır: bağlantıyı aç, sözleşmeyi oku ve onayla.', 'Teşekkürler,<br>NO Tiyatro'], { href: link, label: 'Sözleşmeyi oku ve onayla' }) };
   },
   // Ödeme hatırlatması (onaydan 24 saat sonra, panelden elle). hon: 'Bey' | 'Hanım' | '' — kibar, baskısız.
-  reminder(a, link, hon) {
+  // deadline: ISO tarih verilirse "bu tarihe kadar tamamlanmazsa yer açılır" notu eklenir (otomatik hatırlatma).
+  reminder(a, link, hon, deadline) {
+    const who = a.guardian && a.guardian.name ? a.guardian.name : a.name;
+    const nm = esc(first(who));
+    const dl = deadline ? new Date(deadline).toLocaleString(a.lang === 'en' ? 'en-GB' : 'tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
+    if (a.lang === 'en') {
+      return { subject: `A gentle reminder · ${a.program}`, ...wrap('en', [`Hello ${nm},`, ...(a.guardian && a.guardian.name ? [`We are writing about the registration of <b>${esc(a.name)}</b>.`] : []), `We were delighted to approve the application for <b>${esc(a.program)}</b>. We noticed the payment has not been completed yet, so we wanted to send a gentle reminder in case the email slipped through.`, 'If you still wish to join, you can secure the place using the link below. If your plans have changed, no problem at all — simply let us know by replying to this email.', ...(dl ? [`Places are limited, so we can hold your place until <b>${esc(dl)}</b> (Istanbul time). After that the application is cancelled automatically and the place is offered to others.`] : []), 'Warm regards,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Complete payment' }) };
+    }
+    const hitap = hon ? `${nm} ${esc(hon)}` : nm;
+    return { subject: `Küçük bir hatırlatma · ${a.program}`, ...wrap('tr', [`Merhaba ${hitap},`, ...(a.guardian && a.guardian.name ? [`<b>${esc(a.name)}</b> adına yapılan kayıtla ilgili yazıyoruz.`] : []), `<b>${esc(a.program)}</b> başvurunuzu onaylamaktan mutluluk duyduk. Ödemenin henüz tamamlanmadığını gördük; e-posta gözden kaçmış olabilir diye küçük bir hatırlatma yapmak istedik.`, 'Katılmak isterseniz yerinizi aşağıdaki bağlantıdan ayırtabilirsiniz. Planlarınız değiştiyse hiç sorun değil, bu e-postayı yanıtlayarak bize haber vermeniz yeterli.', ...(dl ? [`Kontenjanımız sınırlı olduğu için yerinizi <b>${esc(dl)}</b> tarihine kadar ayırabiliyoruz. Bu süre içinde ödeme tamamlanmazsa başvuru kendiliğinden iptal olur ve yer bekleyenlere açılır.`] : []), 'Sevgiyle,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Ödemeyi tamamla' }) };
+  },
+  // Ödeme süresi doldu: başvuru otomatik iptal (onaydan 72 saat sonra). Kontenjan varsa yeniden başvurabilir.
+  expired(a, hon, applyUrl) {
     const who = a.guardian && a.guardian.name ? a.guardian.name : a.name;
     const nm = esc(first(who));
     if (a.lang === 'en') {
-      return { subject: `A gentle reminder · ${a.program}`, ...wrap('en', [`Hello ${nm},`, ...(a.guardian && a.guardian.name ? [`We are writing about the registration of <b>${esc(a.name)}</b>.`] : []), `We were delighted to approve the application for <b>${esc(a.program)}</b>. We noticed the payment has not been completed yet, so we wanted to send a gentle reminder in case the email slipped through.`, 'If you still wish to join, you can secure the place using the link below. If your plans have changed, no problem at all — simply let us know by replying to this email.', 'Warm regards,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Complete payment' }) };
+      return { subject: `Your application has been cancelled · ${a.program}`, ...wrap('en', [`Hello ${nm},`, `Your application for <b>${esc(a.program)}</b> had been approved, but as the payment was not completed within 72 hours, we have cancelled it and released the place.`, 'If you would still like to join, you are very welcome to apply again on notiyatro.com, subject to availability.', 'If you have already paid, or think this is a mistake, simply reply to this email and we will sort it out.', 'Warm regards,<br>NO Tiyatro &amp; Vajra Theatre'], { href: applyUrl, label: 'Apply again' }) };
     }
     const hitap = hon ? `${nm} ${esc(hon)}` : nm;
-    return { subject: `Küçük bir hatırlatma · ${a.program}`, ...wrap('tr', [`Merhaba ${hitap},`, ...(a.guardian && a.guardian.name ? [`<b>${esc(a.name)}</b> adına yapılan kayıtla ilgili yazıyoruz.`] : []), `<b>${esc(a.program)}</b> başvurunuzu onaylamaktan mutluluk duyduk. Ödemenin henüz tamamlanmadığını gördük; e-posta gözden kaçmış olabilir diye küçük bir hatırlatma yapmak istedik.`, 'Katılmak isterseniz yerinizi aşağıdaki bağlantıdan ayırtabilirsiniz. Planlarınız değiştiyse hiç sorun değil, bu e-postayı yanıtlayarak bize haber vermeniz yeterli.', 'Sevgiyle,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Ödemeyi tamamla' }) };
+    return { subject: `Başvurunuz iptal edildi · ${a.program}`, ...wrap('tr', [`Merhaba ${hitap},`, `<b>${esc(a.program)}</b> başvurunuz onaylanmıştı; ancak ödeme 72 saat içinde tamamlanmadığı için başvurunuzu iptal ettik ve yerinizi bekleyenlere açtık.`, 'Hâlâ katılmak isterseniz kontenjan elverdiği sürece notiyatro.com üzerinden yeniden başvurabilirsiniz.', 'Ödemeyi zaten yaptıysanız ya da bir yanlışlık olduğunu düşünüyorsanız bu e-postayı yanıtlamanız yeterli, hemen ilgileniriz.', 'Sevgiyle,<br>NO Tiyatro &amp; Vajra Theatre'], { href: applyUrl, label: 'Yeniden başvur' }) };
   },
   received(a, list) {
     const items = list.map((x) => `<b>${esc(x.program)}</b> (${esc(x.id)})`).join('<br>');

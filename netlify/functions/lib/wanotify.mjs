@@ -8,7 +8,7 @@
 // Şablon henüz onaylanmamışsa gönderim başarısız olur ve sessizce geçilir (e-posta yine gider).
 import { waReady, waId, getChat, sendTemplate } from './wa.mjs';
 
-const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v2'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v2'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v2'], paid: ['WA_TPL_PAID', 'odeme_alindi_v2'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma'] };
+const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v2'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v2'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v2'], paid: ['WA_TPL_PAID', 'odeme_alindi_v2'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma'], expired: ['WA_TPL_EXPIRED', 'basvuru_iptal'] };
 // Yeni şablonlar Meta onayını beklerken eski onaylı şablonla gönderilir.
 const LEGACY = { received: 'basvuru_alindi', approved: 'basvuru_onaylandi', rejected: 'basvuru_sonucu', paid: 'odeme_alindi', transferred: 'odeme_alindi_v2' };
 const PREVIEW = {
@@ -18,6 +18,7 @@ const PREVIEW = {
   paid: (p) => `Ödeme onay bildirimi: ${p[1]}`,
   transferred: (p) => `Kayıt aktarım bildirimi: ${p[1]}`,
   reminder: (p) => `Ödeme hatırlatması: ${p[1]}`,
+  expired: (p) => `Başvuru iptal bildirimi (ödeme süresi doldu): ${p[1]}`,
 };
 
 export async function waNotify(app, kind, { program, link, hon } = {}) {
@@ -32,7 +33,7 @@ export async function waNotify(app, kind, { program, link, hon } = {}) {
     const w = raw.replace(/[^\p{L}'’-]/gu, '');
     const first = w ? w.charAt(0).toLocaleUpperCase('tr') + w.slice(1).toLocaleLowerCase('tr') : '';
     const lang = app.lang === 'en' ? 'en' : 'tr';
-    const params = [kind === 'reminder' && lang === 'tr' && hon ? `${first} ${hon}` : first, program || app.program || ''];
+    const params = [(kind === 'reminder' || kind === 'expired') && lang === 'tr' && hon ? `${first} ${hon}` : first, program || app.program || ''];
     if (kind === 'approved' || kind === 'reminder') params.push(link || '');
     let r = await sendTemplate(to, name, lang, params, 'system', PREVIEW[kind](params));
     if (!r.ok && LEGACY[kind] && LEGACY[kind] !== name) r = await sendTemplate(to, LEGACY[kind], lang, params, 'system', PREVIEW[kind](params));
@@ -65,6 +66,10 @@ export const TEMPLATE_TEXT = {
   transferred: {
     tr: 'Merhaba *{{1}}*,\n\nÖnceki kaydın ve ödemen *{{2}}* programının yeni tarihlerine aktarıldı; kaydın onaylandı. ✓\n\nEk bir ödeme yapmana gerek yok. Saat, mekân ve eğitmenlerde değişiklik yok. Ayrıntıları e-posta adresine de gönderdik.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',
     en: 'Hello *{{1}}*,\n\nYour earlier registration and payment have been moved to the new dates of *{{2}}*, and your place is confirmed. ✓\n\nThere is nothing more to pay. The hours, venue and tutors stay the same. We have also sent the details to your email.\n\nSee you on stage,\n*NO Tiyatro*',
+  },
+  expired: {
+    tr: 'Merhaba *{{1}}*,\n\n*{{2}}* başvurunuz onaylanmıştı; ancak ödeme 72 saat içinde tamamlanmadığı için başvurunuzu iptal ettik ve yerinizi bekleyenlere açtık.\n\nHâlâ katılmak isterseniz kontenjan elverdiği sürece notiyatro.com üzerinden yeniden başvurabilirsiniz. Ödemeyi zaten yaptıysanız bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*',
+    en: 'Hello *{{1}}*,\n\nYour application for *{{2}}* had been approved, but as the payment was not completed within 72 hours, we have cancelled it and released the place.\n\nIf you would still like to join, you are welcome to apply again on notiyatro.com, subject to availability. If you have already paid, just reply to this message.\n\nWarm regards,\n*NO Tiyatro*',
   },
   paid: {
     tr: 'Merhaba *{{1}}*,\n\nÖdemen bize ulaştı, *{{2}}* kaydın kesinleşti. ✓\n\nProgram bilgilerini e-posta adresine gönderdik. Tarih yaklaştığında saat, mekân ve hazırlık notlarını ayrıca paylaşacağız.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*',

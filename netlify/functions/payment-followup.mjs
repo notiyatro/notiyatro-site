@@ -1,0 +1,75 @@
+// Ödeme takibi (saatte bir): onaylanıp ödemesi yapılmayan başvurular.
+//  • Onaydan 24 saat sonra: bir kez ödeme hatırlatması (e-posta + izin verdiyse WhatsApp), son tarih yazılı.
+//  • Onaydan 72 saat sonra (ve hatırlatmadan en az 48 saat sonra): başvuru otomatik iptal, yer kontenjana döner;
+//    kişiye e-posta + WhatsApp ile bilgi ve "kontenjan elverdiği sürece yeniden başvurabilirsiniz" notu gider.
+// Panelden elle gönderilen hatırlatma da sayılır (tekrar gönderilmez). AUTO_FOLLOWUP=off ile kapatılabilir.
+import { apps, tokens } from './lib/apps.mjs';
+import { sendMail } from './lib/mail.mjs';
+import { T as M } from './lib/templates.mjs';
+import { waNotify } from './lib/wanotify.mjs';
+
+const H = 3600e3;
+const REMIND_AFTER = 24 * H, CANCEL_AFTER = 72 * H, GRACE_AFTER_REMIND = 48 * H;
+const base = () => process.env.URL || 'https://notiyatro.com';
+const link = (a) => `${base()}${a.lang === 'en' ? '/en/payment/' : '/odeme/'}?b=${a.token}`;
+const applyUrl = (a) => `${base()}${a.lang === 'en' ? '/en/apply/' : '/basvuru/'}?p=${encodeURIComponent(a.programId || '')}`;
+const honOf = (a) => { const h = a.guardian && a.guardian.name ? a.guardian.hon : a.hon; return ['Bey', 'Hanım'].includes(h) ? h : ''; };
+
+export async function followup({ dry = false } = {}) {
+  const store = apps();
+  const { blobs } = await store.list();
+  const now = Date.now(), iso = new Date(now).toISOString();
+  const out = { reminded: [], cancelled: [] };
+  for (const b of blobs) {
+    const a = await store.get(b.key, { type: 'json' }).catch(() => null);
+    if (!a || a.status !== 'approved' || !a.token || !a.approvedAt) continue;
+    const age = now - Date.parse(a.approvedAt);
+    const rem = (a.reminders || [])[0];
+    if (!rem && age >= REMIND_AFTER) {
+      const deadline = new Date(Math.max(Date.parse(a.approvedAt) + CANCEL_AFTER, now + GRACE_AFTER_REMIND)).toISOString();
+      out.reminded.push({ id: a.id, name: a.name, program: a.program, deadline });
+      if (dry) continue;
+      const hon = honOf(a);
+      const mailed = await sendMail(a.email, M.reminder(a, link(a), hon, deadline)).catch(() => false);
+      const wa = await waNotify(a, 'reminder', { link: link(a), hon });
+      a.reminders = [{ at: iso, mail: !!mailed, wa: !!wa, hon, auto: true, deadline }];
+      if (mailed) a.mails = [...(a.mails || []), { at: iso, type: 'reminder' }];
+      if (wa) a.waSent = [...(a.waSent || []), { at: iso, type: 'reminder' }];
+      a.history = [...(a.history || []), { at: iso, status: 'approved', by: `otomatik · ödeme hatırlatması (son tarih ${deadline})` }];
+      await store.setJSON(a.id, a);
+      continue;
+    }
+    if (rem && age >= CANCEL_AFTER && now - Date.parse(rem.at) >= GRACE_AFTER_REMIND) {
+      out.cancelled.push({ id: a.id, name: a.name, program: a.program });
+      if (dry) continue;
+      const hon = honOf(a);
+      a.status = 'cancelled';
+      a.cancelledAt = iso;
+      a.cancelReason = 'payment_timeout';
+      a.history = [...(a.history || []), { at: iso, status: 'cancelled', by: 'otomatik · 72 saat içinde ödeme yapılmadı' }];
+      const mailed = await sendMail(a.email, M.expired(a, hon, applyUrl(a))).catch(() => false);
+      const wa = await waNotify(a, 'expired', { hon });
+      if (mailed) a.mails = [...(a.mails || []), { at: iso, type: 'expired' }];
+      if (wa) a.waSent = [...(a.waSent || []), { at: iso, type: 'expired' }];
+      await store.setJSON(a.id, a);
+      await tokens().delete(a.token).catch(() => {}); // ödeme bağlantısı artık çalışmaz
+    }
+  }
+  return out;
+}
+
+export default async () => {
+  if ((process.env.AUTO_FOLLOWUP || '').toLowerCase() === 'off') return new Response('off');
+  const r = await followup();
+  console.log('payment-followup', JSON.stringify({ reminded: r.reminded.map((x) => x.id), cancelled: r.cancelled.map((x) => x.id) }));
+  if (r.reminded.length || r.cancelled.length) {
+    const to = process.env.ADMIN_EMAIL || 'hello@notiyatro.com';
+    const line = (x) => `• ${x.name} · ${x.program} (${x.id})`;
+    await sendMail(to, {
+      subject: `Ödeme takibi · ${r.reminded.length} hatırlatma, ${r.cancelled.length} iptal`,
+      text: [r.reminded.length ? `Ödeme hatırlatması gönderildi:\n${r.reminded.map(line).join('\n')}` : '', r.cancelled.length ? `72 saatte ödeme yapılmadığı için iptal edildi:\n${r.cancelled.map(line).join('\n')}` : ''].filter(Boolean).join('\n\n'),
+    }).catch(() => {});
+  }
+  return new Response('ok');
+};
+export const config = { schedule: '17 * * * *' };

@@ -40,6 +40,7 @@ body.a2in .adm-bar{gap:8px!important}
 body.a2in .adm-stats>div,body.a2in .adm-stats>*{border-radius:14px}
 body.a2in .acard{border-radius:14px!important;border:1px solid #ebe6cc!important;margin-bottom:10px!important;background:#fffdf5}
 body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.st.cancelled{background:#f3e3e0;color:#9a3324}
 .stp{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font:700 11px Gilroy,system-ui,sans-serif;color:#9a9682;white-space:nowrap}
 .stp i{display:inline-flex;align-items:center;gap:4px;font-style:normal}
 .stp i:before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #cfcab0;background:#fff}
@@ -142,7 +143,7 @@ const go=(v,filter)=>{const t=byV[v];if(!t)return;t.click();if(filter!=null){con
 // Başvuru kartlarına aşama çizgisi
 const STEP={pending:1,approved:2,payment_reported:2,paid:3};
 const deco=()=>document.querySelectorAll("#alist .acard>summary").forEach(su=>{if(su.querySelector(".stp"))return;const st=su.querySelector(".st");if(!st)return;const s=[...st.classList].find(c=>c!=="st")||"";
-let h;if(s==="rejected")h='<i class="ok">Başvuru</i><b></b><i class="no">Reddedildi</i>';else{const n=STEP[s]||1,c=(k)=>k<n?"ok":k===n&&s!=="paid"?"now":s==="paid"?"ok":"";
+let h;if(s==="rejected"||s==="cancelled")h='<i class="ok">Başvuru</i><b></b><i class="no">'+(s==="cancelled"?"İptal (süre doldu)":"Reddedildi")+'</i>';else{const n=STEP[s]||1,c=(k)=>k<n?"ok":k===n&&s!=="paid"?"now":s==="paid"?"ok":"";
 h='<i class="'+c(1)+'">Başvuru</i><b></b><i class="'+c(2)+'">Onay</i><b></b><i class="'+(s==="paid"?"ok":s==="payment_reported"||s==="approved"?"now":"")+'">'+(s==="payment_reported"?"Ödeme bildirildi":"Ödeme")+'</i>'}
 su.insertAdjacentHTML("beforeend",'<span class="stp">'+h+'</span>')});
 const al=$("alist");al&&new MutationObserver(deco).observe(al,{childList:true,subtree:true});
@@ -189,6 +190,10 @@ setInterval(()=>{if(!hv.hidden&&!document.hidden)loadHome()},120000);
 def main():
     s = F.read_text()
     s = re.sub(r'<style id="a2-css">.*?</style>|<script id="a2-js">.*?</script>', '', s, flags=re.S)
+    # İptal (ödeme süresi doldu) durumu: etiket, filtre seçeneği ve renk
+    s = s.replace("rejected:'Reddedildi'};", "rejected:'Reddedildi', cancelled:'İptal · ödeme süresi doldu'};", 1)
+    if 'value="cancelled"' not in s:
+        s = s.replace('<option value="paid">Ödendi</option>', '<option value="paid">Ödendi</option><option value="cancelled">İptal · ödeme süresi doldu</option>', 1)
     s = s.replace('</head>', CSS + '</head>', 1)
     j = s.rindex('</body>')
     s = s[:j] + JS + s[j:]
