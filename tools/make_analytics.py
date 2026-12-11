@@ -50,20 +50,32 @@ $("vdays").addEventListener("change",load);$("vref").addEventListener("click",lo
 setTimeout(()=>api("/api/admin/analytics?days=1").then(r=>r.ok&&r.json()).then(d=>{if(d)$("n-vis").textContent=d.live.n||""}).catch(()=>{}),1500)})()</script>'''
 
 
+# "Beni hatırla": şifre değil, sunucunun verdiği 30 günlük imzalı oturum jetonu bu tarayıcıda saklanır.
+KEEP_HEAD = ('<script id="keep-head">try{if(!sessionStorage.getItem("no_adm")){const k=localStorage.getItem("no_adm_keep");'
+  'if(k&&/^nt1\\./.test(k))sessionStorage.setItem("no_adm",k)}}catch(_){}</script>')
+KEEP_JS = (r'''<script id="keep-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P||!L)return;
+const drop=()=>{try{localStorage.removeItem("no_adm_keep")}catch(_){}};
+const renew=()=>{let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)return;
+fetch("/api/admin/session",{method:"POST",headers:{Authorization:"Bearer "+t}}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.token){try{localStorage.setItem("no_adm_keep",d.token);sessionStorage.setItem("no_adm",d.token)}catch(_){}}}).catch(()=>{})};
+let was=P.hidden;new MutationObserver(()=>{if(was&&!P.hidden)renew();was=P.hidden;if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(P,{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(L,{attributes:true,attributeFilter:["hidden"]});
+if(!P.hidden)renew();const o=$("out");o&&o.addEventListener("click",drop)})()</script>''')
+
+
 def patch_panel():
     f = ROOT / 'yonetim' / 'index.html'
     s = f.read_text()
     s = re.sub(r'<button class="tab" role="tab" data-v="vis".*?</button>\s*', '', s, flags=re.S)
     s = re.sub(r'<div id="v-vis" hidden>.*?\n</div>\s*', '', s, flags=re.S)
-    s = re.sub(r'<style id="na-css">.*?</style>|<script id="na-adm">.*?</script>', '', s, flags=re.S)
+    s = re.sub(r'<style id="na-css">.*?</style>|<script id="na-adm">.*?</script>|<script id="keep-(?:head|js)">.*?</script>', '', s, flags=re.S)
     wa = s.index('<button class="tab" role="tab" data-v="wa"')
     end = s.index('</button>', wa) + len('</button>')
     s = s[:end] + '\n        ' + PANEL_TAB + s[end:]
     i = s.index('<div id="v-apps">')
     s = s[:i] + PANEL_VIEW + '\n      ' + s[i:]
-    s = s.replace('</head>', PANEL_CSS + '</head>', 1)
+    s = s.replace('</head>', PANEL_CSS + KEEP_HEAD + '</head>', 1)
     j = s.rindex('</body>')
-    s = s[:j] + PANEL_JS + s[j:]
+    s = s[:j] + PANEL_JS + KEEP_JS + s[j:]
     f.write_text(s)
 
 

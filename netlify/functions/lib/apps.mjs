@@ -19,9 +19,25 @@ export function adminRole(req) {
   if (!got) return false;
   const owner = (process.env.ADMIN_PASSWORD || '').trim();
   const team = (process.env.ADMIN_PASSWORD_TEAM || '').trim();
+  if (got.startsWith('nt1.')) return sessionRole(got, owner, team);
   if (owner.length >= 10 && same(owner, got)) return 'owner';
   if (team.length >= 10 && team !== owner && same(team, got)) return 'team';
   return false;
+}
+// "Beni hatırla" oturumu: nt1.<rol>.<bitiş>.<imza>. İmza o rolün şifresiyle atılır; şifre değişince
+// tüm kayıtlı oturumlar kendiliğinden geçersiz olur. Şifrenin kendisi tarayıcıda saklanmaz.
+const SESSION_DAYS = 30;
+const sign = (key, role, exp) => crypto.createHmac('sha256', 'no-session|' + key).update(`${role}.${exp}`).digest('base64url');
+function sessionRole(tok, owner, team) {
+  const [, role, exp, sig] = tok.split('.');
+  const key = role === 'owner' ? owner : role === 'team' ? team : '';
+  if (!key || key.length < 10 || !/^\d{10}$/.test(exp || '') || Number(exp) * 1000 < Date.now()) return false;
+  return same(sign(key, role, exp), sig || '') ? role : false;
+}
+export function makeSession(role) {
+  const key = role === 'owner' ? (process.env.ADMIN_PASSWORD || '').trim() : (process.env.ADMIN_PASSWORD_TEAM || '').trim();
+  const exp = String(Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400);
+  return { token: `nt1.${role}.${exp}.${sign(key, role, exp)}`, exp: Number(exp) };
 }
 export const authorized = (req) => !!adminRole(req);
 
