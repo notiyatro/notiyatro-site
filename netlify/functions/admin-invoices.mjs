@@ -21,6 +21,7 @@ function shape(b, prev = {}) {
     ettn: clean(b.ettn ?? prev.ettn, 60),
     date: clean(b.date ?? prev.date, 10),
     type: ['e-Arşiv', 'e-Fatura', 'Kâğıt'].includes(b.type) ? b.type : prev.type || 'e-Arşiv',
+    category: ['program', 'giftcard', 'membership', 'shop'].includes(b.category) ? b.category : prev.category || null,
     name: clean(b.name ?? prev.name, 120),
     email: clean(b.email ?? prev.email, 120),
     taxTail: clean(b.taxTail ?? prev.taxTail, 4).replace(/\D/g, ''),

@@ -9,6 +9,7 @@ const LOOKUP = 'https://faturasorgulama.elogo.com.tr';
 function subjectFor(rec, en) {
   const today = new Date().toISOString().slice(0, 10), ended = rec.event && rec.event.end && rec.event.end < today;
   if (rec.kind === 'shop') return rec.delivery === 'pickup' ? (en ? 'Your gift is ready, invoice attached' : 'Hediyen hazır, faturan ekte') : (en ? 'Your gift is on its way, invoice attached' : 'Hediyen yolda, faturan ekte');
+  if (rec.kind === 'gift') return en ? 'A gift of theatre: your invoice is attached' : 'Sahne hediyen hazır, faturan ekte';
   if (rec.kind === 'uyelik') return en ? 'Welcome to the club, invoice attached' : 'Kulübe hoş geldin, faturan ekte';
   if (ended) return en ? 'The curtain has fallen, your invoice is attached' : 'Perde kapandı, faturan ekte';
   return en ? 'The stage awaits, your invoice is attached' : 'Sahne seni bekliyor, faturan ekte';
