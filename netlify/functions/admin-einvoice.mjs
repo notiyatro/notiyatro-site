@@ -71,7 +71,7 @@ function prepare({ o, a }) {
   const notes = type === 'shop' ? [`Sipariş No: ${o.orderId}`] : [`${label} Adı: ${title}`, ...(dateText(p) && type !== 'uyelik' ? [`${label} Tarihleri: ${dateText(p)}`] : []), `${label} Katılımcısı: ${participant}`];
   return {
     ref: o ? { kind: 'order', id: o.orderId } : { kind: 'app', id: a.id },
-    type, buyer, lines, notes, lang: r.lang === 'en' ? 'en' : 'tr', currency: r.currency || (p && p.currency) || 'TRY', missing: !fi,
+    type, title, buyer, lines, notes, lang: r.lang === 'en' ? 'en' : 'tr', currency: r.currency || (p && p.currency) || 'TRY', missing: !fi,
     payment: { method: o ? (o.paidBy === 'gift' ? 'gift' : 'card') : a.paidBy === 'card' ? 'card' : 'bank', date: paidAt },
     event: { start: p && p.start, end, text: dateText(p) }, deadline: addDays(base, 7),
   };
@@ -161,7 +161,7 @@ export default async (req) => {
   const ublArgs = { no: docNo, uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: base.payment.method === 'bank' ? '42' : '48', date: base.payment.date, note: base.payment.method === 'bank' ? 'Havale/EFT' : 'Kredi kartı (notiyatro.com, Akbank Tosla)' } };
   let ubl = buildEArchive(ublArgs);
   const total = form.lines.reduce((s, l) => s + l.total, 0), vat = form.lines.reduce((s, l) => s + (l.total - Math.round(l.total / (1 + l.vatRate / 100) * 100) / 100), 0);
-  const rec = { id, no: docNo, ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
+  const rec = { id, no: docNo, ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, title: base.title, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
 
   try {
     await withSession(async (sid) => {
