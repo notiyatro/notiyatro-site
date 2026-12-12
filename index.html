@@ -644,19 +644,21 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 #bgpop .bgwt,#bgpop .bgw b,#bgpop .bgw span,#bgpop .bgi,#bgpop .bgi span{font-family:"BG Bricolage",Urbanist,system-ui,sans-serif!important}
 @media(prefers-reduced-motion:reduce){#bgpop,#bgpop .bgbox{transition:none!important}}
 </style><style id="feat-css">
-.season>li.feat{background:#000;color:#F3EFD8;border:0;border-radius:22px;padding:26px 26px 24px;margin:0 0 18px;position:relative;box-shadow:8px 8px 0 #E4452F}
-.season>li.feat .when,.season>li.feat .when small,.season>li.feat h3,.season>li.feat p,.season>li.feat .what p{color:#F3EFD8}
-.season>li.feat .when{color:#fff}.season>li.feat .when small{opacity:.7}
-.season>li.feat .tag{border-color:rgba(243,239,216,.55);color:#F3EFD8;background:transparent}.season>li.feat .tag.camp{background:#55D8CA;border-color:#55D8CA;color:#000}
+.season>li.feat{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.35) 0 1.2px,transparent 2px) 0 0/97px 89px,radial-gradient(circle at 64% 71%,rgba(255,255,255,.22) 0 1px,transparent 1.8px) 13px 29px/131px 113px,linear-gradient(160deg,#0f2a44 0%,#17466b 55%,#1d6f8a 100%);color:#EAF6FB;border:1px solid rgba(85,216,202,.35);border-radius:22px;padding:26px 26px 24px;margin:0 0 18px;position:relative;box-shadow:0 18px 40px rgba(15,42,68,.25)}
+.season>li.feat .when,.season>li.feat h3{color:#fff}.season>li.feat .when small{color:#9fd9e6}
+.season>li.feat p,.season>li.feat .what p{color:#d5eaf2}.season>li.feat .what p b,.season>li.feat .what p strong{color:#fff}
+.season>li.feat .spl{color:#9fd9e6}.season>li.feat .spl svg{color:#55D8CA}.season>li.feat .smore{color:#55D8CA}.season>li.feat .stb{box-shadow:none}
+.season>li.feat .tag{border-color:rgba(234,246,251,.5);color:#EAF6FB;background:transparent}.season>li.feat .tag.camp{background:#55D8CA;border-color:#55D8CA;color:#0f2a44}
 .season>li.feat h3{font-size:clamp(24px,3vw,32px)}
-.season>li.feat .btn.ghost{border-color:#F3EFD8;color:#F3EFD8;background:transparent}.season>li.feat .btn.ghost .chev{border-color:#F3EFD8}
-.season>li.feat .btn.solid{background:#E4452F;border-color:#E4452F;color:#fff}
-.season>li.feat .fk{display:block;margin:0 0 10px;font:800 13px/1 "Trim Web",Gilroy,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#E4452F}
+.season>li.feat .btn.ghost{border-color:rgba(234,246,251,.6);color:#EAF6FB;background:transparent}
+.season>li.feat .btn.solid{background:#55D8CA;border-color:#55D8CA;color:#0f2a44}
+.season>li.feat .fk{display:block;margin:0 0 10px;font:600 26px/1 "BG Caveat","Caveat","Segoe Print",cursive;color:#55D8CA;transform:rotate(-2deg);transform-origin:left}
 .season>li.feat .fl{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 0}
-.season>li.feat .fl span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(243,239,216,.12);font:700 13px Gilroy,system-ui,sans-serif;color:#F3EFD8}
+.season>li.feat .fl span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(85,216,202,.16);font:700 13px Gilroy,system-ui,sans-serif;color:#fff}
 .season>li.feat .fl span::before{content:"✓";color:#55D8CA;font-weight:900}
+.season>li.feat a:not(.btn){color:#9fd9e6}
 .season>li.feat .info{color:#000}
-@media(max-width:700px){.season>li.feat{padding:20px 18px;box-shadow:5px 5px 0 #E4452F}}
+@media(max-width:700px){.season>li.feat{padding:20px 18px}}
 </style></head>
 <body>
 
