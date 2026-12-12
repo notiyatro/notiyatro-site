@@ -641,7 +641,7 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
 .pairb{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#E4452F;color:#fff;font-size:12px;font-weight:700;vertical-align:middle}.st.approved{background:#fff4d6;color:#7a5600}.st.payment_reported{background:#e4efff;color:#1a4fa0}.st.rejected{background:#eee;color:#777}
 @media(max-width:760px){.abody{grid-template-columns:1fr}.ainfo div{grid-template-columns:110px 1fr}.acard .ad{margin-left:0;width:100%}}
 </style>
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" id="noicon"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" id="noicon"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><meta name="theme-color" content="#000000">
 
 <script id="hx-facts">
 addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
@@ -782,7 +782,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
  .stp{display:none}
  #v-home .pr .l{flex-wrap:wrap;gap:2px 10px}#v-home .pr .l span{white-space:normal}
 }
-</style><style id="auth-css">
+</style><!--pwa--><link rel="manifest" href="/yonetim/manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="NO Panel"><link rel="apple-touch-icon" href="/yonetim/apple-icon.png"><!--/pwa--><style id="auth-css">
 #login .af{display:block;margin:0 0 14px}#login .af label{display:block;font:700 14px Gilroy,system-ui,sans-serif;margin:0 0 6px}
 #login .af input{width:100%}#login .alink{display:inline-block;margin:12px 0 0;background:none;border:0;padding:0;color:#E4452F;font:700 14px Gilroy,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 #login .ahint{margin:10px 0 0;font:500 13px/1.45 Gilroy,system-ui,sans-serif;color:#666}#login .aok{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#EAF6EC;color:#1f5d2c;font:600 14px/1.45 Gilroy,system-ui,sans-serif}
@@ -1667,5 +1667,11 @@ const acct=async()=>{let a=$("acct");if(!a){a=document.createElement("div");a.id
  if(own&&r.personal){const s=await post({action:"status"},tok());if(s.ok){$("ausers").innerHTML=s.d.users.map(x=>'<span>'+x.name.replace(/[<>&]/g,"")+': '+(x.hasPassword?(x.lastLogin?"son giriş "+new Date(x.lastLogin).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"şifre belirlendi"):"şifre henüz belirlenmedi")+'</span>').join("")}}};
 let was=P.hidden;new MutationObserver(()=>{if(was&&!P.hidden)acct();was=P.hidden}).observe(P,{attributes:true,attributeFilter:["hidden"]});if(!P.hidden)acct();
 const o=$("out");o&&o.addEventListener("click",()=>{st("no_adm_keep");const a=$("acct");a&&(a.hidden=true);restore()});
-})()</script></body>
+})()</script><script id="pwa-js">(()=>{if("serviceWorker"in navigator)navigator.serviceWorker.register("/yonetim/sw.js",{scope:"/yonetim/"}).catch(()=>{});
+const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(app)return;let ev=null;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const put=()=>{if(document.getElementById("pwabtn"))return;const L=document.getElementById("login");if(!L)return;const d=document.createElement("div");d.id="pwabtn";d.style.cssText="margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#000;color:#E0DBBA;font:600 14px/1.45 Gilroy,system-ui,sans-serif;max-width:440px";
+d.innerHTML=ios?'<b style="color:#fff">NO Panel’i ana ekrana ekle:</b> Safari’de alttaki <b>Paylaş</b> simgesine, sonra <b>Ana Ekrana Ekle</b>’ye dokun.':'<b style="color:#fff">NO Panel’i uygulama olarak yükle</b><br><button type="button" style="margin-top:10px;background:#E4452F;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:800 14px Gilroy,system-ui,sans-serif;cursor:pointer">Uygulamayı yükle</button>';
+L.after(d);const b=d.querySelector("button");b&&(b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;d.remove()})};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;put()});if(ios)put();addEventListener("appinstalled",()=>{const d=document.getElementById("pwabtn");d&&d.remove()})})()</script></body>
 </html>

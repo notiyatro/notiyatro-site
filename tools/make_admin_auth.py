@@ -70,12 +70,26 @@ let was=P.hidden;new MutationObserver(()=>{if(was&&!P.hidden)acct();was=P.hidden
 const o=$("out");o&&o.addEventListener("click",()=>{st("no_adm_keep");const a=$("acct");a&&(a.hidden=true);restore()});
 })()</script>'''
 
+PWA_HEAD = ('<!--pwa--><link rel="manifest" href="/yonetim/manifest.webmanifest"><meta name="theme-color" content="#000000">'
+  '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+  '<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="NO Panel">'
+  '<link rel="apple-touch-icon" href="/yonetim/apple-icon.png"><!--/pwa-->')
+PWA_JS = r'''<script id="pwa-js">(()=>{if("serviceWorker"in navigator)navigator.serviceWorker.register("/yonetim/sw.js",{scope:"/yonetim/"}).catch(()=>{});
+const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(app)return;let ev=null;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const put=()=>{if(document.getElementById("pwabtn"))return;const L=document.getElementById("login");if(!L)return;const d=document.createElement("div");d.id="pwabtn";d.style.cssText="margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#000;color:#E0DBBA;font:600 14px/1.45 Gilroy,system-ui,sans-serif;max-width:440px";
+d.innerHTML=ios?'<b style="color:#fff">NO Panel’i ana ekrana ekle:</b> Safari’de alttaki <b>Paylaş</b> simgesine, sonra <b>Ana Ekrana Ekle</b>’ye dokun.':'<b style="color:#fff">NO Panel’i uygulama olarak yükle</b><br><button type="button" style="margin-top:10px;background:#E4452F;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:800 14px Gilroy,system-ui,sans-serif;cursor:pointer">Uygulamayı yükle</button>';
+L.after(d);const b=d.querySelector("button");b&&(b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;d.remove()})};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;put()});if(ios)put();addEventListener("appinstalled",()=>{const d=document.getElementById("pwabtn");d&&d.remove()})})()</script>'''
+
 def main():
     s = F.read_text()
     s = re.sub(r'<style id="auth-css">.*?</style>|<script id="auth-js">.*?</script>', '', s, flags=re.S)
-    s = s.replace('</head>', CSS + '</head>', 1)
+    s = re.sub(r'<!--pwa-->.*?<!--/pwa-->|<script id="pwa-js">.*?</script>', '', s, flags=re.S)
+    s = re.sub(r'<link rel="apple-touch-icon"[^>]*>', '', s)
+    s = s.replace('</head>', PWA_HEAD + CSS + '</head>', 1)
     j = s.rindex('</body>')
-    s = s[:j] + JS + s[j:]
+    s = s[:j] + JS + PWA_JS + s[j:]
     F.write_text(s)
     print('admin auth: kişiye özel giriş')
 
