@@ -5,12 +5,20 @@ const money = (n, cur) => `${Number(n || 0).toLocaleString('tr-TR', { minimumFra
 const day = (d) => (d ? d.split('-').reverse().join('.') : '');
 const LOOKUP = 'https://faturasorgulama.elogo.com.tr';
 
+// Konu: kısa, bize özgü, içeriği net. Türüne ve zamanına göre değişir.
+function subjectFor(rec, en) {
+  const today = new Date().toISOString().slice(0, 10), ended = rec.event && rec.event.end && rec.event.end < today;
+  if (rec.kind === 'shop') return rec.delivery === 'pickup' ? (en ? 'Your gift is ready, invoice attached' : 'Hediyen hazır, faturan ekte') : (en ? 'Your gift is on its way, invoice attached' : 'Hediyen yolda, faturan ekte');
+  if (rec.kind === 'uyelik') return en ? 'Welcome to the club, invoice attached' : 'Kulübe hoş geldin, faturan ekte';
+  if (ended) return en ? 'The curtain has fallen, your invoice is attached' : 'Perde kapandı, faturan ekte';
+  return en ? 'The stage awaits, your invoice is attached' : 'Sahne seni bekliyor, faturan ekte';
+}
 export function invoiceMail(rec) {
   const en = rec.lang === 'en';
   const L = en
-    ? { subject: rec.title ? `Your invoice for ${rec.title} is ready · NO Tiyatro` : `Your invoice is ready · NO Tiyatro`, pre: 'Your e-invoice is attached.', kicker: 'INVOICE', hi: `Hi ${first(rec.name)},`, intro: 'Thank you for being with us. Your e-Archive invoice is attached to this email as a PDF.', no: 'Invoice no', date: 'Invoice date', item: 'Service', when: 'Programme dates', total: 'Total (VAT incl.)', ettn: 'ETTN', btn: 'View invoice online', help: `You can also view and download your invoice at ${LOOKUP} with the ETTN above.`, sign: 'See you on stage,', q: 'Questions about your invoice? Just reply to this email.' }
-    : { subject: rec.title ? `${rec.title} faturanız hazır · NO Tiyatro` : `Faturanız hazır · NO Tiyatro`, pre: 'e-Arşiv faturanız ektedir.', kicker: 'FATURA', hi: `Merhaba ${first(rec.name)},`, intro: 'Bizimle olduğun için teşekkürler. e-Arşiv faturan bu e-postanın ekinde PDF olarak yer alıyor.', no: 'Fatura no', date: 'Fatura tarihi', item: 'Hizmet', when: 'Program tarihleri', total: 'Toplam (KDV dahil)', ettn: 'ETTN', btn: 'Faturayı çevrimiçi görüntüle', help: `Faturanı ${LOOKUP} adresinden yukarıdaki ETTN ile de görüntüleyip indirebilirsin.`, sign: 'Sahnede görüşmek üzere,', q: 'Faturanla ilgili bir sorun varsa bu e-postayı yanıtlaman yeterli.' };
-  const rows = [[L.no, `<b>${esc(rec.no)}</b>`], [L.date, esc(day(rec.date))], [L.item, esc(rec.desc)], ...(rec.event && rec.event.text ? [[L.when, esc(rec.event.text)]] : []), [L.ettn, `<span style="font-family:Menlo,Consolas,monospace;font-size:12px;color:#555">${esc(rec.ettn)}</span>`]];
+    ? { subject: `${subjectFor(rec, true)} · NO Tiyatro`, pre: 'Your e-invoice is attached.', kicker: 'INVOICE', hi: `Hi ${first(rec.name)},`, intro: 'Thank you for being with us. Your e-Archive invoice is attached to this email as a PDF.', no: 'Invoice no', date: 'Invoice date', item: 'Service', when: 'Programme dates', total: 'Total (VAT incl.)', ettn: 'ETTN', btn: 'View invoice online', help: `You can also view and download your invoice at ${LOOKUP} with the ETTN above.`, sign: 'See you on stage,', q: 'Questions about your invoice? Just reply to this email.' }
+    : { subject: `${subjectFor(rec, false)} · NO Tiyatro`, pre: 'e-Arşiv faturanız ektedir.', kicker: 'FATURA', hi: `Merhaba ${first(rec.name)},`, intro: 'Bizimle olduğun için teşekkürler. e-Arşiv faturan bu e-postanın ekinde PDF olarak yer alıyor.', no: 'Fatura no', date: 'Fatura tarihi', item: 'Hizmet', when: 'Program tarihleri', total: 'Toplam (KDV dahil)', ettn: 'ETTN', btn: 'Faturayı çevrimiçi görüntüle', help: `Faturanı ${LOOKUP} adresinden yukarıdaki ETTN ile de görüntüleyip indirebilirsin.`, sign: 'Sahnede görüşmek üzere,', q: 'Faturanla ilgili bir sorun varsa bu e-postayı yanıtlaman yeterli.' };
+  const rows = [[L.no, `<b>${esc(rec.no)}</b>`], [L.date, esc(day(rec.date))], [L.item, esc(rec.kind === 'shop' ? String(rec.desc).replace(/^NO Tiyatro Hediyeler:\s*/, '') : rec.desc)], ...(rec.event && rec.event.text ? [[L.when, esc(rec.event.text)]] : []), [L.ettn, `<span style="font-family:Menlo,Consolas,monospace;font-size:12px;color:#555">${esc(rec.ettn)}</span>`]];
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(L.subject)}</title></head>
 <body style="margin:0;background:#E0DBBA;font-family:Helvetica,Arial,sans-serif;color:#111">
 <div style="display:none;max-height:0;overflow:hidden">${esc(L.pre)}</div>
