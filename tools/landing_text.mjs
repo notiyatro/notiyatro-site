@@ -188,7 +188,7 @@ export const C = {
     how: [
       ['Workshop', 'Lavoro intensivo di 2–4 giorni con un docente. Ogni workshop si concentra su una tecnica o un approccio.', 'ws'],
       ['Campus', 'Programmi con alloggio in cui lavori e vivi per alcuni giorni accanto a docenti internazionali.', 'camp'],
-      ['Membership', 'L’ISL Community Pass per posti prioritari e prezzi migliori tutto l’anno.', 'pass'],
+      ['Iscrizione', 'L’ISL Community Pass per posti prioritari e prezzi migliori tutto l’anno.', 'pass'],
       ['Studiare all’estero', 'Preparazione ai provini e orientamento per chi vuole studiare recitazione in Germania o nel Regno Unito.', 'abroad'],
     ],
     numH: 'In cifre', nums: [['3.000+', 'partecipanti ai workshop'], ['32', 'workshop internazionali'], ['4', 'campus internazionali'], ['2017', 'attivi dal']],

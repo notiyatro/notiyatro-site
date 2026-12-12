@@ -6,6 +6,18 @@ ROOT = '/home/claude/notiyatro'
 I18N = os.path.dirname(os.path.abspath(__file__)) + '/i18n'
 NAMES = {'tr': 'Türkçe', 'en': 'English', 'de': 'Deutsch', 'ru': 'Русский', 'fr': 'Français', 'es': 'Español', 'it': 'Italiano', 'el': 'Ελληνικά'}
 LOCALE = {'de': 'de-DE', 'ru': 'ru-RU', 'fr': 'fr-FR', 'es': 'es-ES', 'it': 'it-IT', 'el': 'el-GR'}
+_K1 = 'I agree to my personal data being processed to assess my application, as described in the'
+_K2 = 'As the participant’s parent / legal guardian (or with my guardian’s knowledge and consent), I agree to the personal data being processed to assess this application, as described in the'
+_KX = {
+ 'de': ('Ich willige in die Verarbeitung meiner personenbezogenen Daten zur Prüfung meiner Bewerbung ein. Einzelheiten im', 'Als Elternteil bzw. Erziehungsberechtigte:r der teilnehmenden Person (oder mit Wissen und Zustimmung meiner Erziehungsberechtigten) willige ich in die Verarbeitung der personenbezogenen Daten zur Prüfung dieser Bewerbung ein. Einzelheiten im'),
+ 'ru': ('Я даю согласие на обработку моих персональных данных для рассмотрения заявки в соответствии с документом', 'Как родитель / законный представитель участника (или с ведома и согласия моего законного представителя) я даю согласие на обработку персональных данных для рассмотрения этой заявки в соответствии с документом'),
+ 'fr': ('J’accepte que mes données personnelles soient traitées pour l’examen de ma candidature, comme décrit dans la', 'En tant que parent / représentant légal du participant (ou avec l’accord et à la connaissance de mon représentant légal), j’accepte que les données personnelles soient traitées pour l’examen de cette candidature, comme décrit dans la'),
+ 'es': ('Acepto que mis datos personales se traten para evaluar mi solicitud, tal como se describe en el', 'Como padre, madre o tutor legal del participante (o con el conocimiento y el consentimiento de mi tutor), acepto que los datos personales se traten para evaluar esta solicitud, tal como se describe en el'),
+ 'it': ('Acconsento al trattamento dei miei dati personali per la valutazione della mia candidatura, secondo quanto indicato in', 'In qualità di genitore / tutore legale del partecipante (o con la conoscenza e il consenso del mio tutore), acconsento al trattamento dei dati personali per la valutazione di questa candidatura, secondo quanto indicato in'),
+ 'el': ('Συναινώ στην επεξεργασία των προσωπικών μου δεδομένων για την αξιολόγηση της αίτησής μου, όπως περιγράφεται στην', 'Ως γονέας / νόμιμος κηδεμόνας του συμμετέχοντα (ή με τη γνώση και τη συναίνεση του κηδεμόνα μου), συναινώ στην επεξεργασία των προσωπικών δεδομένων για την αξιολόγηση αυτής της αίτησης, όπως περιγράφεται στην'),
+}
+XSEG = {l: {_K2: v[1], _K1: v[0]} for l, v in _KX.items()}
+PHOTO = {'de': 'Foto', 'ru': 'Фото', 'fr': 'Photo', 'es': 'Foto', 'it': 'Foto', 'el': 'Φωτογραφία'}
 PAGES = {'': 'index.html', 'workshops/': 'workshops/index.html', 'camps/': 'camps/index.html', 'apply/': 'apply/index.html'}
 
 def load(name):
@@ -63,6 +75,9 @@ def build_lang(lg, T, SEG):
     for rel, f in PAGES.items():
         h = open(f'{ROOT}/en/{f}').read()
         h = translate(h, lg, T, SEG)
+        for k, v in XSEG[lg].items(): h = h.replace(k, v)
+        h = h.replace('href=&quot;../../en/legal/kvkk/&quot;', f'href=&quot;/{lg}/legal/kvkk/&quot;').replace('href="../../en/legal/kvkk/"', f'href="/{lg}/legal/kvkk/"')
+        h = h.replace('aria-label="Photo ${i+1}"', 'aria-label="' + PHOTO[lg] + ' ${i+1}"')
         h = h.replace('<html lang="en">', f'<html lang="{lg}">').replace("'en-GB'", f"'{LOCALE[lg]}'")
         # pages that exist only in TR/EN
         h = h.replace("PAYURL='payment/'", "PAYURL='../en/payment/'").replace("PAYU='../payment/'", "PAYU='../../en/payment/'")

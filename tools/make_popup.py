@@ -2,7 +2,7 @@
 # Idempotent: önceki pop-up bloğunu (bgpop-css / bgpop / bgpop-js) silip yenisini ekler.
 import os, re
 from pathlib import Path
-ROOT = Path(os.environ.get('NO_ROOT') or (Path(__file__).resolve().parents[1]))
+ROOT = Path(os.environ.get('NO_ROOT') or '/home/claude/notiyatro')
 LANGS = ['tr', 'en', 'de', 'ru', 'fr', 'es', 'it', 'el']
 PID = 'isc-winter-2027'
 
