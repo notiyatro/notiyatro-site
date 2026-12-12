@@ -126,7 +126,7 @@ export default async (req) => {
     const denied = await adminGate(req); if (denied) return denied;
     const p = u.searchParams.get('prep');
     if (p) { const [kind, id] = p.split(':'); const s = await source({ kind: kind === 'order' ? 'order' : 'app', id: clean(id, 40) }); return s ? json(200, prepare(s)) : json(404, { error: 'not_paid' }); }
-    const programs = Object.fromEntries(data.programs.map((x) => [x.id, { type: x.type, end: x.type === 'atolye' || x.type === 'kamp' ? eventEnd(x) : null, text: dateText(x) }]));
+    const programs = Object.fromEntries(data.programs.map((x) => [x.id, { title: (x.title && x.title.tr) || x.id, start: x.start || null, vat: x.vat ?? 20, type: x.type, end: x.type === 'atolye' || x.type === 'kamp' ? eventEnd(x) : null, text: dateText(x) }]));
     return json(200, { ready: elogoReady(), draft: process.env.ELOGO_DRAFT === '1', programs });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
