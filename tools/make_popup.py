@@ -15,54 +15,68 @@ PERK = {'tr': 'Birlikte gelenlere özel fiyat · ayrıntılar program sayfasınd
         'it': 'Prezzo speciale in due · dettagli nella pagina del programma', 'el': 'Ειδική τιμή για δύο · λεπτομέρειες στη σελίδα του προγράμματος'}
 C = {
  'tr': dict(name='Birlikte Gel', h='Kış kampına <em>birlikte</em> gel', cv='Tek başına da güzel, birlikte daha güzel.',
-   lead='Narköy’de dört gün, iki usta, bir sürü kar tanesi. Arkadaşını da al gel; ikinize birden daha iyi bir fiyat yapalım.',
+   lead='Narköy’de dört gün, üç usta, üç atölye, bir sürü kar tanesi. Arkadaşını da al gel; ikinize birden daha iyi bir fiyat yapalım.',
    two='2 kişi', price='60.000 TL', vat='+ KDV', save='Kişi başı 30.000 TL · Tek kişilik kayda göre ikinize 10.000 TL avantaj',
    inc='Konaklama ve 3 öğün dahil', a='Birlikte başvur', b='Programa bak',
    how='İkiniz de başvurursunuz; başvurular onaylanınca tek ödemeyle ikinizin kaydını birden tamamlarsınız. Fiyat kontenjan doldukça artar, en avantajlısı ilk kayıtların.',
    no='Bugün bir daha gösterme', close='Kapat'),
  'en': dict(name='Come Together', h='Come to the winter camp <em>together</em>', cv='Good on your own, better together.',
-   lead='Four days in Narköy, two masters and plenty of snowflakes. Bring a friend and we’ll give you both a better price.',
+   lead='Four days in Narköy, three masters, three workshops and plenty of snowflakes. Bring a friend and we’ll give you both a better price.',
    two='2 people', price='60,000 TL', vat='+ VAT', save='30,000 TL per person · 10,000 TL less for the two of you than two single registrations',
    inc='Accommodation and 3 meals included', a='Apply together', b='See the programme',
    how='You both apply; once your applications are approved, a single payment completes both registrations. The price rises as places fill, so early registrations get the best price.',
    no='Don’t show again today', close='Close'),
  'de': dict(name='Gemeinsam kommen', h='Komm <em>gemeinsam</em> ins Wintercamp', cv='Allein schön, zu zweit schöner.',
-   lead='Vier Tage in Narköy, zwei Meister und jede Menge Schneeflocken. Bring jemanden mit – dann bekommt ihr beide einen besseren Preis.',
+   lead='Vier Tage in Narköy, drei Meister, drei Workshops und jede Menge Schneeflocken. Bring jemanden mit – dann bekommt ihr beide einen besseren Preis.',
    two='2 Personen', price='60.000 TL', vat='+ MwSt.', save='30.000 TL pro Person · zusammen 10.000 TL weniger als zwei Einzelanmeldungen',
    inc='Unterkunft und 3 Mahlzeiten inklusive', a='Gemeinsam bewerben', b='Zum Programm',
    how='Ihr bewerbt euch beide; sobald die Bewerbungen bestätigt sind, schließt eine einzige Zahlung beide Anmeldungen ab. Der Preis steigt, je mehr Plätze vergeben sind – den besten Preis bekommen die ersten Anmeldungen.',
    no='Heute nicht mehr anzeigen', close='Schließen'),
  'ru': dict(name='Вместе', h='Приезжайте в зимний лагерь <em>вместе</em>', cv='Одному хорошо, вдвоём — лучше.',
-   lead='Четыре дня в Наркёе, два мастера и много снежинок. Приходите с другом — и мы сделаем цену выгоднее для обоих.',
+   lead='Четыре дня в Наркёе, три мастера, три мастерские и много снежинок. Приходите с другом — и мы сделаем цену выгоднее для обоих.',
    two='2 человека', price='60 000 TL', vat='+ НДС', save='30 000 TL с человека · на двоих на 10 000 TL меньше, чем две отдельные записи',
    inc='Проживание и трёхразовое питание включены', a='Подать заявку вдвоём', b='Смотреть программу',
    how='Вы оба подаёте заявки; после их одобрения одна оплата оформляет обе записи. Цена растёт по мере заполнения мест — самая выгодная у первых.',
    no='Не показывать сегодня', close='Закрыть'),
  'fr': dict(name='Venez à deux', h='Venez <em>à deux</em> au stage d’hiver', cv='Seul, c’est bien ; à deux, c’est mieux.',
-   lead='Quatre jours à Narköy, deux maîtres et beaucoup de flocons. Venez avec un ami : on vous fait un meilleur prix à tous les deux.',
+   lead='Quatre jours à Narköy, trois maîtres, trois ateliers et beaucoup de flocons. Venez avec un ami : on vous fait un meilleur prix à tous les deux.',
    two='2 personnes', price='60 000 TL', vat='+ TVA', save='30 000 TL par personne · 10 000 TL de moins à deux que deux inscriptions individuelles',
    inc='Hébergement et 3 repas inclus', a='Postuler à deux', b='Voir le programme',
    how='Vous postulez tous les deux ; une fois vos candidatures acceptées, un seul paiement valide vos deux inscriptions. Le prix augmente à mesure que les places partent : le meilleur tarif revient aux premiers inscrits.',
    no='Ne plus afficher aujourd’hui', close='Fermer'),
  'es': dict(name='Ven acompañado', h='Ven al campamento de invierno <em>acompañado</em>', cv='Solo está bien; acompañado, mejor.',
-   lead='Cuatro días en Narköy, dos maestros y muchos copos de nieve. Ven con un amigo y os hacemos un precio mejor a los dos.',
+   lead='Cuatro días en Narköy, tres maestros, tres talleres y muchos copos de nieve. Ven con un amigo y os hacemos un precio mejor a los dos.',
    two='2 personas', price='60.000 TL', vat='+ IVA', save='30.000 TL por persona · 10.000 TL menos para los dos que dos inscripciones individuales',
    inc='Alojamiento y 3 comidas incluidos', a='Inscribirse juntos', b='Ver el programa',
    how='Los dos enviáis la solicitud; cuando se aprueben, un solo pago completa ambas inscripciones. El precio sube a medida que se llenan las plazas: el mejor es para las primeras inscripciones.',
    no='No mostrar más hoy', close='Cerrar'),
  'it': dict(name='Vieni in due', h='Vieni <em>in due</em> al campus invernale', cv='Da soli è bello, in due è meglio.',
-   lead='Quattro giorni a Narköy, due maestri e tanti fiocchi di neve. Porta un amico e facciamo a entrambi un prezzo migliore.',
+   lead='Quattro giorni a Narköy, tre maestri, tre laboratori e tanti fiocchi di neve. Porta un amico e facciamo a entrambi un prezzo migliore.',
    two='2 persone', price='60.000 TL', vat='+ IVA', save='30.000 TL a persona · in due 10.000 TL in meno rispetto a due iscrizioni singole',
    inc='Alloggio e 3 pasti inclusi', a='Candidatevi in due', b='Vedi il programma',
    how='Vi candidate entrambi; una volta approvate le candidature, un solo pagamento completa entrambe le iscrizioni. Il prezzo sale man mano che i posti si riempiono: il migliore è per le prime iscrizioni.',
    no='Non mostrare più oggi', close='Chiudi'),
  'el': dict(name='Ελάτε μαζί', h='Ελάτε <em>μαζί</em> στη χειμερινή κατασκήνωση', cv='Μόνος είναι ωραία, μαζί είναι καλύτερα.',
-   lead='Τέσσερις μέρες στο Narköy, δύο δάσκαλοι και πολλές νιφάδες χιονιού. Φέρτε έναν φίλο και σας κάνουμε καλύτερη τιμή και στους δύο.',
+   lead='Τέσσερις μέρες στο Narköy, τρεις δάσκαλοι, τρία εργαστήρια και πολλές νιφάδες χιονιού. Φέρτε έναν φίλο και σας κάνουμε καλύτερη τιμή και στους δύο.',
    two='2 άτομα', price='60.000 TL', vat='+ ΦΠΑ', save='30.000 TL ανά άτομο · 10.000 TL λιγότερα για τους δύο σε σχέση με δύο ατομικές εγγραφές',
    inc='Διαμονή και 3 γεύματα περιλαμβάνονται', a='Κάντε αίτηση μαζί', b='Δείτε το πρόγραμμα',
    how='Κάνετε αίτηση και οι δύο· μόλις εγκριθούν, μία πληρωμή ολοκληρώνει και τις δύο εγγραφές. Η τιμή ανεβαίνει όσο γεμίζουν οι θέσεις — η καλύτερη είναι για τις πρώτες εγγραφές.',
    no='Να μην εμφανιστεί ξανά σήμερα', close='Κλείσιμο'),
 }
+
+# Üç atölye ve ustaları; pop-up'ta vurgulanır. Dahil olanlar ayrıca listelenir.
+W = {'tr': ('Oyunculuk', 'Yönetmenlik', 'Yazarlık'), 'en': ('Acting', 'Directing', 'Playwriting'),
+     'de': ('Schauspiel', 'Regie', 'Szenisches Schreiben'), 'ru': ('Актёрское мастерство', 'Режиссура', 'Драматургия'),
+     'fr': ('Jeu d’acteur', 'Mise en scène', 'Écriture dramatique'), 'es': ('Interpretación', 'Dirección', 'Dramaturgia'),
+     'it': ('Recitazione', 'Regia', 'Drammaturgia'), 'el': ('Υποκριτική', 'Σκηνοθεσία', 'Θεατρική γραφή')}
+WHO = ('Giles Terera', 'Max Webster', 'Fredrik Brattberg')
+WT = {'tr': '3 atölye · 3 usta', 'en': '3 workshops · 3 masters', 'de': '3 Workshops · 3 Meister', 'ru': '3 мастерские · 3 мастера',
+      'fr': '3 ateliers · 3 maîtres', 'es': '3 talleres · 3 maestros', 'it': '3 laboratori · 3 maestri', 'el': '3 εργαστήρια · 3 δάσκαλοι'}
+INC = {'tr': ('Dahil', 'Konaklama', '3 öğün yemek', 'Atölye programı'), 'en': ('Included', 'Accommodation', '3 meals a day', 'Workshop programme'),
+       'de': ('Inklusive', 'Unterkunft', '3 Mahlzeiten täglich', 'Workshopprogramm'), 'ru': ('Включено', 'Проживание', '3-разовое питание', 'Программа мастерских'),
+       'fr': ('Inclus', 'Hébergement', '3 repas par jour', 'Programme des ateliers'), 'es': ('Incluido', 'Alojamiento', '3 comidas al día', 'Programa de talleres'),
+       'it': ('Incluso', 'Alloggio', '3 pasti al giorno', 'Programma dei laboratori'), 'el': ('Περιλαμβάνονται', 'Διαμονή', '3 γεύματα την ημέρα', 'Πρόγραμμα εργαστηρίων')}
+
 def prog(l): return f'/program/{PID}/' if l == 'tr' else f'/{l}/program/{PID}/'
 def apply(l): return f'/basvuru/?ref=bgpop&p={PID}' if l == 'tr' else f'/{l}/apply/?ref=bgpop&p={PID}'
 
@@ -103,6 +117,17 @@ CSS = '''<style id="bgpop-css">
 @media(max-width:600px){#bgpop{place-items:end center;padding:0}#bgpop .bgbox{border-radius:22px 22px 0 0;padding:28px 22px 18px;max-height:92vh;max-height:92dvh;transform:translateY(100%)}#bgpop .bgmk{width:58px;right:56px;top:18px}#bgpop .bgk{padding-right:110px}}
 #bgpop .bgk,#bgpop h3,#bgpop h3 *,#bgpop .bgtk .l,#bgpop .bgtk .p,#bgpop .bgtk .p small,#bgpop .bgtk .s,#bgpop .bgm,#bgpop .bgm span,#bgpop .bga a{font-family:"BG Bricolage",Urbanist,system-ui,sans-serif!important}
 #bgpop .bgcv,#bgpop .bgtk .x2{font-family:"BG Caveat","Segoe Print",cursive!important}
+#bgpop .bgwt{margin:22px 0 0;font:600 13px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#9fd9e6;text-transform:uppercase;letter-spacing:.06em}
+#bgpop .bgw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 0}
+#bgpop .bgw div{padding:12px 12px 13px;border:1px solid rgba(85,216,202,.45);border-radius:12px;background:rgba(255,255,255,.06)}
+#bgpop .bgw b{display:block;font:800 15px/1.15 "BG Bricolage",Urbanist,system-ui,sans-serif;color:var(--r);text-transform:uppercase;letter-spacing:.01em}
+#bgpop .bgw span{display:block;margin-top:6px;font:700 15px/1.2 "BG Bricolage",Urbanist,system-ui,sans-serif;color:#fff}
+#bgpop .bgi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 0;font:600 13.5px "BG Bricolage",Urbanist,system-ui,sans-serif;color:#d5eaf2}
+#bgpop .bgi em{font-style:normal;color:#9fd9e6;margin-right:2px}
+#bgpop .bgi span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(85,216,202,.16);color:#fff;white-space:nowrap}
+#bgpop .bgi span::before{content:"✓";color:var(--r);font-weight:800}
+@media(max-width:600px){#bgpop .bgw{grid-template-columns:1fr;gap:6px}#bgpop .bgw div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px}#bgpop .bgw span{margin:0;text-align:right}}
+#bgpop .bgwt,#bgpop .bgw b,#bgpop .bgw span,#bgpop .bgi,#bgpop .bgi span{font-family:"BG Bricolage",Urbanist,system-ui,sans-serif!important}
 @media(prefers-reduced-motion:reduce){#bgpop,#bgpop .bgbox{transition:none!important}}
 </style>'''
 
@@ -125,7 +150,9 @@ def block(l):
             f'<h3 id="bgpopT">{c["h"]}</h3><p class="bgcv">{c["cv"]}</p><p class="bgld">{c["lead"]}</p>'
             f'<div class="bgtk"><span class="l">{c["name"]} · {c["two"]}</span><span class="x2" aria-hidden="true">×2</span>'
             f'<span class="p">{PERK[l]}</span></div>'
-            f'<div class="bgm"><span>{MON[l]}</span><span>Narköy, Kandıra</span><span>Max Webster · Giles Terera</span><span>{c["inc"]}</span></div>'
+            f'<p class="bgwt">{WT[l]}</p><div class="bgw">' + ''.join(f'<div><b>{w}</b><span>{n}</span></div>' for w, n in zip(W[l], WHO)) + '</div>'
+            f'<div class="bgm"><span>{MON[l]}</span><span>Narköy, Kandıra</span></div>'
+            f'<div class="bgi"><em>{INC[l][0]}:</em>' + ''.join(f'<span>{x}</span>' for x in INC[l][1:]) + '</div>'
             f'<div class="bga"><a class="s" href="{apply(l)}">{c["a"]}</a><a class="g" href="{prog(l)}">{c["b"]}</a></div>'
             f'<p class="bgh">{c["how"]}</p><button class="bgno" type="button">{c["no"]}</button>'
             f'</div></div>{JS}')
