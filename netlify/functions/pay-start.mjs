@@ -108,7 +108,7 @@ export default async (req) => {
   const total = Math.round(base * (1 + rate / 100) * 100) / 100;
 
   const record = (orderId, extra) => ({
-    orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, currency: program.currency,
+    orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, giftUsed: disc && disc.gift ? disc.discount : 0, currency: program.currency,
     type: program.type || 'atolye', member, invoice, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 

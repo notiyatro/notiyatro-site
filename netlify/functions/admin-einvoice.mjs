@@ -21,6 +21,7 @@ async function design(sid) {
 }
 import { buildEArchive, SUPPLIER } from './lib/ubl.mjs';
 import { sendMail } from './lib/mail.mjs';
+import { codes } from './lib/codes.mjs';
 import { invoiceMail } from './lib/invoicemail.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
 
@@ -46,7 +47,12 @@ const CATEGORY = { atolye: 'program', kamp: 'program', uyelik: 'membership', sho
 const SERVICE = { gift: 'Hediye Çeki Bedeli', atolye: 'Kısa Süreli Eğitim ve Organizasyon Hizmet Bedeli', kamp: 'Kamp Eğitim ve Organizasyon Hizmet Bedeli', uyelik: 'Sanat Kulübü Üyelik Bedeli' };
 
 async function source(ref) {
-  if (ref.kind === 'order') { const o = await orders().get(ref.id, { type: 'json' }); return o && o.status === 'paid' ? { o } : null; }
+  if (ref.kind === 'order') {
+    const o = await orders().get(ref.id, { type: 'json' }); if (!o || o.status !== 'paid') return null;
+    // Hediye çekiyle kısmen ödenen kayıt: çekin faturası satın alındığında kesildi; burada yalnızca kalan tutar faturalanır.
+    if (o.giftUsed === undefined && o.code && o.discount > 0) { const c = await codes().get(o.code, { type: 'json' }).catch(() => null); o.giftUsed = c && c.type === 'gift' ? o.discount : 0; }
+    return { o };
+  }
   const a = await apps().get(ref.id, { type: 'json' }); return a && a.status === 'paid' ? { a } : null;
 }
 
@@ -69,10 +75,12 @@ function prepare({ o, a }) {
     ? [{ name: `NO Tiyatro Hediyeler: ${o.items.map((i) => `${i.qty || 1} x ${i.name || i.title || i.id}`).join(', ')}`, total: amount, vatRate: 20 }]
     : [{ name: `${title} ${SERVICE[type] || SERVICE.atolye}`, total: amount, vatRate: (p && p.vat) || 20 }];
   const label = type === 'kamp' ? 'Kamp' : type === 'uyelik' ? 'Üyelik' : 'Atölye';
-  const notes = type === 'shop' || type === 'gift' ? [`Sipariş No: ${o.orderId}`] : [`${label} Adı: ${title}`, ...(dateText(p) && type !== 'uyelik' ? [`${label} Tarihleri: ${dateText(p)}`] : []), `${label} Katılımcısı: ${participant}`];
+  const money = (n) => Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL';
+  const gift = o && o.giftUsed > 0 ? [`Hediye çeki ile ödenen: ${money(o.giftUsed)} (hediye çeki faturası satın alındığında ayrıca düzenlenmiştir). Bu faturada kalan tutar faturalandırılmıştır.`] : [];
+  const notes = type === 'shop' || type === 'gift' ? [`Sipariş No: ${o.orderId}`, ...gift] : [`${label} Adı: ${title}`, ...(dateText(p) && type !== 'uyelik' ? [`${label} Tarihleri: ${dateText(p)}`] : []), `${label} Katılımcısı: ${participant}`, ...gift];
   return {
     ref: o ? { kind: 'order', id: o.orderId } : { kind: 'app', id: a.id },
-    type, title, delivery: o && o.delivery || null, buyer, lines, notes, lang: r.lang === 'en' ? 'en' : 'tr', currency: r.currency || (p && p.currency) || 'TRY', missing: !fi,
+    type, title, giftUsed: (o && o.giftUsed) || 0, delivery: o && o.delivery || null, buyer, lines, notes, lang: r.lang === 'en' ? 'en' : 'tr', currency: r.currency || (p && p.currency) || 'TRY', missing: !fi,
     payment: { method: o ? (o.paidBy === 'gift' ? 'gift' : 'card') : a.paidBy === 'card' ? 'card' : 'bank', date: paidAt },
     event: { start: p && p.start, end, text: dateText(p) }, deadline: addDays(base, 7),
   };
