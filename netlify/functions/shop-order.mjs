@@ -8,6 +8,7 @@ import { customerMail, adminMail } from './lib/shopmail.mjs';
 import data from '../../data/products.json' with { type: 'json' };
 import { limit } from './lib/guard.mjs';
 import { legalVersion, logEvidence } from './lib/evidence.mjs';
+import { readInvoice } from './lib/invoice.mjs';
 
 const json = (s, b) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -35,13 +36,16 @@ export default async (req) => {
   if (name.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || phone.replace(/\D/g, '').length < 7) return json(400, { error: 'fields' });
   if (delivery !== 'pickup' && (address.length < 8 || city.length < 2)) return json(400, { error: 'fields' });
   if (b.consent !== true) return json(400, { error: 'consent' });
+  // Fatura bilgileri zorunlu (yasal e-Arşiv için): bireysel T.C. kimlik / kurumsal unvan + VKN + vergi dairesi + fatura adresi.
+  const ri = readInvoice(b.inv || {}, name); if (ri.error) return json(400, { error: ri.error });
+  const invoice = ri.inv;
   const subtotal = items.reduce((s, i) => s + i.line, 0);
   const freeOver = data.shipping?.free_over ?? Infinity;
   const shipFee = delivery === 'pickup' || subtotal >= freeOver ? 0 : (data.shipping?.[delivery] ?? 0);
   const total = subtotal + shipFee;
   const orderId = `SH${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const summary = items.map((i) => `${i.qty}× ${i.name}${i.size ? ' (' + i.size + ')' : ''}`).join(', ');
-  const base = { orderId, type: 'shop', program: `Hediyeler: ${summary} · ${delivery === 'pickup' ? 'Elden teslim' : (delivery === 'ist' ? 'Kargo İstanbul içi: ' : 'Kargo şehir dışı: ') + address + ', ' + city}`, items, subtotal, shipping: shipFee, amount: total, currency: 'TRY', installment: 1, name, email, phone, delivery, address, city, lang, createdAt: new Date().toISOString(),
+  const base = { orderId, type: 'shop', program: `Hediyeler: ${summary} · ${delivery === 'pickup' ? 'Elden teslim' : (delivery === 'ist' ? 'Kargo İstanbul içi: ' : 'Kargo şehir dışı: ') + address + ', ' + city}`, items, invoice, subtotal, shipping: shipFee, amount: total, currency: 'TRY', installment: 1, name, email, phone, delivery, address, city, lang, createdAt: new Date().toISOString(),
     // Elektronik onay kaydı: Mesafeli Satış Sözleşmesi + Ürün Ön Bilgilendirme Formu (sürüm ve parmak iziyle)
     acceptance: { at: new Date().toISOString(), ip: req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || null, ua: String(req.headers.get('user-agent') || '').slice(0, 300), doc: 'mesafeli-satis-sozlesmesi', lang,
       texts: [legalVersion('mesafeli-satis-sozlesmesi', lang), legalVersion('urun-on-bilgilendirme', lang), legalVersion('kvkk', lang)].filter(Boolean) } };
