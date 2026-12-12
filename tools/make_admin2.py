@@ -361,6 +361,10 @@ def main():
     s = s.replace("rejected:'Reddedildi'};", "rejected:'Reddedildi', cancelled:'İptal · ödeme süresi doldu'};", 1)
     if 'value="cancelled"' not in s:
         s = s.replace('<option value="paid">Ödendi</option>', '<option value="paid">Ödendi</option><option value="cancelled">İptal · ödeme süresi doldu</option>', 1)
+    # İptaller varsayılan listede gizli; durum filtresinden "İptal" seçilince görünür. 30 gün sonra otomatik silinir.
+    s = s.replace("(q || o.status !== 'paid')", "(q || (o.status !== 'paid' && o.status !== 'cancelled'))", 1)
+    s = s.replace('<option value="">Tüm başvurular (ödenenler hariç)</option>', '<option value="">Tüm başvurular (ödenenler ve iptaller hariç)</option>', 1)
+    s = s.replace('<option value="cancelled">İptal · ödeme süresi doldu</option>', '<option value="cancelled">İptaller · 30 gün sonra otomatik silinir</option>', 1)
     s = s.replace('</head>', CSS + '</head>', 1)
     j = s.rindex('</body>')
     s = s[:j] + JS + s[j:]

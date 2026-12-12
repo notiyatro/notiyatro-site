@@ -2,13 +2,17 @@
 //  • Onaydan 24 saat sonra: bir kez ödeme hatırlatması (e-posta + izin verdiyse WhatsApp), son tarih yazılı.
 //  • Onaydan 72 saat sonra (ve hatırlatmadan en az 48 saat sonra): başvuru otomatik iptal, yer kontenjana döner;
 //    kişiye e-posta + WhatsApp ile bilgi ve "kontenjan elverdiği sürece yeniden başvurabilirsiniz" notu gider.
+//  • İptal edilen başvurular (status: cancelled) iptalden 30 gün sonra otomatik silinir; delil arşivi kalır.
 // Panelden elle gönderilen hatırlatma da sayılır (tekrar gönderilmez). AUTO_FOLLOWUP=off ile kapatılabilir.
 import { apps, tokens } from './lib/apps.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 import { waNotify } from './lib/wanotify.mjs';
+import { removeApp } from './lib/remove.mjs';
+import { logEvidence } from './lib/evidence.mjs';
 
 const H = 3600e3;
+const PURGE_AFTER = 30 * 24 * H;
 const REMIND_AFTER = 24 * H, CANCEL_AFTER = 72 * H, GRACE_AFTER_REMIND = 48 * H;
 const base = () => process.env.URL || 'https://notiyatro.com';
 const link = (a) => `${base()}${a.lang === 'en' ? '/en/payment/' : '/odeme/'}?b=${a.token}`;
@@ -19,9 +23,19 @@ export async function followup({ dry = false } = {}) {
   const store = apps();
   const { blobs } = await store.list();
   const now = Date.now(), iso = new Date(now).toISOString();
-  const out = { reminded: [], cancelled: [] };
+  const out = { reminded: [], cancelled: [], purged: [] };
   for (const b of blobs) {
     const a = await store.get(b.key, { type: 'json' }).catch(() => null);
+    if (a && a.status === 'cancelled') {
+      const at = Date.parse(a.cancelledAt || ([...(a.history || [])].reverse().find((h) => h.status === 'cancelled') || {}).at || '');
+      if (at && now - at >= PURGE_AFTER) {
+        out.purged.push({ id: a.id, name: a.name, program: a.program });
+        if (dry) continue;
+        await logEvidence('auto_delete', a.id, { reason: 'cancelled_30d', name: a.name, program: a.program, cancelledAt: new Date(at).toISOString() }, null);
+        await removeApp(a.id).catch((e) => console.error('purge', a.id, e.message));
+      }
+      continue;
+    }
     if (!a || a.status !== 'approved' || !a.token || !a.approvedAt) continue;
     const age = now - Date.parse(a.approvedAt);
     const rem = (a.reminders || [])[0];
@@ -61,7 +75,7 @@ export async function followup({ dry = false } = {}) {
 export default async () => {
   if ((process.env.AUTO_FOLLOWUP || '').toLowerCase() === 'off') return new Response('off');
   const r = await followup();
-  console.log('payment-followup', JSON.stringify({ reminded: r.reminded.map((x) => x.id), cancelled: r.cancelled.map((x) => x.id) }));
+  console.log('payment-followup', JSON.stringify({ reminded: r.reminded.map((x) => x.id), cancelled: r.cancelled.map((x) => x.id), purged: r.purged.map((x) => x.id) }));
   if (r.reminded.length || r.cancelled.length) {
     const to = process.env.ADMIN_EMAIL || 'hello@notiyatro.com';
     const line = (x) => `• ${x.name} · ${x.program} (${x.id})`;

@@ -830,7 +830,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 </div>
       <div id="v-apps">
         <div class="adm-bar">
-          <select id="ast" aria-label="Durum"><option value="">Tüm başvurular (ödenenler hariç)</option><option value="pending">Yeni başvuru</option><option value="approved">Onaylandı · ödeme bekleniyor</option><option value="overdue">24 saati geçti · hatırlatılacaklar</option><option value="payment_reported">Ödeme bildirildi</option><option value="paid">Ödendi</option><option value="cancelled">İptal · ödeme süresi doldu</option><option value="rejected">Reddedildi</option></select>
+          <select id="ast" aria-label="Durum"><option value="">Tüm başvurular (ödenenler ve iptaller hariç)</option><option value="pending">Yeni başvuru</option><option value="approved">Onaylandı · ödeme bekleniyor</option><option value="overdue">24 saati geçti · hatırlatılacaklar</option><option value="payment_reported">Ödeme bildirildi</option><option value="paid">Ödendi</option><option value="cancelled">İptaller · 30 gün sonra otomatik silinir</option><option value="rejected">Reddedildi</option></select>
           <select id="apr" aria-label="Program"><option value="">Tüm programlar</option></select>
           <input id="aq" type="search" placeholder="İsim, e-posta, telefon, başvuru no" aria-label="Ara">
           <button class="btn ghost" id="acsv" type="button">CSV indir</button>
@@ -1002,7 +1002,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
   const cardOrder = o => ORDERS.find(x => x.appId === o.id && x.status === 'paid' && (x.installment != null || x.bankCode || x.mdStatus));
   const isBank = o => o.status === 'paid' && !['card', 'gift', 'pair', 'transfer'].includes(o.paidBy) && !cardOrder(o);
   const filtered = () => { const s = APP_MODE === 'bank' ? '' : $('ast').value, p = $('apr').value, q = $('aq').value.toLowerCase();
-    return APPS.filter(o => (APP_MODE === 'bank' ? isBank(o) : (s ? (s === 'overdue' ? overdue(o) : o.status === s) : (q || o.status !== 'paid'))) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
+    return APPS.filter(o => (APP_MODE === 'bank' ? isBank(o) : (s ? (s === 'overdue' ? overdue(o) : o.status === s) : (q || (o.status !== 'paid' && o.status !== 'cancelled')))) && (!p || o.program === p) && (!q || [o.name, o.email, o.phone, o.id, o.city].join(' ').toLowerCase().includes(q))); };
   function waLink(o) {
     const msg = o.lang === 'en'
       ? `Hi ${o.name.split(' ')[0]}, your application for ${o.program} has been approved! You can complete your registration and see the payment details here: ${o.payLink}`
