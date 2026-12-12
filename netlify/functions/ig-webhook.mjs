@@ -1,10 +1,12 @@
 // Instagram: yorumda anahtar kelime ("liste", "kamp", "hediye"…) yazana DM'den bağlantı (Private Reply) ve
-// yoruma kısa herkese açık yanıt. Meta'nın resmî Instagram API'si (Instagram Login) kullanılır.
-// Netlify'da: IG_TOKEN (uzun ömürlü erişim anahtarı), IG_USER_ID, IG_APP_SECRET, IG_VERIFY_TOKEN.
+// yoruma kısa herkese açık yanıt. Meta'nın resmî Instagram API'si, Facebook "birleşik giriş" (Graph API) ile.
+// Netlify'da: IG_TOKEN (sistem kullanıcısı / sayfa erişim anahtarı), IG_USER_ID (Instagram işletme hesabı kimliği),
+// IG_PAGE_ID (bağlı Facebook sayfası; özel yanıt bu kimlikten gönderilir), IG_APP_SECRET, IG_VERIFY_TOKEN.
+// Instagram Login'li eski kurulum için IG_GRAPH=https://graph.instagram.com/v24.0 verilebilir.
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
-const G = 'https://graph.instagram.com/v24.0';
+const G = process.env.IG_GRAPH || 'https://graph.facebook.com/v24.0';
 const store = () => getStore({ name: 'instagram', consistency: 'strong' });
 const norm = (s) => String(s || '').toLocaleLowerCase('tr').replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' }[c])).replace(/[^a-z0-9\s]/g, ' ');
 const utm = (path, kw) => `https://notiyatro.com${path}${path.includes('?') ? '&' : '?'}utm_source=instagram&utm_medium=dm&utm_campaign=${kw}`;
@@ -35,7 +37,7 @@ async function onComment(v) {
   if (await store().get(seen)) return;
   await store().set(seen, '1');
   const k = KEYWORDS[kw];
-  const dm = await api(`/${me}/messages`, { recipient: { comment_id: v.id }, message: { text: k.dm(utm(k.url, kw)) } });
+  const dm = await api(`/${process.env.IG_PAGE_ID || me}/messages`, { recipient: { comment_id: v.id }, message: { text: k.dm(utm(k.url, kw)) } });
   if (dm.ok) await api(`/${v.id}/replies`, { message: PUBLIC_REPLY[Math.floor(Math.random() * PUBLIC_REPLY.length)] });
   const day = new Date().toISOString().slice(0, 10);
   const ck = `n/${day}/${kw}`; await store().set(ck, String((Number(await store().get(ck)) || 0) + 1));
