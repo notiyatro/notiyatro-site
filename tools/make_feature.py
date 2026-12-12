@@ -46,6 +46,14 @@ CSS = '''<style id="feat-css">
 @media(max-width:700px){.season>li.feat .fcd b{font-size:32px}.season>li.feat .fcd i{font-size:20px}}
 </style>'''
 
+# Telefonda ilk ekran: başlık, kısa açıklama ve butonlar önce; fotoğraf slaytı ve Socialbrands rozeti sonra.
+MCSS = ('<style id="mhero-css">@media(max-width:700px){.hero{display:flex!important;flex-direction:column;gap:22px}'
+  '.hero>div:first-child{display:flex;flex-direction:column;order:0}.hero>.slider{order:1;margin-top:4px}'
+  '.hero>div:first-child>.igseal{order:10;margin:22px 0 0}.hero>div:first-child>.kick{order:1}.hero>div:first-child>h1{order:2;margin-top:6px}'
+  '.hero>div:first-child>.lede{order:3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+  '.hero>div:first-child>.ctas{order:4}'
+  'section.band[aria-labelledby=h-hero]::before,section.band[aria-labelledby=h-hero]::after{top:auto!important;bottom:-30px!important}}</style>')
+
 def js(l):
     k, items = K[l]
     fl = ''.join(f'<span>{x}</span>' for x in items)
@@ -69,8 +77,8 @@ def main():
     for l, f in homes():
         s = f.read_text()
         if 'id="list"' not in s: continue
-        s = re.sub(r'<style id="feat-css">.*?</style>|<script id="feat-js">.*?</script>', '', s, flags=re.S)
-        s = s.replace('</head>', CSS + '</head>', 1)
+        s = re.sub(r'<style id="(?:feat|mhero)-css">.*?</style>|<script id="feat-js">.*?</script>', '', s, flags=re.S)
+        s = s.replace('</head>', CSS + MCSS + '</head>', 1)
         j = s.rindex('</body>'); s = s[:j] + js(l) + s[j:]
         f.write_text(s); n += 1
     print('feature', n)
