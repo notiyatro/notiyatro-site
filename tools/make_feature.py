@@ -80,7 +80,7 @@ NYCSS = ('<style id="ny-css">section.band[aria-labelledby=h-hero]{position:relat
   '@media(prefers-reduced-motion:reduce){.nyb,.nyb em{animation:none}}</style>')
 
 def nyjs(l):
-    return ('<script id="ny-js">(()=>{if(Date.now()>Date.parse("2027-01-10T23:59:00+03:00"))return;'
+    return ('<script id="ny-js">(()=>{if(Date.now()>=Date.parse("2027-01-07T00:00:00+03:00"))return;'
             'const h=document.querySelector(".hero>.slider");if(!h||h.querySelector(".nyb"))return;'
             f'h.insertAdjacentHTML("afterbegin",\'<div class="nyb" aria-hidden="true"><i></i><b></b><s></s><em>{NY[l]}</em></div>\')}})()</script>')
 
