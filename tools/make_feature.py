@@ -21,6 +21,10 @@ K = {  # kicker, satır
  'el': ('Χειμερινή κατασκήνωση', ['4 μέρες με διαμονή', '3 γεύματα την ημέρα', '3 εργαστήρια: υποκριτική · σκηνοθεσία · γραφή']),
 }
 CSS = '''<style id="feat-css">
+#h-sezon{text-transform:uppercase;display:inline-flex;align-items:center;gap:14px}
+#h-sezon::after{content:"";flex:none;width:clamp(30px,3vw,40px);height:clamp(30px,3vw,40px);border-radius:50%;background:#E4452F url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 5v14M6 13l6 6 6-6%27/%3E%3C/svg%3E\") center/60% no-repeat;animation:sezbob 1.6s ease-in-out infinite}
+@keyframes sezbob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){#h-sezon::after{animation:none}}
 .season>li.feat{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.35) 0 1.2px,transparent 2px) 0 0/97px 89px,radial-gradient(circle at 64% 71%,rgba(255,255,255,.22) 0 1px,transparent 1.8px) 13px 29px/131px 113px,linear-gradient(160deg,#0f2a44 0%,#17466b 55%,#1d6f8a 100%);color:#EAF6FB;border:1px solid rgba(85,216,202,.35);border-radius:22px;padding:26px 26px 24px;margin:0 0 18px;position:relative;box-shadow:0 18px 40px rgba(15,42,68,.25)}
 .season>li.feat .when,.season>li.feat h3{color:#fff}.season>li.feat .when small{color:#9fd9e6}
 .season>li.feat p,.season>li.feat .what p{color:#d5eaf2}.season>li.feat .what p b,.season>li.feat .what p strong{color:#fff}

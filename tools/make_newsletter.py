@@ -41,20 +41,20 @@ T = {
             q_ok='Η εγγραφή σου επιβεβαιώθηκε. Καλώς ήρθες! 🎭', q_out='Διαγράφηκες. Δεν θα σου ξαναστείλουμε email.', q_err='Ο σύνδεσμος δεν είναι έγκυρος ή έχει λήξει.'),
 }
 CSS = '''<style id="nl-css">
-#bulten{background:#DC7781;color:#111;padding:clamp(44px,6vw,80px) max(5vw,18px)}
+#bulten{background:#E0DBBA;color:#111;padding:clamp(44px,6vw,80px) max(5vw,18px)}
 #bulten .nlw{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 #bulten .nlk{color:#000;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 10px}
 #bulten h2{color:#000;font-size:clamp(32px,4vw,52px);line-height:1.02;margin:0 0 14px}
-#bulten .nlp{color:#1d1416;margin:0;font-size:17px;line-height:1.55;max-width:520px}
+#bulten .nlp{color:#222;margin:0;font-size:17px;line-height:1.55;max-width:520px}
 #bulten form{display:flex;flex-direction:column;gap:12px}
 #bulten .nlr{display:flex;gap:10px}
-#bulten input[type=email]{flex:1;min-width:0;min-height:54px;border-radius:999px;border:2px solid #000;background:#F2B3B8;color:#000;padding:0 22px;font:600 16px Urbanist,system-ui,sans-serif}
-#bulten input[type=email]::placeholder{color:#5a2a30}
+#bulten input[type=email]{flex:1;min-width:0;min-height:54px;border-radius:999px;border:2px solid #000;background:#F3EFD8;color:#000;padding:0 22px;font:600 16px Urbanist,system-ui,sans-serif}
+#bulten input[type=email]::placeholder{color:#6b6550}
 #bulten input[type=email]:focus{outline:3px solid #fff;outline-offset:2px;background:#fff}
 #bulten button{min-height:54px;border-radius:999px;border:2px solid #000;background:#000;color:#fff;font:800 16px Urbanist,system-ui,sans-serif;padding:0 28px;cursor:pointer}
 #bulten button:hover{background:#E4452F;border-color:#E4452F}
 #bulten button[disabled]{opacity:.6;cursor:wait}
-#bulten .nlc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#2a1c1e}
+#bulten .nlc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#333}
 #bulten .nlc input{margin-top:3px;accent-color:#000;flex:none;width:18px;height:18px}
 #bulten .nlc a{color:#000;font-weight:700}
 #bulten .nlm{min-height:20px;font-size:15px;font-weight:800;margin:0}#bulten .nlm:not(:empty){background:#fff;border-radius:14px;padding:12px 16px}

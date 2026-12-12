@@ -45,10 +45,10 @@ CSS = '''<style id="hx-css">
 .mdeck .mslogan,.mdeck .mslogan span{font-family:"Caveat",cursive!important;font-weight:600;text-transform:none;font-size:clamp(36px,4.2vw,60px);line-height:.92;color:#000}
 @media (max-width:700px){.mdeck .mslogan{font-size:34px}}
 /* WhatsApp kanalına katıl: dikkat çekici yeşil düğme, nabız halkası ve el yazısı not */
-#sezon .head a[href*="whatsapp.com/channel"]{position:relative;margin-top:34px;background:#25D366;border-color:#25D366;color:#fff;font-weight:800;padding:16px 26px;font-size:16px;box-shadow:0 12px 28px -10px rgba(37,211,102,.85);transition:transform .2s,background .2s}
-#sezon .head a[href*="whatsapp.com/channel"]:hover{background:#1dbf5a;border-color:#1dbf5a;color:#fff;transform:translateY(-2px) scale(1.03)}
-#sezon .head a[href*="whatsapp.com/channel"] svg{stroke:#fff}
-#sezon .head a[href*="whatsapp.com/channel"]::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid #25D366;animation:hxring 2.2s ease-out infinite;pointer-events:none}
+#sezon .head a[href*="whatsapp.com/channel"]{position:relative;margin-top:34px;background:#fff;border:2px solid #000;color:#000;font-weight:800;padding:16px 26px;font-size:16px;box-shadow:4px 4px 0 #000;transition:transform .2s,background .2s}
+#sezon .head a[href*="whatsapp.com/channel"]:hover{background:#F3EFD8;border-color:#000;color:#000;transform:translateY(-2px)}
+#sezon .head a[href*="whatsapp.com/channel"] svg{stroke:#25D366}
+#sezon .head a[href*="whatsapp.com/channel"]::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid #000;animation:hxring 2.2s ease-out infinite;pointer-events:none}
 #sezon .head a[href*="whatsapp.com/channel"]::before{position:absolute;right:6px;bottom:calc(100% + 4px);font-family:"Caveat",cursive;font-weight:600;font-size:23px;line-height:1;color:#E4452F;white-space:nowrap;transform:rotate(-4deg);transform-origin:right bottom;animation:hxnote 4.5s ease-in-out infinite;pointer-events:none}
 @keyframes hxring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
 :lang(tr) #sezon .head a[href*="whatsapp.com/channel"]::before{content:"yeni atölyeler ilk burada! ↓"}
