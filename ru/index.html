@@ -659,6 +659,14 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 .season>li.feat a:not(.btn){color:#9fd9e6}
 .season>li.feat .info{color:#000}
 @media(max-width:700px){.season>li.feat{padding:20px 18px}}
+.season>li.feat .fhead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px}
+.season>li.feat .fk{margin:0}
+.season>li.feat .fdate{display:block;margin:2px 0 10px;font:800 clamp(26px,3.4vw,38px)/1 "BG Bricolage","Bricolage Grotesque",Urbanist,system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-transform:uppercase}
+.season>li.feat .fcd{flex:none;display:inline-flex;align-items:center;gap:8px;background:#E6F6F8;color:#0f2a44;border-radius:14px;padding:8px 14px 8px 12px;transform:rotate(2deg);box-shadow:0 8px 20px rgba(0,0,0,.18);-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.season>li.feat .fcd i{font:600 24px/1 "BG Caveat","Caveat","Segoe Print",cursive;font-style:normal;color:#1d9e94}
+.season>li.feat .fcd b{font:800 40px/1 "BG Bricolage","Bricolage Grotesque",Urbanist,system-ui,sans-serif;color:#0f2a44}
+.season>li.feat .fcd em{font:700 13px/1.05 Gilroy,system-ui,sans-serif;font-style:normal;color:#3d6a80;text-transform:uppercase;letter-spacing:.04em;max-width:70px}
+@media(max-width:700px){.season>li.feat .fcd b{font-size:32px}.season>li.feat .fcd i{font-size:20px}}
 </style></head>
 <body>
 
@@ -1225,5 +1233,5 @@ function close(){el.classList.remove('on');mark();document.removeEventListener('
 function esc(e){if(e.key==='Escape')close()}
 function open(){if(seen()||el.classList.contains('on'))return;last=document.activeElement;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');setTimeout(function(){x&&x.focus()},60)}
 el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('.bgno')){try{localStorage.setItem(D,today())}catch(_){}close()}else if(e.target.closest('a'))mark()});
-if(!seen())setTimeout(open,1500)})();</script><script id="feat-js">(()=>{const L=document.getElementById("list");if(!L)return;const run=()=>{const li=document.getElementById("p-isc-winter-2027");if(!li||li.classList.contains("feat"))return;li.classList.add("feat");L.insertBefore(li,L.firstElementChild);const w=li.querySelector(".what");if(w&&!w.querySelector(".fk")){w.insertAdjacentHTML("afterbegin",'<span class="fk">Лагерь сезона</span>');const p=w.querySelector("p");p&&p.insertAdjacentHTML("afterend",'<div class="fl"><span>4 дня с проживанием</span><span>Трёхразовое питание</span><span>3 мастерские: актёрское мастерство · режиссура · драматургия</span></div>')}};run();new MutationObserver(run).observe(L,{childList:true})})()</script></body>
+if(!seen())setTimeout(open,1500)})();</script><script id="feat-js">(()=>{const L=document.getElementById("list");if(!L)return;const run=()=>{const li=document.getElementById("p-isc-winter-2027");if(!li||li.classList.contains("feat"))return;li.classList.add("feat");L.insertBefore(li,L.firstElementChild);const w=li.querySelector(".what");if(w&&!w.querySelector(".fk")){const d=Math.ceil((Date.parse("2027-01-28T00:00:00+03:00")-Date.now())/864e5);const cd=d>0?'<span class="fcd"><i>Осталось</i><b>'+d+'</b><em>дн.</em></span>':"";w.insertAdjacentHTML("afterbegin",'<div class="fhead"><span class="fk">Зимний лагерь</span>'+cd+'</div><span class="fdate">28–31 января 2027</span>');const p=w.querySelector("p");p&&p.insertAdjacentHTML("afterend",'<div class="fl"><span>4 дня с проживанием</span><span>Трёхразовое питание</span><span>3 мастерские: актёрское мастерство · режиссура · драматургия</span></div>')}};run();new MutationObserver(run).observe(L,{childList:true})})()</script></body>
 </html>
