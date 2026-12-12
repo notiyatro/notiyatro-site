@@ -643,6 +643,20 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 @media(max-width:600px){#bgpop .bgw{grid-template-columns:1fr;gap:6px}#bgpop .bgw div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px}#bgpop .bgw span{margin:0;text-align:right}}
 #bgpop .bgwt,#bgpop .bgw b,#bgpop .bgw span,#bgpop .bgi,#bgpop .bgi span{font-family:"BG Bricolage",Urbanist,system-ui,sans-serif!important}
 @media(prefers-reduced-motion:reduce){#bgpop,#bgpop .bgbox{transition:none!important}}
+</style><style id="feat-css">
+.season>li.feat{background:#000;color:#F3EFD8;border:0;border-radius:22px;padding:26px 26px 24px;margin:0 0 18px;position:relative;box-shadow:8px 8px 0 #E4452F}
+.season>li.feat .when,.season>li.feat .when small,.season>li.feat h3,.season>li.feat p,.season>li.feat .what p{color:#F3EFD8}
+.season>li.feat .when{color:#fff}.season>li.feat .when small{opacity:.7}
+.season>li.feat .tag{border-color:rgba(243,239,216,.55);color:#F3EFD8;background:transparent}.season>li.feat .tag.camp{background:#55D8CA;border-color:#55D8CA;color:#000}
+.season>li.feat h3{font-size:clamp(24px,3vw,32px)}
+.season>li.feat .btn.ghost{border-color:#F3EFD8;color:#F3EFD8;background:transparent}.season>li.feat .btn.ghost .chev{border-color:#F3EFD8}
+.season>li.feat .btn.solid{background:#E4452F;border-color:#E4452F;color:#fff}
+.season>li.feat .fk{display:block;margin:0 0 10px;font:800 13px/1 "Trim Web",Gilroy,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#E4452F}
+.season>li.feat .fl{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 0}
+.season>li.feat .fl span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(243,239,216,.12);font:700 13px Gilroy,system-ui,sans-serif;color:#F3EFD8}
+.season>li.feat .fl span::before{content:"✓";color:#55D8CA;font-weight:900}
+.season>li.feat .info{color:#000}
+@media(max-width:700px){.season>li.feat{padding:20px 18px;box-shadow:5px 5px 0 #E4452F}}
 </style></head>
 <body>
 
@@ -1209,5 +1223,5 @@ function close(){el.classList.remove('on');mark();document.removeEventListener('
 function esc(e){if(e.key==='Escape')close()}
 function open(){if(seen()||el.classList.contains('on'))return;last=document.activeElement;el.classList.add('on');document.addEventListener('keydown',esc);var x=el.querySelector('.bgx');setTimeout(function(){x&&x.focus()},60)}
 el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bgx'))close();else if(e.target.closest('.bgno')){try{localStorage.setItem(D,today())}catch(_){}close()}else if(e.target.closest('a'))mark()});
-if(!seen())setTimeout(open,1500)})();</script></body>
+if(!seen())setTimeout(open,1500)})();</script><script id="feat-js">(()=>{const L=document.getElementById("list");if(!L)return;const run=()=>{const li=document.getElementById("p-isc-winter-2027");if(!li||li.classList.contains("feat"))return;li.classList.add("feat");L.insertBefore(li,L.firstElementChild);const w=li.querySelector(".what");if(w&&!w.querySelector(".fk")){w.insertAdjacentHTML("afterbegin",'<span class="fk">Лагерь сезона</span>');const p=w.querySelector("p");p&&p.insertAdjacentHTML("afterend",'<div class="fl"><span>4 дня с проживанием</span><span>Трёхразовое питание</span><span>3 мастерские: актёрское мастерство · режиссура · драматургия</span></div>')}};run();new MutationObserver(run).observe(L,{childList:true})})()</script></body>
 </html>
