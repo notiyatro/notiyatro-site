@@ -5,10 +5,12 @@ import { T as M } from './lib/templates.mjs';
 import { removeApp } from './lib/remove.mjs';
 import { waNotify } from './lib/wanotify.mjs';
 import { logEvidence } from './lib/evidence.mjs';
+import { actorLabel } from './lib/adminauth.mjs';
 
 
 export default async (req) => {
   const denied = await adminGate(req); if (denied) return denied;
+  const P = actorLabel(req);
   const store = apps();
   if (req.method === 'GET') {
     const { blobs } = await store.list();
@@ -33,14 +35,14 @@ export default async (req) => {
     const a = await store.get(clean(b.id, 40), { type: 'json' });
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
-    if (['transfer', 'setPayment', 'paid', 'pairPaid', 'consentRequest', 'approve', 'reject', 'waTransferred'].includes(action)) await logEvidence('admin_' + action, a.id, { action, by: 'panel', body: { ...b, id: undefined }, before: { status: a.status, paidBy: a.paidBy || null, amountDue: a.amountDue || null } }, req);
+    if (['transfer', 'setPayment', 'paid', 'pairPaid', 'consentRequest', 'approve', 'reject', 'waTransferred'].includes(action)) await logEvidence('admin_' + action, a.id, { action, by: P, body: { ...b, id: undefined }, before: { status: a.status, paidBy: a.paidBy || null, amountDue: a.amountDue || null } }, req);
     // Önceki kayıttan aktarım: ödeme daha önce yapılmış; kayıt "ödendi" olur, onay e-postası (gerekirse sözleşme bağlantısıyla) gider.
     if (action === 'transfer') {
       if (a.status === 'paid') return json(409, { error: 'already_paid' });
       const now = new Date().toISOString();
       if (!a.token) { a.token = newToken(); await tokens().set(a.token, a.id); }
       Object.assign(a, { status: 'paid', paidAt: now, paidBy: 'transfer', transferNote: clean(b.note || '', 200) || null });
-      a.history = [...(a.history || []), { at: now, status: 'paid', by: 'panel · önceki kayıttan aktarıldı' }];
+      a.history = [...(a.history || []), { at: now, status: 'paid', by: `${P} · önceki kayıttan aktarıldı` }];
       const needConsent = !(a.consent && a.consent.at);
       const ok = b.notify === false ? false : await sendMail(a.email, M.transferred(a, needConsent ? consentLink(req, a) : null)).catch(() => false);
       if (ok) { a.mails = [...(a.mails || []), { at: now, type: 'transfer' }]; if (needConsent) a.consentRequests = [...(a.consentRequests || []), { at: now, mail: true }]; }
@@ -56,7 +58,7 @@ export default async (req) => {
       const amt = Math.max(0, Math.round(Number(b.amount) * 100) / 100 || 0);
       Object.assign(a, { status: 'paid', paidAt: a.paidAt || now, paidBy: by, amountDue: amt || a.amountDue || null, paymentNote: clean(b.note || '', 200) || a.paymentNote || null });
       if (b.partnerName) Object.assign(a, { pair: true, partner: { ...(a.partner || {}), name: clean(b.partnerName, 100) } });
-      a.history = [...(a.history || []), { at: now, status: 'paid', by: `panel · ödeme kaydı: ${by === 'bank' ? 'havale' : by}${amt ? ' ' + amt + ' TL' : ''}` }];
+      a.history = [...(a.history || []), { at: now, status: 'paid', by: `${P} · ödeme kaydı: ${by === 'bank' ? 'havale' : by}${amt ? ' ' + amt + ' TL' : ''}` }];
       await store.setJSON(a.id, a);
       return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null } });
     }
@@ -89,10 +91,10 @@ export default async (req) => {
       const notify = b.notify !== false;
       payer.pair = true; payer.partnerAppId = a.id; payer.seats = 1;
       payer.partner = { name: a.name, email: a.email, phone: a.phone, appId: a.id };
-      payer.history = [...(payer.history || []), { at: now, status: 'paid', by: `panel · Birlikte Gel ${a.name} bağlandı` }];
+      payer.history = [...(payer.history || []), { at: now, status: 'paid', by: `${P} · Birlikte Gel ${a.name} bağlandı` }];
       await store.setJSON(payer.id, payer);
       Object.assign(a, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: payer.id, program: payer.program || a.program });
-      a.history = [...(a.history || []), { at: now, status: 'paid', by: `panel · Birlikte Gel · ${payer.name} ödedi` }];
+      a.history = [...(a.history || []), { at: now, status: 'paid', by: `${P} · Birlikte Gel · ${payer.name} ödedi` }];
       let mailed = false, waSent = false;
       if (notify) { mailed = await sendMail(a.email, M.paid(a)).catch(() => false); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
       if (mailed) a.mails = [...(a.mails || []), { at: now, type: 'paid' }];
@@ -118,7 +120,7 @@ export default async (req) => {
     if (!map[action]) return json(400, { error: 'action' });
     a.status = map[action];
     if (typeof b.note === 'string') a.note = clean(b.note, 500);
-    a.history = [...(a.history || []), { at: now, status: a.status, by: 'panel' }];
+    a.history = [...(a.history || []), { at: now, status: a.status, by: P }];
     let mailed = false, waSent = false;
     const notify = b.notify !== false;
     if (action === 'approve') {
@@ -129,7 +131,7 @@ export default async (req) => {
     if (action === 'reject' && notify) { mailed = await sendMail(a.email, M.rejected(a)); if ((waSent = await waNotify(a, 'rejected'))) a.waSent = [...(a.waSent || []), { at: now, type: 'rejected' }]; }
     if (action === 'paid') {
       a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
-      if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, 'panel · Birlikte Gel'); if (p && notify) { await sendMail(p.email, M.paid(p)).catch(() => {}); await requestPartnerConsent(req, p, a.name, sendMail, M).catch(() => {}); } }
+      if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, `${P} · Birlikte Gel`); if (p && notify) { await sendMail(p.email, M.paid(p)).catch(() => {}); await requestPartnerConsent(req, p, a.name, sendMail, M).catch(() => {}); } }
     }
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];
     await store.setJSON(a.id, a);

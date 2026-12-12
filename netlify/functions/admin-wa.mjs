@@ -3,6 +3,7 @@ import { adminGate } from './lib/apps.mjs';
 import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate } from './lib/wa.mjs';
 import { templateDefs } from './lib/wanotify.mjs';
 import { botReady, teachText } from './lib/wabot.mjs';
+import { actorLabel } from './lib/adminauth.mjs';
 
 const cleanId = (v) => userKey(v);
 const summary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt, lastText: c.lastText, lastDir: c.lastDir, unread: c.unread || 0,
@@ -48,7 +49,7 @@ export default async (req) => {
     const text = String(b.text || '').trim().slice(0, 4000);
     if (!text) return json(400, { error: 'text' });
     if (!windowOpen(c)) return json(409, { error: 'window_closed' });
-    const r = await sendText(id, text, 'panel');
+    const r = await sendText(id, text, actorLabel(req));
     if (!r.ok) return json(502, { error: r.error, detail: r.detail });
     const n = await getChat(id);
     n.pausedUntil = new Date(Date.now() + 1 * 3600e3).toISOString(); n.unread = 0;

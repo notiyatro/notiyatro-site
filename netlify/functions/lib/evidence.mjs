@@ -2,6 +2,7 @@
 // Başvuru ya da sipariş panelden silinse bile bu kayıtlar kalır. Her kayıt kendi SHA-256 özetini taşır.
 import { getStore } from '@netlify/blobs';
 import crypto from 'node:crypto';
+import { actorOf } from './adminauth.mjs';
 import versions from '../../../data/legal-versions.json' with { type: 'json' };
 
 export const evidence = () => getStore({ name: 'evidence', consistency: 'strong' });
@@ -24,7 +25,8 @@ export function legalBundle(kind, lang) {
 export async function logEvidence(kind, ref, data, req) {
   try {
     const at = new Date().toISOString();
-    const rec = { kind, ref: ref || null, at, data,
+    const who = actorOf(req);
+    const rec = { kind, ref: ref || null, at, data, ...(who ? { actor: who.name } : {}),
       ip: req ? (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || null) : null,
       ua: req ? String(req.headers.get('user-agent') || '').slice(0, 300) : null };
     rec.sha256 = sha(JSON.stringify(rec));

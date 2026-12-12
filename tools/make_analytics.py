@@ -52,7 +52,7 @@ setTimeout(()=>api("/api/admin/analytics?days=1").then(r=>r.ok&&r.json()).then(d
 
 # "Beni hatırla": şifre değil, sunucunun verdiği 30 günlük imzalı oturum jetonu bu tarayıcıda saklanır.
 KEEP_HEAD = ('<script id="keep-head">try{if(!sessionStorage.getItem("no_adm")){const k=localStorage.getItem("no_adm_keep");'
-  'if(k&&/^nt1\\./.test(k))sessionStorage.setItem("no_adm",k)}}catch(_){}</script>')
+  'if(k&&/^nt[12]\\./.test(k))sessionStorage.setItem("no_adm",k)}}catch(_){}</script>')
 KEEP_JS = (r'''<script id="keep-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P||!L)return;
 const drop=()=>{try{localStorage.removeItem("no_adm_keep")}catch(_){}};
 const renew=()=>{let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)return;

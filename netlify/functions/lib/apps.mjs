@@ -7,6 +7,7 @@ import data from '../../../data/programs.json' with { type: 'json' };
 export const apps = () => getStore({ name: 'applications', consistency: 'strong' });
 export const tokens = () => getStore({ name: 'app-tokens', consistency: 'strong' });
 export const program = (id) => data.programs.find((p) => p.id === id);
+import { parseToken, userOf, getUser, legacyOff, setActor } from './adminauth.mjs';
 export const newToken = () => crypto.randomBytes(18).toString('base64url');
 export const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 export const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f<>]/g, '').trim().slice(0, max);
@@ -19,6 +20,7 @@ export function adminRole(req) {
   if (!got) return false;
   const owner = (process.env.ADMIN_PASSWORD || '').trim();
   const team = (process.env.ADMIN_PASSWORD_TEAM || '').trim();
+  if (got.startsWith('nt2.')) { const t = parseToken(got); return t ? userOf(t.email).role : false; }
   if (got.startsWith('nt1.')) return sessionRole(got, owner, team);
   if (owner.length >= 10 && same(owner, got)) return 'owner';
   if (team.length >= 10 && team !== owner && same(team, got)) return 'team';
@@ -44,7 +46,20 @@ export const authorized = (req) => !!adminRole(req);
 // Yönetim uçları için kapı: kilitliyse 429, şifre yanlışsa 401 (ve hatalı deneme sayılır), doğruysa null.
 export async function adminGate(req, { ownerOnly = false } = {}) {
   if (await adminLocked(req)) return tooMany();
-  const role = adminRole(req);
+  let role = adminRole(req);
+  if (role) {
+    const got = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+    if (got.startsWith('nt2.')) {
+      // Kişiye özel oturum: "tüm oturumları kapat" ile geçersiz kılınmış mı?
+      const t = parseToken(got), rec = t && await getUser(t.email);
+      if (!rec || !rec.hash || (rec.sv || 0) !== t.sv) return json(401, { error: 'session_revoked' });
+      const u = userOf(t.email); setActor(req, { email: u.email, name: u.name, role: u.role });
+    } else {
+      // Eski ortak şifre / eski oturum: kişiye özel girişe geçildiyse artık kabul edilmez.
+      if (await legacyOff()) { role = false; await adminFailed(req); return json(401, { error: 'legacy_off' }); }
+      setActor(req, { email: null, name: role === 'owner' ? 'Sahip (ortak şifre)' : 'Ekip (ortak şifre)', role });
+    }
+  }
   if (role === 'owner' || (role === 'team' && !ownerOnly)) return null;
   if (role === 'team') return json(403, { error: 'owner_only' });
   await adminFailed(req);
