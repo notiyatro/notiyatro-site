@@ -6,7 +6,9 @@
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
-const G = process.env.IG_GRAPH || 'https://graph.facebook.com/v24.0';
+// Instagram kullanıcı anahtarı (IGAA…) graph.instagram.com'da, sayfa / sistem kullanıcısı anahtarı graph.facebook.com'da çalışır.
+const igToken = () => String(process.env.IG_TOKEN || '').startsWith('IG');
+const G = process.env.IG_GRAPH || (igToken() ? 'https://graph.instagram.com/v24.0' : 'https://graph.facebook.com/v24.0');
 const store = () => getStore({ name: 'instagram', consistency: 'strong' });
 const norm = (s) => String(s || '').toLocaleLowerCase('tr').replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' }[c])).replace(/[^a-z0-9\s]/g, ' ');
 const utm = (path, kw) => `https://notiyatro.com${path}${path.includes('?') ? '&' : '?'}utm_source=instagram&utm_medium=dm&utm_campaign=${kw}`;
@@ -37,7 +39,7 @@ async function onComment(v) {
   if (await store().get(seen)) return;
   await store().set(seen, '1');
   const k = KEYWORDS[kw];
-  const dm = await api(`/${process.env.IG_PAGE_ID || me}/messages`, { recipient: { comment_id: v.id }, message: { text: k.dm(utm(k.url, kw)) } });
+  const dm = await api(`/${(!igToken() && process.env.IG_PAGE_ID) || me}/messages`, { recipient: { comment_id: v.id }, message: { text: k.dm(utm(k.url, kw)) } });
   if (dm.ok) await api(`/${v.id}/replies`, { message: PUBLIC_REPLY[Math.floor(Math.random() * PUBLIC_REPLY.length)] });
   const day = new Date().toISOString().slice(0, 10);
   const ck = `n/${day}/${kw}`; await store().set(ck, String((Number(await store().get(ck)) || 0) + 1));
