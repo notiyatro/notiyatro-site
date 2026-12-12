@@ -48,8 +48,8 @@ const SERVICE = { gift: 'Hediye Çeki Bedeli', atolye: 'Kısa Süreli Eğitim ve
 
 async function source(ref) {
   if (ref.kind === 'order') {
-    const o = await orders().get(ref.id, { type: 'json' }); if (!o || o.status !== 'paid') return null;
-    // Hediye çekiyle kısmen ödenen kayıt: çekin faturası satın alındığında kesildi; burada yalnızca kalan tutar faturalanır.
+    const o = await orders().get(ref.id, { type: 'json' }); if (!o || o.status !== 'paid' || o.type === 'gift') return null;
+    // Hediye çeki satışı avanstır, faturası kesilmez; çek kullanıldığında atölye/kampın tamamı katılımcı adına faturalanır.
     if (o.giftUsed === undefined && o.code && o.discount > 0) { const c = await codes().get(o.code, { type: 'json' }).catch(() => null); o.giftUsed = c && c.type === 'gift' ? o.discount : 0; }
     return { o };
   }
@@ -69,19 +69,20 @@ function prepare({ o, a }) {
     : { kind: 'ind', id: fi.foreign ? '11111111111' : fi.tckn, name: fi.name, foreign: !!fi.foreign })
     : { kind: 'ind', id: '', name: guardian ? guardian.name : r.name };
   Object.assign(buyer, { street: fi ? fi.address : (o && o.address) || '', district: fi ? fi.district : '', city: fi ? fi.city : (o && o.city) || r.city || '', country: fi ? fi.country : 'Türkiye', countryCode: fi ? fi.countryCode : 'TR', email: (guardian && guardian.email) || r.email || '', phone: (guardian && guardian.phone) || r.phone || '' });
-  const amount = Number(o ? o.amount : a.amountDue) || 0;
+  const giftPart = (o && o.giftUsed) || 0;
+  const amount = Math.round(((Number(o ? o.amount : a.amountDue) || 0) + giftPart) * 100) / 100;
   const title = type === 'shop' ? 'NO Tiyatro Hediyeler' : type === 'gift' ? 'NO Tiyatro' : (p && p.title && p.title.tr) || String(r.program || '').split(' · ')[0];
   const lines = type === 'shop' && Array.isArray(o.items)
     ? [{ name: `NO Tiyatro Hediyeler: ${o.items.map((i) => `${i.qty || 1} x ${i.name || i.title || i.id}`).join(', ')}`, total: amount, vatRate: 20 }]
     : [{ name: `${title} ${SERVICE[type] || SERVICE.atolye}`, total: amount, vatRate: (p && p.vat) || 20 }];
   const label = type === 'kamp' ? 'Kamp' : type === 'uyelik' ? 'Üyelik' : 'Atölye';
   const money = (n) => Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL';
-  const gift = o && o.giftUsed > 0 ? [`Hediye çeki ile ödenen: ${money(o.giftUsed)} (hediye çeki faturası satın alındığında ayrıca düzenlenmiştir). Bu faturada kalan tutar faturalandırılmıştır.`] : [];
+  const gift = giftPart > 0 ? [`Bu tutarın ${money(giftPart)} kısmı NO Tiyatro hediye çeki ile ödenmiştir.`] : [];
   const notes = type === 'shop' || type === 'gift' ? [`Sipariş No: ${o.orderId}`, ...gift] : [`${label} Adı: ${title}`, ...(dateText(p) && type !== 'uyelik' ? [`${label} Tarihleri: ${dateText(p)}`] : []), `${label} Katılımcısı: ${participant}`, ...gift];
   return {
     ref: o ? { kind: 'order', id: o.orderId } : { kind: 'app', id: a.id },
     type, title, giftUsed: (o && o.giftUsed) || 0, delivery: o && o.delivery || null, buyer, lines, notes, lang: r.lang === 'en' ? 'en' : 'tr', currency: r.currency || (p && p.currency) || 'TRY', missing: !fi,
-    payment: { method: o ? (o.paidBy === 'gift' ? 'gift' : 'card') : a.paidBy === 'card' ? 'card' : 'bank', date: paidAt },
+    payment: { method: o ? (o.paidBy === 'gift' ? 'gift' : giftPart > 0 ? 'card+gift' : 'card') : a.paidBy === 'card' ? 'card' : 'bank', date: paidAt },
     event: { start: p && p.start, end, text: dateText(p) }, deadline: addDays(base, 7),
   };
 }
@@ -167,7 +168,7 @@ export default async (req) => {
   const last = all.filter((i) => typeof i.no === 'string' && i.no.startsWith(serie) && i.status !== 'failed').reduce((m, i) => Math.max(m, Number(i.no.slice(7)) || 0), 0);
   const docNo = serie + String(last + 1).padStart(9, '0');
   const now = now0, uuid = crypto.randomUUID().toUpperCase(), id = `F${Date.now().toString(36).toUpperCase()}${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-  const ublArgs = { no: docNo, uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: base.payment.method === 'bank' ? '42' : '48', date: base.payment.date, note: base.payment.method === 'bank' ? 'Havale/EFT' : 'Kredi kartı (notiyatro.com, Akbank Tosla)' } };
+  const ublArgs = { no: docNo, uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: { bank: '42', gift: '1' }[base.payment.method] || '48', date: base.payment.date, note: { bank: 'Havale/EFT', gift: 'NO Tiyatro hediye çeki', 'card+gift': 'Kredi kartı (notiyatro.com, Akbank Tosla) ve NO Tiyatro hediye çeki' }[base.payment.method] || 'Kredi kartı (notiyatro.com, Akbank Tosla)' } };
   let ubl = buildEArchive(ublArgs);
   const total = form.lines.reduce((s, l) => s + l.total, 0), vat = form.lines.reduce((s, l) => s + (l.total - Math.round(l.total / (1 + l.vatRate / 100) * 100) / 100), 0);
   const rec = { id, no: docNo, ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, title: base.title, kind: base.type, category: CATEGORY[base.type] || 'program', delivery: base.delivery, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
