@@ -1855,7 +1855,7 @@ KAT.opts=o;if(!KAT.sel||!seen.has(KAT.sel)){const last=KAT.lists.slice().sort((a
 const katList=()=>KAT.lists.find(L=>L.key===KAT.sel)||{key:KAT.sel,label:(KAT.opts.find(x=>x.k===KAT.sel)||{}).l||KAT.sel,days:2,people:[]};
 async function katPost(body){const L=katList();const r=await fetch("/api/admin/roster",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({key:L.key,label:L.label,...body})});const d=await r.json().catch(()=>({}));if(!r.ok){alert(d.error||"Kaydedilemedi.");return null}const i=KAT.lists.findIndex(x=>x.key===d.list.key);if(i<0)KAT.lists.push(d.list);else KAT.lists[i]=d.list;return d.list}
 function katDraw(){const L=katList(),ALL=(L.people||[]).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"tr")),N=ALL.length,D=L.days||2;
-const ivOf=p=>{const n=knorm(p.name);return KAT.inv.filter(i=>knorm(i.name)===n&&(!i.prog||(i.prog.id==="diger"?"diger:"+i.prog.label:i.prog.id)===L.key))};
+const ivOf=p=>{const n=knorm(p.name);return KAT.inv.filter(i=>(knorm(i.name)===n||(n.includes(" ")&&(" "+knorm(i.name)+" ").includes(" "+n+" ")))&&(!i.prog||(i.prog.id==="diger"?"diger:"+i.prog.label:i.prog.id)===L.key))};
 const miss=p=>(p.days||[]).some(v=>v===false)||p.cert==="no";
 const cnt=j=>ALL.filter(p=>(p.days||[])[j]===true).length,cy=ALL.filter(p=>p.cert==="yes").length;
 const F=KAT.f||"all",Q=knorm(KAT.q||"");const P=ALL.filter(p=>(F==="all"||(F==="miss"&&miss(p))||(F==="noinv"&&!ivOf(p).length))&&(!Q||knorm(p.name).includes(Q)));
