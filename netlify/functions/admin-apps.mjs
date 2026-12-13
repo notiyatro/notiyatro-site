@@ -36,6 +36,16 @@ export default async (req) => {
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
     if (['transfer', 'setPayment', 'paid', 'pairPaid', 'consentRequest', 'approve', 'reject', 'waTransferred'].includes(action)) await logEvidence('admin_' + action, a.id, { action, by: P, body: { ...b, id: undefined }, before: { status: a.status, paidBy: a.paidBy || null, amountDue: a.amountDue || null } }, req);
+    // Bu başvuruya özel son ödeme tarihi (72 saat kuralının yerine geçer). until: ISO tarih-saat ya da boş (kaldır).
+    if (action === 'payUntil') {
+      const t = b.until ? Date.parse(b.until) : 0;
+      if (b.until && !t) return json(400, { error: 'bad_date' });
+      a.payUntil = t ? new Date(t).toISOString() : null;
+      a.history = [...(a.history || []), { at: now, status: a.status, by: `${P} · ${t ? 'özel son ödeme tarihi ' + new Date(t).toISOString() : 'özel son ödeme tarihi kaldırıldı'}` }];
+      await logEvidence('admin_payUntil', a.id, { by: P, until: a.payUntil }, req).catch(() => {});
+      await store.setJSON(a.id, a);
+      return json(200, { ok: true, payUntil: a.payUntil });
+    }
     // Önceki kayıttan aktarım: ödeme daha önce yapılmış; kayıt "ödendi" olur, onay e-postası (gerekirse sözleşme bağlantısıyla) gider.
     if (action === 'transfer') {
       if (a.status === 'paid') return json(409, { error: 'already_paid' });

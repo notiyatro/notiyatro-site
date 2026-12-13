@@ -39,6 +39,24 @@ export async function followup({ dry = false } = {}) {
     if (!a || a.status !== 'approved' || !a.token || !a.approvedAt) continue;
     const age = now - Date.parse(a.approvedAt);
     const rem = (a.reminders || [])[0];
+    // Panelden bu başvuruya özel son ödeme tarihi verildiyse (a.payUntil) 72 saat kuralı yerine o geçerli.
+    const until = a.payUntil ? Date.parse(a.payUntil) : 0;
+    if (until && now < until) {
+      if (!rem && age >= REMIND_AFTER && until - now <= 36 * H) {
+        const deadline = new Date(until).toISOString();
+        out.reminded.push({ id: a.id, name: a.name, program: a.program, deadline });
+        if (dry) continue;
+        const hon = honOf(a);
+        const mailed = await sendMail(a.email, M.reminder(a, link(a), hon, deadline)).catch(() => false);
+        const wa = await waNotify(a, 'reminder', { link: link(a), hon });
+        a.reminders = [{ at: iso, mail: !!mailed, wa: !!wa, hon, auto: true, deadline }];
+        if (mailed) a.mails = [...(a.mails || []), { at: iso, type: 'reminder' }];
+        if (wa) a.waSent = [...(a.waSent || []), { at: iso, type: 'reminder' }];
+        a.history = [...(a.history || []), { at: iso, status: 'approved', by: `otomatik · ödeme hatırlatması (son tarih ${deadline})` }];
+        await store.setJSON(a.id, a);
+      }
+      continue;
+    }
     if (!rem && age >= REMIND_AFTER) {
       const deadline = new Date(Math.max(Date.parse(a.approvedAt) + CANCEL_AFTER, now + GRACE_AFTER_REMIND)).toISOString();
       out.reminded.push({ id: a.id, name: a.name, program: a.program, deadline });
@@ -53,14 +71,14 @@ export async function followup({ dry = false } = {}) {
       await store.setJSON(a.id, a);
       continue;
     }
-    if (rem && age >= CANCEL_AFTER && now - Date.parse(rem.at) >= GRACE_AFTER_REMIND) {
+    if (until ? now >= until : rem && age >= CANCEL_AFTER && now - Date.parse(rem.at) >= GRACE_AFTER_REMIND) {
       out.cancelled.push({ id: a.id, name: a.name, program: a.program });
       if (dry) continue;
       const hon = honOf(a);
       a.status = 'cancelled';
       a.cancelledAt = iso;
       a.cancelReason = 'payment_timeout';
-      a.history = [...(a.history || []), { at: iso, status: 'cancelled', by: 'otomatik · 72 saat içinde ödeme yapılmadı' }];
+      a.history = [...(a.history || []), { at: iso, status: 'cancelled', by: until ? 'otomatik · özel son ödeme tarihine kadar ödeme yapılmadı' : 'otomatik · 72 saat içinde ödeme yapılmadı' }];
       const mailed = await sendMail(a.email, M.expired(a, hon, applyUrl(a))).catch(() => false);
       const wa = await waNotify(a, 'expired', { hon });
       if (mailed) a.mails = [...(a.mails || []), { at: iso, type: 'expired' }];

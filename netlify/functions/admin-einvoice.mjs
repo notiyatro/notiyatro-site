@@ -45,7 +45,7 @@ export function eventEnd(p) {
 }
 const dateText = (p) => String((p && p.date && p.date.tr) || '').split('·')[0].trim();
 const CATEGORY = { atolye: 'program', kamp: 'program', uyelik: 'membership', shop: 'shop', gift: 'giftcard' };
-const SERVICE = { gift: 'Hediye Çeki Bedeli', atolye: 'Kısa Süreli Eğitim ve Organizasyon Hizmet Bedeli', kamp: 'Kamp Eğitim ve Organizasyon Hizmet Bedeli', uyelik: 'Sanat Kulübü Üyelik Bedeli' };
+const SERVICE = { gift: 'Hediye Çeki Bedeli', atolye: 'Atölye Eğitim ve Organizasyon Hizmet Bedeli', kamp: 'Atölye Eğitim ve Organizasyon Hizmet Bedeli', uyelik: 'Sanat Kulübü Üyelik Bedeli' };
 
 async function source(ref) {
   if (ref.kind === 'order') {
@@ -75,7 +75,7 @@ function prepare({ o, a }) {
   const title = type === 'shop' ? 'NO Tiyatro Hediyeler' : type === 'gift' ? 'NO Tiyatro' : (p && p.title && p.title.tr) || String(r.program || '').split(' · ')[0];
   const lines = type === 'shop' && Array.isArray(o.items)
     ? [{ name: `NO Tiyatro Hediyeler: ${o.items.map((i) => `${i.qty || 1} x ${i.name || i.title || i.id}`).join(', ')}`, total: amount, vatRate: 20 }]
-    : [{ name: `${title} ${SERVICE[type] || SERVICE.atolye}`, total: amount, vatRate: (p && p.vat) || 20 }];
+    : [{ name: type === 'atolye' || type === 'kamp' || !type ? SERVICE.atolye : `${title} ${SERVICE[type] || SERVICE.atolye}`, total: amount, vatRate: (p && p.vat) || 20 }];
   const label = type === 'kamp' ? 'Kamp' : type === 'uyelik' ? 'Üyelik' : 'Atölye';
   const money = (n) => Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL';
   const gift = giftPart > 0 ? [`Bu tutarın ${money(giftPart)} kısmı NO Tiyatro hediye çeki ile ödenmiştir.`] : [];
@@ -101,7 +101,7 @@ function prepareManual(m) {
   const label = type === 'kamp' ? 'Kamp' : 'Atölye', text = clean(m.eventText, 80), part = clean(m.participant, 200);
   return {
     ref: null, type, title, giftUsed: 0, delivery: null, buyer: { country: 'Türkiye', countryCode: 'TR' },
-    lines: [{ name: `${title} ${SERVICE[type]}`, total: amount, vatRate: 20 }],
+    lines: [{ name: SERVICE[type] || SERVICE.atolye, total: amount, vatRate: 20 }],
     notes: [`${label} Adı: ${title}`, ...(text ? [`${label} Tarihleri: ${text}`] : []), ...(part ? [`${label} Katılımcısı: ${part}`] : [])],
     lang: 'tr', currency: 'TRY', missing: true, payment: { method: m.method === 'card' ? 'card' : 'bank', date },
     event: { start: null, end, text }, deadline: addDays(end || date, 7),
@@ -157,15 +157,6 @@ export default async (req) => {
   if (!elogoReady()) return json(503, { error: 'eLogo bağlantısı kurulmadı (ELOGO_USER / ELOGO_PASS).' });
 
   if (b.action === 'ping') { try { const d = await withSession((sid) => design(sid)); return json(200, { ok: true, design: d.filename, size: d.b64.length }); } catch (e) { return json(502, { error: e.message }); } }
-  // Görsel tasarımın (XSLT) fatura satırı tablosunda hangi UBL alanlarını gösterdiğini okumak için (salt okunur).
-  if (b.action === 'design-lines') {
-    try {
-      const d = await withSession((sid) => design(sid)); const x = Buffer.from(d.b64, 'base64').toString('utf8').replace(/base64,[A-Za-z0-9+/=]{200,}/g, 'base64,…');
-      const hits = []; const re = /(cac:Item|InvoiceLine\/cbc:Note|cbc:Note|SellersItemIdentification|cbc:Description|Açıklama|Malzeme)/g; let m;
-      while ((m = re.exec(x)) && hits.length < 60) { hits.push(x.slice(Math.max(0, m.index - 160), m.index + 220)); re.lastIndex = m.index + 220; }
-      return json(200, { filename: d.filename, hits });
-    } catch (e) { return json(502, { error: e.message }); }
-  }
   if (b.action === 'refresh') {
     const id = clean(b.id, 40); const rec = await inv().get(`i/${id}`, { type: 'json' }); if (!rec || !rec.ettn) return json(404, { error: 'not_found' });
     try { await pull(rec); } catch (e) { return json(502, { error: e.message }); }
@@ -207,7 +198,7 @@ export default async (req) => {
   const ublArgs = { no: docNo, uuid, date: now.date, time: now.time, buyer, lines: form.lines, notes: form.notes, currency: form.currency, fx: form.fx, pay: { code: { bank: '42', gift: '1' }[base.payment.method] || '48', date: base.payment.date, note: { bank: 'Havale/EFT', gift: 'NO Tiyatro hediye çeki', 'card+gift': 'Kredi kartı (notiyatro.com, Akbank Tosla) ve NO Tiyatro hediye çeki' }[base.payment.method] || 'Kredi kartı (notiyatro.com, Akbank Tosla)' } };
   let ubl = buildEArchive(ublArgs);
   const total = form.lines.reduce((s, l) => s + l.total, 0), vat = form.lines.reduce((s, l) => s + (l.total - Math.round(l.total / (1 + l.vatRate / 100) * 100) / 100), 0);
-  const rec = { id, no: docNo, ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, title: base.title, kind: base.type, category: CATEGORY[base.type] || 'program', delivery: base.delivery, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
+  const rec = { id, no: docNo, ettn: uuid, date: now.date, type: 'e-Arşiv', source: 'elogo-api', status: 'sending', name: buyer.name, email: buyer.email, taxTail: buyer.id === '11111111111' ? '' : buyer.id.slice(-4), amount: Math.round(total * 100) / 100, vat: Math.round(vat * 100) / 100, vatRate: form.lines[0].vatRate, currency: form.currency, desc: form.lines.map((l) => l.name).join(' + '), note: form.notes.join(' · '), ref, title: base.title, pay: base.payment ? { date: base.payment.date || null, method: base.payment.method || null } : null, kind: base.type, category: CATEGORY[base.type] || 'program', delivery: base.delivery, lang: base.lang, event: base.event, deadline: base.deadline, mailBuyer: b.mail !== false, ublHash: crypto.createHash('sha256').update(ubl).digest('hex'), createdAt: new Date().toISOString() };
 
   try {
     await withSession(async (sid) => {

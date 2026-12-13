@@ -14,7 +14,7 @@ function shape(b, prev = {}) {
   const amount = b.amount !== undefined ? money(b.amount) : prev.amount || 0;
   const rate = b.vatRate !== undefined ? Number(b.vatRate) : prev.vatRate ?? 20;
   const vat = b.vat !== undefined && b.vat !== '' ? money(b.vat) : Math.round((amount - amount / (1 + rate / 100)) * 100) / 100;
-  const ref = b.ref && typeof b.ref === 'object' ? { kind: b.ref.kind === 'order' ? 'order' : 'app', id: clean(b.ref.id, 40) } : prev.ref || null;
+  const ref = b.ref && typeof b.ref === 'object' ? { kind: ['order', 'manual'].includes(b.ref.kind) ? b.ref.kind : 'app', id: clean(b.ref.id, 40) } : prev.ref || null;
   return {
     ...prev,
     no: clean(b.no ?? prev.no, 40),
