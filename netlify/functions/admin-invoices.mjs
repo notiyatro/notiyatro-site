@@ -30,6 +30,7 @@ function shape(b, prev = {}) {
     desc: clean(b.desc ?? prev.desc, 200),
     note: clean(b.note ?? prev.note, 300),
     ref: ref && ref.id ? ref : null,
+    pay: b.pay && /^\d{4}-\d{2}-\d{2}$/.test(b.pay.date || '') ? { date: b.pay.date, method: ['bank', 'card', 'cash', 'gift'].includes(b.pay.method) ? b.pay.method : null } : prev.pay || null,
   };
 }
 
