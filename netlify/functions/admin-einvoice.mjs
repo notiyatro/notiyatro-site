@@ -88,6 +88,26 @@ function prepare({ o, a }) {
   };
 }
 
+// Sitede kaydı olmayan ödeme için fatura taslağı. Alıcı bilgileri formdan gelir.
+function prepareManual(m) {
+  const type = m.type === 'kamp' ? 'kamp' : 'atolye';
+  const title = clean(m.title, 200);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(m.payDate || '')) ? m.payDate : '';
+  const amount = Math.round(Number(m.amount) * 100) / 100;
+  const end = /^\d{4}-\d{2}-\d{2}$/.test(String(m.eventEnd || '')) ? m.eventEnd : null;
+  if (!title) return { error: 'Program adı eksik.' };
+  if (!date || date > trNow().date) return { error: 'Ödeme tarihi geçersiz.' };
+  if (!(amount > 0)) return { error: 'Tutar geçersiz.' };
+  const label = type === 'kamp' ? 'Kamp' : 'Atölye', text = clean(m.eventText, 80), part = clean(m.participant, 200);
+  return {
+    ref: null, type, title, giftUsed: 0, delivery: null, buyer: { country: 'Türkiye', countryCode: 'TR' },
+    lines: [{ name: `${title} ${SERVICE[type]}`, total: amount, vatRate: 20 }],
+    notes: [`${label} Adı: ${title}`, ...(text ? [`${label} Tarihleri: ${text}`] : []), ...(part ? [`${label} Katılımcısı: ${part}`] : [])],
+    lang: 'tr', currency: 'TRY', missing: true, payment: { method: m.method === 'card' ? 'card' : 'bank', date },
+    event: { start: null, end, text }, deadline: addDays(end || date, 7),
+  };
+}
+
 function validate(f) {
   const b = f.buyer || {}, id = String(b.id || '').replace(/\D/g, '');
   if (b.kind === 'corp') { if (!(vknOk(id) || tcOk(id))) return 'Vergi numarası geçersiz.'; if (!b.office || b.office.length < 2) return 'Vergi dairesi eksik.'; }
@@ -148,20 +168,25 @@ export default async (req) => {
 
   if (b.action !== 'issue') return json(400, { error: 'action' });
   if (b.confirm !== true) return json(400, { error: 'confirm' });
-  const ref = { kind: b.ref && b.ref.kind === 'order' ? 'order' : 'app', id: clean(b.ref && b.ref.id, 40) };
-  const src = await source(ref); if (!src) return json(404, { error: 'Ödeme bulunamadı ya da ödenmiş görünmüyor.' });
+  // "manual": sitede kaydı olmayan ödeme (ör. siteden önce havaleyle alınmış). Ödeme bilgisi panelde girilir.
+  const manual = b.ref && b.ref.kind === 'manual';
+  let ref = manual ? null : { kind: b.ref && b.ref.kind === 'order' ? 'order' : 'app', id: clean(b.ref && b.ref.id, 40) };
+  let base;
+  if (manual) { base = prepareManual(b.manual || {}); if (base.error) return json(400, { error: base.error }); }
+  else { const src = await source(ref); if (!src) return json(404, { error: 'Ödeme bulunamadı ya da ödenmiş görünmüyor.' }); base = prepare(src); }
+
+  const f = b.form || {};
+  const buyer = { ...base.buyer, ...Object.fromEntries(Object.entries(f.buyer || {}).map(([k, v]) => [k, typeof v === 'string' ? clean(v, 300) : v])) };
+  buyer.id = String(buyer.id || '').replace(/\D/g, '');
+  const form = { buyer, lines: (f.lines || base.lines).map((l) => ({ name: clean(l.name, 250), total: Math.round(Number(l.total) * 100) / 100, vatRate: [0, 1, 10, 20].includes(Number(l.vatRate)) ? Number(l.vatRate) : 20 })), notes: (f.notes || base.notes).map((n) => clean(n, 250)).filter(Boolean).slice(0, 8), currency: base.currency, fx: Number(f.fx) || null };
+  const bad = validate(form); if (bad) return json(400, { error: bad });
+  if (manual) { ref = { kind: 'manual', id: 'M' + crypto.createHash('sha256').update([buyer.id, base.payment.date, base.lines[0].total, base.title].join('|')).digest('hex').slice(0, 12).toUpperCase() }; base.ref = ref; }
 
   // Aynı ödemeye ikinci fatura kesilmesin.
   const { blobs } = await inv().list({ prefix: 'i/' });
   const all = (await Promise.all(blobs.map((x) => inv().get(x.key, { type: 'json' }).catch(() => null)))).filter(Boolean);
   const dup = all.find((i) => i.ref && i.ref.kind === ref.kind && i.ref.id === ref.id && i.status !== 'failed');
   if (dup) return json(409, { error: `Bu ödemenin faturası zaten var (${dup.no || dup.status}).` });
-
-  const base = prepare(src), f = b.form || {};
-  const buyer = { ...base.buyer, ...Object.fromEntries(Object.entries(f.buyer || {}).map(([k, v]) => [k, typeof v === 'string' ? clean(v, 300) : v])) };
-  buyer.id = String(buyer.id || '').replace(/\D/g, '');
-  const form = { buyer, lines: (f.lines || base.lines).map((l) => ({ name: clean(l.name, 250), total: Math.round(Number(l.total) * 100) / 100, vatRate: [0, 1, 10, 20].includes(Number(l.vatRate)) ? Number(l.vatRate) : 20 })), notes: (f.notes || base.notes).map((n) => clean(n, 250)).filter(Boolean).slice(0, 8), currency: base.currency, fx: Number(f.fx) || null };
-  const bad = validate(form); if (bad) return json(400, { error: bad });
 
   // Site faturaları kendi serisinden gider (varsayılan NOW = notiyatro web): portalda elle kesilen NOA serisiyle asla çakışmaz.
   // Sıra, bu seride gönderilmiş (reddedilmemiş) son numaranın bir fazlası; eLogo'ya ulaşmayan deneme numara harcamaz.
