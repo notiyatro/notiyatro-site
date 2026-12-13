@@ -32,7 +32,7 @@ export default async (req) => {
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
-  const denied = await adminGate(req); if (denied) return denied;
+  const denied = await adminGate(req, { ownerOnly: true }); if (denied) return denied;
   const key = clean(b.key, 200); if (!key) return json(400, { error: 'Program seçilmedi.' });
   const now = new Date().toISOString();
   const bk = keyOf(key);

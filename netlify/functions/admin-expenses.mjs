@@ -49,7 +49,7 @@ export default async (req) => {
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
-  const denied = await adminGate(req, { ownerOnly: b.action === 'delete' }); if (denied) return denied;
+  const denied = await adminGate(req, { ownerOnly: true }); if (denied) return denied;
   const now = new Date().toISOString();
 
   if (b.action === 'create' || b.action === 'update') {

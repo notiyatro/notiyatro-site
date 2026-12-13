@@ -44,7 +44,7 @@ function progOf(p) {
 }
 
 export default async (req) => {
-  const denied = await adminGate(req); if (denied) return denied;
+  const denied = await adminGate(req, { ownerOnly: req.method !== 'GET' }); if (denied) return denied;
   const u = new URL(req.url);
   if (req.method === 'GET' && u.searchParams.get('pdf')) {
     const id = clean(u.searchParams.get('pdf'), 40);

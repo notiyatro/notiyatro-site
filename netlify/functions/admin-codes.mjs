@@ -8,7 +8,7 @@ const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : nu
 
 export default async (req) => {
   await applyOverrides();
-  const denied = await adminGate(req); if (denied) return denied;
+  const denied = await adminGate(req, { ownerOnly: req.method !== 'GET' }); if (denied) return denied;
   const s = codes();
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
