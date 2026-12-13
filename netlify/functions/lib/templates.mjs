@@ -119,4 +119,16 @@ export const T = {
     const t = `${a.name} (${a.program}) havale/EFT yaptığını bildirdi. Başvuru no: ${a.id}\n${a.partner ? `2. katılımcı: ${a.partner.name} · ${a.partner.email} · ${a.partner.phone}\n` : ''}${a.code ? `İndirim kodu: ${a.code} (−${a.discount} TL)\n` : ''}${a.amountDue ? `Beklenen tutar (havale %5 indirimli): ${a.amountDue} TL\n` : ''}Hesabı kontrol edip panelden "Ödendi" olarak işaretle: ${url}/yonetim/`;
     return { subject: `Ödeme bildirimi: ${a.name}`, text: t, html: `<pre style="font-family:Helvetica,Arial,sans-serif;font-size:15px">${esc(t)}</pre>` };
   },
+  // İade yapıldı bilgisi (panelden "İade yapıldı" işaretlenirken gönderilir)
+  refundDone(r) {
+    const nm = esc(first(r.name)), amt = Number(r.amount).toLocaleString(r.lang === 'en' ? 'en-US' : 'tr-TR');
+    const day = new Date(r.doneAt || Date.now()).toLocaleDateString(r.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' });
+    if (r.lang === 'en') {
+      const where = r.method === 'card' ? 'to the card you paid with' : r.method === 'bank' ? 'to your bank account' : '';
+      return { subject: `Your refund has been sent${r.program ? ' · ' + r.program : ''}`, ...wrap('en', [`Hello ${nm},`, `Your refund of <b>${amt} TL</b>${r.program ? ` for <b>${esc(r.program)}</b>` : ''} was sent ${where} on ${day}.`, r.method === 'card' ? 'Depending on your bank, it can take a few business days to appear on your card statement.' : 'Depending on your bank, it can take up to one business day to appear in your account.', 'If you have any questions, simply reply to this email.', 'Warm regards,<br>NO Tiyatro &amp; Vajra Theatre']) };
+    }
+    const hitap = ['Bey', 'Hanım'].includes(r.hon) ? `${nm} ${esc(r.hon)}` : nm;
+    const where = r.method === 'card' ? 'ödeme yaptığınız karta' : r.method === 'bank' ? 'banka hesabınıza' : '';
+    return { subject: `İadeniz gönderildi${r.program ? ' · ' + r.program : ''}`, ...wrap('tr', [`Merhaba ${hitap},`, `${r.program ? `<b>${esc(r.program)}</b> için ` : ''}<b>${amt} TL</b> tutarındaki iadeniz ${day} tarihinde ${where} gönderildi.`, r.method === 'card' ? 'Bankanıza bağlı olarak kart ekstrenize yansıması birkaç iş günü sürebilir.' : 'Bankanıza bağlı olarak hesabınıza yansıması bir iş gününü bulabilir.', 'Herhangi bir sorunuz olursa bu e-postayı yanıtlamanız yeterli.', 'Sevgiyle,<br>NO Tiyatro &amp; Vajra Theatre']) };
+  },
 };

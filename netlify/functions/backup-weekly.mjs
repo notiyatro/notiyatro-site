@@ -17,7 +17,7 @@ const dump = async (name) => {
 export default async () => {
   const at = new Date().toISOString();
   const data = { at, site: 'notiyatro.com' };
-  for (const n of ['applications', 'orders', 'evidence', 'discount-codes', 'settings', 'subscribers']) data[n] = await dump(n).catch((e) => ({ error: e.message }));
+  for (const n of ['applications', 'orders', 'evidence', 'discount-codes', 'settings', 'subscribers', 'refunds']) data[n] = await dump(n).catch((e) => ({ error: e.message }));
   data.analytics = await summaries(8).catch((e) => ({ error: e.message })); // ziyaretçi sayacı: günlük özetler (kişisel veri yok)
   const json = JSON.stringify(data);
   const gz = zlib.gzipSync(Buffer.from(json));
