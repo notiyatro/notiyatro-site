@@ -648,6 +648,24 @@ table.adm th{background:#fafafa;font-size:12px;text-transform:uppercase;letter-s
 </style>
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" id="noicon"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><meta name="theme-color" content="#000000">
 
+<style id="np-css">.np-ov{position:fixed;inset:0;z-index:9999;background:rgba(20,18,12,.45);display:flex;align-items:center;justify-content:center;padding:18px}.np-box{background:#F3EFD8;color:#111;border-radius:18px;max-width:520px;width:100%;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.25);font:inherit}.np-msg{white-space:pre-wrap;line-height:1.5;margin:0 0 16px;font-size:15px}.np-in{width:100%;box-sizing:border-box;margin:0 0 14px;padding:11px 12px;border:1.5px solid #111;border-radius:10px;background:#fff;font:inherit}.np-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.np-act button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #111;background:#fff;color:#111;font:inherit;font-weight:700;cursor:pointer}.np-act .np-ok{background:#E4452F;border-color:#E4452F;color:#fff}</style>
+<script id="np-js">(function(){
+function box(msg,opt){return new Promise(function(done){
+var ov=document.createElement("div");ov.className="np-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+var b=document.createElement("div");b.className="np-box";var p=document.createElement("p");p.className="np-msg";p.textContent=String(msg==null?"":msg);b.appendChild(p);
+var inp=null;if(opt.input){inp=document.createElement("input");inp.className="np-in";inp.value=opt.value||"";b.appendChild(inp)}
+var act=document.createElement("div");act.className="np-act";
+function end(v){document.removeEventListener("keydown",key,true);ov.remove();done(v)}
+if(opt.cancel){var c=document.createElement("button");c.type="button";c.textContent="Vazgeç";c.onclick=function(){end(opt.input?null:false)};act.appendChild(c)}
+var ok=document.createElement("button");ok.type="button";ok.className="np-ok";ok.textContent=opt.ok;ok.onclick=function(){end(opt.input?inp.value:true)};act.appendChild(ok);
+b.appendChild(act);ov.appendChild(b);document.body.appendChild(ov);
+function key(e){if(e.key==="Escape"){e.preventDefault();end(opt.cancel?(opt.input?null:false):true)}}
+document.addEventListener("keydown",key,true);(inp||(opt.cancel?act.firstChild:ok)).focus()})}
+function label(m){m=String(m||"").toLocaleLowerCase("tr");return /kesilecek|fatura kes/.test(m)?"Eminim, kes":/silin|sil /.test(m)?"Eminim, sil":/gönderil|gönder/.test(m)?"Eminim, gönder":/kapat/.test(m)?"Eminim, kapat":"Eminim, devam et"}
+window.askOk=function(m){return box(m,{ok:label(m),cancel:true})};
+window.askText=function(m,v){return box(m,{ok:"Tamam",cancel:true,input:true,value:v})};
+window.notify=function(m){return box(m,{ok:"Tamam",cancel:false})};
+})();</script>
 <script id="hx-facts">
 addEventListener('DOMContentLoaded',()=>{const els=[...document.querySelectorAll('section[aria-labelledby="h-hero"] .facts b')];if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 const run=b=>{const t=b.textContent,m=/^(\D*)(\d+)(.*)$/.exec(t);if(!m)return;const n=+m[2],t0=performance.now(),d=1300;b.style.minWidth=b.offsetWidth+'px';const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(n*e)+m[3];if(k<1)requestAnimationFrame(step);else b.textContent=t;};requestAnimationFrame(step);};
@@ -1149,55 +1167,55 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     const pb = e.target.closest('[data-opaid]');
     if (pb) {
       const o = ORDERS.find(x => x.orderId === pb.dataset.opaid); if (!o) return;
-      if (!confirm(`${o.orderId} · ${o.name} · ${money(o.amount, o.currency)}\n\nTosla İşim panelinde bu tutarın çekildiğini gördün mü? Sipariş "Ödendi" olacak ve müşteriye normal ödeme onay e-postası gidecek (başvuru varsa "kaydın kesinleşti" maili).`)) return;
+      if (!await askOk(`${o.orderId} · ${o.name} · ${money(o.amount, o.currency)}\n\nTosla İşim panelinde bu tutarın çekildiğini gördün mü? Sipariş "Ödendi" olacak ve müşteriye normal ödeme onay e-postası gidecek (başvuru varsa "kaydın kesinleşti" maili).`)) return;
       pb.disabled = true;
       const r = await api('/api/admin/orders', {method:'POST', body: JSON.stringify({id: o.orderId, action: 'markPaid', confirm: true})}).catch(() => null);
-      if (!r || !r.ok) { alert('İşlem yapılamadı, tekrar dene.'); pb.disabled = false; return; }
+      if (!r || !r.ok) { notify('İşlem yapılamadı, tekrar dene.'); pb.disabled = false; return; }
       load(); return;
     }
     const del = e.target.closest('[data-odel]'); if (!del) return;
     const o = ORDERS.find(x => x.orderId === del.dataset.odel); if (!o) return;
     const extra = o.type === 'gift' && o.giftCode ? `\nBu siparişin ürettiği ${o.giftCode} hediye kodu kullanılmadıysa silinir, kullanıldıysa kapatılır.` : '';
-    if (!confirm(`${o.orderId} · ${o.name} · ${money(o.amount, o.currency)} kaydı kalıcı olarak silinsin mi?\n\nKullanılan indirim kodu geri alınır; bağlı başvuru varsa "Onaylandı"ya döner.${extra}\nBu yalnızca sitedeki kaydı siler: gerçek bir kart çekimi varsa iadeyi Tosla İşim panelinden yapmalısın. Bu işlem geri alınamaz.`)) return;
+    if (!await askOk(`${o.orderId} · ${o.name} · ${money(o.amount, o.currency)} kaydı kalıcı olarak silinsin mi?\n\nKullanılan indirim kodu geri alınır; bağlı başvuru varsa "Onaylandı"ya döner.${extra}\nBu yalnızca sitedeki kaydı siler: gerçek bir kart çekimi varsa iadeyi Tosla İşim panelinden yapmalısın. Bu işlem geri alınamaz.`)) return;
     del.disabled = true;
     const r = await api('/api/admin/orders', {method:'POST', body: JSON.stringify({id: o.orderId, action: 'delete', confirm: true})}).catch(() => null);
-    if (!r || (!r.ok && r.status !== 404)) { alert('Silinemedi, tekrar dene.'); del.disabled = false; return; }
+    if (!r || (!r.ok && r.status !== 404)) { notify('Silinemedi, tekrar dene.'); del.disabled = false; return; }
     load();
   });
   $('alist').addEventListener('click', async e => {
     const ev = e.target.closest('[data-evidence]');
     if (ev) { const w = window.open('', '_blank'); if (w) w.document.write('<p style="font:14px Arial;padding:20px">Delil dosyası hazırlanıyor…</p>');
       const r = await api('/api/admin/evidence?id=' + encodeURIComponent(ev.dataset.evidence)).catch(() => null);
-      if (!r || !r.ok) { if (w) w.close(); alert('Delil dosyası hazırlanamadı.'); return; }
+      if (!r || !r.ok) { if (w) w.close(); notify('Delil dosyası hazırlanamadı.'); return; }
       const h = await r.text(); if (w) { w.document.open(); w.document.write(h); w.document.close(); } else { const u = URL.createObjectURL(new Blob([h], { type: 'text/html' })); location.href = u; } return; }
     const tf = e.target.closest('[data-transfer]');
-    if (tf) { const ap = APPS.find(x => x.id === tf.dataset.transfer); if (!confirm(`${ap ? ap.name : ''} önceki kayıttan yeni tarihe aktarılsın mı?\n\nBaşvuru "Ödendi" olur (ödeme önceden yapılmış sayılır, havale listesine girmez). Kişiye "Kaydın yeni tarihe aktarıldı, onaylandı" e-postası gider; sözleşme onayı yoksa e-postada güncel sözleşmeyi onaylama bağlantısı da olur.`)) return;
+    if (tf) { const ap = APPS.find(x => x.id === tf.dataset.transfer); if (!await askOk(`${ap ? ap.name : ''} önceki kayıttan yeni tarihe aktarılsın mı?\n\nBaşvuru "Ödendi" olur (ödeme önceden yapılmış sayılır, havale listesine girmez). Kişiye "Kaydın yeni tarihe aktarıldı, onaylandı" e-postası gider; sözleşme onayı yoksa e-postada güncel sözleşmeyi onaylama bağlantısı da olur.`)) return;
       tf.disabled = true; const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: tf.dataset.transfer, action: 'transfer'})}).catch(() => null);
-      if (!r || !r.ok) { alert(r && r.status === 409 ? 'Bu kayıt zaten ödenmiş görünüyor.' : 'İşlem yapılamadı, tekrar dene.'); tf.disabled = false; return; }
-      const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x); renderApps(); alert('Kayıt aktarıldı ve "Ödendi" yapıldı.' + (d.mailed ? ' Onay e-postası gönderildi' + (d.consentAsked ? ', içinde sözleşme onay bağlantısı var.' : '.') : ' E-posta gönderilemedi.') + (d.wa ? ' WhatsApp bildirimi de gönderildi.' : ' WhatsApp bildirimi gitmedi (izin yok ya da numara yok).')); return; }
+      if (!r || !r.ok) { notify(r && r.status === 409 ? 'Bu kayıt zaten ödenmiş görünüyor.' : 'İşlem yapılamadı, tekrar dene.'); tf.disabled = false; return; }
+      const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x); renderApps(); notify('Kayıt aktarıldı ve "Ödendi" yapıldı.' + (d.mailed ? ' Onay e-postası gönderildi' + (d.consentAsked ? ', içinde sözleşme onay bağlantısı var.' : '.') : ' E-posta gönderilemedi.') + (d.wa ? ' WhatsApp bildirimi de gönderildi.' : ' WhatsApp bildirimi gitmedi (izin yok ya da numara yok).')); return; }
     const cr = e.target.closest('[data-consentreq]');
     if (cr) { cr.disabled = true; const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: cr.dataset.consentreq, action: 'consentRequest'})}).catch(() => null);
-      if (!r || !r.ok) { alert(r && r.status === 409 ? 'Bu kişi sözleşmeyi zaten onaylamış.' : 'E-posta gönderilemedi, tekrar dene.'); cr.disabled = false; return; }
-      const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x); renderApps(); alert('Sözleşme onay bağlantısı e-postayla gönderildi.'); return; }
+      if (!r || !r.ok) { notify(r && r.status === 409 ? 'Bu kişi sözleşmeyi zaten onaylamış.' : 'E-posta gönderilemedi, tekrar dene.'); cr.disabled = false; return; }
+      const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x); renderApps(); notify('Sözleşme onay bağlantısı e-postayla gönderildi.'); return; }
     const pp = e.target.closest('[data-pairpaid]');
     if (pp) {
       const o = APPS.find(x => x.id === pp.dataset.pairpaid); if (!o) return;
       const C = APPS.filter(x => x.id !== o.id && x.programId === o.programId && x.status === 'paid' && !x.partnerAppId && !x.pairWith);
-      const pick = C.length === 1 ? (confirm(`${o.name} için ücreti ${C[0].name} mi ödedi?\n\n${o.name} "Ödendi" olacak, ${C[0].name} ile Birlikte Gel olarak eşleşecek ve ${o.name} kişisine "kaydın kesinleşti" bildirimi gidecek.`) ? C[0] : null)
-        : (() => { const n = parseInt(prompt(`${o.name} için ücreti kim ödedi? Numarasını yaz:\n\n` + C.map((x, i) => `${i + 1}. ${x.name} · ${x.email}`).join('\n')), 10); return C[n - 1] || null; })();
+      const pick = C.length === 1 ? (await askOk(`${o.name} için ücreti ${C[0].name} mi ödedi?\n\n${o.name} "Ödendi" olacak, ${C[0].name} ile Birlikte Gel olarak eşleşecek ve ${o.name} kişisine "kaydın kesinleşti" bildirimi gidecek.`) ? C[0] : null)
+        : await (async () => { const n = parseInt(await askText(`${o.name} için ücreti kim ödedi? Numarasını yaz:\n\n` + C.map((x, i) => `${i + 1}. ${x.name} · ${x.email}`).join('\n')), 10); return C[n - 1] || null; })();
       if (!pick) return;
       pp.disabled = true;
       const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: o.id, action: 'pairPaid', payerId: pick.id})}).catch(() => null);
-      if (!r || !r.ok) { alert('Eşleştirme yapılamadı, tekrar dene.'); pp.disabled = false; return; }
+      if (!r || !r.ok) { notify('Eşleştirme yapılamadı, tekrar dene.'); pp.disabled = false; return; }
       const d = await r.json(); APPS = APPS.map(x => x.id === d.application.id ? d.application : x.id === d.payer.id ? { ...d.payer, payLink: x.payLink } : x); renderApps();
-      alert(`${o.name} ödendi olarak işaretlendi ve ${pick.name} ile Birlikte Gel olarak eşleşti.` + (d.wa ? ' WhatsApp bildirimi gönderildi.' : '') + (d.mailed ? ' E-posta gönderildi.' : '') + (d.consentAsked ? ' Sözleşme onay bağlantısı da e-postayla gönderildi.' : ''));
+      notify(`${o.name} ödendi olarak işaretlendi ve ${pick.name} ile Birlikte Gel olarak eşleşti.` + (d.wa ? ' WhatsApp bildirimi gönderildi.' : '') + (d.mailed ? ' E-posta gönderildi.' : '') + (d.consentAsked ? ' Sözleşme onay bağlantısı da e-postayla gönderildi.' : ''));
       return;
     }
     const cvb = e.target.closest('[data-cv]');
     if (cvb) {
       const w = window.open('', '_blank');
       const r = await api('/api/admin/cv?key=' + encodeURIComponent(cvb.dataset.cv)).catch(() => null);
-      if (!r || !r.ok) { if (w) w.close(); alert('CV açılamadı.'); return; }
+      if (!r || !r.ok) { if (w) w.close(); notify('CV açılamadı.'); return; }
       const url = URL.createObjectURL(await r.blob()); if (w) w.location = url; else location.href = url; return;
     }
     const cp = e.target.closest('[data-copy]');
@@ -1205,11 +1223,11 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     const del = e.target.closest('[data-del]');
     if (del) {
       const o = APPS.find(x => x.id === del.dataset.del); if (!o) return;
-      if (!confirm(`${o.name} · ${o.program} başvurusu kalıcı olarak silinsin mi?\n\nBağlı kartlı ödeme kaydı, ödeme linki ve CV de silinir; kullanılan indirim kodu geri alınır, kontenjan açılır. Kişiye e-posta gitmez. Bu işlem geri alınamaz.`)) return;
+      if (!await askOk(`${o.name} · ${o.program} başvurusu kalıcı olarak silinsin mi?\n\nBağlı kartlı ödeme kaydı, ödeme linki ve CV de silinir; kullanılan indirim kodu geri alınır, kontenjan açılır. Kişiye e-posta gitmez. Bu işlem geri alınamaz.`)) return;
       del.disabled = true;
       const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: o.id, action: 'delete', confirm: true})}).catch(() => null);
       const d = r ? await r.json().catch(() => ({})) : {};
-      if (!r || !r.ok) { alert(r && r.status === 404 ? 'Bu başvuru zaten silinmiş.' : 'Silinemedi, tekrar dene.'); del.disabled = false; if (r && r.status === 404) { APPS = APPS.filter(x => x.id !== o.id); renderApps(); } return; }
+      if (!r || !r.ok) { notify(r && r.status === 404 ? 'Bu başvuru zaten silinmiş.' : 'Silinemedi, tekrar dene.'); del.disabled = false; if (r && r.status === 404) { APPS = APPS.filter(x => x.id !== o.id); renderApps(); } return; }
       APPS = APPS.filter(x => x.id !== o.id); renderApps();
       if ((d.done || []).some(t => t.startsWith('ödeme'))) load();
       return;
@@ -1218,28 +1236,28 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     if (rb) {
       const o = APPS.find(x => x.id === rb.dataset.id); if (!o) return;
       const who = (o.guardian && o.guardian.name ? o.guardian.name : o.name).split(' ')[0] + (rb.dataset.remind ? ' ' + rb.dataset.remind : '');
-      if (!confirm(who + ' kişisine nazik bir ödeme hatırlatması e-posta' + ' ve WhatsApp ile gönderilsin mi?')) return;
+      if (!await askOk(who + ' kişisine nazik bir ödeme hatırlatması e-posta' + ' ve WhatsApp ile gönderilsin mi?')) return;
       rb.disabled = true;
       const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: o.id, action: 'remind', hon: rb.dataset.remind})}).catch(() => null);
       const d = r ? await r.json().catch(() => ({})) : {};
-      if (!r || !r.ok) { alert('Hatırlatma gönderilemedi, tekrar dene.'); rb.disabled = false; return; }
+      if (!r || !r.ok) { notify('Hatırlatma gönderilemedi, tekrar dene.'); rb.disabled = false; return; }
       APPS = APPS.map(x => x.id === d.application.id ? d.application : x); renderApps();
-      alert('Hatırlatma gönderildi: ' + [d.mailed ? 'e-posta ✓' : 'e-posta gönderilemedi', d.wa ? 'WhatsApp ✓' : 'WhatsApp gönderilemedi (şablon henüz onaylanmamış olabilir ya da kişi WhatsApp bildirimi istemiyor)'].join(' · '));
+      notify('Hatırlatma gönderildi: ' + [d.mailed ? 'e-posta ✓' : 'e-posta gönderilemedi', d.wa ? 'WhatsApp ✓' : 'WhatsApp gönderilemedi (şablon henüz onaylanmamış olabilir ya da kişi WhatsApp bildirimi istemiyor)'].join(' · '));
       return;
     }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
-    if (act === 'reject' && !confirm(MAIL ? 'Başvuru reddedilecek ve kişiye nazik bir bilgilendirme e-postası gidecek. Devam edilsin mi?' : 'Bu başvuruyu reddetmek istediğine emin misin?')) return;
-    if (act === 'paid' && !confirm('Ödemenin hesaba geçtiğini kontrol ettin mi? Kayıt "Ödendi" olarak işaretlenecek' + (MAIL ? ' ve kişiye "kaydın kesinleşti" e-postası gidecek.' : '.'))) return;
+    if (act === 'reject' && !await askOk(MAIL ? 'Başvuru reddedilecek ve kişiye nazik bir bilgilendirme e-postası gidecek. Devam edilsin mi?' : 'Bu başvuruyu reddetmek istediğine emin misin?')) return;
+    if (act === 'paid' && !await askOk('Ödemenin hesaba geçtiğini kontrol ettin mi? Kayıt "Ödendi" olarak işaretlenecek' + (MAIL ? ' ve kişiye "kaydın kesinleşti" e-postası gidecek.' : '.'))) return;
     b.disabled = true;
     const r = await api('/api/admin/applications', {method:'POST', body: JSON.stringify({id: b.dataset.id, action: act})}).catch(() => null);
-    if (!r || !r.ok) { alert('İşlem yapılamadı, tekrar dene.'); b.disabled = false; return; }
+    if (!r || !r.ok) { notify('İşlem yapılamadı, tekrar dene.'); b.disabled = false; return; }
     const d = await r.json(); APPS = APPS.map(o => o.id === d.application.id ? d.application : o); renderApps();
     if (act === 'approve') {
       const o = d.application;
       const via = [d.mailed ? 'e-postayla (' + o.email + ')' : '', d.wa ? 'WhatsApp\'tan' : ''].filter(Boolean).join(' ve ');
-      if (d.wa) alert('Onaylandı. Ödeme linki ' + via + ' otomatik olarak gönderildi.');
-      else if (confirm('Onaylandı.' + (d.mailed ? ' Ödeme linki ' + via + ' gönderildi.' : ' E-posta gönderilemedi.') + ' Kişi WhatsApp bildirimlerine izin vermediği için WhatsApp mesajı otomatik gitmedi. Ödeme linkini kendi WhatsApp\'ından göndermek ister misin?')) window.open(waLink(o), '_blank', 'noopener');
+      if (d.wa) notify('Onaylandı. Ödeme linki ' + via + ' otomatik olarak gönderildi.');
+      else if (await askOk('Onaylandı.' + (d.mailed ? ' Ödeme linki ' + via + ' gönderildi.' : ' E-posta gönderilemedi.') + ' Kişi WhatsApp bildirimlerine izin vermediği için WhatsApp mesajı otomatik gitmedi. Ödeme linkini kendi WhatsApp\'ından göndermek ister misin?')) window.open(waLink(o), '_blank', 'noopener');
     }
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
@@ -1315,13 +1333,13 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     const r = await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'setup'})}).catch(() => null);
     e.target.disabled = false;
     const d = r ? await r.json().catch(() => ({})) : {};
-    alert(r && r.ok ? 'Bağlantı kuruldu. Artık NO Tiyatro numarasına gelen mesajlar burada görünecek.' : 'Bağlantı kurulamadı. ' + (d.detail || ''));
+    notify(r && r.ok ? 'Bağlantı kuruldu. Artık NO Tiyatro numarasına gelen mesajlar burada görünecek.' : 'Bağlantı kurulamadı. ' + (d.detail || ''));
     loadWa(true);
   });
   $('wa-chats').addEventListener('click', e => { const b = e.target.closest('[data-wa]'); if (b) openWa(b.dataset.wa); });
   $('wa-q').addEventListener('input', renderWaList);
   $('wa-bot').addEventListener('change', async e => {
-    if (!e.target.checked && !confirm('Asistanı tüm sohbetlerde kapatmak istiyor musun? Mesajlar yine burada görünmeye devam eder.')) { e.target.checked = true; return; }
+    if (!e.target.checked && !await askOk('Asistanı tüm sohbetlerde kapatmak istiyor musun? Mesajlar yine burada görünmeye devam eder.')) { e.target.checked = true; return; }
     await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'config', botEnabled: e.target.checked})});
   });
   $('wa-conv').addEventListener('submit', async e => {
@@ -1330,13 +1348,13 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     const btn = e.target.querySelector('button'); btn.disabled = true;
     const r = await api('/api/admin/wa', {method:'POST', body: JSON.stringify({action:'send', id: WA_CUR, text: t})}).catch(() => null);
     btn.disabled = false;
-    if (!r || !r.ok) { const d = r ? await r.json().catch(() => ({})) : {}; alert(d.error === 'window_closed' ? '24 saatlik mesaj süresi dolmuş; müşteri yeniden yazınca cevap verebilirsin.' : 'Gönderilemedi. ' + (d.detail || '')); return; }
+    if (!r || !r.ok) { const d = r ? await r.json().catch(() => ({})) : {}; notify(d.error === 'window_closed' ? '24 saatlik mesaj süresi dolmuş; müşteri yeniden yazınca cevap verebilirsin.' : 'Gönderilemedi. ' + (d.detail || '')); return; }
     $('wa-txt').value = ''; openWa(WA_CUR); loadWa(true);
   });
   $('wa-conv').addEventListener('click', async e => {
     const b = e.target.closest('[data-wa-act]'); if (!b) return;
     const a = b.dataset.waAct, c = WA_CHATS.find(x => x.waid === WA_CUR) || {};
-    if (a === 'delete' && !confirm('Bu sohbet panelden kalıcı olarak silinsin mi? (Müşterinin telefonundaki mesajlar silinmez.)')) return;
+    if (a === 'delete' && !await askOk('Bu sohbet panelden kalıcı olarak silinsin mi? (Müşterinin telefonundaki mesajlar silinmez.)')) return;
     const body = a === 'bot' ? {action:'bot', id: WA_CUR, off: !c.botOff} : {action: a, id: WA_CUR, confirm: true};
     await api('/api/admin/wa', {method:'POST', body: JSON.stringify(body)});
     if (a === 'delete') { WA_CUR = null; $('wa-conv').innerHTML = '<p class="wa-empty">Soldan bir sohbet seç.</p>'; }
@@ -1364,10 +1382,10 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     e.preventDefault(); const f = e.target, b = f.querySelector('button[type=submit]');
     const body = {id: f.dataset.id, capacity: f.capacity.value, offline: f.offline.value, mode: f.mode.value, closeAt: f.closeAt.value};
     if (f.net) { body.net = f.net.value.trim(); body.pairNet = f.pairNet.value.trim(); body.maxInstallment = f.maxInstallment.value; }
-    if (f.net && body.net && f.net.defaultValue !== body.net && !confirm(`Fiyat ${tlx(body.net.replace(/\D/g, ''))} + KDV olacak. Sitede ve ödeme sayfasında hemen geçerli olur; onaylanıp henüz ödeme yapmamış kişiler de yeni fiyatı öder. Devam edilsin mi?`)) return;
+    if (f.net && body.net && f.net.defaultValue !== body.net && !await askOk(`Fiyat ${tlx(body.net.replace(/\D/g, ''))} + KDV olacak. Sitede ve ödeme sayfasında hemen geçerli olur; onaylanıp henüz ödeme yapmamış kişiler de yeni fiyatı öder. Devam edilsin mi?`)) return;
     b.disabled = true; b.textContent = 'Kaydediliyor';
     const r = await api('/api/admin/status', {method:'POST', body: JSON.stringify(body)}).catch(() => null);
-    if (!r || !r.ok) { const er = r ? await r.json().catch(() => ({})) : {}; alert(er.error === 'net' ? 'Fiyat en az 100 TL olmalı.' : er.error === 'pair' ? 'Birlikte Gel fiyatı iki kişilik tek kayıttan fazla olamaz.' : 'Kaydedilemedi.'); b.disabled = false; b.textContent = 'Kaydet'; return; }
+    if (!r || !r.ok) { const er = r ? await r.json().catch(() => ({})) : {}; notify(er.error === 'net' ? 'Fiyat en az 100 TL olmalı.' : er.error === 'pair' ? 'Birlikte Gel fiyatı iki kişilik tek kayıttan fazla olamaz.' : 'Kaydedilemedi.'); b.disabled = false; b.textContent = 'Kaydet'; return; }
     loadCap(await r.json());
   });
   const SRCN = {'google-ads':'Google reklamı', google:'Google arama', instagram:'Instagram', facebook:'Facebook', whatsapp:'WhatsApp', direct:'Doğrudan / link', youtube:'YouTube', linkedin:'LinkedIn', x:'X (Twitter)', bing:'Bing', yandex:'Yandex', tiktok:'TikTok', unknown:'Bilinmiyor (eski kayıt)'};
@@ -1419,7 +1437,7 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     $('invmsg').textContent = INV.length + ' kişi hazır.'; $('invsend').disabled = !INV.length;
   });
   $('invsend').addEventListener('click', async () => {
-    if (!confirm(INV.length + ' kişiye izin maili gönderilsin mi?')) return;
+    if (!await askOk(INV.length + ' kişiye izin maili gönderilsin mi?')) return;
     const btn = $('invsend'), msg = $('invmsg'); btn.disabled = true; const t = {sent: 0, skipped: 0, invalid: 0, failed: 0};
     for (let i = 0; i < INV.length; i += 8) {
       const r = await api('/api/admin/invite', {method: 'POST', body: JSON.stringify({recipients: INV.slice(i, i + 8)})}).catch(() => null);
@@ -1462,9 +1480,9 @@ body.a2in #panel>#v-ref{background:none;padding:0;border:0!important;box-shadow:
     if (act === 'copy') { try { await navigator.clipboard.writeText(code); b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Kopyala', 1500); } catch {} return; }
     if (act === 'edit') { const c = CODES.find(x => x.code === code), f = $('codef'); if (!c) return; f.dataset.edit = '1'; f.code.value = c.code; f.code.readOnly = true; f.type.value = c.type; f.value.value = c.value; f.from.value = c.from || ''; f.until.value = c.until || ''; f.maxUses.value = c.maxUses || ''; f.onePerPerson.checked = !!c.onePerPerson; f.note.value = c.note || ''; f.allow.value = (c.allow || []).join('\n');
       $('codeprogs').querySelectorAll('input').forEach(i => i.checked = (c.programs || []).includes(i.value)); f.scrollIntoView({behavior:'smooth', block:'start'}); return; }
-    if (act === 'delete' && !confirm(code + ' kodu silinsin mi? Kullanım geçmişi de silinir. Sadece kapatmak istersen "Kapat"ı kullan.')) return;
+    if (act === 'delete' && !await askOk(code + ' kodu silinsin mi? Kullanım geçmişi de silinir. Sadece kapatmak istersen "Kapat"ı kullan.')) return;
     const r = await api('/api/admin/codes', {method:'POST', body: JSON.stringify({code, action: act})}).catch(() => null);
-    if (!r || !r.ok) { alert('İşlem yapılamadı.'); return; } loadCodes(await r.json());
+    if (!r || !r.ok) { notify('İşlem yapılamadı.'); return; } loadCodes(await r.json());
   });
   $('login').addEventListener('submit', e => { e.preventDefault(); pw = $('pw').value; try { sessionStorage.setItem('no_adm', pw); } catch {} $('lerr').hidden = true; load(); });
   ['ast', 'apr'].forEach(id => $(id).addEventListener('change', renderApps)); $('aq').addEventListener('input', renderApps);
@@ -1597,7 +1615,7 @@ const rows=$("rows");
 const evBtn=()=>rows&&rows.querySelectorAll("tr").forEach(tr=>{if(tr.querySelector("[data-oev]"))return;const del=tr.querySelector("[data-odel]");let q="";if(del)q="order="+encodeURIComponent(del.dataset.odel);else{const m=tr.textContent.match(/\bB\d{6}[A-Z0-9]{4}\b/);if(m)q="id="+m[0]}if(!q)return;const td=tr.lastElementChild;td&&td.insertAdjacentHTML("afterbegin",`<button class="btn ghost" data-oev="${q}" style="padding:6px 14px;font-size:13px;white-space:nowrap;margin-bottom:6px">Delil dosyası</button><br>`)});
 rows&&new MutationObserver(evBtn).observe(rows,{childList:true});
 rows&&rows.addEventListener("click",async e=>{const b=e.target.closest("[data-oev]");if(!b)return;e.stopPropagation();const w=window.open("","_blank");if(w)w.document.write('<p style="font:14px Arial;padding:20px">Delil dosyası hazırlanıyor…</p>');
-const r=await fetch("/api/admin/evidence?"+b.dataset.oev,{headers:{Authorization:"Bearer "+tok()}}).catch(()=>null);if(!r||!r.ok){if(w)w.close();alert("Delil dosyası hazırlanamadı.");return}const h=await r.text();if(w){w.document.open();w.document.write(h);w.document.close()}},true);
+const r=await fetch("/api/admin/evidence?"+b.dataset.oev,{headers:{Authorization:"Bearer "+tok()}}).catch(()=>null);if(!r||!r.ok){if(w)w.close();notify("Delil dosyası hazırlanamadı.");return}const h=await r.text();if(w){w.document.open();w.document.write(h);w.document.close()}},true);
 // Faturalar
 let INV=[],PAYS=[],GIFTS=[],EI={programs:{}},CAT="all";
 const CATS=[["all","Tümü"],["program","Atölye / Kamp"],["membership","Üyelik"],["shop","Hediyeler"],["giftcard","Hediye Çeki"]];
@@ -1624,9 +1642,9 @@ iv.querySelectorAll("[data-new]").forEach(b=>b.addEventListener("click",()=>invF
 iv.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{CAT=b.dataset.cat;loadInv()}));
 iv.querySelectorAll("[data-cut]").forEach(b=>b.addEventListener("click",()=>cutForm(open[+b.dataset.cut])));
 iv.querySelectorAll("[data-manual]").forEach(b=>b.addEventListener("click",()=>manualForm()));
-iv.querySelectorAll("[data-ref]").forEach(b=>b.addEventListener("click",async()=>{b.textContent="…";const r=await fetch("/api/admin/einvoice",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:"refresh",id:b.dataset.ref})});const d=await r.json().catch(()=>({}));if(!r.ok)alert(d.error||"Durum alınamadı.");loadInv()}));
+iv.querySelectorAll("[data-ref]").forEach(b=>b.addEventListener("click",async()=>{b.textContent="…";const r=await fetch("/api/admin/einvoice",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:"refresh",id:b.dataset.ref})});const d=await r.json().catch(()=>({}));if(!r.ok)notify(d.error||"Durum alınamadı.");loadInv()}));
 iv.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>invForm(INV.find(i=>i.id===b.dataset.edit))));
-iv.querySelectorAll("[data-pdf]").forEach(b=>b.addEventListener("click",async()=>{const w=window.open("","_blank");const r=await fetch("/api/admin/invoices?pdf="+encodeURIComponent(b.dataset.pdf),{headers:{Authorization:"Bearer "+tok()}});if(!r.ok){if(w)w.close();alert("PDF açılamadı.");return}const u=URL.createObjectURL(await r.blob());if(w)w.location=u;else location.href=u}))}
+iv.querySelectorAll("[data-pdf]").forEach(b=>b.addEventListener("click",async()=>{const w=window.open("","_blank");const r=await fetch("/api/admin/invoices?pdf="+encodeURIComponent(b.dataset.pdf),{headers:{Authorization:"Bearer "+tok()}});if(!r.ok){if(w)w.close();notify("PDF açılamadı.");return}const u=URL.createObjectURL(await r.blob());if(w)w.location=u;else location.href=u}))}
 async function cutForm(pay){const f=$("invform");f.hidden=false;f.innerHTML='<p class="sub">Fatura bilgileri hazırlanıyor…</p>';f.scrollIntoView({behavior:"smooth",block:"start"});
 const d=await get("/api/admin/einvoice?prep="+pay.kind+":"+encodeURIComponent(pay.id));if(!d||!d.buyer){f.innerHTML='<p class="sub">Ödeme bilgisi alınamadı.</p>';return}
 renderCut(d,pay)}
@@ -1643,12 +1661,12 @@ f.innerHTML=`<h3>Fatura kes · ${E(pay.name)}</h3><p class="sub">${d.manual?"Sit
 const F=$("cutf");F.kind.onchange=()=>{F.querySelector(".cv").hidden=F.kind.value!=="corp"};$("cutx").onclick=()=>{f.hidden=true};
 F.onsubmit=async e=>{e.preventDefault();const n=v=>Number(String(v).replace(/\./g,"").replace(",","."));const tot=n(F.total.value);
 const body={action:"issue",confirm:true,mail:F.mail.checked,ref:d.ref,manual:d.manual||undefined,form:{buyer:{kind:F.kind.value,name:F.name.value,id:F.id.value,office:F.office.value,street:F.street.value,district:F.district.value,city:F.city.value,email:F.email.value,country:b.country,countryCode:b.countryCode,phone:b.phone},lines:[{name:F.line.value,total:tot,vatRate:+F.vat.value}],notes:F.notes.value.split("\n").map(x=>x.trim()).filter(Boolean),fx:F.fx?n(F.fx.value):null}};
-if(!confirm(`${F.name.value} adına ${tot.toLocaleString("tr-TR",{minimumFractionDigits:2})} ${d.currency==="TRY"?"TL":d.currency} tutarında e-Arşiv fatura kesilecek.\n\nKesilen fatura geri alınamaz, yalnızca iptal edilebilir. Onaylıyor musun?`))return;
+if(!await askOk(`${F.name.value} adına ${tot.toLocaleString("tr-TR",{minimumFractionDigits:2})} ${d.currency==="TRY"?"TL":d.currency} tutarında e-Arşiv fatura kesilecek.\n\nKesilen fatura geri alınamaz, yalnızca iptal edilebilir. Onaylıyor musun?`))return;
 const bt=F.querySelector("[type=submit]");bt.disabled=true;$("cuterr").textContent="Fatura kesiliyor…";
 const r=await fetch("/api/admin/einvoice",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify(body)});const x=await r.json().catch(()=>({}));
 if(!r.ok){bt.disabled=false;$("cuterr").textContent=x.error==="owner_only"?"Fatura yalnızca yönetici hesabıyla kesilebilir.":(x.error||"Fatura kesilemedi.");return}
 let inv=x.invoice;for(let t=0;t<4&&inv&&inv.status==="sending";t++){$("cuterr").textContent="eLogo işliyor…";await new Promise(z=>setTimeout(z,3000));const rr=await fetch("/api/admin/einvoice",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:"refresh",id:inv.id})});const y=await rr.json().catch(()=>({}));if(y.invoice)inv=y.invoice}
-alert(inv.status==="issued"?`Fatura kesildi: ${inv.no}${inv.mailedAt?"\nPDF alıcıya e-postayla gönderildi.":""}`:inv.status==="draft"?"Fatura eLogo Taslaklar ekranına düştü. Portaldan kontrol edip gönder.":inv.status==="failed"?"eLogo faturayı reddetti: "+(inv.error||""):"Fatura gönderildi, eLogo hâlâ işliyor. Listeden \"Yenile\"ye bas.");loadInv()}}
+notify(inv.status==="issued"?`Fatura kesildi: ${inv.no}${inv.mailedAt?"\nPDF alıcıya e-postayla gönderildi.":""}`:inv.status==="draft"?"Fatura eLogo Taslaklar ekranına düştü. Portaldan kontrol edip gönder.":inv.status==="failed"?"eLogo faturayı reddetti: "+(inv.error||""):"Fatura gönderildi, eLogo hâlâ işliyor. Listeden \"Yenile\"ye bas.");loadInv()}}
 function manualForm(){const f=$("invform");f.hidden=false;const tod=trD(Date.now());
 const P=Object.entries(EI.programs||{}).filter(([k,p])=>p.type==="atolye"||p.type==="kamp").sort((a,b)=>String(b[1].start||"").localeCompare(String(a[1].start||"")));
 f.innerHTML=`<h3>Elle fatura kes</h3><p class="sub">Sitede kaydı olmayan bir ödeme için (ör. siteden önce havaleyle alınmış) e-Arşiv fatura keser. Önce ödemeyi tanımla; sonra fatura önizlemesi açılır. Fatura yalnızca sen onaylayınca kesilir.</p><form id="manf">
@@ -1675,7 +1693,7 @@ f.innerHTML=`<h3>${inv?"Faturayı düzenle":"Fatura ekle"}</h3><p class="sub">eL
 <label class="w4">İlgili ödeme<select name="ref"><option value="">— Eşleştirme yok —</option>${opts}</select></label><label class="w2">Not<input name="note" value="${E(v.note||"")}"></label><label class="w2">Fatura PDF'i ${v.pdf?"(yüklü, yenisini seçersen değişir)":"(isteğe bağlı, en fazla 3 MB)"}<input name="pdf" type="file" accept="application/pdf"></label>
 <div class="fx"><button class="btn solid" type="submit">Kaydet</button><button class="btn ghost" type="button" id="invx">Vazgeç</button>${inv?'<button class="btn ghost" type="button" id="invdel" style="margin-left:auto">Sil</button>':""}<span class="err" id="inverr"></span></div></form>`;
 f.scrollIntoView({behavior:"smooth",block:"start"});$("invx").onclick=()=>{f.hidden=true};
-if(inv)$("invdel").onclick=async()=>{if(!confirm(v.no+" numaralı fatura kaydı silinsin mi? (eLogo'daki fatura etkilenmez)"))return;await fetch("/api/admin/invoices",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:"delete",id:inv.id,confirm:true})});loadInv()};
+if(inv)$("invdel").onclick=async()=>{if(!await askOk(v.no+" numaralı fatura kaydı silinsin mi? (eLogo'daki fatura etkilenmez)"))return;await fetch("/api/admin/invoices",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:"delete",id:inv.id,confirm:true})});loadInv()};
 $("invf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),o=Object.fromEntries(fd);delete o.pdf;const k=o.ref;o.ref=k!==""&&PAYS[+k]?{kind:PAYS[+k].kind,id:PAYS[+k].id}:null;
 const file=fd.get("pdf");if(file&&file.size){if(file.size>3*1024*1024){$("inverr").textContent="PDF 3 MB'tan büyük.";return}o.pdf=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)})}
 o.action=inv?"update":"create";if(inv)o.id=inv.id;$("inverr").textContent="Kaydediliyor…";
@@ -1703,7 +1721,7 @@ ev.innerHTML=`<div class="ik"><div><b>${TL(T.rev)}</b><span>Toplam gelir (KDV ha
 ev.querySelectorAll("[data-pf]").forEach(t=>t.addEventListener("click",()=>{EPF=EPF===t.dataset.pf?"":t.dataset.pf;loadExp()}));const ec=$("epclr");if(ec)ec.onclick=()=>{EPF="";loadExp()};
 ev.querySelectorAll("[data-enew]").forEach(b=>b.addEventListener("click",()=>expForm(null,b.dataset.enew,opts)));
 ev.querySelectorAll("[data-eedit]").forEach(b=>b.addEventListener("click",()=>expForm(EXP.find(x=>x.id===b.dataset.eedit),null,opts)));
-ev.querySelectorAll("[data-edoc]").forEach(b=>b.addEventListener("click",async()=>{const w=window.open("","_blank");const r=await fetch("/api/admin/expenses?doc="+encodeURIComponent(b.dataset.edoc),{headers:{Authorization:"Bearer "+tok()}});if(!r.ok){if(w)w.close();alert("Belge açılamadı.");return}const u=URL.createObjectURL(await r.blob());if(w)w.location=u;else location.href=u}))}
+ev.querySelectorAll("[data-edoc]").forEach(b=>b.addEventListener("click",async()=>{const w=window.open("","_blank");const r=await fetch("/api/admin/expenses?doc="+encodeURIComponent(b.dataset.edoc),{headers:{Authorization:"Bearer "+tok()}});if(!r.ok){if(w)w.close();notify("Belge açılamadı.");return}const u=URL.createObjectURL(await r.blob());if(w)w.location=u;else location.href=u}))}
 function expForm(x,kind,opts){const f=$("expform");f.hidden=false;const v=x||{kind,date:trD(Date.now()),currency:"TRY",payer:"no",vatRate:kind==="income"?20:0,programId:EPF&&!EPF.startsWith("diger:")?EPF:"genel"};const inc=v.kind==="income";
 f.innerHTML=`<h3>${x?"Kaydı düzenle":inc?"Site dışı gelir ekle":"Gider ekle"}</h3><p class="sub">${inc?"Siteden geçmeyen ödemeler: elden, başka hesaba havale, kurum ödemesi vb.":"Eğitmen ücreti, otel, mekân, uçak gibi masraflar. Döviz ödemelerde o günün kurunu yaz; TL karşılığı hesaplanır."}</p><form id="expf">
 <label>Tarih<input name="date" type="date" required value="${E(v.date||"")}"></label><label class="w2">Program<select name="programId">${opts}</select></label><label class="pl" ${v.programId==="diger"?"":"hidden"}>Program adı<input name="programLabel" value="${E(v.programLabel||"")}"></label>
@@ -1713,7 +1731,7 @@ ${inc?"":`<label>Kategori<select name="category">${Object.entries(ECAT).map(([k,
 <div class="fx"><button class="btn solid" type="submit">Kaydet</button><button class="btn ghost" type="button" id="expx">Vazgeç</button>${x?'<button class="btn ghost" type="button" id="expdel" style="margin-left:auto">Sil</button>':""}<span class="err" id="experr"></span></div></form>`;
 const F=$("expf");F.programId.value=v.programId||"genel";F.programId.onchange=()=>{F.querySelector(".pl").hidden=F.programId.value!=="diger"};F.currency.onchange=()=>{F.querySelector(".fxl").hidden=F.currency.value==="TRY"};
 f.scrollIntoView({behavior:"smooth",block:"start"});$("expx").onclick=()=>{f.hidden=true};
-if(x)$("expdel").onclick=async()=>{if(!confirm("Bu kayıt silinsin mi? Geri alınamaz."))return;const r=await fetch("/api/admin/expenses",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:"delete",id:x.id,confirm:true})});const d=await r.json().catch(()=>({}));if(!r.ok){$("experr").textContent=d.error==="owner_only"?"Silme yalnızca yönetici hesabıyla yapılabilir.":(d.error||"Silinemedi.");return}loadExp()};
+if(x)$("expdel").onclick=async()=>{if(!await askOk("Bu kayıt silinsin mi? Geri alınamaz."))return;const r=await fetch("/api/admin/expenses",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:"delete",id:x.id,confirm:true})});const d=await r.json().catch(()=>({}));if(!r.ok){$("experr").textContent=d.error==="owner_only"?"Silme yalnızca yönetici hesabıyla yapılabilir.":(d.error||"Silinemedi.");return}loadExp()};
 F.onsubmit=async e=>{e.preventDefault();const fd=new FormData(F),o=Object.fromEntries(fd);delete o.doc;o.kind=v.kind;const file=fd.get("doc");if(file&&file.size){if(file.size>4*1024*1024){$("experr").textContent="Belge 4 MB'tan büyük.";return}o.doc=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)})}
 o.action=x?"update":"create";if(x)o.id=x.id;$("experr").textContent="Kaydediliyor…";const r=await fetch("/api/admin/expenses",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify(o)});const d=await r.json().catch(()=>({}));if(!r.ok){$("experr").textContent=d.error||"Kaydedilemedi.";return}loadExp()}}
 
@@ -1783,9 +1801,9 @@ const acct=async()=>{let a=$("acct");if(!a){a=document.createElement("div");a.id
  const u=r.user,own=u.role==="owner";
  a.innerHTML='<span><b>'+u.name.replace(/[<>&]/g,"")+'</b> olarak giriş yapıldı'+'</span><span class="sp"></span>'+(r.personal?'<button type="button" id="apw">Şifremi değiştir</button><button type="button" class="red" id="aall">Tüm oturumlarımı kapat</button>':'')+(own&&r.personal?'<button type="button" class="red" id="aevery">Herkesin oturumunu kapat</button>':'')+(r.personal?'':'<span class="warn">Ortak şifreyle girdin. Lütfen “Çıkış” yapıp e-posta adresinle “Şifre belirle” bağlantısını kullan; sen kişisel hesabınla girdiğinde ortak şifreler kapanır.</span>')+'<div class="users" id="ausers"></div>';
  const bye=()=>{try{sessionStorage.removeItem("no_adm")}catch(_){}st("no_adm_keep");st("no_adm_dev");location.reload()};
- $("apw")&&($("apw").onclick=async()=>{const em=gt("no_adm_email")||"";if(!em)return alert("E-posta adresi bulunamadı.");await post({action:"start",email:em});alert("Şifre değiştirme bağlantısı "+em+" adresine gönderildi (30 dakika geçerli).")});
- $("aall")&&($("aall").onclick=async()=>{if(!confirm("Bu cihaz dahil, hesabındaki tüm oturumlar kapanacak ve hatırlanan cihazlar unutulacak. Devam?"))return;const x=await post({action:"logoutAll"},tok());if(x.ok)bye()});
- $("aevery")&&($("aevery").onclick=async()=>{if(!confirm("Senin ve Karen'ın tüm oturumları kapanacak; herkes yeniden kodla giriş yapacak. Devam?"))return;const x=await post({action:"logoutAll",everyone:true},tok());if(x.ok)bye()});
+ $("apw")&&($("apw").onclick=async()=>{const em=gt("no_adm_email")||"";if(!em)return notify("E-posta adresi bulunamadı.");await post({action:"start",email:em});notify("Şifre değiştirme bağlantısı "+em+" adresine gönderildi (30 dakika geçerli).")});
+ $("aall")&&($("aall").onclick=async()=>{if(!await askOk("Bu cihaz dahil, hesabındaki tüm oturumlar kapanacak ve hatırlanan cihazlar unutulacak. Devam?"))return;const x=await post({action:"logoutAll"},tok());if(x.ok)bye()});
+ $("aevery")&&($("aevery").onclick=async()=>{if(!await askOk("Senin ve Karen'ın tüm oturumları kapanacak; herkes yeniden kodla giriş yapacak. Devam?"))return;const x=await post({action:"logoutAll",everyone:true},tok());if(x.ok)bye()});
  if(own&&r.personal){const s=await post({action:"status"},tok());if(s.ok){$("ausers").innerHTML=s.d.users.map(x=>'<span>'+x.name.replace(/[<>&]/g,"")+': '+(x.hasPassword?(x.lastLogin?"son giriş "+new Date(x.lastLogin).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"şifre belirlendi"):"şifre henüz belirlenmedi")+'</span>').join("")}}};
 let was=P.hidden;new MutationObserver(()=>{if(was&&!P.hidden)acct();was=P.hidden}).observe(P,{attributes:true,attributeFilter:["hidden"]});if(!P.hidden)acct();
 const o=$("out");o&&o.addEventListener("click",()=>{st("no_adm_keep");const a=$("acct");a&&(a.hidden=true);restore()});
@@ -1859,16 +1877,16 @@ function rvClick(){document.addEventListener("click",async e=>{const b=e.target.
   <div class="err"></div><div class="full"><button class="btn solid" type="submit">Onayla: iade yapıldı</button></div></form>`;
   slot.querySelector("form").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,bt=f.querySelector("button");bt.disabled=true;
    const r=await call("POST",{action:"done",id,doneAt:f.doneAt.value,ref:f.ref.value,notify:!!(f.notify&&f.notify.checked)}).catch(()=>null);const y=r?await r.json().catch(()=>({})):{};
-   if(!r||!r.ok){f.querySelector(".err").textContent="Kaydedilemedi.";bt.disabled=false;return}if(f.notify&&f.notify.checked&&!y.mailed)alert("İade işaretlendi ama e-posta gönderilemedi. Tamamlananlar bölümünden tekrar deneyebilirsin.");load()};return}
+   if(!r||!r.ok){f.querySelector(".err").textContent="Kaydedilemedi.";bt.disabled=false;return}if(f.notify&&f.notify.checked&&!y.mailed)notify("İade işaretlendi ama e-posta gönderilemedi. Tamamlananlar bölümünden tekrar deneyebilirsin.");load()};return}
  if(a==="edit"){if(slot.innerHTML){slot.innerHTML="";return}
   slot.innerHTML=`<form class="rff"><label>Tutar (TL)<input name="amount" value="${x.amount}"></label><label>Söz verilen son gün<input name="dueAt" type="date" value="${E(x.dueAt)}"></label>
   <label>İade yöntemi<select name="method">${Object.entries(MET).map(([k,v])=>`<option value="${k}"${k===x.method?" selected":""}>${v}</option>`).join("")}</select></label><label>E-posta<input name="email" value="${E(x.email)}"></label>
   <label class="full">Not<textarea name="note">${E(x.note||"")}</textarea></label><div class="err"></div><div class="full"><button class="btn solid" type="submit">Kaydet</button></div></form>`;
   slot.querySelector("form").onsubmit=async ev=>{ev.preventDefault();const f=ev.target;const r=await call("POST",{action:"update",id,amount:f.amount.value,dueAt:f.dueAt.value,method:f.method.value,email:f.email.value,note:f.note.value}).catch(()=>null);
    if(!r||!r.ok){f.querySelector(".err").textContent="Kaydedilemedi: tutarı ve tarihi kontrol et.";return}load()};return}
- if(a==="cancel"){const why=prompt(x.name+" için iade talebi kapatılsın mı? (İade yapılmayacaksa.) İstersen nedenini yaz:","");if(why===null)return;await call("POST",{action:"cancel",id,note:why});load();return}
- if(a==="reopen"){if(!confirm("Kayıt yeniden açık iadelere alınsın mı?"))return;await call("POST",{action:"reopen",id});load();return}
- if(a==="mail"){if(!confirm(x.email+" adresine “İadeniz gönderildi” e-postası gönderilsin mi?"))return;b.disabled=true;const r=await call("POST",{action:"mail",id}).catch(()=>null);const y=r?await r.json().catch(()=>({})):{};alert(y.mailed?"E-posta gönderildi.":"E-posta gönderilemedi.");load()}})}
+ if(a==="cancel"){const why=await askText(x.name+" için iade talebi kapatılsın mı? (İade yapılmayacaksa.) İstersen nedenini yaz:","");if(why===null)return;await call("POST",{action:"cancel",id,note:why});load();return}
+ if(a==="reopen"){if(!await askOk("Kayıt yeniden açık iadelere alınsın mı?"))return;await call("POST",{action:"reopen",id});load();return}
+ if(a==="mail"){if(!await askOk(x.email+" adresine “İadeniz gönderildi” e-postası gönderilsin mi?"))return;b.disabled=true;const r=await call("POST",{action:"mail",id}).catch(()=>null);const y=r?await r.json().catch(()=>({})):{};notify(y.mailed?"E-posta gönderildi.":"E-posta gönderilemedi.");load()}})}
 const tick=()=>{if(boot())clearInterval(iv)};const iv=setInterval(tick,300);tick();
 new MutationObserver(()=>{if(data&&!$("rfwarn")&&$("v-home")&&!$("v-home").hidden)warn(data)}).observe(P,{childList:true,subtree:true});
 setInterval(()=>{if(!document.hidden&&rt)badge()},300000);

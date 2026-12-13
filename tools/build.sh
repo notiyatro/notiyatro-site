@@ -37,6 +37,7 @@ python3 make_admin2.py
 python3 make_admin_auth.py
 python3 make_refunds.py
 python3 make_progov.py
+node make_noprompt.mjs
 python3 i18n_fix.py
 python3 optimize_html.py
 python3 make_legal_versions.py
