@@ -157,6 +157,15 @@ export default async (req) => {
   if (!elogoReady()) return json(503, { error: 'eLogo bağlantısı kurulmadı (ELOGO_USER / ELOGO_PASS).' });
 
   if (b.action === 'ping') { try { const d = await withSession((sid) => design(sid)); return json(200, { ok: true, design: d.filename, size: d.b64.length }); } catch (e) { return json(502, { error: e.message }); } }
+  // Görsel tasarımın (XSLT) fatura satırı tablosunda hangi UBL alanlarını gösterdiğini okumak için (salt okunur).
+  if (b.action === 'design-lines') {
+    try {
+      const d = await withSession((sid) => design(sid)); const x = Buffer.from(d.b64, 'base64').toString('utf8').replace(/base64,[A-Za-z0-9+/=]{200,}/g, 'base64,…');
+      const hits = []; const re = /(cac:Item|InvoiceLine\/cbc:Note|cbc:Note|SellersItemIdentification|cbc:Description|Açıklama|Malzeme)/g; let m;
+      while ((m = re.exec(x)) && hits.length < 60) { hits.push(x.slice(Math.max(0, m.index - 160), m.index + 220)); re.lastIndex = m.index + 220; }
+      return json(200, { filename: d.filename, hits });
+    } catch (e) { return json(502, { error: e.message }); }
+  }
   if (b.action === 'refresh') {
     const id = clean(b.id, 40); const rec = await inv().get(`i/${id}`, { type: 'json' }); if (!rec || !rec.ettn) return json(404, { error: 'not_found' });
     try { await pull(rec); } catch (e) { return json(502, { error: e.message }); }
