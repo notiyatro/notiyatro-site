@@ -41,7 +41,13 @@ export default async (req) => {
     const url = `${process.env.URL || new URL(req.url).origin}/api/wa/webhook`;
     const r = await setup360Webhook(url);
     if (r.ok) await setConfig({ webhookAt: new Date().toISOString(), webhookUrl: url });
-    return json(r.ok ? 200 : 502, r.ok ? { ok: true, url } : { error: 'setup_failed', detail: r.detail });
+    // Eksik bildirim şablonlarını da Meta onayına gönder (ör. butonlu v4 şablonlar).
+    let templates = [];
+    try {
+      const have = await d360Templates();
+      if (have.ok) { const exists = new Set(have.list.map((t) => `${t.name}/${t.language}`)); for (const def of templateDefs()) if (!exists.has(`${def.name}/${def.language}`)) templates.push(await d360CreateTemplate(def)); }
+    } catch (e) { console.error('templates', e.message); }
+    return json(r.ok ? 200 : 502, r.ok ? { ok: true, url, templates } : { error: 'setup_failed', detail: r.detail, templates });
   }
   const id = cleanId(b.id);
   const c = id && await getChat(id); if (!c) return json(404, { error: 'not_found' });

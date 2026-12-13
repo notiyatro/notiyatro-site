@@ -205,9 +205,18 @@ export async function sendText(waid, text, by) {
   return r;
 }
 
+// Etkileşimli mesaj: link butonu (cta_url), hızlı yanıt butonları (button) ya da liste (list). preview: panelde görünen metin.
+export async function sendInteractive(waid, interactive, preview, by = 'bot') {
+  const r = await graph({ recipient_type: 'individual', ...to(waid), type: 'interactive', interactive });
+  if (r.ok) await addMessage(waid, { id: r.id, dir: 'out', by, type: 'interactive', text: preview, status: 'sent' });
+  return r;
+}
+
 // Onaylı şablon mesajı (bildirimler için). params: gövdedeki {{1}}, {{2}}... değerleri.
-export async function sendTemplate(waid, name, lang, params = [], by = 'system', preview = '') {
+// urlParam: şablonun ilk butonu dinamik URL ise sonuna eklenecek değer (ör. ödeme anahtarı).
+export async function sendTemplate(waid, name, lang, params = [], by = 'system', preview = '', urlParam = '') {
   const components = params.length ? [{ type: 'body', parameters: params.map((p) => ({ type: 'text', text: String(p).slice(0, 1000) })) }] : [];
+  if (urlParam) components.push({ type: 'button', sub_type: 'url', index: '0', parameters: [{ type: 'text', text: String(urlParam) }] });
   const r = await graph({ ...to(waid), type: 'template', template: { name, language: { code: lang }, components } });
   if (r.ok) await addMessage(waid, { id: r.id, dir: 'out', by, type: 'template', text: preview || `[Şablon: ${name}]`, status: 'sent' });
   return r;

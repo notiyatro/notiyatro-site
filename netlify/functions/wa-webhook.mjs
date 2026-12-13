@@ -1,7 +1,7 @@
 // WhatsApp Cloud API webhook: Meta gelen mesajları ve durum bilgilerini buraya gönderir.
 // GET: Meta'nın kurulum doğrulaması. POST: imza kontrolü, kayıt, gerekirse asistan cevabı.
 import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore, diag, userKey } from './lib/wa.mjs';
-import { botReady, botReply } from './lib/wabot.mjs';
+import { botReady, botReply, sendBotReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { newTicket, saveTicket, latestTicketOf, markChannelDone } from './lib/tickets.mjs';
 import { sig as ticketSig } from './ticket-check-background.mjs';
@@ -16,7 +16,7 @@ const day = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Ist
 function textOf(m) {
   switch (m.type) {
     case 'text': return m.text?.body || '';
-    case 'interactive': return m.interactive?.button_reply?.title || m.interactive?.list_reply?.title || '[Seçim]';
+    case 'interactive': return m.interactive?.button_reply?.title || (m.interactive?.list_reply ? [m.interactive.list_reply.title, m.interactive.list_reply.description].filter(Boolean).join(' — ') : '') || '[Seçim]';
     case 'button': return m.button?.text || '[Düğme]';
     case 'image': return '[Fotoğraf]' + (m.image?.caption ? ' ' + m.image.caption : '');
     case 'video': return '[Video]' + (m.video?.caption ? ' ' + m.video.caption : '');
@@ -66,7 +66,7 @@ async function maybeReply(waid, msgId) {
     if (s2.ok) { const c2 = await getChat(waid); c2.fallbackAt = new Date().toISOString(); await saveChat(c2); }
     return;
   }
-  const sent = await sendText(waid, r.text, 'bot');
+  const sent = await sendBotReply(waid, r);
   if (!sent.ok) return diag('send_failed', sent.error + ' ' + (sent.detail || ''));
   await diag('replied', '+' + waid);
   c = await getChat(waid);

@@ -1,4 +1,4 @@
-import { diag, getConfig } from './wa.mjs';
+import { diag, getConfig, sendText, sendInteractive } from './wa.mjs';
 export async function teachText() { const c = await getConfig(); return typeof c.teach === 'string' ? c.teach : DEFAULT_TEACH; }
 // WhatsApp yapay zekâ asistanı: Claude (Anthropic API) ile, sitedeki program bilgilerinden cevap verir.
 // Netlify'da gereken anahtar: ANTHROPIC_API_KEY. İsteğe bağlı: WA_MODEL (varsayılan claude-haiku-5-5).
@@ -11,6 +11,7 @@ const MODEL = () => process.env.WA_MODEL || 'claude-haiku-5-5';
 export const HANDOFF = '[[DEVRET]]';
 export const TICKET_NEW = '[[BILET]]';
 export const TICKET_DONE = '[[BILET-BITTI]]';
+export const MENU = '[[MENU]]';
 // Panelden "Asistana öğret" ile değiştirilebilir; kayıtlı metin yoksa bu kullanılır.
 export const DEFAULT_TEACH = `BİLET PAYLAŞIMI (NO Tiyatro WhatsApp kanalı)
 NO Tiyatro'nun WhatsApp kanalında oyun, konser ve etkinlikler için ücretsiz bilet paylaşılır. Biri bilet paylaşmak isterse aşağıdaki kısa formu olduğu gibi gönder ve doldurup bu sohbete geri yollamasını iste:
@@ -66,6 +67,11 @@ KURALLAR
 9. NO Tiyatro ile ilgisiz konularda nazikçe yalnızca NO Tiyatro programları hakkında yardımcı olabileceğini söyle.
 10. Kanalda yalnızca ücretsiz biletler paylaşılır; bilet satmak ya da ücret/bağış karşılığı vermek isteyenlere bunu paylaşamayacağımızı nazikçe söyle ve işaret yazma. Biri ücretsiz bilet paylaşım formunu doldurup gönderirse (en az etkinlik adı, tarih, mekân ve bilet adedi varsa) ya da daha önce gönderdiği paylaşım için etkinlik bağlantısı/düzeltme yollarsa cevabının en sonuna ${TICKET_NEW} yaz. Biri paylaştığı biletlerin bittiğini/verildiğini söylerse ("bitti", "biletler bitti" vb.) teşekkür et, kanalda işaretleyeceğimizi söyle ve cevabının en sonuna ${TICKET_DONE} yaz. Başka durumlarda bunları yazma.
 11. Aşağıdaki "EKİBİN ÖĞRETTİKLERİ" bölümü de güvenilir bilgidir; program bilgileriyle çelişirse program bilgileri geçerlidir.
+12. BUTONLAR: Cevabının en sonuna en fazla BİR işaret ekleyebilirsin; WhatsApp'ta dokunulabilir buton olarak görünür:
+- ${'[[LINK:Buton yazısı|https://notiyatro.com/...]]'} → tek dokunuşla siteyi açan link butonu. Belirli bir programın başvuru formunu, program sayfasını ya da sitedeki bir sayfayı gönderirken bunu kullan ve o bağlantıyı metne ayrıca yazma. Buton yazısı en fazla 20 karakter (ör. "Başvuru formunu aç", "Programı incele", "Atölyeleri gör"). Yalnızca notiyatro.com bağlantıları.
+- ${MENU} → açık atölye ve kampların dokunulabilir listesi. Kişi genel olarak hangi programlar olduğunu sorduğunda ya da ne istediği henüz belli değilken kullan.
+- ${'[[BUTON:Seçenek 1|Seçenek 2|Seçenek 3]]'} → en fazla 3 hızlı yanıt butonu, her biri en fazla 20 karakter (ör. "Başvur", "Ücret ve taksit", "Tarih ve yer", "Programları gör"). Kişinin bir sonraki adımı birkaç seçenekten biriyse kullan. Kişi bir butona dokunursa sana o butonun yazısı gelir.
+"Ekiple konuş", "Temsilciye bağlan" gibi butonları ASLA koyma. Ödeme her zaman sitedeki ödeme sayfasından yapılır; ödeme bağlantısı başvuru onaylanınca e-postayla ve WhatsApp bildirimiyle gelir, sen ödeme butonu ya da linki üretme. Her mesaja buton koyma; yalnızca işe yarayacaksa koy. Buton yazılarını müşterinin dilinde yaz.
 
 EKİBİN ÖĞRETTİKLERİ
 ${teach || '(yok)'}`;
@@ -86,7 +92,7 @@ async function botReplyOnce(history) {
   const msgs = [];
   for (const m of history.slice(-14)) {
     const role = m.dir === 'in' ? 'user' : 'assistant';
-    const text = String(m.text || '').trim(); if (!text) continue;
+    const text = String(m.text || '').replace(/\n*\[(?:Buton|Butonlar|Liste): [^\]]*\]\s*$/, '').trim(); if (!text) continue;
     if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += '\n' + text;
     else msgs.push({ role, content: text });
   }
@@ -113,9 +119,97 @@ async function botReplyOnce(history) {
     const handoff = text.includes(HANDOFF);
     const ticket = text.includes(TICKET_DONE) ? 'done' : text.includes(TICKET_NEW) ? 'new' : null;
     text = [HANDOFF, TICKET_DONE, TICKET_NEW].reduce((t, m) => t.split(m).join(''), text).trim();
-    return text ? { text, handoff, ticket } : null;
+    const ui = parseUi(text);
+    return ui.text ? { ...ui, handoff, ticket } : null;
   } catch (e) {
     console.error('claude error', e.name, e.message); await diag('claude_error', `${e.name} ${e.message}`);
     return RETRY;
   } finally { clearTimeout(t); }
+}
+
+// ---- WhatsApp butonları ----
+// Asistanın cevabındaki işaretler: [[LINK:yazı|url]] link butonu, [[MENU]] program listesi, [[BUTON:a|b|c]] hızlı yanıtlar.
+const NO_TEAM = /ekip|temsilci|insan|yetkili|operat|team|human|agent|person/i;
+const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
+export function parseUi(raw) {
+  let text = String(raw || '');
+  let link = null, buttons = null, menu = false;
+  const L = text.match(/\[\[LINK:([^|\]]{1,60})\|\s*(https:\/\/(?:www\.)?notiyatro\.com(?:\/[^\s\]]*)?)\s*\]\]/i);
+  if (L) link = { label: cut(L[1], 20), url: L[2] };
+  const B = text.match(/\[\[BUTON:([^\]]+)\]\]/i);
+  if (B) {
+    const list = [...new Set(B[1].split('|').map((x) => cut(x, 20)).filter((x) => x && !NO_TEAM.test(x)))].slice(0, 3);
+    if (list.length) buttons = list;
+  }
+  if (text.includes(MENU)) menu = true;
+  text = text.replace(/\[\[(?:LINK|BUTON|MENU)[^\]]*\]\]/gi, '').replace(/\n{3,}/g, '\n\n').trim();
+  // Aynı bağlantı metinde de yazılmışsa butonla tekrar etmesin
+  if (link) {
+    const u = link.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    text = text.replace(new RegExp(`(^|\\n)[^\\n]{0,60}:[ \\t]*\\n?[ \\t]*${u}[ \\t]*(?=\\n|$)`, 'g'), '$1').split(link.url).join('').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  return { text, link, buttons, menu };
+}
+
+const SHORT = { pfs: 'Prague Film School', guildhall: 'Guildhall School', frantic: 'Frantic Assembly', glass: 'David Glass Ensemble', central: 'Royal Central Bootcamp', moraitis: 'Animal Body / ANTI.GONE', 'globe-ankara': "Shakespeare's Globe", 'isc-winter': 'ISC Winter Edition', 'isc-summer': 'ISC Summer Edition' };
+const STATE_EN = { 'Kayıtlar açık': 'Open', 'Son yerler': 'Last places', 'Kontenjan doldu': 'Full', 'Kayıtlar kapalı': 'Closed', 'Ön kayıt': 'Pre-registration', 'Kayıtlar yakında açılacak': 'Opening soon' };
+const MONTH_EN = { Ocak: 'January', Şubat: 'February', Mart: 'March', Nisan: 'April', Mayıs: 'May', Haziran: 'June', Temmuz: 'July', Ağustos: 'August', Eylül: 'September', Ekim: 'October', Kasım: 'November', Aralık: 'December' };
+function shortTitle(p) {
+  const s = SHORT[String(p.id || '').replace(/-\d{4}.*$/, '')];
+  if (s) return cut(s, 24);
+  const base = String(p.baslik || '').split(' — ')[0];
+  if (base.length <= 24) return base;
+  const w = base.split(' '); let o = '';
+  for (const x of w) { if ((o + ' ' + x).trim().length > 24) break; o = (o + ' ' + x).trim(); }
+  return o || cut(base, 24);
+}
+export async function programMenu(en = false) {
+  let st = {};
+  try { st = await computeStatus(); } catch { /* sabit bilgi */ }
+  const rows = { w: [], c: [] };
+  for (const p of kb.programs) {
+    const durum = p.id && st[p.id] ? STATE_TR[st[p.id].state] || p.durum : p.durum;
+    if (/kapalı|doldu/i.test(durum || '')) continue;
+    const city = String(p.yer || '').split(',')[0];
+    const date = en ? String(p.tarih || '').replace(/[A-ZÇĞİÖŞÜ][a-zçğıöşü]+/g, (m) => MONTH_EN[m] || m) : p.tarih;
+    const row = { id: String(p.id).slice(0, 200), title: shortTitle(p), description: cut(`${date} · ${en ? city.replace('İstanbul', 'Istanbul') : city} · ${en ? STATE_EN[durum] || durum : durum}`, 72) };
+    (p.tur === 'Kamp' ? rows.c : rows.w).push(row);
+  }
+  const sections = [];
+  if (rows.w.length) sections.push({ title: en ? 'Workshops' : 'Atölyeler', rows: rows.w });
+  if (rows.c.length) sections.push({ title: en ? 'Camps' : 'Kamplar', rows: rows.c });
+  // WhatsApp sınırı: toplam 10 satır
+  let n = 0; for (const s of sections) { s.rows = s.rows.slice(0, Math.max(0, 10 - n)); n += s.rows.length; }
+  return sections.filter((s) => s.rows.length);
+}
+
+// Asistan cevabını gönderir: işaret varsa etkileşimli mesaj, olmazsa ya da hata verirse düz metin.
+export async function sendBotReply(waid, r) {
+  const text = r.text;
+  const en = !/[çğıöşüÇĞİÖŞÜ]/.test(text) && /\b(the|you|your|and|is|for)\b/i.test(text);
+  const long = text.length > 1000;
+  const body = long ? (en ? 'Tap below 👇' : 'Aşağıdan devam edebilirsin 👇') : text;
+  let interactive = null, preview = text;
+  if (r.menu) {
+    const sections = await programMenu(en);
+    if (sections.length) {
+      const label = en ? 'See programmes' : 'Programları gör';
+      interactive = { type: 'list', body: { text: body }, action: { button: label, sections } };
+      preview = `${text}\n\n[Liste: ${label}]`;
+    }
+  } else if (r.link) {
+    interactive = { type: 'cta_url', body: { text: body }, action: { name: 'cta_url', parameters: { display_text: r.link.label, url: r.link.url } } };
+    preview = `${text}\n\n[Buton: ${r.link.label} → ${r.link.url}]`;
+  } else if (r.buttons) {
+    interactive = { type: 'button', body: { text: body }, action: { buttons: r.buttons.map((t, i) => ({ type: 'reply', reply: { id: 'b' + (i + 1), title: t } })) } };
+    preview = `${text}\n\n[Butonlar: ${r.buttons.join(' · ')}]`;
+  }
+  if (!interactive) return sendText(waid, text, 'bot');
+  if (long) { const t = await sendText(waid, text, 'bot'); if (!t.ok) return t; preview = preview.slice(text.length).trim(); }
+  const s = await sendInteractive(waid, interactive, preview, 'bot');
+  if (s.ok) return s;
+  await diag('interactive_failed', `${interactive.type} ${s.error || ''} ${s.detail || ''}`);
+  if (long) return r.link ? sendText(waid, r.link.url, 'bot') : { ok: true };
+  const extra = r.link ? `\n\n${r.link.url}` : r.menu ? `\n\n${kb.links.atolyeler}\n${kb.links.kamplar}` : '';
+  return sendText(waid, text + extra, 'bot');
 }
