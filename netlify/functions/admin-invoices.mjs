@@ -31,7 +31,16 @@ function shape(b, prev = {}) {
     note: clean(b.note ?? prev.note, 300),
     ref: ref && ref.id ? ref : null,
     pay: b.pay && /^\d{4}-\d{2}-\d{2}$/.test(b.pay.date || '') ? { date: b.pay.date, method: ['bank', 'card', 'cash', 'gift'].includes(b.pay.method) ? b.pay.method : null } : prev.pay || null,
+    prog: b.prog === null ? null : progOf(b.prog) || prev.prog || null,
   };
+}
+// Faturanın ait olduğu program (Giderler ekranında kârlılık için). "diger" = sitede olmayan / geçmiş program, adıyla.
+function progOf(p) {
+  if (!p || typeof p !== 'object') return null;
+  const id = clean(p.id, 60); if (!id) return null;
+  const label = id === 'diger' ? clean(p.label, 160) : '';
+  if (id === 'diger' && !label) return null;
+  return label ? { id, label } : { id };
 }
 
 export default async (req) => {
@@ -62,6 +71,22 @@ export default async (req) => {
       await store().setJSON(`i/${id}`, inv);
       await logEvidence(b.action === 'create' ? 'invoice_create' : 'invoice_update', inv.ref ? inv.ref.id : id, { invoice: id, no: inv.no, amount: inv.amount, pdfHash: inv.pdfHash || null }, req).catch(() => {});
       return json(200, { ok: true, invoice: inv });
+    }
+    if (b.action === 'link') {
+      // Birden çok faturayı bir programa bağla (prog: null → bağlantıyı kaldır).
+      const ids = (Array.isArray(b.ids) ? b.ids : []).slice(0, 200).map((x) => clean(x, 40)).filter(Boolean);
+      if (!ids.length) return json(400, { error: 'ids' });
+      const prog = b.prog === null ? null : progOf(b.prog);
+      if (b.prog !== null && !prog) return json(400, { error: 'prog' });
+      let n = 0;
+      for (const id of ids) {
+        const inv = await store().get(`i/${id}`, { type: 'json' }).catch(() => null);
+        if (!inv) continue;
+        inv.prog = prog; inv.updatedAt = now;
+        await store().setJSON(`i/${id}`, inv); n++;
+      }
+      await logEvidence('invoice_link', prog ? (prog.label || prog.id) : 'unlink', { invoices: ids, prog }, req).catch(() => {});
+      return json(200, { ok: true, n });
     }
     if (b.action === 'delete') {
       if (b.confirm !== true) return json(400, { error: 'confirm' });
