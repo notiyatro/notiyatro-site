@@ -36,6 +36,24 @@ export default async (req) => {
     if (!a) return json(404, { error: 'not_found' });
     const action = b.action, now = new Date().toISOString();
     if (['transfer', 'setPayment', 'paid', 'pairPaid', 'consentRequest', 'approve', 'reject', 'waTransferred'].includes(action)) await logEvidence('admin_' + action, a.id, { action, by: P, body: { ...b, id: undefined }, before: { status: a.status, paidBy: a.paidBy || null, amountDue: a.amountDue || null } }, req);
+    // E-posta düzeltme (ör. yazım hatası yüzünden geri dönen e-posta). Veli varsa velinin e-postası da düzelir.
+    // resend: onaylı ve ödeme bekleyen başvuruda onay e-postası (ödeme bağlantısıyla) yeni adrese tekrar gider; WhatsApp tekrar gitmez.
+    if (action === 'setEmail') {
+      const email = clean(b.email, 120).toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'bad_email' });
+      const old = a.email;
+      a.email = email;
+      if (a.guardian && (!a.guardian.email || a.guardian.email === old)) a.guardian.email = email;
+      a.history = [...(a.history || []), { at: now, status: a.status, by: `${P} · e-posta düzeltildi (${old || '-'} → ${email})` }];
+      let mailed = false;
+      if (b.resend && a.status === 'approved' && a.token) {
+        mailed = await sendMail(a.email, M.approved(a, payLink(req, a))).catch(() => false);
+        if (mailed) a.mails = [...(a.mails || []), { at: now, type: 'approve' }];
+      }
+      await logEvidence('admin_setEmail', a.id, { by: P, from: old || null, to: email, resent: !!mailed }, req).catch(() => {});
+      await store.setJSON(a.id, a);
+      return json(200, { ok: true, email, mailed: !!mailed });
+    }
     // Bu başvuruya özel son ödeme tarihi (72 saat kuralının yerine geçer). until: ISO tarih-saat ya da boş (kaldır).
     if (action === 'payUntil') {
       const t = b.until ? Date.parse(b.until) : 0;
