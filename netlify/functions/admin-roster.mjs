@@ -63,6 +63,13 @@ export default async (req) => {
     if (b.confirm !== true) return json(400, { error: 'confirm' });
     const i = list.people.findIndex((p) => p.id === clean(b.id, 40)); if (i < 0) return json(404, { error: 'not_found' });
     detail = { before: list.people[i] }; list.people.splice(i, 1); what = 'delete';
+  } else if (b.action === 'evidence') {
+    // Kişiye ait delil notu (ör. panel dışından gönderilen bir e-postanın kaydı). Liste değişmez, yalnızca silinemeyen delil arşivine yazılır.
+    const p = list.people.find((x) => x.id === clean(b.id, 40)); if (!p) return json(404, { error: 'not_found' });
+    const text = String(b.text ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 8000);
+    if (!text) return json(400, { error: 'Not boş.' });
+    await logEvidence('roster_evidence_note', key, { id: p.id, name: p.name, email: p.email || null, text }, req);
+    return json(200, { ok: true, list });
   } else if (b.action !== 'save') return json(400, { error: 'action' });
   list.updatedAt = now;
   await store().setJSON(bk, list);
