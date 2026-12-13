@@ -1238,6 +1238,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     if (!PROG || LOCK || on === PAIR) return; PAIR = on;
     document.querySelectorAll('.ptb:not(.psb)').forEach(b => b.setAttribute('aria-checked', String((b.dataset.pair === '1') === on)));
     $('pair-fs').hidden = !on; $('m-ptype').textContent = '';
+    if (BT) { $('psplit').hidden = !on; if (on && SPLIT === null) setTimeout(() => $('psplit').scrollIntoView({behavior: 'smooth', block: 'center'}), 60); }
     if (CODE) clearCode();
     reprice();
   };
@@ -1256,7 +1257,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
     $('pt-s2').textContent = fmt(prog.pair, prog.cur) + ' · ' + T.pt.each.replace('{m}', fmt(r2(prog.pair / 2), prog.cur));
     document.querySelectorAll('.ptb:not(.psb)').forEach(b => b.addEventListener('click', () => setPair(b.dataset.pair === '1')));
     if (BT) {
-      $('psplit').hidden = false;
+      $('ptype').after($('psplit')); $('psplit').style.marginTop = '14px';
       $('ps-s0').textContent = fmt(prog.pair, prog.cur);
       $('ps-s1').textContent = T.pt.split_s.replace('{m}', fmt(r2(prog.pair / 2), prog.cur));
       document.querySelectorAll('.psb').forEach(b => b.addEventListener('click', () => setSplit(b.dataset.split === '1')));
