@@ -8,10 +8,34 @@ import { ageAt, readGuardian } from './lib/minor.mjs';
 import { timeSpan } from './lib/tosla.mjs';
 import { limit } from './lib/guard.mjs';
 import { waNotify } from './lib/wanotify.mjs';
+import { applyOverrides } from './lib/progcfg.mjs';
+import { source, campaignOf } from './lib/source.mjs';
+import { rawDay, trDay } from './lib/analytics.mjs';
+import crypto from 'node:crypto';
+
+// Başvurunun geldiği kaynak: ziyaretin ilk sayfasının referansı (sekme kapanınca silinen oturum kaydından),
+// yoksa aynı gün aynı ziyaretçinin sayaç kaydı. Kişisel veri değil; yalnızca kanal adı tutulur.
+async function attribution(req, b) {
+  const ua = req.headers.get('user-agent') || '', host = new URL(req.url).hostname;
+  const land = b.land && typeof b.land === 'object' ? b.land : null;
+  let s = land ? source(clean(land.r, 300), clean(land.q, 200), ua, host) : '', how = land ? 'visit' : '';
+  if (!s || s === 'internal') {
+    try {
+      const ip = req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || '';
+      const salt = process.env.ANALYTICS_SALT || process.env.ADMIN_PASSWORD || 'notiyatro';
+      const day = trDay(), v = crypto.createHash('sha256').update(`${salt}|${day}|${ip}|${ua}`).digest('hex').slice(0, 8);
+      const rows = (await rawDay(day)).filter((r) => r.v === v && !r.e && r.s && r.s !== 'internal').sort((x, y) => (x.t < y.t ? -1 : 1));
+      if (rows.length) { s = rows[0].s; how = 'day'; }
+    } catch {}
+  }
+  if (!s || s === 'internal') { s = 'direct'; how = how || 'none'; }
+  return { s, campaign: land ? campaignOf(clean(land.q, 200)) : '', ref: clean(b.ref, 30), landing: land ? clean(land.p, 90) : '', how };
+}
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export default async (req) => {
+  await applyOverrides();
   const limited = await limit(req, 'apply', 10, 3600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
@@ -63,6 +87,7 @@ export default async (req) => {
   if (b.kvkk !== true) return err('kvkk');
   if (progs.some((p) => trackOf(p) === false)) return err('track');
 
+  const src = await attribution(req, b);
   const store = apps();
   const { blobs } = await store.list();
   const existing = (await Promise.all(blobs.map((x) => store.get(x.key, { type: 'json' })))).filter(Boolean);
@@ -75,7 +100,7 @@ export default async (req) => {
     const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const now = new Date().toISOString();
     const tr = trackOf(p) || null;
-    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, track: tr ? tr.id : '', trackLabel: tr ? tr.tr : '', lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, waOptIn: b.waOptIn === true, suspect, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
+    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, track: tr ? tr.id : '', trackLabel: tr ? tr.tr : '', lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, waOptIn: b.waOptIn === true, suspect, src, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
     out.push({ id, program: p.title[lang] + (tr ? ' · ' + (tr[lang] || tr.tr) : ''), programId: p.id, track: tr ? tr.tr : '' });
   }
   const fresh = out.filter((x) => !x.duplicate);

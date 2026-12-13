@@ -8,6 +8,7 @@ import { settings } from './lib/status.mjs';
 import { legalBundle, logEvidence } from './lib/evidence.mjs';
 import { T } from './lib/templates.mjs';
 import { waNotify } from './lib/wanotify.mjs';
+import { applyOverrides } from './lib/progcfg.mjs';
 
 // Panelden önceden girilen ödeme (ör. havaleyle ödedi, onay formunu birazdan dolduracak): ad eşleşince kayda işlenir.
 async function applyPreset(a) {
@@ -83,6 +84,7 @@ async function openConsent(req, b) {
 }
 
 export default async (req) => {
+  await applyOverrides();
   const url = new URL(req.url);
   if (req.method === 'GET') {
     if (url.searchParams.get('p')) { const p = program(clean(url.searchParams.get('p'), 60)); if (!p || !p.consentLink) return json(404, { error: 'not_found' }); return json(200, { program: p.title.tr, programEn: p.title.en, kind: p.type === 'kamp' ? 'kamp' : 'atolye', start: p.start }); }

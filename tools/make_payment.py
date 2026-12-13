@@ -879,7 +879,7 @@ def apply_page(lang):
     try {
       if (CVBUSY) await CVBUSY;
       if (CV) { v.cv = CV.key; v.cvName = CV.name; }
-      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, waOptIn:$('a-wa').checked, website:$('a-website').value, t: Date.now() - T0})});
+      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, waOptIn:$('a-wa').checked, website:$('a-website').value, t: Date.now() - T0, land: (() => { try { return JSON.parse(sessionStorage.getItem('no-land') || 'null'); } catch (_) { return null; } })(), ref: new URLSearchParams(location.search).get('ref') || ''})});
       if (r.status === 404 || r.status >= 500) throw new TypeError('down');
       const d = await r.json();
       if (!r.ok) { const k = d.error in X.err ? d.error : 'gateway'; if (k.startsWith('g_')) syncMinor(); if (k in F || k === 'student') { setErr(k, X.err[k]); } else alertBox(esc(X.err[k])); btn.disabled = false; btn.textContent = label; return; }
@@ -976,7 +976,8 @@ def admin_page():
         <button class="tab" role="tab" data-v="orders" aria-selected="false">Kartlı ödemeler <span class="n" id="n-orders"></span></button>
         <button class="tab" role="tab" data-v="bank" aria-selected="false">Havale ile ödenenler <span class="n" id="n-bank"></span></button>
         <button class="tab" role="tab" data-v="gifts" aria-selected="false">Hediyeler <span class="n" id="n-gifts"></span></button>
-        <button class="tab" role="tab" data-v="cap" aria-selected="false">Kontenjan</button>
+        <button class="tab" role="tab" data-v="cap" aria-selected="false">Programlar</button>
+        <button class="tab" role="tab" data-v="src" aria-selected="false">Kaynak raporu</button>
         <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
         <button class="tab" role="tab" data-v="subs" aria-selected="false">Bülten listesi <span class="n" id="n-subs"></span></button>
         <button class="tab" role="tab" data-v="wa" aria-selected="false">WhatsApp <span class="n" id="n-wa"></span></button>
@@ -995,7 +996,12 @@ def admin_page():
       </div>
       <div id="v-cap" hidden>
         <p class="caphelp">Sitedeki etiket kendiliğinden değişir: ödenen + onaylanıp ödeme bekleyen başvurular ve buraya yazdığın "site dışı kayıt" sayısı kontenjandan düşülür. Kalan yer kontenjanın %20'sinin altına inince <b>Son yerler</b>, hiç yer kalmayınca <b>Kontenjan doldu</b> yazar ve başvuru formu o program için kapanır. İstersen durumu elle de sabitleyebilirsin.</p>
+        <p class="caphelp"><b>Fiyat:</b> KDV hariç yaz; KDV eklenip ödeme sayfasında tahsil edilir ve sitedeki “Ücret” satırı 8 dilde kendiliğinden güncellenir. Onaylanmış ama henüz ödenmemiş başvurular da yeni fiyatı öder. Kutuyu boşaltırsan ilk fiyata döner. Birlikte Gel’e 0 yazarsan o program için iki kişilik kayıt kapanır. <b>Kayıtların kapanacağı zaman</b> gelince başvuru formu ve sitedeki buton kendiliğinden kapanır. Program tarihini değiştirmek için bana yaz: tarih 8 dildeki metinlerde ve sözleşmelerde geçiyor.</p>
         <div id="caplist" class="caplist"></div>
+      </div>
+      <div id="v-src" hidden>
+        <div class="adm-bar"><select id="srcdays" aria-label="Dönem"><option value="7">Son 7 gün</option><option value="30" selected>Son 30 gün</option><option value="90">Son 90 gün</option><option value="365">Son 1 yıl</option></select><button type="button" id="srcref" class="btn solid">Yenile</button></div>
+        <div id="srcbox"><p class="caphelp">Yükleniyor…</p></div>
       </div>
       <div id="v-codes" hidden>
         <p class="caphelp">Ödeme sayfasındaki "İndirim kodun var mı?" alanında kullanılır. İndirim sunucuda hesaplanır; kartla ödemede tutar Tosla'ya indirimli gider, havalede beklenen tutar sana gelen bildirim e-postasında yazar. Kullanım, ödeme tamamlanınca (havalede bildirimle) sayılır.</p>
@@ -1256,6 +1262,7 @@ def admin_page():
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
     $('v-apps').hidden = t.dataset.v !== 'apps' && t.dataset.v !== 'bank'; if (t.dataset.v === 'apps' || t.dataset.v === 'bank') { APP_MODE = t.dataset.v; renderApps(); } $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs();
+    $('v-src').hidden = t.dataset.v !== 'src'; if (t.dataset.v === 'src') loadSrc();
   }));
 
   // ---- WhatsApp gelen kutusu
@@ -1358,14 +1365,41 @@ def admin_page():
       <div class="capf"><label>Toplam kontenjan<input name="capacity" type="number" min="0" value="${p.cap || 0}"></label>
       <label>Site dışı kayıt<input name="offline" type="number" min="0" value="${p.offline || 0}"></label>
       <label>Sitede görünen durum<select name="mode">${Object.entries(MODE).map(([k, l]) => `<option value="${k}"${k === p.mode ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-      <button class="btn solid" type="submit">Kaydet</button></div></form>`).join('');
+      <label>Kayıtların kapanacağı zaman<input name="closeAt" type="datetime-local" class="wide" value="${p.closeAt ? esc(p.closeAt.slice(0, 16)) : ''}"></label></div>
+      ${p.editable ? `<div class="capf capp"><label>Fiyat (KDV hariç, TL)<input name="net" inputmode="numeric" value="${p.net ?? ''}" placeholder="${p.base.net ?? ''}"></label>
+      <label>Birlikte Gel · 2 kişi (KDV hariç)<input name="pairNet" inputmode="numeric" value="${p.pairNet ?? (p.base.pairNet ? 0 : '')}" placeholder="${p.base.pairNet ?? ''}"></label>
+      <label>Taksit (en fazla)<select name="maxInstallment">${[1,2,3,6,9,12].map(n => `<option value="${n}"${n === p.maxInstallment ? ' selected' : ''}>${n === 1 ? 'Tek çekim' : n + ' taksit'}</option>`).join('')}</select></label>
+      <span class="capv">${p.price ? `Ödeme sayfasında: <b>${tlx(p.price)}</b> (KDV %${p.vat} dahil)${p.pair ? ` · Birlikte Gel: <b>${tlx(p.pair)}</b>` : ' · Birlikte Gel kapalı'}` : 'Fiyat girilmedi: ödeme sayfası açılmaz'}${p.base.net != null && p.net !== p.base.net ? ` · <i>ilk fiyat ${tlx(p.base.net)} + KDV</i>` : ''}</span></div>` : '<p class="capn">Bu programın fiyatı üyelik sayfasında metin olarak yazılı; değiştirmek için bana yaz.</p>'}
+      <div class="capf"><button class="btn solid" type="submit">Kaydet</button>${p.closeAt ? `<span class="capv">Kayıtlar ${esc(new Date(p.closeAt).toLocaleString('tr-TR', {dateStyle:'long', timeStyle:'short', timeZone:'Europe/Istanbul'}))}’de kapanır</span>` : ''}</div></form>`).join('');
   }
+  const tlx = n => Number(n).toLocaleString('tr-TR') + ' TL';
   $('caplist').addEventListener('submit', async e => {
-    e.preventDefault(); const f = e.target, b = f.querySelector('button'); b.disabled = true; b.textContent = 'Kaydediliyor';
-    const r = await api('/api/admin/status', {method:'POST', body: JSON.stringify({id: f.dataset.id, capacity: f.capacity.value, offline: f.offline.value, mode: f.mode.value})}).catch(() => null);
-    if (!r || !r.ok) { alert('Kaydedilemedi.'); b.disabled = false; b.textContent = 'Kaydet'; return; }
+    e.preventDefault(); const f = e.target, b = f.querySelector('button[type=submit]');
+    const body = {id: f.dataset.id, capacity: f.capacity.value, offline: f.offline.value, mode: f.mode.value, closeAt: f.closeAt.value};
+    if (f.net) { body.net = f.net.value.trim(); body.pairNet = f.pairNet.value.trim(); body.maxInstallment = f.maxInstallment.value; }
+    if (f.net && body.net && f.net.defaultValue !== body.net && !confirm(`Fiyat ${tlx(body.net.replace(/\D/g, ''))} + KDV olacak. Sitede ve ödeme sayfasında hemen geçerli olur; onaylanıp henüz ödeme yapmamış kişiler de yeni fiyatı öder. Devam edilsin mi?`)) return;
+    b.disabled = true; b.textContent = 'Kaydediliyor';
+    const r = await api('/api/admin/status', {method:'POST', body: JSON.stringify(body)}).catch(() => null);
+    if (!r || !r.ok) { const er = r ? await r.json().catch(() => ({})) : {}; alert(er.error === 'net' ? 'Fiyat en az 100 TL olmalı.' : er.error === 'pair' ? 'Birlikte Gel fiyatı iki kişilik tek kayıttan fazla olamaz.' : 'Kaydedilemedi.'); b.disabled = false; b.textContent = 'Kaydet'; return; }
     loadCap(await r.json());
   });
+  const SRCN = {'google-ads':'Google reklamı', google:'Google arama', instagram:'Instagram', facebook:'Facebook', whatsapp:'WhatsApp', direct:'Doğrudan / link', youtube:'YouTube', linkedin:'LinkedIn', x:'X (Twitter)', bing:'Bing', yandex:'Yandex', tiktok:'TikTok', unknown:'Bilinmiyor (eski kayıt)'};
+  const srcName = s => SRCN[s] || s;
+  async function loadSrc() {
+    $('srcbox').innerHTML = '<p class="caphelp">Yükleniyor…</p>';
+    const r = await api('/api/admin/sources?days=' + $('srcdays').value).catch(() => null);
+    if (!r || !r.ok) { $('srcbox').innerHTML = '<p class="caphelp">Yüklenemedi.</p>'; return; }
+    const d = await r.json(), pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '–';
+    const sum = d.sources.reduce((t, x) => ({apps: t.apps + x.apps, paid: t.paid + x.paid, rev: t.rev + x.revenue}), {apps: 0, paid: 0, rev: 0});
+    $('srcbox').innerHTML = `<div class="srck"><div><b>${sum.apps}</b>başvuru</div><div><b>${sum.paid}</b>ödeme</div><div><b>${tlx(Math.round(sum.rev))}</b>ciro</div></div>
+      <table class="srct"><thead><tr><th>Kaynak</th><th>Ziyaretçi</th><th>Başvuru</th><th>Ziyaretçiden başvuruya</th><th>Onaylanan</th><th>Ödenen</th><th>Ciro</th></tr></thead><tbody>
+      ${d.sources.map(x => `<tr><td><b>${esc(srcName(x.source))}</b></td><td>${x.source === 'unknown' ? '–' : x.visitors}</td><td>${x.apps}</td><td>${x.source === 'unknown' ? '–' : pct(x.apps, x.visitors)}</td><td>${x.approved}</td><td>${x.paid}</td><td>${x.revenue ? tlx(Math.round(x.revenue)) : '–'}</td></tr>`).join('') || '<tr><td colspan="7">Bu dönemde veri yok.</td></tr>'}</tbody></table>
+      ${d.programs.length ? `<h3 class="srch">Program bazında</h3><table class="srct"><thead><tr><th>Kaynak</th><th>Program</th><th>Başvuru</th><th>Ödenen</th></tr></thead><tbody>${d.programs.map(x => `<tr><td>${esc(srcName(x.source))}</td><td>${esc(x.program)}</td><td>${x.apps}</td><td>${x.paid}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${d.campaigns.length ? `<h3 class="srch">Kampanyalar (utm_campaign)</h3><p class="caphelp">${d.campaigns.map(([k, n]) => `${esc(k)}: <b>${n}</b>`).join(' · ')}</p>` : ''}
+      ${d.refs.length ? `<h3 class="srch">Site içi yönlendirmeler</h3><p class="caphelp">${d.refs.map(([k, n]) => `${esc(k === 'bgpop' ? 'Birlikte Gel pop-up’ı' : k)}: <b>${n}</b>`).join(' · ')}</p>` : ''}
+      <p class="caphelp">Kaynak, kişinin siteye ilk girdiği sayfanın nereden açıldığına göre belirlenir (aynı ziyaret içinde). Kaynak takibi 13 Aralık 2026’da başladı; daha önceki başvurular “Bilinmiyor” görünür. Ziyaretçi sayıları en fazla son 90 günü kapsar. Ciroya kartla ve havaleyle alınan ödemeler girer.</p>`;
+  }
+  $('srcdays').addEventListener('change', loadSrc); $('srcref').addEventListener('click', loadSrc);
   let CPROGS = [], CODES = [];
   const day = s => s ? s.split('-').reverse().join('.') : '';
   let SUBS = [];
@@ -1494,6 +1528,11 @@ def admin_page():
 .capf label{display:grid;gap:4px;font-size:12px;font-weight:800;color:#555}
 .capf input,.capf select{font:600 15px Urbanist,system-ui,sans-serif;padding:8px 10px;border:1.5px solid #bbb;border-radius:10px;min-width:0;width:130px}
 .capf select{width:auto}
+.capf+.capf{margin-top:12px}.capf input.wide{width:210px}.capp{padding-top:12px;border-top:1px dashed #ddd}.capv{font-size:13px;color:#555;align-self:center}
+.srck{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.srck div{border:1.5px solid #ddd;border-radius:14px;padding:12px 18px;background:#fff;font-size:13px;color:#666;min-width:120px}.srck b{display:block;font-size:24px;color:#000}
+.srct{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid #ddd;border-radius:14px;overflow:hidden;font-size:14px}.srct th,.srct td{text-align:left;padding:10px 12px;border-bottom:1px solid #eee}.srct th{font-size:12px;color:#555;background:#faf8ef}
+.srch{font-size:16px;margin:22px 0 8px}
+@media(max-width:700px){.srct{display:block;overflow-x:auto;white-space:nowrap}}
 .adm-tabs{display:flex;gap:6px;border-bottom:2px solid #000;margin:28px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .adm-tabs::-webkit-scrollbar{display:none}
 .langs{display:none!important}

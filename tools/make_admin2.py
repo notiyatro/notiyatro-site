@@ -143,13 +143,14 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 </style>'''
 
 JS = r'''<script id="a2-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P)return;
-const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',inv:'<path d="M6 2h9l3 3v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',exp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16" stroke-dasharray="2 2"/>'};
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',src:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/>',inv:'<path d="M6 2h9l3 3v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',exp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16" stroke-dasharray="2 2"/>'};
 const META={home:["Özet","Bugün ne yapman gerektiği, gelen para, programların doluluğu ve sitedeki hareket tek bakışta."],
 apps:["Başvurular","Sitedeki başvuru formundan gelenler. Her kartta kişinin hangi aşamada olduğu görünür: Başvuru → Onay → Ödeme."],
 orders:["Kartlı ödemeler","Sitede kartla yapılan atölye, kamp ve ürün ödemeleri; Tosla linkiyle alınanlar da burada."],
 bank:["Havale ile ödenenler","Havale/EFT ile ödeyip panelden 'Ödendi' işaretlenen kayıtlar ve toplam tutar."],
 gifts:["Hediyeler","Satılan hediye çekleri ve bakiyeleri."],
-cap:["Kontenjan","Her programın kapasitesi ve sitede görünen 'Son yerler' etiketi."],
+cap:["Programlar","Her programın fiyatı, Birlikte Gel fiyatı, taksiti, kontenjanı, sitede görünen durumu ve kayıtların kapanacağı zaman."],
+src:["Kaynak raporu","Başvuruların hangi kanaldan geldiği: Google reklamı, Google arama, Instagram, WhatsApp… Kaçı onaylandı, kaçı ödedi, ne kadar ciro getirdi."],
 codes:["İndirim kodları","Kişiye özel ya da genel indirim kodları ve kullanım durumları."],
 subs:["Bülten listesi","E-bültene kaydolanlar."],
 wa:["WhatsApp","Gelen WhatsApp mesajları ve otomatik asistanın konuşmaları."],
@@ -157,7 +158,7 @@ exp:["Giderler ve kârlılık","Program başına gelir, gider ve kâr. Eğitmen 
 inv:["Faturalar","Kesilen e-Arşiv / e-Fatura kayıtları ve faturası henüz kesilmemiş ödemeler. Fatura kes ile fatura eLogo üzerinden kesilir ve buraya kendiliğinden işlenir; portaldan kestiklerini Fatura ekle ile işle."],
 tix:["Bilet paylaşımları","WhatsApp'tan gelen ücretsiz bilet paylaşımları. Asistan etkinliği bilet sitelerinde doğrular, kanal metnini hazırlar; paylaşan kişi 'bitti' yazınca işaretlenir."],
 vis:["Ziyaretçiler","Siteye kimin, nereden geldiği ve başvuru hunisi. Çerezsiz sayım, kişisel veri tutulmaz."]};
-const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts","inv","exp"]],["Programlar",["cap","codes"]],["İletişim",["wa","tix","subs"]],["Analiz",["vis"]]];
+const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts","inv","exp"]],["Programlar",["cap","codes"]],["İletişim",["wa","tix","subs"]],["Analiz",["vis","src"]]];
 // Giriş ekranı: başlık ve "Beni hatırla"
 {const h=document.querySelector("main h1");if(h)h.textContent="Yönetim paneline giriş";const L=$("login"),btn=L&&L.querySelector("button[type=submit]");
 if(L&&btn&&!$("rem")){let on=true;try{on=localStorage.getItem("no_adm_rem")!=="0"}catch(_){}btn.insertAdjacentHTML("beforebegin",'<label class="rem"><input type="checkbox" id="rem"'+(on?" checked":"")+'> Beni hatırla <span style="font-weight:500;color:#888">(30 gün)</span></label>');

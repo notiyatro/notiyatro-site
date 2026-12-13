@@ -8,8 +8,10 @@ import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs'
 import { limit } from './lib/guard.mjs';
 import { consentRecord, REL_TR } from './lib/minor.mjs';
 import { legalBundle, logEvidence } from './lib/evidence.mjs';
+import { applyOverrides } from './lib/progcfg.mjs';
 
 export default async (req) => {
+  await applyOverrides();
   const url = new URL(req.url);
   if (req.method === 'GET') {
     const a = await byToken(url.searchParams.get('b'));

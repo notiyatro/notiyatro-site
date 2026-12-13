@@ -3,8 +3,10 @@ import { evaluate } from './lib/codes.mjs';
 import { findProgram, pairOf } from './lib/catalog.mjs';
 import { byToken, json, clean } from './lib/apps.mjs';
 import { limit } from './lib/guard.mjs';
+import { applyOverrides } from './lib/progcfg.mjs';
 
 export default async (req) => {
+  await applyOverrides();
   const limited = await limit(req, 'code', 30, 600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }

@@ -12,11 +12,13 @@ import { afterPaid } from './lib/paid.mjs';
 import { limit } from './lib/guard.mjs';
 import { readInvoice } from './lib/invoice.mjs';
 import { legalBundle, logEvidence } from './lib/evidence.mjs';
+import { applyOverrides } from './lib/progcfg.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
 
 export default async (req) => {
+  await applyOverrides();
   const limited = await limit(req, 'pay', 20, 3600); if (limited) return limited;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b;

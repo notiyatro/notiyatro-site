@@ -5,7 +5,8 @@ from pathlib import Path
 ROOT = Path('/home/claude/notiyatro')
 
 # Sayfa açılışı + başvuru/ödeme olayları. Paneli açan tarayıcı (no-me) sayılmaz.
-SITE_JS = ('<script id="na-js">(()=>{try{if(localStorage.getItem("no-me")||navigator.webdriver)return}catch(_){}'
+SITE_JS = ('<script id="na-js">(()=>{try{if(!sessionStorage.getItem("no-land"))sessionStorage.setItem("no-land",JSON.stringify({r:document.referrer.slice(0,300),q:location.search.slice(0,200),p:location.pathname.slice(0,90)}))}catch(_){}'
+  'try{if(localStorage.getItem("no-me")||navigator.webdriver)return}catch(_){}'
   'const U="/api/hit",B=()=>({p:location.pathname,l:(document.documentElement.lang||"").slice(0,2),w:screen.width}),'
   'S=o=>{try{const j=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([j],{type:"text/plain"}))))fetch(U,{method:"POST",body:j,keepalive:true})}catch(_){}};'
   'S(Object.assign(B(),{t:"pv",r:document.referrer,q:location.search.slice(0,200)}));'

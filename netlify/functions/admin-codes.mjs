@@ -2,10 +2,12 @@
 import { adminGate, json, clean } from './lib/apps.mjs';
 import { codes, norm, parseList } from './lib/codes.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
+import { applyOverrides } from './lib/progcfg.mjs';
 
 const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
 
 export default async (req) => {
+  await applyOverrides();
   const denied = await adminGate(req); if (denied) return denied;
   const s = codes();
   if (req.method === 'POST') {

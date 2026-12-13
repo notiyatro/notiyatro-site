@@ -24,6 +24,7 @@ import { sendMail } from './lib/mail.mjs';
 import { codes } from './lib/codes.mjs';
 import { invoiceMail } from './lib/invoicemail.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
+import { applyOverrides } from './lib/progcfg.mjs';
 
 const inv = () => getStore({ name: 'invoices', consistency: 'strong' });
 const MONTHS = ['ocak', 'şubat', 'mart', 'nisan', 'mayıs', 'haziran', 'temmuz', 'ağustos', 'eylül', 'ekim', 'kasım', 'aralık'];
@@ -121,6 +122,7 @@ async function mailBuyer(rec, buf) {
 }
 
 export default async (req) => {
+  await applyOverrides();
   const u = new URL(req.url);
   if (req.method === 'GET') {
     const denied = await adminGate(req); if (denied) return denied;

@@ -2,6 +2,7 @@
 import { getStore } from '@netlify/blobs';
 import data from '../../../data/programs.json' with { type: 'json' };
 import { apps } from './apps.mjs';
+import { applyOverrides, closedByDate, feeChange } from './progcfg.mjs';
 
 export const settings = () => getStore({ name: 'settings', consistency: 'strong' });
 export const MODES = ['auto', 'pre', 'open', 'few', 'full', 'closed'];
@@ -11,6 +12,7 @@ export async function readCfg() { return (await settings().get('capacity', { typ
 
 export async function computeStatus() {
   const cfg = await readCfg();
+  await applyOverrides();
   const store = apps();
   const { blobs } = await store.list();
   const list = (await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })))).filter(Boolean);
@@ -27,7 +29,7 @@ export async function computeStatus() {
     const left = cap ? Math.max(0, cap - taken) : null;
     const mode = MODES.includes(c.mode) ? c.mode : 'auto';
     let state = 'open';
-    if (p.open === false) state = 'closed';
+    if (p.open === false || closedByDate(p)) state = 'closed';
     else if (mode !== 'auto') state = mode;
     else if (p.pre === true) state = 'pre';
     else if (cap && left === 0) state = 'full';
@@ -35,7 +37,7 @@ export async function computeStatus() {
     // programs.json "lastSeats": sitede en fazla bu kadar yer kaldığını gösterir (ör. Royal Central "Son 4 yer").
     let shown = left;
     if (mode === 'auto' && p.lastSeats && (state === 'open' || state === 'few') && left > 0) { shown = Math.min(left, p.lastSeats); state = 'few'; }
-    out[p.id] = { state, left: state === 'few' && mode === 'auto' ? shown : null, cap, paid, held, offline, taken, mode };
+    out[p.id] = { state, left: state === 'few' && mode === 'auto' ? shown : null, cap, paid, held, offline, taken, mode, fee: feeChange(p), close: p.closeAt && !closedByDate(p) ? p.closeAt : null };
   }
   return out;
 }
