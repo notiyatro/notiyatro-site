@@ -1167,7 +1167,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
   };
   let METHOD = null;
   const r2 = n => Math.round(n * 100) / 100;
-  const RATES = [0, 0, 0, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
+  const RATES = [0, 0, 3, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
   const RATE = n => p ? (RATES[n] || 0) : 0;
   const instN = () => +(($('inst') && $('inst').value) || 1);
   const FINAL = () => METHOD === 'bank' ? r2(TOTAL * 0.95) : r2(TOTAL * (1 + RATE(instN()) / 100));

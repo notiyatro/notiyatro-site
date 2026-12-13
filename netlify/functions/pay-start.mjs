@@ -38,10 +38,10 @@ export default async (req) => {
   const invoice = ri.inv;
   const phone = app ? app.phone : clean(b.phone, 25);
   const lang = b.lang === 'en' ? 'en' : 'tr';
-  // Atölye/kamp/üyelik kartı: 12 taksite kadar (1-2 vade farksız, 3: %3, 4-6: %5, 7: %8, 8-9: %10, 10-12: %14).
+  // Atölye/kamp/üyelik kartı: 12 taksite kadar (1 tek çekim, 2-3: %3, 4-6: %5, 7: %8, 8-9: %10, 10-12: %14).
   const maxInst = 12;
   const installment = Math.max(1, Math.min(Number.parseInt(b.installment, 10) || 1, maxInst));
-  const RATES = [0, 0, 0, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
+  const RATES = [0, 0, 3, 3, 5, 5, 5, 8, 10, 10, 14, 14, 14];
   const rate = RATES[installment] || 0;
 
   if (!program) return json(400, { error: 'program' });
