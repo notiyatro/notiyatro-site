@@ -4,7 +4,7 @@
 import { config as tosla, post, signed, CURRENCY, timeSpan } from './lib/tosla.mjs';
 import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs';
 import { orders } from './lib/store.mjs';
-import { byToken, findPartnerApp } from './lib/apps.mjs';
+import { byToken, resolvePair, splitShare } from './lib/apps.mjs';
 import { readGuardian, consentRecord } from './lib/minor.mjs';
 import { evaluate, holdGift, releaseGift } from './lib/codes.mjs';
 import { MEMBERSHIP } from './lib/contracts.mjs';
@@ -62,14 +62,14 @@ export default async (req) => {
   } else consent = consentRecord(req, 'participant', name);
   let partner = null;
   let partnerApp = null;
+  let split = false, splitSecond = false;
+  // Arkadaşı Birlikte Gel ile kendi payını ödediyse bu kişi yalnızca kendi payını ödeyebilir.
+  if (app && app.pairSplitWith && !wantPair) return json(400, { error: 'pair_split' });
   if (wantPair && app) {
     // Başvurulu program: arkadaşın da başvurmuş ve onay almış olmalı; bilgileri onun başvurusundan alınır.
-    const pe = clean(b.partner && b.partner.email, 120).toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) return json(400, { error: 'p_email' });
-    if (pe === email.toLowerCase()) return json(400, { error: 'p_same' });
-    const f = await findPartnerApp(app.programId, pe, app.id);
+    const f = await resolvePair(app, b.partner && b.partner.email, b.split === true);
     if (f.error) return json(400, { error: f.error });
-    partnerApp = f.app; partner = { name: f.app.name, email: f.app.email, phone: f.app.phone, appId: f.app.id };
+    partnerApp = f.app; split = f.split; splitSecond = f.second; partner = { name: f.app.name, email: f.app.email, phone: f.app.phone, appId: f.app.id };
   } else if (wantPair) { const r = readPartner(b.partner, email); if (r.error) return json(400, { error: r.error }); partner = r.partner; }
 
   // Üyelik kartı: sözleşmeye yazılacak kimlik/adres bilgileri zorunlu.
@@ -106,11 +106,14 @@ export default async (req) => {
     // Birlikte Gel zaten indirimli: yalnızca hediye çeki birlikte kullanılabilir.
     if (wantPair && !disc.gift) return json(400, { error: 'code', reason: 'pair' });
   }
-  const base = disc ? disc.total : program.price;
+  // Herkes kendi payını öderse: Birlikte Gel fiyatının yarısı; indirim kodu bu seçenekle birlikte kullanılamaz.
+  if (split && b.code) return json(400, { error: 'code', reason: 'pair' });
+  const share = split ? splitShare(program.price) : null;
+  const base = disc ? disc.total : split ? share : program.price;
   const total = Math.round(base * (1 + rate / 100) * 100) / 100;
 
   const record = (orderId, extra) => ({
-    orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, giftUsed: disc && disc.gift ? disc.discount : 0, currency: program.currency,
+    orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, split, splitSecond, splitShare: share, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, giftUsed: disc && disc.gift ? disc.discount : 0, currency: program.currency,
     type: program.type || 'atolye', member, invoice, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 

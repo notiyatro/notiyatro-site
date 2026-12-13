@@ -72,7 +72,7 @@ export async function followup({ dry = false } = {}) {
       continue;
     }
     if (until ? now >= until : rem && age >= CANCEL_AFTER && now - Date.parse(rem.at) >= GRACE_AFTER_REMIND) {
-      out.cancelled.push({ id: a.id, name: a.name, program: a.program });
+      out.cancelled.push({ id: a.id, name: a.pairSplitWith ? `${a.name} (Birlikte Gel: eşi kendi payını ödemişti, eşin kaydı için karar senin)` : a.name, program: a.program });
       if (dry) continue;
       const hon = honOf(a);
       a.status = 'cancelled';

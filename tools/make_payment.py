@@ -61,7 +61,7 @@ T = {
    consent='<a href="{p}yasal/{c}/" target="_blank">{cn}</a>\'ni ve <a href="{p}yasal/on-bilgilendirme/" target="_blank">Ön Bilgilendirme Formu</a>\'nu okudum, kabul ediyorum. Programa 45 günden az kala yapılan iptallerde ve kişisel nedenlerle katılamamam halinde iade yapılmayacağını biliyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
    cn=dict(atolye='Atölye Katılım Sözleşmesi', kamp='Kamp Katılım Sözleşmesi'),
    gc_h='Veli onayı', gc_note_app='Katılımcı 18 yaşından küçük. Katılım sözleşmesini katılımcının velisi / yasal temsilcisi onaylamalıdır. Onaylayan kişinin adı, tarih, saat ve IP adresiyle kayda geçer.', gc_note_d='Katılımcı 18 yaşından küçükse kayıt ve sözleşme onayı veli / yasal temsilci tarafından yapılır. Yukarıdaki alanlara katılımcının bilgilerini, aşağıya velinin bilgilerini yazın.', gc_name='Onaylayan veli / yasal temsilcinin adı soyadı', gc_ok='Katılımcının{n} velisi / yasal temsilcisi olarak katılım sözleşmesini ve ön bilgilendirme formunu okudum; katılımcı adına onaylıyorum.', d_minor='Katılımcı 18 yaşından küçük (veli olarak dolduruyorum)', dg_name='Velinin adı soyadı', dg_rel='Yakınlığı', dg_rels=[('anne','Anne'),('baba','Baba'),('vasi','Yasal vasi'),('diger','Diğer yasal temsilci')], dg_phone='Velinin telefonu', dg_email='Velinin e-postası (isteğe bağlı)', gc_err=dict(gc_name='Onaylayan velinin adını ve soyadını yazın.', gc_ok='Sözleşmenin veli tarafından onaylanması gerekiyor.', g_name='Velinin adını ve soyadını yazın.', g_relation='Yakınlık derecesini seçin.', g_phone='Velinin telefon numarasını yazın.', g_email='Velinin e-posta adresini kontrol edin.', g_consent='Sözleşmenin veli tarafından onaylanması gerekiyor.'),
-   pt_h='Kayıt türü', pt_single='Tek kişi', pt_pair='Birlikte Gel · 2 kişi', pt_each='kişi başı {m}', pt_partner='2. katılımcı', pt_note='Birlikte Gel ile ikiniz birlikte kaydoluyorsunuz. Ödemeyi sen yapıyorsun; arkadaşının bilgilerini yaz, onu da programa kaydedelim.', pt_note_app='Birlikte Gel ile ikiniz için tek ödeme yaparsın. Arkadaşının da bu programa başvurmuş ve başvurusunun onaylanmış olması gerekir; başvuruda kullandığı e-posta adresini yaz.', pt_email_app='Arkadaşının başvuruda kullandığı e-posta', pt_name='Adı soyadı', pt_email='E-posta', pt_phone='Telefon (WhatsApp)', pt_err=dict(p_name='Arkadaşının adını ve soyadını yaz.', p_email='Arkadaşının e-posta adresini yaz.', p_same='Arkadaşının e-posta adresi seninkinden farklı olmalı.', p_phone='Arkadaşının telefon numarasını yaz.', p_noapp='Bu e-postayla bu programa yapılmış onaylı bir başvuru bulamadık. Arkadaşının da başvuru formunu doldurması ve başvurusunun onaylanması gerekiyor.', p_pending='Arkadaşının başvurusu henüz onaylanmadı. Onaylandığında Birlikte Gel ile ödemeyi yapabilirsin.', p_paid='Arkadaşının kaydı zaten ödenmiş ya da başka bir Birlikte Gel kaydına bağlı.', pair='Bu programda Birlikte Gel kaydı şu an yapılamıyor.'),
+   pt_h='Kayıt türü', pt_single='Tek kişi', pt_pair='Birlikte Gel · 2 kişi', pt_each='kişi başı {m}', pt_partner='2. katılımcı', pt_note='Birlikte Gel ile ikiniz birlikte kaydoluyorsunuz. Ödemeyi sen yapıyorsun; arkadaşının bilgilerini yaz, onu da programa kaydedelim.', pt_note_app='Birlikte Gel ile ikiniz için tek ödeme yaparsın. Arkadaşının da bu programa başvurmuş ve başvurusunun onaylanmış olması gerekir; başvuruda kullandığı e-posta adresini yaz.', pt_email_app='Arkadaşının başvuruda kullandığı e-posta', pt_who='Ödemeyi kim yapacak?', pt_me='İkimizin ödemesini ben yapıyorum', pt_split='Herkes kendi payını ödesin', pt_split_s='senin payın {m}', pt_note_split='Sen yalnızca kendi payını ödersin; arkadaşına da kendi payını ödemesi için e-posta gider. Arkadaşının da bu programa başvurmuş ve onay almış olması gerekir; başvuruda kullandığı e-posta adresini yaz. Arkadaşın kendi payını ödemezse ekibimiz seninle iletişime geçer.', pt_locked='{n}, Birlikte Gel ile kendi payını ödedi. Senin payın {m}.', pt_choose='Kayıt türünü seç: Tek kişi ya da Birlikte Gel.', pt_choose_who='Ödemeyi kimin yapacağını seç.', pt_psplit='Arkadaşın Birlikte Gel ile kendi payını ödedi; senin de Birlikte Gel payını ödemen gerekiyor.', pt_name='Adı soyadı', pt_email='E-posta', pt_phone='Telefon (WhatsApp)', pt_err=dict(p_name='Arkadaşının adını ve soyadını yaz.', p_email='Arkadaşının e-posta adresini yaz.', p_same='Arkadaşının e-posta adresi seninkinden farklı olmalı.', p_phone='Arkadaşının telefon numarasını yaz.', p_noapp='Bu e-postayla bu programa yapılmış onaylı bir başvuru bulamadık. Arkadaşının da başvuru formunu doldurması ve başvurusunun onaylanması gerekiyor.', p_pending='Arkadaşının başvurusu henüz onaylanmadı. Onaylandığında Birlikte Gel ile ödemeyi yapabilirsin.', p_paid='Arkadaşının kaydı zaten ödenmiş ya da başka bir Birlikte Gel kaydına bağlı.', pair='Bu programda Birlikte Gel kaydı şu an yapılamıyor.'),
    pm_h='Nasıl ödemek istersin?', pm_card='Kredi kartı', pm_card_s='2 taksite kadar vade farksız', pm_bank='Havale / EFT', pm_bank_s='%5 indirimli', bank_disc='Havale indirimi (%5)', inst_fee='Vade farkı (%{r})', inst_line='{n} taksit × {m}', inst_opt1='Tek çekim', inst_optn='{n} taksit', inst_free='vade farksız', inst_plus='+%{r} vade farkı',
    mem='Üyelik bilgileri', mem_note='Bu bilgiler üyelik sözleşmesine ve faturaya yazılır.', idno='T.C. kimlik no (yabancı uyrukluysan pasaport no)', address='Açık adres', minorq='18 yaşından küçüğüm', guardian='Yasal temsilcinin (veli) adı soyadı',
    consent_m='<a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Üyelik Sözleşmesi</a>\'ni okudum, kabul ediyorum. <a href="{p}yasal/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>\'ni okudum.',
@@ -98,7 +98,7 @@ T = {
    consent='I have read and accept the <a href="{p}yasal/{c}/" target="_blank">{cn}</a> and the <a href="{p}yasal/on-bilgilendirme/" target="_blank">Pre-Information Form</a>; I understand that no refund is given for cancellations made less than 45 days before the programme or if I cannot attend for personal reasons; and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
    cn=dict(atolye='Workshop Participation Agreement', kamp='Camp Participation Agreement'),
    gc_h='Parent / guardian approval', gc_note_app='The participant is under 18. The participation agreement must be accepted by the participant’s parent or legal guardian. The name of the person accepting is recorded with the date, time and IP address.', gc_note_d='If the participant is under 18, registration and acceptance of the agreement are done by a parent or legal guardian. Enter the participant’s details above and the parent / guardian’s details below.', gc_name='Full name of the parent / guardian accepting', gc_ok='As the participant’s{n} parent / legal guardian, I have read the participation agreement and the pre-contract information form and accept them on the participant’s behalf.', d_minor='The participant is under 18 (I am filling this in as their parent / guardian)', dg_name='Parent / guardian full name', dg_rel='Relationship', dg_rels=[('anne','Mother'),('baba','Father'),('vasi','Legal guardian'),('diger','Other legal representative')], dg_phone='Parent / guardian phone', dg_email='Parent / guardian email (optional)', gc_err=dict(gc_name='Enter the full name of the parent / guardian accepting.', gc_ok='The agreement must be accepted by the parent / guardian.', g_name='Enter the parent / guardian’s full name.', g_relation='Select the relationship.', g_phone='Enter the parent / guardian’s phone number.', g_email='Check the parent / guardian’s email address.', g_consent='The agreement must be accepted by the parent / guardian.'),
-   pt_h='Registration', pt_single='One person', pt_pair='Come Together · 2 people', pt_each='{m} per person', pt_partner='Second participant', pt_note='With Come Together you register as two. You pay for both; enter your friend’s details so we can register them too.', pt_note_app='With Come Together you pay once for both of you. Your friend must also have applied for this programme and been approved; enter the email address they used in their application.', pt_email_app='Email your friend used to apply', pt_name='Full name', pt_email='Email', pt_phone='Phone (WhatsApp)', pt_err=dict(p_name='Enter your friend’s full name.', p_email='Enter your friend’s email address.', p_same='Your friend’s email must be different from yours.', p_phone='Enter your friend’s phone number.', p_noapp='We could not find an approved application for this programme with that email. Your friend also needs to apply and be approved.', p_pending='Your friend’s application has not been approved yet. Once it is, you can pay with Come Together.', p_paid='Your friend’s place is already paid or linked to another Come Together registration.', pair='Come Together registration is not available for this programme right now.'),
+   pt_h='Registration', pt_single='One person', pt_pair='Come Together · 2 people', pt_each='{m} per person', pt_partner='Second participant', pt_note='With Come Together you register as two. You pay for both; enter your friend’s details so we can register them too.', pt_note_app='With Come Together you pay once for both of you. Your friend must also have applied for this programme and been approved; enter the email address they used in their application.', pt_email_app='Email your friend used to apply', pt_who='Who is paying?', pt_me='I am paying for both of us', pt_split='Each of us pays our own share', pt_split_s='your share {m}', pt_note_split='You pay only your own share; your friend gets an email to pay theirs. Your friend must also have applied for this programme and been approved; enter the email address they used in their application. If your friend does not pay their share, our team will contact you.', pt_locked='{n} has paid their own share with Come Together. Your share is {m}.', pt_choose='Choose a registration type: One person or Come Together.', pt_choose_who='Choose who is paying.', pt_psplit='Your friend has paid their own Come Together share; you need to pay your Come Together share too.', pt_name='Full name', pt_email='Email', pt_phone='Phone (WhatsApp)', pt_err=dict(p_name='Enter your friend’s full name.', p_email='Enter your friend’s email address.', p_same='Your friend’s email must be different from yours.', p_phone='Enter your friend’s phone number.', p_noapp='We could not find an approved application for this programme with that email. Your friend also needs to apply and be approved.', p_pending='Your friend’s application has not been approved yet. Once it is, you can pay with Come Together.', p_paid='Your friend’s place is already paid or linked to another Come Together registration.', pair='Come Together registration is not available for this programme right now.'),
    pm_h='How would you like to pay?', pm_card='Credit card', pm_card_s='up to 2 instalments, no extra charge', pm_bank='Bank transfer', pm_bank_s='5% discount', bank_disc='Bank transfer discount (5%)', inst_fee='Instalment charge ({r}%)', inst_line='{n} instalments × {m}', inst_opt1='Single payment', inst_optn='{n} instalments', inst_free='no extra charge', inst_plus='+{r}% charge',
    mem='Membership details', mem_note='These details are written on the membership agreement and the invoice.', idno='Turkish ID number (passport number if you are not a Turkish citizen)', address='Full address', minorq='I am under 18', guardian='Full name of your parent or legal guardian',
    consent_m='I have read and accept the <a href="{p}yasal/uyelik-sozlesmesi/" target="_blank">ISL Community Membership Agreement</a>, and I have read the <a href="{p}yasal/kvkk/" target="_blank">Privacy Notice (KVKK)</a>.',
@@ -251,8 +251,9 @@ def pay_page(lang):
         <p class="dt" id="s-date"></p>
         <div class="ptype" id="ptype" hidden role="radiogroup" aria-label="{x["pt_h"]}">
           <p class="lbl2">{x["pt_h"]}</p>
-          <button type="button" class="ptb" role="radio" aria-checked="true" data-pair="0"><b>{x["pt_single"]}</b><small id="pt-s1"></small></button>
+          <button type="button" class="ptb" role="radio" aria-checked="false" data-pair="0"><b>{x["pt_single"]}</b><small id="pt-s1"></small></button>
           <button type="button" class="ptb" role="radio" aria-checked="false" data-pair="1"><b>{x["pt_pair"]}</b><small id="pt-s2"></small></button>
+          <div class="msg" id="m-ptype" style="color:var(--red);font-weight:700;font-size:13px"></div>
         </div>
         <div class="fld" id="inst-wrap" style="margin-top:18px" hidden>
           <label for="inst">{x["inst"]}</label>
@@ -291,6 +292,7 @@ def pay_page(lang):
       </fieldset>
       <fieldset id="pair-fs" class="pairfs" hidden>
         <legend>{x["pt_partner"]}</legend>
+        <div class="ptype" id="psplit" hidden role="radiogroup" aria-label="{x["pt_who"]}"><p class="lbl2">{x["pt_who"]}</p><button type="button" class="ptb psb" role="radio" aria-checked="false" data-split="0"><b>{x["pt_me"]}</b><small id="ps-s0"></small></button><button type="button" class="ptb psb" role="radio" aria-checked="false" data-split="1"><b>{x["pt_split"]}</b><small id="ps-s1"></small></button><div class="msg" id="m-psplit" style="color:var(--red);font-weight:700;font-size:13px"></div></div>
         <p class="memnote" id="pt-note">{x["pt_note"]}</p>
         <div class="fgrid">
           <div class="fld full" id="p-name-w"><label for="p-name">{x["pt_name"]}</label><input id="p-name" autocomplete="off" maxlength="100"><div class="msg" id="m-p_name"></div></div>
@@ -437,22 +439,50 @@ def pay_page(lang):
       dmsg(T.dc.ok.replace('{c}', r.code) + ' · −' + fmt(r.discount, CUR), true); showTotal();
     });
   };
-  let PAIR = false, PROG = null;
+  let PAIR = null, PROG = null, SPLIT = null, LOCK = false;
+  const reprice = () => { if (!PROG) return; BASE = TOTAL = PAIR ? (SPLIT ? r2(PROG.pair / 2) : PROG.pair) : PROG.price; showTotal(); };
   const setPair = on => {
-    if (!PROG || on === PAIR) return; PAIR = on;
-    document.querySelectorAll('.ptb').forEach(b => b.setAttribute('aria-checked', String((b.dataset.pair === '1') === on)));
-    $('pair-fs').hidden = !on;
+    if (!PROG || LOCK || on === PAIR) return; PAIR = on;
+    document.querySelectorAll('.ptb:not(.psb)').forEach(b => b.setAttribute('aria-checked', String((b.dataset.pair === '1') === on)));
+    $('pair-fs').hidden = !on; $('m-ptype').textContent = '';
     if (CODE) clearCode();
-    BASE = TOTAL = on ? PROG.pair : PROG.price; showTotal();
+    reprice();
   };
-  const initPair = prog => {
+  const setSplit = on => {
+    if (LOCK || on === SPLIT) return; SPLIT = on;
+    document.querySelectorAll('.psb').forEach(b => b.setAttribute('aria-checked', String((b.dataset.split === '1') === on)));
+    $('m-psplit').textContent = ''; $('pt-note').textContent = on ? T.pt.note_split : T.pt.note_app;
+    if (CODE) clearCode(); $('dcode').hidden = !!on;
+    reprice();
+  };
+  const initPair = (prog, lock) => {
     if (!prog || !(prog.pair > 0)) return; PROG = prog;
     if (BT) { $('pt-note').textContent = T.pt.note_app; $('p-email-l').textContent = T.pt.email_app; $('p-name-w').hidden = true; $('p-phone-w').hidden = true; $('p-email-w').className = 'fld full'; }
     $('ptype').hidden = false;
     $('pt-s1').textContent = fmt(prog.price, prog.cur);
     $('pt-s2').textContent = fmt(prog.pair, prog.cur) + ' · ' + T.pt.each.replace('{m}', fmt(r2(prog.pair / 2), prog.cur));
-    document.querySelectorAll('.ptb').forEach(b => b.addEventListener('click', () => setPair(b.dataset.pair === '1')));
+    document.querySelectorAll('.ptb:not(.psb)').forEach(b => b.addEventListener('click', () => setPair(b.dataset.pair === '1')));
+    if (BT) {
+      $('psplit').hidden = false;
+      $('ps-s0').textContent = fmt(prog.pair, prog.cur);
+      $('ps-s1').textContent = T.pt.split_s.replace('{m}', fmt(r2(prog.pair / 2), prog.cur));
+      document.querySelectorAll('.psb').forEach(b => b.addEventListener('click', () => setSplit(b.dataset.split === '1')));
+    }
     ['p-name', 'p-email', 'p-phone'].forEach(id => $(id).addEventListener('input', () => pmsg(id.replace('-', '_'), '')));
+    if (lock) {
+      // Arkadaşı kendi payını ödedi: yalnızca Birlikte Gel payı ödenebilir.
+      PAIR = true; SPLIT = true; LOCK = true;
+      document.querySelectorAll('.ptb:not(.psb)').forEach(b => { const on = b.dataset.pair === '1'; b.setAttribute('aria-checked', String(on)); if (!on) b.hidden = true; });
+      $('pair-fs').hidden = false; $('psplit').hidden = true; $('p-email-w').hidden = true; $('dcode').hidden = true;
+      $('pt-note').textContent = T.pt.locked.replace('{n}', lock.partner || '').replace('{m}', fmt(lock.share, prog.cur));
+      reprice();
+    }
+  };
+  const pairChoice = () => {
+    if (!PROG || LOCK) return false;
+    if (PAIR === null) { $('m-ptype').textContent = T.pt.choose; $('ptype').scrollIntoView({behavior: 'smooth', block: 'center'}); return true; }
+    if (PAIR && BT && SPLIT === null) { $('m-psplit').textContent = T.pt.choose_who; $('psplit').scrollIntoView({behavior: 'smooth', block: 'center'}); return true; }
+    return false;
   };
   const pmsg = (k, msg) => { const id = ['p_same', 'p_noapp', 'p_pending', 'p_paid'].includes(k) ? 'p_email' : k; const el = $(id.replace('_', '-')); if (el) el.setAttribute('aria-invalid', !!msg); $('m-' + id).textContent = msg || ''; };
   const partner = () => PAIR ? {name: $('p-name').value.trim(), email: $('p-email').value.trim(), phone: $('p-phone').value.trim()} : undefined;
@@ -500,7 +530,7 @@ def pay_page(lang):
   };
   const showInvErrs = e => { ['i_name','i_tckn','i_title','i_vkn','i_office','i_addr','i_dist','i_city','i_country'].forEach(k => imsg(k, e[k])); const f = Object.keys(e)[0]; if (f) { $(f.replace('_', '-')).focus(); return true; } return false; };
   const partnerErrs = payer => {
-    const e = {}; if (!PAIR) return e; const v = partner();
+    const e = {}; if (!PAIR || LOCK) return e; const v = partner();
     if (!BT && v.name.length < 3) e.p_name = T.pt.err.p_name;
     if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v.email)) e.p_email = T.pt.err.p_email; else if (payer && v.email.toLowerCase() === payer.toLowerCase()) e.p_email = T.pt.err.p_same;
     if (!BT && v.phone.replace(/\\D/g, '').length < 7) e.p_phone = T.pt.err.p_phone;
@@ -562,7 +592,7 @@ def pay_page(lang):
       if (typeof d.price === 'number' && d.net) $('s-vat').textContent = T.vat.replace('{net}', fmt(d.net, d.currency)).replace('{r}', d.vat).replace('{v}', fmt(d.price - d.net, d.currency));
       $('b-hello').textContent = T.hello.replace('{n}', d.name.split(' ')[0]);
       window.HELLO_NAME = d.name; if (!$('i-name').value) $('i-name').value = d.name;
-      if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) { initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null); initPair(prog); }
+      if (typeof d.price === 'number' && d.price > 0 && ['approved'].includes(d.status)) { initCode({id: d.programId}, d.price, d.currency, d.net ? d.vat : null); initPair(prog, d.pairSplit); }
       if (d.minor && d.status === 'approved') { gcSet(true, d.name); $('gc-name').value = d.guardianName || ''; }
       $('b-hello').hidden = false; $('bank').hidden = false; legal($('b-consent-t'), prog); gate(prog);
       if (d.iban) {
@@ -581,13 +611,14 @@ def pay_page(lang):
       $('b-consent').addEventListener('change', () => { $('m-bconsent').textContent = ''; });
       $('b-done').addEventListener('click', async () => {
         if (!READ) { $('m-bconsent').textContent = T.ct_need; $('ctbox').focus(); return; }
+        if (pairChoice()) return;
         if (showPErrs(partnerErrs())) return;
         if (showGcErrs(gcErrs())) return;
         const inv = invData(window.HELLO_NAME || '');
         if (showInvErrs(invErrs(inv))) return;
         if (!$('b-consent').checked) { $('m-bconsent').textContent = T.bconsent; $('b-consent').focus(); return; }
         $('b-done').disabled = true;
-        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({inv, b: BT, code: CODE || undefined, method: 'bank', consent: true, media: $('b-media').checked, pair: PAIR || undefined, partner: partner(), ...gcData()})}); const j = await r.json(); if (j.error && j.error.startsWith('inv_')) { $('b-done').disabled = false; const k = j.error.slice(4); showInvErrs({['i_' + k]: T.inv[k]}); return; } if (gcServer(j.error)) { $('b-done').disabled = false; return; } if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } if (j.error && j.error.startsWith('p_')) { $('b-done').disabled = false; showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(j.error) ? 'p_email' : j.error]: T.pt.err[j.error]}); return; } if (j.error === 'pair') { $('b-done').disabled = false; $('m-bconsent').textContent = T.pt.err.pair; return; } setState(j.status || 'payment_reported'); }
+        try { const r = await fetch('/api/application', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({inv, b: BT, code: CODE || undefined, method: 'bank', consent: true, media: $('b-media').checked, pair: PAIR || undefined, split: (PAIR && SPLIT) || undefined, partner: partner(), ...gcData()})}); const j = await r.json(); if (j.error === 'pair_split') { $('b-done').disabled = false; showAlert(T.pt.psplit); return; } if (j.error && j.error.startsWith('inv_')) { $('b-done').disabled = false; const k = j.error.slice(4); showInvErrs({['i_' + k]: T.inv[k]}); return; } if (gcServer(j.error)) { $('b-done').disabled = false; return; } if (j.error === 'code') { $('b-done').disabled = false; codeFail(j.reason); return; } if (j.error && j.error.startsWith('p_')) { $('b-done').disabled = false; showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(j.error) ? 'p_email' : j.error]: T.pt.err[j.error]}); return; } if (j.error === 'pair') { $('b-done').disabled = false; $('m-bconsent').textContent = T.pt.err.pair; return; } setState(j.status || 'payment_reported'); }
         catch { $('b-done').disabled = false; }
       });
       if (d.card && d.status === 'approved' && typeof prog.price === 'number') {
@@ -663,6 +694,7 @@ def pay_page(lang):
       if (!/^\\d{3,4}$/.test(v.cvv)) errs.cvv = T.err.cvv;
       }
       if (!READ) errs.consent = T.ct_need; else if (!$('f-consent').checked) errs.consent = T.err.consent;
+      if (pairChoice()) return;
       const perr = partnerErrs(APP ? '' : v.email);
       ['name','email','phone','idno','address','guardian','holder','cardno','exp','cvv','consent'].forEach(k => setErr(k, errs[k]));
       const first = Object.keys(errs)[0];
@@ -676,11 +708,12 @@ def pay_page(lang):
       try {
         // Kart bilgileri bu isteğe EKLENMEZ; yalnızca kişi ve program bilgisi gider.
         const r = await fetch('/api/pay-start', {method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({inv, b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, media:$('f-media').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined, pair: PAIR || undefined, partner: partner(), ...gcData()})});
+          body: JSON.stringify({inv, b: BT || undefined, program:p.id, name:v.name, email:v.email, phone:v.phone, lang:LANG, consent:true, marketing:$('f-mkt').checked, media:$('f-media').checked, installment:+($('inst').value || 1), code: CODE || undefined, member: mem || undefined, pair: PAIR || undefined, split: (PAIR && SPLIT) || undefined, partner: partner(), ...gcData()})});
         const d = await r.json().catch(() => ({error: r.status === 404 ? 'not_configured' : 'gateway'}));
         if (d.error === 'code') { btn.disabled = false; codeFail(d.reason); showTotal(); return; }
         if (d.error && d.error.startsWith('p_')) { btn.disabled = false; showTotal(); showPErrs({[['p_same','p_noapp','p_pending','p_paid'].includes(d.error) ? 'p_email' : d.error]: T.pt.err[d.error]}); return; }
         if (d.error === 'pair') { btn.disabled = false; showTotal(); showAlert(T.pt.err.pair); return; }
+        if (d.error === 'pair_split') { btn.disabled = false; showTotal(); showAlert(T.pt.psplit); return; }
         if (gcServer(d.error)) { btn.disabled = false; showTotal(); return; }
         if (r.ok && d.free && d.redirect) { location.href = d.redirect; return; }
         if (d.error && d.error.startsWith('inv_')) { btn.disabled = false; showTotal(); const k = d.error.slice(4); showInvErrs({['i_' + k]: T.inv[k]}); return; }
@@ -698,7 +731,7 @@ def pay_page(lang):
     addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; showTotal(); } });
   }
 }
-</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], free_btn=x['free_btn'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], pm=dict(bank_disc=x['bank_disc'], inst_fee=x['inst_fee'], inst_line=x['inst_line'], o1=x['inst_opt1'], on=x['inst_optn'], free=x['inst_free'], plus=x['inst_plus']), gc=dict(ok=x['gc_ok'], note_d=x['gc_note_d'], err=x['gc_err']), inv=x['inv']['err'], pt=dict(each=x['pt_each'], err=x['pt_err'], note_app=x['pt_note_app'], email_app=x['pt_email_app']), dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
+</script>''' % (json.dumps(cat, ensure_ascii=False), json.dumps(dict(vat=x['vat'], vat_in=x['vat_in'], ct_need=x['ct_need'], ct_done=x['ct_done'], hello=x['hello'], copy=x['copy'], copied=x['copied'], bank_reported=x['bank_reported'], bank_paid=x['bank_paid'], badlink=x['badlink'], noiban=x['noiban'], bconsent=x['bconsent'], err=x['err'], pay=x['pay'], paying=x['paying'], free_btn=x['free_btn'], single=x['single'], x=x['x'], regmsg=x['regmsg'], consent=x['consent'].format(p=root, c='{c}', cn='{cn}'), cn=x['cn'], refund_ok=x['refund_ok'], refund_no=x['refund_no'], pm=dict(bank_disc=x['bank_disc'], inst_fee=x['inst_fee'], inst_line=x['inst_line'], o1=x['inst_opt1'], on=x['inst_optn'], free=x['inst_free'], plus=x['inst_plus']), gc=dict(ok=x['gc_ok'], note_d=x['gc_note_d'], err=x['gc_err']), inv=x['inv']['err'], pt=dict(each=x['pt_each'], err=x['pt_err'], note_app=x['pt_note_app'], email_app=x['pt_email_app'], split_s=x['pt_split_s'], note_split=x['pt_note_split'], locked=x['pt_locked'], choose=x['pt_choose'], choose_who=x['pt_choose_who'], psplit=x['pt_psplit']), dc=x['dc'], consent_m=x['consent_m'].format(p=root), mkt_m=x['mkt_m']), ensure_ascii=False), lang)
     return shell(lang, prefix, lang_href, x['title'], CSS, body, js, noindex=True)
 
 
@@ -1134,7 +1167,7 @@ def admin_page():
       .concat([['İndirim kodu', o.code ? `${o.code} · −${o.discount} TL` : ''], o.paidBy === 'card' || o.paidBy === 'transfer' ? ['Ödenen tutar', o.amountDue ? `${o.amountDue} TL${o.paidBy === 'card' ? ' · kartla' : ''}${o.paymentNote ? ' · ' + esc(o.paymentNote) : ''}` : ''] : ['Beklenen havale tutarı', o.amountDue ? `${o.amountDue} TL${o.bankDiscount ? ' (%5 havale indirimi dahil)' : ''}${o.paymentNote ? ' · ' + esc(o.paymentNote) : ''}` : '']])
       .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[2] ? r[1] : esc(r[1])}</dd></div>`).join('');
     const hist = (o.history || []).map(h => `${dt(h.at)} · ${AST[h.status] || h.status}${h.by === 'card' ? ' (kartla)' : ''}`).join('<br>');
-    return `<details class="acard"${o.status === 'pending' ? ' open' : ''}><summary><span class="st ${o.status}">${AST[o.status] || o.status}</span><b>${esc(o.name)}${o.pair && o.partner && o.partner.name ? ' <span class="pairb">+ ' + esc(o.partner.name) + '</span>' : ''}${o.pairWith ? ' <span class="pairb">Birlikte Gel · ' + esc(payer ? payer.name : 'eşli kayıt') + ' ödedi</span>' : ''}</b><span class="ap">${esc(o.program)}${o.trackLabel ? ' · ' + esc(o.trackLabel) : ''}</span><span class="ad">${dt(o.createdAt)} · ${esc(o.id)}</span></summary>
+    return `<details class="acard"${o.status === 'pending' ? ' open' : ''}><summary><span class="st ${o.status}">${AST[o.status] || o.status}</span><b>${esc(o.name)}${o.pair && o.partner && o.partner.name ? ' <span class="pairb">+ ' + esc(o.partner.name) + '</span>' : ''}${o.pairWith && !o.pairSplit ? ' <span class="pairb">Birlikte Gel · ' + esc(payer ? payer.name : 'eşli kayıt') + ' ödedi</span>' : ''}${(() => { const mate = APPS.find(x => x.id === (o.pairSplit ? o.partnerAppId : o.pairSplitWith)); const mn = mate ? esc(mate.name) : 'eşi'; if (o.pairSplit) return ' <span class="pairb">Birlikte Gel · kendi payını ödedi · ' + (o.pairSplitDone ? mn + ' de ödedi' : mate && mate.status === 'cancelled' ? '<b style="color:var(--red)">' + mn + ' ödemedi, karar senin</b>' : mn + ' bekleniyor') + '</span>'; if (o.pairSplitWith) return ' <span class="pairb">Birlikte Gel · ' + mn + ' kendi payını ödedi · ' + (o.status === 'cancelled' ? '<b style="color:var(--red)">bu kişi ödemedi, karar senin</b>' : 'bu kişinin payı bekleniyor') + '</span>'; return ''; })()}</b><span class="ap">${esc(o.program)}${o.trackLabel ? ' · ' + esc(o.trackLabel) : ''}</span><span class="ad">${dt(o.createdAt)} · ${esc(o.id)}</span></summary>
       <div class="abody"><dl class="ainfo">${info}</dl><div class="awhy"><h4>Neden katılmak istiyor?</h4><p>${esc(o.why)}</p>${(o.mails || []).length ? `<p class="small">Gönderilen e-postalar: ${o.mails.map(m => ({approve:'onay', reject:'ret', paid:'kayıt kesinleşti'}[m.type] || m.type) + ' (' + dt(m.at) + ')').join(', ')}</p>` : ''}<p class="small">${hist}</p></div></div>
       <div class="aacts">${acts.join('')}</div></details>`;
   }

@@ -91,6 +91,43 @@ export async function findPartnerApp(programId, email, selfId) {
   if (list.some((a) => a.status === 'pending')) return { error: 'p_pending' };
   return { error: 'p_noapp' };
 }
+// Birlikte Gel eşini bulur. split: herkes kendi payını öder (Birlikte Gel fiyatının yarısı).
+// Arkadaşı kendi payını önceden ödediyse (app.pairSplitWith) bu kişi de yalnızca kendi payını öder.
+// Döner: { app, split, second } ya da { error }
+export async function resolvePair(self, partnerEmail, wantSplit) {
+  if (self.pairSplitWith) {
+    const p = await apps().get(self.pairSplitWith, { type: 'json' });
+    if (!p) return { error: 'p_noapp' };
+    return { app: p, split: true, second: true };
+  }
+  const pe = String(partnerEmail || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) return { error: 'p_email' };
+  if (pe === String(self.email || '').toLowerCase()) return { error: 'p_same' };
+  const f = await findPartnerApp(self.programId, pe, self.id);
+  if (f.error) return f;
+  return { app: f.app, split: wantSplit === true, second: false };
+}
+const r2 = (n) => Math.round(n * 100) / 100;
+export const splitShare = (pairPrice) => r2(pairPrice / 2);
+// Kendi payını ödeyen kişiden sonra eşin kaydına not düşülür ve eşe "senin payın" e-postası gider.
+// second: eş zaten kendi payını ödemişti; iki kayıt birbirine bağlanır, kimseye ek e-posta gitmez.
+export async function linkSplitPartner(req, payer, partnerAppId, second, { sendMail, label }) {
+  if (!partnerAppId) return null;
+  const by = `Birlikte Gel · ${payer.name} kendi payını ödedi`;
+  if (second) return syncPartnerApp(partnerAppId, { pairWith: payer.id, pairSplitDone: true }, by);
+  const p = await syncPartnerApp(partnerAppId, { pair: true, pairSplitWith: payer.id, pairSplitShare: payer.pairSplitShare || null, program: label }, by);
+  if (p && p.token && sendMail) {
+    const link = `${siteUrl(req)}${p.lang === 'en' ? '/en/payment/' : '/odeme/'}?b=${p.token}`;
+    const en = p.lang === 'en';
+    const nm = String(p.guardian && p.guardian.name ? p.guardian.name : p.name).split(' ')[0];
+    const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const html = en
+      ? `<p>Hi ${esc(nm)},</p><p>${esc(payer.name)} has paid their own share for <b>${esc(label)}</b> with Come Together. ${p.guardian ? esc(p.name) + '’s' : 'Your'} share is <b>${esc(payer.pairSplitShareText || '')}</b>.</p><p>You can complete it on our website: <a href="${link}">${link}</a></p><p>NO Tiyatro</p>`
+      : `<p>Merhaba ${esc(nm)},</p><p>${esc(payer.name)}, <b>${esc(label)}</b> için Birlikte Gel ile kendi payını ödedi. ${p.guardian ? esc(p.name) + ' için kalan pay' : 'Senin payın'} <b>${esc(payer.pairSplitShareText || '')}</b>.</p><p>Ödemeyi sitemizden tamamlayabilirsin: <a href="${link}">${link}</a></p><p>NO Tiyatro</p>`;
+    await sendMail(p.email, { subject: en ? 'Your Come Together share · NO Tiyatro' : 'Birlikte Gel payın · NO Tiyatro', html }).catch(() => {});
+  }
+  return p;
+}
 // Eşlenen başvuruyu da aynı duruma getirir (ödendi / ödeme bildirildi / onaylandı'ya geri).
 export async function syncPartnerApp(partnerAppId, patch, by) {
   if (!partnerAppId) return null;

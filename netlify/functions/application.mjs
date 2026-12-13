@@ -1,6 +1,6 @@
 // Onaylanan başvurunun ödeme sayfası için bilgi + "ödemeyi yaptım" bildirimi
 import { readInvoice } from './lib/invoice.mjs';
-import { byToken, apps, program, json, siteUrl, findPartnerApp, syncPartnerApp } from './lib/apps.mjs';
+import { byToken, apps, program, json, siteUrl, syncPartnerApp, resolvePair, splitShare, linkSplitPartner } from './lib/apps.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
 import { evaluate, markUsed } from './lib/codes.mjs';
@@ -27,6 +27,8 @@ export default async (req) => {
       iban: process.env.IBAN || 'TR32 0004 6001 9888 8000 1427 30', ibanName: process.env.IBAN_NAME || 'NO YAPIM VE ORGANİZASYON LTD. ŞTİ.', bank: process.env.IBAN_BANK || 'Akbank',
       desc: process.env.IBAN_DESC || 'Atölye Eğitim ve Organizasyon Hizmet Bedeli',
       card: tosla && typeof p.price === 'number' && p.price > 0,
+      // Birlikte Gel: arkadaşı kendi payını ödediyse bu kişi yalnızca kendi payını öder (ödeme sayfası kilitli açılır).
+      pairSplit: a.pairSplitWith && typeof p.pair === 'number' ? { partner: ((await apps().get(a.pairSplitWith, { type: 'json' }).catch(() => null)) || {}).name || '', share: splitShare(p.pair) } : null,
     });
   }
   if (req.method === 'POST') {
@@ -48,15 +50,17 @@ export default async (req) => {
     // Havale + indirim kodu: kod yeniden doğrulanır, indirimli tutar başvuruya yazılır.
     const single = findProgram(a.programId);
     const progB = b.pair === true ? pairOf(single) : single;
+    let split = false, second = false;
+    if (a.pairSplitWith && b.pair !== true) return json(400, { error: 'pair_split' });
     if (b.pair === true) {
       if (!progB) return json(400, { error: 'pair' });
-      const pe = String((b.partner && b.partner.email) || '').trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) return json(400, { error: 'p_email' });
-      if (pe === String(a.email).toLowerCase()) return json(400, { error: 'p_same' });
-      const f = await findPartnerApp(a.programId, pe, a.id); if (f.error) return json(400, { error: f.error });
+      const f = await resolvePair(a, b.partner && b.partner.email, b.split === true); if (f.error) return json(400, { error: f.error });
+      split = f.split; second = f.second;
+      if (split && b.code) return json(400, { error: 'code', reason: 'pair' });
       a.pair = true; a.partner = { name: f.app.name, email: f.app.email, phone: f.app.phone, appId: f.app.id }; a.partnerAppId = f.app.id; a.seats = 1; a.program = `${(single.title && single.title.tr) || a.program} · ${PAIR_LABEL.tr}`;
+      if (split) { a.pairSplit = true; a.pairSplitShare = splitShare(progB.price); if (second) { a.pairWith = f.app.id; a.pairSplitDone = true; } }
     }
-    if (progB) { a.amountDue = Math.round(progB.price * 0.95 * 100) / 100; a.bankDiscount = 5; }
+    if (progB) { a.amountDue = Math.round((split ? a.pairSplitShare : progB.price) * 0.95 * 100) / 100; a.bankDiscount = 5; }
     if (b.code) {
       const prog = progB;
       const r = prog ? await evaluate(b.code, prog, a.email, a.phone, a.name) : { ok: false, reason: 'program' };
@@ -68,7 +72,8 @@ export default async (req) => {
     a.status = 'payment_reported'; a.reportedAt = new Date().toISOString();
     a.history = [...(a.history || []), { at: a.reportedAt, status: 'payment_reported' }];
     await apps().setJSON(a.id, a);
-    if (a.partnerAppId) await syncPartnerApp(a.partnerAppId, { status: 'payment_reported', reportedAt: a.reportedAt, pair: true, pairWith: a.id, program: a.program }, `Birlikte Gel · ${a.name} ödedi`);
+    if (a.partnerAppId && split) await linkSplitPartner(req, { id: a.id, name: a.name, pairSplitShare: a.pairSplitShare, pairSplitShareText: Number(a.pairSplitShare).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL' }, a.partnerAppId, second, { sendMail, label: a.program }).catch((e) => console.error('split partner', e));
+    else if (a.partnerAppId) await syncPartnerApp(a.partnerAppId, { status: 'payment_reported', reportedAt: a.reportedAt, pair: true, pairWith: a.id, program: a.program }, `Birlikte Gel · ${a.name} ödedi`);
     await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', T.adminReported(a, siteUrl(req)));
     return json(200, { status: a.status });
   }

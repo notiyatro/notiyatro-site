@@ -1,7 +1,7 @@
 import { logEvidence } from './evidence.mjs';
 // Ödeme tamamlandığında yapılacak işler (kart callback'i ve hediye çekiyle 0 TL'lik kayıtlar ortak kullanır).
 import { orders } from './store.mjs';
-import { apps, syncPartnerApp, findAppForOrder, requestPartnerConsent } from './apps.mjs';
+import { apps, syncPartnerApp, findAppForOrder, requestPartnerConsent, linkSplitPartner } from './apps.mjs';
 import { customerMail, adminMail } from './shopmail.mjs';
 import { sendMail } from './mail.mjs';
 import { T } from './templates.mjs';
@@ -33,11 +33,16 @@ export async function afterPaid(order) {
     if (a && a.status !== 'paid') {
       const now = new Date().toISOString(), by = order.amount > 0 ? 'card' : 'gift';
       const pairFields = order.pair ? { pair: true, partner: order.partner, partnerAppId: order.partnerAppId || null, seats: order.partnerAppId ? 1 : 2, program: order.program } : {};
+      if (order.split) Object.assign(pairFields, { pairSplit: true, pairSplitShare: order.splitShare || order.amount, ...(order.splitSecond ? { pairWith: order.partnerAppId, pairSplitDone: true } : {}) });
       await apps().setJSON(a.id, { ...a, ...pairFields, status: 'paid', paidAt: now, paidBy: by, orderId, media: (order.acceptance && typeof order.acceptance.media === 'boolean') ? order.acceptance.media : (a.media ?? null), consent: a.consent || order.consent || (order.acceptance && order.acceptance.at ? { by: 'participant', name: order.name, at: order.acceptance.at, ip: order.acceptance.ip || null, orderId } : null), history: [...(a.history || []), { at: now, status: 'paid', by }] });
       await sendMail(a.email, T.receipt({ ...order, lang: order.lang || a.lang, program: order.program || a.program, name: order.name || a.name })).catch((e) => console.error('paid mail', e));
       await waNotify({ ...a, lang: order.lang || a.lang }, 'paid', { program: order.program || a.program });
       // Birlikte Gel: arkadaşın başvurusu da ödendi olur, ona da onay e-postası gider
-      if (order.partnerAppId) {
+      if (order.partnerAppId && order.split) {
+        // Herkes kendi payını ödüyor: eşin kaydı ödendi olmaz; eşe kendi payını ödemesi için e-posta gider (ikinci ödemede yalnızca kayıtlar bağlanır).
+        const tl = (n) => Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' TL';
+        await linkSplitPartner({ url: process.env.URL || 'https://notiyatro.com' }, { id: a.id, name: a.name, pairSplitShare: order.splitShare || order.amount, pairSplitShareText: tl(order.splitShare || order.amount) }, order.partnerAppId, !!order.splitSecond, { sendMail, label: order.program }).catch((e) => console.error('split partner', e));
+      } else if (order.partnerAppId) {
         const p = await syncPartnerApp(order.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', orderId, pair: true, pairWith: a.id, program: order.program }, `Birlikte Gel · ${a.name} ödedi`);
         if (p) await sendMail(p.email, T.receipt({ ...order, lang: p.lang || order.lang, name: p.name, partner: { name: a.name } })).catch((e) => console.error('partner mail', e));
         if (p) await requestPartnerConsent({ url: process.env.URL || 'https://notiyatro.com' }, p, a.name, sendMail, T).catch((e) => console.error('pair consent', e));

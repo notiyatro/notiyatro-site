@@ -159,7 +159,7 @@ export default async (req) => {
     if (action === 'reject' && notify) { mailed = await sendMail(a.email, M.rejected(a)); if ((waSent = await waNotify(a, 'rejected'))) a.waSent = [...(a.waSent || []), { at: now, type: 'rejected' }]; }
     if (action === 'paid') {
       a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
-      if (a.partnerAppId) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, `${P} · Birlikte Gel`); if (p && notify) { await sendMail(p.email, M.paid(p)).catch(() => {}); await requestPartnerConsent(req, p, a.name, sendMail, M).catch(() => {}); } }
+      if (a.partnerAppId && !a.pairSplit) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, `${P} · Birlikte Gel`); if (p && notify) { await sendMail(p.email, M.paid(p)).catch(() => {}); await requestPartnerConsent(req, p, a.name, sendMail, M).catch(() => {}); } }
     }
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];
     await store.setJSON(a.id, a);
