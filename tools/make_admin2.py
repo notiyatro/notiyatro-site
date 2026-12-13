@@ -154,7 +154,7 @@ src:["Kaynak raporu","Başvuruların hangi kanaldan geldiği: Google reklamı, G
 codes:["İndirim kodları","Kişiye özel ya da genel indirim kodları ve kullanım durumları."],
 subs:["Bülten listesi","E-bültene kaydolanlar."],
 wa:["WhatsApp","Gelen WhatsApp mesajları ve otomatik asistanın konuşmaları."],
-exp:["Giderler ve kârlılık","Program başına gelir, gider ve kâr. Eğitmen ücreti, otel, mekân gibi giderleri ve site dışı gelirleri buraya gir; kâr kendiliğinden hesaplanır."],
+exp:["Gelirler-Giderler","Program başına gelir, gider ve kâr. Gelir faturaları, eğitmen ücreti, otel, mekân gibi giderler ve site dışı gelirler; kâr kendiliğinden hesaplanır."],
 inv:["Faturalar","Kesilen e-Arşiv / e-Fatura kayıtları ve faturası henüz kesilmemiş ödemeler. Fatura kes ile fatura eLogo üzerinden kesilir ve buraya kendiliğinden işlenir; portaldan kestiklerini Fatura ekle ile işle."],
 tix:["Bilet paylaşımları","WhatsApp'tan gelen ücretsiz bilet paylaşımları. Asistan etkinliği bilet sitelerinde doğrular, kanal metnini hazırlar; paylaşan kişi 'bitti' yazınca işaretlenir."],
 vis:["Ziyaretçiler","Siteye kimin, nereden geldiği ve başvuru hunisi. Çerezsiz sayım, kişisel veri tutulmaz."]};
@@ -170,7 +170,7 @@ const hv=document.createElement("div");hv.id="v-home";hv.hidden=true;hv.innerHTM
 const tt=document.createElement("button");tt.className="tab";tt.setAttribute("role","tab");tt.dataset.v="tix";tt.setAttribute("aria-selected","false");tt.innerHTML='Bilet paylaşımları <span class="n" id="n-tix"></span>';tabs.append(tt);
 const it=document.createElement("button");it.className="tab";it.setAttribute("role","tab");it.dataset.v="inv";it.setAttribute("aria-selected","false");it.innerHTML='Faturalar <span class="n" id="n-inv"></span>';tabs.append(it);
 const iv=document.createElement("div");iv.id="v-inv";iv.hidden=true;
-const et=document.createElement("button");et.className="tab";et.setAttribute("role","tab");et.dataset.v="exp";et.setAttribute("aria-selected","false");et.innerHTML='Giderler';tabs.append(et);
+const et=document.createElement("button");et.className="tab";et.setAttribute("role","tab");et.dataset.v="exp";et.setAttribute("aria-selected","false");et.innerHTML='Gelirler-Giderler';tabs.append(et);
 const ev=document.createElement("div");ev.id="v-exp";ev.hidden=true;
 const tv=document.createElement("div");tv.id="v-tix";tv.hidden=true;tv.innerHTML='<p class="sub">Yükleniyor…</p>';hv.after(tv);tv.after(iv);iv.after(ev);
 // Menü: gruplar + ikonlar
