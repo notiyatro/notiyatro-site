@@ -2,10 +2,12 @@
 "Ziyaretçiler" sekmesini yerleştirir. Tekrar çalıştırılabilir (önce eski eklemeleri siler)."""
 import re
 from pathlib import Path
-ROOT = Path('/home/claude/notiyatro')
+import os
+ROOT = Path(os.environ.get('NA_ROOT', '/home/claude/notiyatro'))
 
 # Sayfa açılışı + başvuru/ödeme olayları. Paneli açan tarayıcı (no-me) sayılmaz.
 SITE_JS = ('<script id="na-js">(()=>{try{if(!sessionStorage.getItem("no-land"))sessionStorage.setItem("no-land",JSON.stringify({r:document.referrer.slice(0,300),q:location.search.slice(0,200),p:location.pathname.slice(0,90)}))}catch(_){}'
+  'try{if(/[?&]nome=1/.test(location.search)){localStorage.setItem("no-me","1");history.replaceState(null,"",location.pathname+location.hash)}}catch(_){}'
   'try{if(localStorage.getItem("no-me")||navigator.webdriver)return}catch(_){}'
   'const U="/api/hit",B=()=>({p:location.pathname,l:(document.documentElement.lang||"").slice(0,2),w:screen.width}),'
   'S=o=>{try{const j=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([j],{type:"text/plain"}))))fetch(U,{method:"POST",body:j,keepalive:true})}catch(_){}};'
@@ -16,6 +18,7 @@ SITE_RX = re.compile(r'<script id="na-js">.*?</script>', re.S)
 PANEL_TAB = '<button class="tab" role="tab" data-v="vis" aria-selected="false">Ziyaretçiler <span class="n" id="n-vis"></span></button>'
 PANEL_VIEW = '''<div id="v-vis" hidden>
   <div class="adm-bar"><select id="vdays" aria-label="Dönem"><option value="1">Bugün</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option></select><button type="button" id="vref">Yenile</button><span class="vnote">Çerezsiz sayım · kişisel veri tutulmaz · panelin açık olduğu tarayıcı sayılmaz</span></div>
+  <p class="vnote" style="margin:10px 0 0">Ekibin ziyaretleri sayılmaz: paneli açan tarayıcı kendiliğinden hariç tutulur. Telefonda ya da başka bir tarayıcıda siteyi geziyorsan, o tarayıcıda bir kez <b>notiyatro.com/?nome=1</b> adresini aç; o tarayıcı da artık sayılmaz.</p>
   <div id="vbox"><p class="vnote">Yükleniyor…</p></div>
 </div>'''
 PANEL_CSS = ('<style id="na-css">.adm-tabs{flex-wrap:wrap!important;overflow:visible!important;row-gap:2px}#v-vis .vnote{font-size:12px;color:#777;margin-left:8px}'
@@ -67,7 +70,7 @@ if(!P.hidden)renew();const o=$("out");o&&o.addEventListener("click",drop)})()</s
 # Panelin üst çubuğu: site menüsü yerine sade bir yönetim başlığı (logo + siteye dön).
 ADM_HEADER = ('<header id="top" class="admhead"><div class="bar"><a class="logo" href="/" aria-label="NO Tiyatro ana sayfa">'
   '<svg class="mark" viewBox="0 0 342 165"><use href="#nstar"/></svg></a><span class="admtag">Yönetim paneli</span>'
-  '<a class="btn ghost admsite" href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div></header>')
+  '<a class="btn ghost admsite" href="/?nome=1" target="_blank" rel="noopener">Siteyi aç ↗</a></div></header>')
 ADM_HEAD_CSS = ('<style id="admhead-css">#top.admhead .bar{display:flex;align-items:center;gap:16px}#top.admhead .admtag{font:700 15px "Trim Web",Gilroy,sans-serif;'
   'color:#555;border-left:1.5px solid #000;padding-left:14px}#top.admhead .admsite{margin-left:auto;white-space:nowrap}'
   '#top.admhead nav,#top.admhead .portals,#top.admhead .langs,#top.admhead .menu{display:none!important}</style>')

@@ -190,7 +190,7 @@ Object.keys(byV).forEach(v=>{if(!tabs.contains(byV[v]))tabs.append(byV[v])});
 // İskelet: sol menü + içerik
 const a2=document.createElement("div");a2.id="a2";const side=document.createElement("aside");side.id="a2side";const main=document.createElement("div");main.id="a2main";
 main.innerHTML='<div id="a2head"><div><h2 id="a2t">Özet</h2><p id="a2d"></p></div><span class="who" id="a2who"></span></div>';
-P.parentNode.insertBefore(a2,P);side.append(tabs);side.insertAdjacentHTML("beforeend",'<div class="foot"><a href="/" target="_blank" rel="noopener">Siteyi aç ↗</a><button type="button" id="a2out">Çıkış</button></div>');
+P.parentNode.insertBefore(a2,P);side.append(tabs);side.insertAdjacentHTML("beforeend",'<div class="foot"><a href="/?nome=1" target="_blank" rel="noopener">Siteyi aç ↗</a><button type="button" id="a2out">Çıkış</button></div>');
 a2.append(side,main);main.append(P);
 $("a2out").addEventListener("click",()=>{const o=$("out");o&&o.click()});
 const setHead=v=>{const m=META[v]||[v,""];$("a2t").textContent=m[0];$("a2d").textContent=m[1];$("a2head").classList.toggle("big",v==="home")};
