@@ -41,5 +41,6 @@ python3 make_progov.py
 node make_noprompt.mjs
 python3 i18n_fix.py
 python3 optimize_html.py
+python3 make_kvkk_wheel.py
 python3 make_legal_versions.py
 python3 check_site.py

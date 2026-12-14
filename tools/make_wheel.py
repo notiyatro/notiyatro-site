@@ -336,7 +336,7 @@ def inject():
         s2 = BGRX.sub('', RX.sub('', s))
         s2 = s2.replace('</head>', CSS + '</head>', 1)
         k = s2.rindex('</body>')
-        home = len(rel) == 1 or (len(rel) == 2 and rel[0] in LANGS[1:])
+        home = True  # 14.12.2026: çark her sayfada ilk ziyarette pop-up olarak açılır (günde bir kez)
         s2 = s2[:k] + block(lang_of(f), home) + s2[k:]
         if s2 != s: f.write_text(s2); n += 1
     return n
