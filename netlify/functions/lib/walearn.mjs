@@ -80,11 +80,14 @@ export async function learnNow(by = 'otomatik') {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: process.env.WA_LEARN_MODEL || 'claude-sonnet-5-5', max_tokens: 3000, messages: [{ role: 'user', content: PROMPT(pairs, cfg.learned || '') }] }),
+    body: JSON.stringify({ model: process.env.WA_LEARN_MODEL || 'claude-sonnet-5-5', max_tokens: 12000, messages: [{ role: 'user', content: PROMPT(pairs, cfg.learned || '') }] }),
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) { await diag('learn_failed', `${r.status} ${d.error?.message || ''}`); return { ok: false, error: 'claude', detail: d.error?.message || String(r.status) }; }
-  const learned = mask((d.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim()).slice(0, 6000);
+  let learned = mask((d.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim());
+  // Yanıt yarıda kesildiyse yarım cümle kaydedilmesin: son tam satıra kadar al.
+  if (d.stop_reason === 'max_tokens' || learned.length > 6000) { learned = learned.slice(0, 6000); const k = learned.lastIndexOf('\n'); if (k > 500) learned = learned.slice(0, k).trim(); }
+  await diag('learn_stop', `${d.stop_reason} · ${learned.length} karakter · ${d.usage?.output_tokens || '?'} token`);
   if (!learned) return { ok: false, error: 'empty' };
   await setConfig({ learned, learnAt: new Date().toISOString(), learnPairs: pairs.length, learnBy: by, learnNote: '' });
   await diag('learned', `${pairs.length} yanıttan rehber güncellendi (${by})`);
