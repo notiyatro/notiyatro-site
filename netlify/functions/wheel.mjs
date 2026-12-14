@@ -1,0 +1,139 @@
+// Hediye çarkı (/api/wheel): sitede herkese açık, ücretsiz, "boş yok" çark.
+// Ödüller: %5 / %10 atölye-kamp indirimi (en fazla CAP TL), NO Tiyatro hediye çantası, seçili oyunlarda 2 kişilik tiyatro bileti.
+// Hukuki çerçeve: Milli Piyango İdaresi Karşılığı Nakit Olmayan Piyangolar ve Çekilişler Hakkında Yönetmelik m.2/1-(f):
+// bir kişinin kazanabileceği ikramiyenin rayiç bedeli VİVK m.4/(e) istisna tutarının %2'sinin altında kalan düzenlemeler
+// yönetmelik kapsamı dışındadır. 2026 için istisna 66.935 TL → %2'si 1.338,70 TL. Bu yüzden:
+//  - kişi başına tek hak (e-posta ile; ayrıca IP başına sınır) ve tek ödül,
+//  - her ödülün rayiç bedeli LIMIT'in altında (indirim en fazla CAP; çanta + kargo ve 2 bilet de CAP'i aşmaz),
+//  - sonuç sunucuda belirlenir; tarayıcıdan gelen hiçbir değere güvenilmez.
+// İstisna tutarı her yıl değişir: yeni yılın tutarı açıklanınca LIMIT güncellenmeli (CAP < LIMIT kalmalı).
+import { getStore } from '@netlify/blobs';
+import crypto from 'node:crypto';
+import { codes, nameKey } from './lib/codes.mjs';
+import { json, clean } from './lib/apps.mjs';
+import { limit } from './lib/guard.mjs';
+import { logEvidence } from './lib/evidence.mjs';
+import { sendMail } from './lib/mail.mjs';
+import { T } from './lib/templates.mjs';
+
+const LIMIT = 1338.7;          // 2026: 66.935 TL × %2
+const CAP = 1300;              // ödül başına en fazla rayiç bedel (TL, KDV dahil)
+const DAYS = 30;               // indirim kodu geçerlilik süresi
+const ITEM_DAYS = 60;          // eşya ödülünün teslim/kullanım süresi
+// Varsayılan olasılıklar (%). Panelden stok sınırı konabilir; stok biten ödül çarktan düşer.
+const PRIZES = [
+  { id: 'p5', kind: 'pct', pct: 5, w: 50 },
+  { id: 'p10', kind: 'pct', pct: 10, w: 25 },
+  { id: 'bag', kind: 'item', w: 15, value: 689 },     // çanta 499 TL + şehir dışı kargo 190 TL
+  { id: 'ticket', kind: 'item', w: 10, value: CAP },  // seçili oyunlar; iki biletin toplamı CAP'i aşmaz
+];
+const TERMS_VER = '2026-12-14b';
+if (CAP >= LIMIT || PRIZES.some((p) => (p.value || 0) > CAP)) throw new Error('prize value must stay below the legal limit');
+
+const store = () => getStore({ name: 'wheel', consistency: 'strong' });
+const LANGS = ['tr', 'en', 'de', 'ru', 'fr', 'es', 'it', 'el'];
+const emailOk = (e) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(e) && e.length <= 120;
+const hash = (e) => crypto.createHash('sha256').update('wheel|' + e).digest('hex').slice(0, 32);
+
+async function wheelCfg() {
+  const c = (await store().get('cfg', { type: 'json' }).catch(() => null)) || {};
+  return { active: c.active !== false, until: c.until || null, stock: c.stock || {} };
+}
+const isOpen = (c) => c.active && (!c.until || Date.now() <= new Date(c.until + 'T23:59:59+03:00').getTime());
+
+async function bump(id) {
+  const s = store();
+  for (let i = 0; i < 6; i++) {
+    const r = await s.getWithMetadata('counts', { type: 'json' });
+    const cur = (r && r.data) || {};
+    const next = { ...cur, [id]: (cur[id] || 0) + 1 };
+    const w = await s.setJSON('counts', next, r && r.etag ? { onlyIfMatch: r.etag } : { onlyIfNew: true });
+    if (!w || w.modified !== false) return;
+    await new Promise((res) => setTimeout(res, 30 + Math.random() * 90));
+  }
+}
+
+async function pick(cfg) {
+  const counts = (await store().get('counts', { type: 'json' }).catch(() => null)) || {};
+  const pool = PRIZES.filter((p) => { const lim = cfg.stock[p.id]; return lim == null || lim === '' || (counts[p.id] || 0) < Number(lim); });
+  const list = pool.length ? pool : PRIZES.filter((p) => p.kind === 'pct');
+  const total = list.reduce((a, p) => a + p.w, 0);
+  let r = crypto.randomInt(0, total);
+  for (const p of list) { if (r < p.w) return p; r -= p.w; }
+  return list[0];
+}
+
+async function newCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for (let i = 0; i < 10; i++) {
+    const c = 'CARK-' + [...crypto.randomBytes(6)].map((x) => A[x % A.length]).join('');
+    if (!(await codes().get(c))) return c;
+  }
+  throw new Error('code');
+}
+
+const fmt = (d, lang) => new Date(d + 'T12:00:00+03:00').toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const MAIL = {
+  tr: {
+    pct: (n, p, code, until) => ({ s: `Hediye çarkı: %${p.pct} indirimin hazır · NO Tiyatro`, p: [`Merhaba ${n},`, `Hediye çarkından %${p.pct} indirim kazandın (en fazla ${CAP.toLocaleString('tr-TR')} TL).`, `İndirim kodun: ${code}`, `Kodu ${until} tarihine kadar, notiyatro.com'daki atölye ve kamp ödemelerinde, ödeme sayfasındaki "İndirim kodun ya da hediye çekin var mı?" alanına yazarak kullanabilirsin. Kod yalnızca senin adına ve bu e-posta adresine tanımlıdır, bir kez kullanılabilir.`, 'Sevgiyle,\nNO Tiyatro'], b: 'Atölyeleri gör', u: 'https://notiyatro.com/atolyeler/' }),
+    bag: (n, p, code, until) => ({ s: 'Hediye çarkı: NO Tiyatro çantası kazandın!', p: [`Merhaba ${n},`, 'Hediye çarkından NO Tiyatro’nun kendi tasarımı bir hediye çantası kazandın.', `Ödül numaran: ${code}`, `Çantanı bir atölyemizde elden teslim alabilir ya da kargoyla isteyebilirsin; kargo ücreti bizden. 3 iş günü içinde bu e-posta adresinden sana yazacağız. Ödül ${until} tarihine kadar geçerli.`, 'Sevgiyle,\nNO Tiyatro'], b: 'Hediyelere göz at', u: 'https://notiyatro.com/#hediyeler' }),
+    ticket: (n, p, code, until) => ({ s: 'Hediye çarkı: 2 kişilik tiyatro bileti kazandın!', p: [`Merhaba ${n},`, 'Hediye çarkından seçili oyunlarda geçerli 2 kişilik tiyatro bileti kazandın.', `Ödül numaran: ${code}`, `3 iş günü içinde bu e-posta adresinden sana yazıp o dönem için seçebileceğin oyunları ve tarihleri ileteceğiz. Biletler, seçtiğin oyun ve tarihte yer olmasına bağlıdır. Ödül ${until} tarihine kadar geçerli.`, 'Sevgiyle,\nNO Tiyatro'], b: 'NO Tiyatro', u: 'https://notiyatro.com/' }),
+  },
+  en: {
+    pct: (n, p, code, until) => ({ s: `Gift wheel: your ${p.pct}% discount is ready · NO Theatre`, p: [`Hi ${n},`, `You won a ${p.pct}% discount on the gift wheel (up to ${CAP.toLocaleString('en-GB')} TL).`, `Your discount code: ${code}`, `Use it by ${until} on any workshop or camp payment on notiyatro.com: enter it in the "Have a discount code or gift voucher?" field on the payment page. The code is linked to your name and this email address and can be used once.`, 'Warm wishes,\nNO Theatre'], b: 'See the workshops', u: 'https://notiyatro.com/en/workshops/' }),
+    bag: (n, p, code, until) => ({ s: 'Gift wheel: you won a NO Theatre tote bag!', p: [`Hi ${n},`, 'You won a NO Theatre tote bag with one of our own designs on the gift wheel.', `Your prize number: ${code}`, `You can collect it at one of our workshops or have it shipped — shipping is on us. We will email you from this address within 3 working days. The prize is valid until ${until}.`, 'Warm wishes,\nNO Theatre'], b: 'See our gifts', u: 'https://notiyatro.com/en/#hediyeler' }),
+    ticket: (n, p, code, until) => ({ s: 'Gift wheel: you won two theatre tickets!', p: [`Hi ${n},`, 'You won two theatre tickets for selected plays on the gift wheel.', `Your prize number: ${code}`, `Within 3 working days we will email you from this address with the plays and dates you can choose from. Tickets are subject to availability for the play and date you choose. The prize is valid until ${until}.`, 'Warm wishes,\nNO Theatre'], b: 'NO Theatre', u: 'https://notiyatro.com/en/' }),
+  },
+};
+
+const out = (e, again) => ({ ok: true, again: !!again, prize: e.prize || (e.pct === 10 ? 'p10' : 'p5'), pct: e.pct || null, code: e.code, until: e.until, cap: CAP });
+
+export default async (req) => {
+  if (req.method === 'GET') {
+    const c = await wheelCfg();
+    return json(200, { open: isOpen(c), cap: CAP }, { 'Cache-Control': 'no-store' });
+  }
+  if (req.method !== 'POST') return json(405, { error: 'method' });
+  const limited = await limit(req, 'wheel', 6, 3600); if (limited) return limited;
+  let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
+  if (clean(b.website, 100)) return json(200, { ok: false, error: 'closed' }); // bal küpü (bot)
+  const cfg = await wheelCfg();
+  if (!isOpen(cfg)) return json(200, { ok: false, error: 'closed' });
+  const name = clean(b.name, 100).replace(/\s+/g, ' ').trim();
+  const email = clean(b.email, 120).toLowerCase();
+  const lang = LANGS.includes(b.lang) ? b.lang : 'tr';
+  if (nameKey(name).split(' ').filter(Boolean).length < 2) return json(400, { ok: false, error: 'name' });
+  if (!emailOk(email)) return json(400, { ok: false, error: 'email' });
+  if (b.terms !== true) return json(400, { ok: false, error: 'terms' });
+
+  const key = 'e/' + hash(email);
+  const prev = await store().get(key, { type: 'json' });
+  if (prev) return json(200, out(prev, true));
+
+  const p = await pick(cfg);
+  const code = await newCode();
+  const until = new Date(Date.now() + (p.kind === 'pct' ? DAYS : ITEM_DAYS) * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+  const now = new Date().toISOString();
+  const entry = { prize: p.id, pct: p.pct || null, code, until, at: now, lang, name, email, news: b.news === true, status: p.kind === 'item' ? 'bekliyor' : null };
+  // Yarış durumu: aynı e-postayla eşzamanlı iki istekte yalnızca ilki yazılır.
+  const w = await store().setJSON(key, entry, { onlyIfNew: true });
+  if (w && w.modified === false) return json(200, out(await store().get(key, { type: 'json' }), true));
+  await bump(p.id);
+  if (p.kind === 'pct') {
+    await codes().setJSON(code, {
+      code, type: 'percent', value: p.pct, cap: CAP, active: true, from: null, until, maxUses: 1, onePerPerson: true,
+      programs: [], types: ['atolye', 'kamp'], allow: [email, 'n:' + nameKey(name)], uses: 0, usedBy: [],
+      note: `Hediye çarkı · ${name} · %${p.pct} (en fazla ${CAP} TL)`, wheel: true, createdAt: now,
+    });
+  }
+  await logEvidence('wheel_spin', code, { name, email, prize: p.id, pct: p.pct || null, cap: CAP, until, lang, news: entry.news, terms: { accepted: true, version: TERMS_VER } }, req);
+  const L = MAIL[lang === 'tr' ? 'tr' : 'en'];
+  const m = L[p.kind === 'pct' ? 'pct' : p.id](name.split(' ')[0], p, code, fmt(until, lang));
+  await sendMail(email, T.custom(lang === 'tr' ? 'tr' : 'en', m.s, m.p, { href: m.u, label: m.b })).catch(() => {});
+  if (p.kind === 'item' && process.env.ADMIN_EMAIL) {
+    const what = p.id === 'bag' ? 'NO Tiyatro hediye çantası' : '2 kişilik tiyatro bileti (seçili oyunlar)';
+    await sendMail(process.env.ADMIN_EMAIL, T.custom('tr', `Hediye çarkı: ${what} · ${name}`, [`${name} hediye çarkından ${what} kazandı.`, `E-posta: ${email}`, `Ödül no: ${code} · son gün: ${fmt(until, 'tr')}`, 'Kişiye 3 iş günü içinde yazacağımızı söyledik. Teslim edince panelde İndirim kodları > Hediye çarkı kartından "Teslim edildi" olarak işaretle.'], null)).catch(() => {});
+  }
+  return json(200, out(entry, false));
+};
+export const config = { path: '/api/wheel' };

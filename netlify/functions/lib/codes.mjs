@@ -46,6 +46,8 @@ export async function evaluate(raw, program, email, phone, name) {
     return { ok: true, code, discount, total: r2(price - discount), gift: true, balance: bal, label: `${bal} TL` };
   }
   let discount = c.type === 'amount' ? Number(c.value) : price * Number(c.value) / 100;
+  // Üst sınır (cap): ör. hediye çarkı kodlarında indirim en fazla 1.300 TL olur.
+  if (Number(c.cap) > 0) discount = Math.min(discount, Number(c.cap));
   discount = r2(Math.min(discount, price));
   const total = r2(price - discount);
   if (total < 1) return { ok: false, reason: 'min_total' };

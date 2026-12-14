@@ -19,7 +19,8 @@ python3 make_support.py
 python3 make_about.py
 python3 make_abroad.py && python3 make_abroad_c.py
 python3 make_legal.py
-python3 make_popup.py
+# python3 make_popup.py  (Birlikte Gel pop-up kaldırıldı, 14.12.2026)
+python3 make_wheel.py
 python3 make_newsletter.py
 python3 fix_links.py
 python3 landing_links.py
