@@ -89,7 +89,7 @@ export async function learnNow(by = 'otomatik') {
   if (d.stop_reason === 'max_tokens' || learned.length > 6000) { learned = learned.slice(0, 6000); const k = learned.lastIndexOf('\n'); if (k > 500) learned = learned.slice(0, k).trim(); }
   await diag('learn_stop', `${d.stop_reason} · ${learned.length} karakter · ${d.usage?.output_tokens || '?'} token`);
   if (!learned) return { ok: false, error: 'empty' };
-  await setConfig({ learned, learnAt: new Date().toISOString(), learnPairs: pairs.length, learnBy: by, learnNote: '' });
+  await setConfig({ learned, learnAt: new Date().toISOString(), learnPairs: pairs.length, learnBy: by, learnNote: d.stop_reason && d.stop_reason !== 'end_turn' ? `uyarı: yanıt ${d.stop_reason} ile bitti, ${learned.length} karakter` : '' });
   await diag('learned', `${pairs.length} yanıttan rehber güncellendi (${by})`);
   return { ok: true, pairs: pairs.length, learned };
 }
