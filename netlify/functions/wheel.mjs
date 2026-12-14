@@ -23,12 +23,15 @@ const DAYS = 30;               // indirim kodu geçerlilik süresi
 const ITEM_DAYS = 60;          // eşya ödülünün teslim/kullanım süresi
 // Varsayılan olasılıklar (%). Panelden stok sınırı konabilir; stok biten ödül çarktan düşer.
 const PRIZES = [
-  { id: 'p5', kind: 'pct', pct: 5, w: 65 },
-  { id: 'p10', kind: 'pct', pct: 10, w: 32 },
+  { id: 'p5', kind: 'pct', pct: 5, w: 55 },
+  { id: 'p10', kind: 'pct', pct: 10, w: 25 },
+  { id: 'p15', kind: 'pct', pct: 15, w: 10 },
+  { id: 'p20', kind: 'pct', pct: 20, w: 5 },
+  { id: 'p25', kind: 'pct', pct: 25, w: 2 },
   { id: 'bag', kind: 'item', w: 1, value: 689 },     // çanta 499 TL + şehir dışı kargo 190 TL
   { id: 'ticket', kind: 'item', w: 2, value: CAP },  // seçili oyunlar; iki biletin toplamı CAP'i aşmaz
 ];
-const TERMS_VER = '2026-12-14c';
+const TERMS_VER = '2026-12-15';
 if (CAP >= LIMIT || PRIZES.some((p) => (p.value || 0) > CAP)) throw new Error('prize value must stay below the legal limit');
 
 const store = () => getStore({ name: 'wheel', consistency: 'strong' });
@@ -87,7 +90,7 @@ const MAIL = {
   },
 };
 
-const out = (e, again) => ({ ok: true, again: !!again, prize: e.prize || (e.pct === 10 ? 'p10' : 'p5'), pct: e.pct || null, code: e.code, until: e.until, cap: CAP });
+const out = (e, again) => ({ ok: true, again: !!again, prize: e.prize || ('p' + (e.pct || 5)), pct: e.pct || null, code: e.code, until: e.until, cap: CAP });
 
 export default async (req) => {
   if (req.method === 'GET') {
