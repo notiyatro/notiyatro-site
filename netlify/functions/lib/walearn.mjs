@@ -65,6 +65,7 @@ KURALLAR
 - İade konusunda karar, şart ya da süre YAZMA; iade talepleri her zaman ekibe iletilir.
 - Ekibin yalnızca bir kez, belirli bir kişiye özel verdiği bir ayrıcalığı (ör. özel indirim, süre uzatma) genel kural gibi YAZMA.
 - Ödeme yalnızca sitedeki ödeme sayfasından yapılır; sohbette ödeme bağlantısı üretilmez. Bununla çelişen bir şey yazma.
+- Asistan kayıtlara, ödemelere, faturalara ve WhatsApp gruplarına ERİŞEMEZ. Ekibin elle yaptığı işlemleri (ödemeyi kontrol etme, belgeyi kaydetme, gruba ekleme, fatura kesme, kayıt aktarma) asistan yapmış gibi yazma; bu durumlarda asistanın ne diyeceğini "ekibimize ilettik, kontrol edip size dönecekler" biçiminde yaz. "Ödeme alındı", "kaydedildi", "gruba eklendi", "sizi ekibe bağladım" gibi bir işlemin yapıldığını bildiren cümleleri asistana önerme.
 - Emin olmadığın bir şeyi kural gibi yazma. Birbiriyle çelişen cevaplar varsa daha yeni olanı esas al.
 - WhatsApp biçiminde yaz: başlıklar *tek yıldız* arasında, maddeler "- " ile. En fazla 5000 karakter. Yalnızca rehberi yaz, başka açıklama ekleme.
 ${prev ? `\nÖnceki rehber (yeni yanıtlarla güncelle, hâlâ geçerli olanları koru):\n${prev.slice(0, 5000)}\n` : ''}
