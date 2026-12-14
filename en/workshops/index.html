@@ -850,6 +850,5 @@ fetch('/api/wheel',{method:'POST',headers:{'Content-Type':'application/json'},bo
 if(!d.ok){g.disabled=false;g.textContent=L.go;er.textContent=d.error==='closed'?L.e_closed:d.error==='name'?L.e_name:d.error==='email'?L.e_email:d.error==='terms'?L.e_terms:L.e_net;return}
 try{localStorage.setItem('no-wheel',JSON.stringify({code:d.code,pct:d.pct,prize:d.prize,until:d.until}))}catch(_){}
 try{window.noTrack&&window.noTrack('wheel')}catch(_){}
-if(news&&!d.again){try{fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name,lang:lang,consent:true,src:'hediye-carki'}),keepalive:true})}catch(_){}}
 spinTo(d.prize||(d.pct===10?'p10':'p5'),function(){show(d,!!d.again)})}).catch(function(x){$('.wd').style.transition='';g.disabled=false;g.textContent=L.go;er.textContent=x==='rate'?L.e_rate:L.e_net})})})();</script></body>
 </html>

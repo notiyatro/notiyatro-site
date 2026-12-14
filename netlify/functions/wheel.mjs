@@ -15,6 +15,7 @@ import { limit } from './lib/guard.mjs';
 import { logEvidence } from './lib/evidence.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { T } from './lib/templates.mjs';
+import { octopusSubscribe } from './lib/octopus.mjs';
 
 const LIMIT = 1338.7;          // 2026: 66.935 TL × %2
 const CAP = 1300;              // ödül başına en fazla rayiç bedel (TL, KDV dahil)
@@ -27,7 +28,7 @@ const PRIZES = [
   { id: 'bag', kind: 'item', w: 15, value: 689 },     // çanta 499 TL + şehir dışı kargo 190 TL
   { id: 'ticket', kind: 'item', w: 10, value: CAP },  // seçili oyunlar; iki biletin toplamı CAP'i aşmaz
 ];
-const TERMS_VER = '2026-12-14b';
+const TERMS_VER = '2026-12-14c';
 if (CAP >= LIMIT || PRIZES.some((p) => (p.value || 0) > CAP)) throw new Error('prize value must stay below the legal limit');
 
 const store = () => getStore({ name: 'wheel', consistency: 'strong' });
@@ -127,6 +128,23 @@ export default async (req) => {
     });
   }
   await logEvidence('wheel_spin', code, { name, email, prize: p.id, pct: p.pct || null, cap: CAP, until, lang, news: entry.news, terms: { accepted: true, version: TERMS_VER } }, req);
+  // İsteğe bağlı e-bülten kutusu işaretlendiyse: işaretleme açık rızadır (ayrı onay e-postası gönderilmez).
+  // Onay kaydı (zaman, metin sürümü, dil, kaynak, IP özeti) İYS bildirimi ve KVKK ispatı için saklanır.
+  if (entry.news) {
+    try {
+      const subs = getStore({ name: 'subscribers', consistency: 'strong' });
+      const old = await subs.get(email, { type: 'json' });
+      if (!old || old.status !== 'confirmed') {
+        const token = old?.token || crypto.randomBytes(18).toString('base64url');
+        const ipHash = crypto.createHash('sha256').update(String(req.headers.get('x-nf-client-connection-ip') || '')).digest('hex').slice(0, 24);
+        const sync = await octopusSubscribe(email, name, lang, 'yeni perde carki').catch(() => null);
+        await subs.setJSON(email, { ...(old || {}), email, name, lang, src: 'yeni-perde-carki', status: 'confirmed', token,
+          consentAt: now, consentVersion: 'carki-' + TERMS_VER, consentMethod: 'çark formu onay kutusu', consentIp: ipHash, confirmedAt: now, confirmIp: ipHash,
+          createdAt: old?.createdAt || now, octopus: sync });
+        await getStore({ name: 'sub-tokens', consistency: 'strong' }).set(token, email);
+      }
+    } catch (e) { console.error('wheel newsletter', e.message); }
+  }
   const L = MAIL[lang === 'tr' ? 'tr' : 'en'];
   const m = L[p.kind === 'pct' ? 'pct' : p.id](name.split(' ')[0], p, code, fmt(until, lang));
   await sendMail(email, T.custom(lang === 'tr' ? 'tr' : 'en', m.s, m.p, { href: m.u, label: m.b })).catch(() => {});
