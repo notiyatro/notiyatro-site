@@ -23,10 +23,10 @@ const DAYS = 30;               // indirim kodu geçerlilik süresi
 const ITEM_DAYS = 60;          // eşya ödülünün teslim/kullanım süresi
 // Varsayılan olasılıklar (%). Panelden stok sınırı konabilir; stok biten ödül çarktan düşer.
 const PRIZES = [
-  { id: 'p5', kind: 'pct', pct: 5, w: 50 },
-  { id: 'p10', kind: 'pct', pct: 10, w: 25 },
-  { id: 'bag', kind: 'item', w: 15, value: 689 },     // çanta 499 TL + şehir dışı kargo 190 TL
-  { id: 'ticket', kind: 'item', w: 10, value: CAP },  // seçili oyunlar; iki biletin toplamı CAP'i aşmaz
+  { id: 'p5', kind: 'pct', pct: 5, w: 65 },
+  { id: 'p10', kind: 'pct', pct: 10, w: 32 },
+  { id: 'bag', kind: 'item', w: 1, value: 689 },     // çanta 499 TL + şehir dışı kargo 190 TL
+  { id: 'ticket', kind: 'item', w: 2, value: CAP },  // seçili oyunlar; iki biletin toplamı CAP'i aşmaz
 ];
 const TERMS_VER = '2026-12-14c';
 if (CAP >= LIMIT || PRIZES.some((p) => (p.value || 0) > CAP)) throw new Error('prize value must stay below the legal limit');
