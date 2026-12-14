@@ -205,6 +205,11 @@ WX = {'tr': {'lead': 'Boş yok: atölye ve kamplarda %5 ya da %10 ek indirim, NO
 for _l in W: W[_l].update(WX[_l])
 WH = {'tr': 'Çarkı çevir, hediyeni kap', 'en': 'Spin the wheel, grab your gift', 'de': 'Dreh am Rad, hol dir dein Geschenk', 'ru': 'Крутите колесо и забирайте подарок', 'fr': 'Faites tourner la roue, gagnez votre cadeau', 'es': 'Gira la ruleta y llévate tu regalo', 'it': 'Gira la ruota e prendi il tuo regalo', 'el': 'Γύρισε τον τροχό, κέρδισε το δώρο σου'}
 for _l in W: W[_l]['h'] = WH[_l]
+NM = {'tr': ('Yeni Perde Çarkı', 'NO Tiyatro · Yılbaşı çarkı', 'Yeni Perde Çarkı', '2027’ye yeni bir perdeyle, bir hediyeyle başla.'), 'en': ('New Curtain Wheel', 'NO Theatre · New Year wheel', 'The New Curtain Wheel', 'Raise the curtain on 2027 with a gift.'), 'de': ('Neujahrsrad', 'NO Tiyatro · Neujahrsrad', 'Rad „Neuer Vorhang“', 'Öffne den Vorhang für 2027 – mit einem Geschenk.'), 'ru': ('Новогоднее колесо', 'NO Tiyatro · Новогоднее колесо', 'Колесо «Новый занавес»', 'Откройте занавес 2027 года с подарком.'), 'fr': ('Roue du Nouvel An', 'NO Tiyatro · Roue du Nouvel An', 'La roue « Nouveau rideau »', 'Levez le rideau sur 2027 avec un cadeau.'), 'es': ('Ruleta de Año Nuevo', 'NO Tiyatro · Ruleta de Año Nuevo', 'La ruleta «Nuevo telón»', 'Abre el telón de 2027 con un regalo.'), 'it': ('Ruota di Capodanno', 'NO Tiyatro · Ruota di Capodanno', 'La ruota «Nuovo sipario»', 'Alza il sipario sul 2027 con un regalo.'), 'el': ('Πρωτοχρονιάτικος τροχός', 'NO Tiyatro · Πρωτοχρονιάτικος τροχός', 'Ο τροχός «Νέα αυλαία»', 'Άνοιξε την αυλαία του 2027 με ένα δώρο.')}
+for _l in W: W[_l]['btn'], W[_l]['k'], W[_l]['h'], W[_l]['sub'] = NM[_l]
+
+ORN = ('<span class="wor wor1" aria-hidden="true"><i></i></span><span class="wor wor2" aria-hidden="true"><i></i></span><span class="wor wor3" aria-hidden="true"><i></i></span>'
+       '<svg class="wsn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>')
 
 CSS = '''<style id="whl-css">
 #whl-b{position:fixed;left:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#E4452F;color:#F3EFD8;font:700 15px/1 Gilroy,"Trim Web",system-ui,sans-serif;padding:12px 18px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer;animation:whlb 3.2s ease-in-out 2s 2}
@@ -241,6 +246,26 @@ CSS = '''<style id="whl-css">
 #whl .ws{display:inline-block;border-radius:999px;background:#E4452F;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px}
 @media(max-width:720px){#whl .wbx{grid-template-columns:1fr;padding:26px 20px;gap:14px}#whl .ww{max-width:250px;order:-1}#whl h3{font-size:26px}#whl-b{left:12px;bottom:12px;padding:10px 14px 10px 12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#whl .ww svg.wd{transition-duration:.01s}#whl-b{animation:none}}
+#whl .wbx{background-color:#F3EFD8;background-image:radial-gradient(circle,rgba(228,69,47,.16) 1.6px,transparent 2px),radial-gradient(circle,rgba(0,0,0,.07) 1.2px,transparent 1.6px);background-size:46px 46px,31px 31px;background-position:0 0,15px 20px;animation:wsnow 24s linear infinite}
+@keyframes wsnow{to{background-position:0 460px,15px 330px}}
+#whl .wsub{margin:-4px 0 10px;font:600 15px/1.35 Caveat,"Trim Web",Gilroy,system-ui,sans-serif;color:#E4452F}
+#whl .wd .wlt0{fill:#F3EFD8;animation:wbl 1.4s ease-in-out infinite}#whl .wd .wlt1{fill:#E4452F;animation:wbl 1.4s ease-in-out .7s infinite}
+@keyframes wbl{50%{opacity:.25}}
+#whl .whub{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#F3EFD8;border:3px solid #000;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}
+#whl .whub svg{width:66%;height:auto;color:#000;margin-top:4%}
+#whl .wp{border-top-color:#E4452F!important;filter:drop-shadow(0 2px 0 #000)}
+#whl .wor{position:absolute;top:-14px;width:2px;background:#000;z-index:3}
+#whl .wor i{position:absolute;left:50%;bottom:-24px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a74,#E4452F 55%,#9e2a1a);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#whl .wor i::before{content:"";position:absolute;left:50%;top:-5px;width:8px;height:6px;margin-left:-4px;border-radius:2px;background:#000}
+#whl .wor1{left:4%;height:46px;animation:wsw 3.6s ease-in-out infinite;transform-origin:top}#whl .wor2{left:16%;height:20px;animation:wsw 4.2s ease-in-out .4s infinite;transform-origin:top}
+#whl .wor2 i{width:18px;height:18px;margin-left:-9px;bottom:-17px;background:radial-gradient(circle at 35% 30%,#fff,#E0DBBA 60%,#b9b28c)}
+#whl .wor3{right:6%;height:34px;animation:wsw 3.9s ease-in-out .9s infinite;transform-origin:top}
+@keyframes wsw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+#whl .wsn{position:absolute;right:-6px;bottom:4%;width:42px;height:42px;color:#E4452F;opacity:.85;animation:wspin 14s linear infinite}
+@keyframes wspin{to{transform:rotate(360deg)}}
+#whl-b{background:#E4452F;box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 0 0 2px rgba(243,239,216,.35)}
+@media(max-width:720px){#whl .wor,#whl .wsn{display:none}}
+@media(prefers-reduced-motion:reduce){#whl .wbx,#whl .wd circle,#whl .wor,#whl .wsn{animation:none!important}}
 @media print{#whl-b,#whl{display:none!important}}
 </style>'''
 
@@ -249,7 +274,7 @@ def wheel_svg(l):
     import math
     cols = ['#E4452F', '#000', '#E0DBBA', '#000', '#E4452F', '#000', '#E0DBBA', '#000']
     cols = ['#E4452F', '#E0DBBA', '#000', '#F3EFD8', '#E4452F', '#E0DBBA', '#000', '#F3EFD8']
-    out = ['<svg class="wd" viewBox="-110 -110 220 220" aria-hidden="true"><circle r="108" fill="#000"/>']
+    out = ['<svg class="wd" viewBox="-112 -112 224 224" aria-hidden="true"><circle r="110" fill="#000"/><circle r="101" fill="none" stroke="#F3EFD8" stroke-width="1"/>']
     F = 'font-family="Trim Web,Gilroy,system-ui,sans-serif" font-weight="800"'
     for i in range(8):
         a0, a1 = math.radians(i * 45 - 90), math.radians((i + 1) * 45 - 90)
@@ -267,7 +292,10 @@ def wheel_svg(l):
         else:
             out.append(f'<g transform="rotate({am}) translate(0 -72)" fill="none" stroke="{tc}" stroke-width="2.2" stroke-linejoin="round"><path d="M-8 -4h16l-2 12h-12z"/><path d="M-4 -4v-3a4 4 0 0 1 8 0v3"/></g>')
             out.append(f'<text transform="rotate({am}) translate(0 -55)" text-anchor="middle" dominant-baseline="middle" fill="{tc}" {F} font-size="10">{html.escape(W[l]["bag"])}</text>')
-    out.append('<circle r="18" fill="#F3EFD8" stroke="#000" stroke-width="3"/><text text-anchor="middle" dominant-baseline="central" font-family="Gilroy,system-ui,sans-serif" font-weight="800" font-size="15" fill="#E4452F">n*</text></svg>')
+    for i in range(24):
+        a = math.radians(i * 15 - 90)
+        out.append(f'<circle class="wlt{i % 2}" cx="{104 * math.cos(a):.2f}" cy="{104 * math.sin(a):.2f}" r="2.6"/>')
+    out.append('</svg>')
     return ''.join(out)
 
 GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>'
@@ -302,8 +330,8 @@ def block(l, home=False):
     return (f'<button id="whl-b" type="button" aria-haspopup="dialog">{GIFT}<span>{w["btn"]}</span></button>'
             f'<div id="whl" role="dialog" aria-modal="true" aria-labelledby="whlT" data-l="{l}" data-h="{1 if home else 0}" data-t="{data}"><div class="wbx">'
             f'<button class="wx" type="button" aria-label="{w["close"]}">×</button>'
-            f'<div class="ww"><span class="wp" aria-hidden="true"></span>{wheel_svg(l)}</div>'
-            f'<div><p class="wk">{w["k"]}</p><h3 id="whlT">{w["h"]}</h3><p class="wl">{w["lead"]}</p><p class="wc">{w["capn"]}</p>'
+            f'<div class="ww"><span class="wp" aria-hidden="true"></span>{wheel_svg(l)}<span class="whub" aria-hidden="true"><svg viewBox="0 0 342 165"><use href="#nstar"/></svg></span>{ORN}</div>'
+            f'<div><p class="wk">{w["k"]}</p><h3 id="whlT">{w["h"]}</h3><p class="wsub">{w["sub"]}</p><p class="wl">{w["lead"]}</p><p class="wc">{w["capn"]}</p>'
             f'<form novalidate><input type="text" name="name" autocomplete="name" placeholder="{w["name"]}" aria-label="{w["name"]}" required>'
             f'<input type="email" name="email" autocomplete="email" placeholder="{w["email"]}" aria-label="{w["email"]}" required>'
             f'<label class="whp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
