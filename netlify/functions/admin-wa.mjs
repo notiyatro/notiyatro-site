@@ -4,6 +4,7 @@ import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, get
 import { templateDefs } from './lib/wanotify.mjs';
 import { botReady, teachText } from './lib/wabot.mjs';
 import { actorLabel } from './lib/adminauth.mjs';
+import { learnSig } from './lib/walearn.mjs';
 
 const cleanId = (v) => userKey(v);
 const summary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt, lastText: c.lastText, lastDir: c.lastDir, unread: c.unread || 0,
@@ -35,6 +36,14 @@ export default async (req) => {
     for (const def of templateDefs()) { if (!exists.has(`${def.name}/${def.language}`)) made.push(await d360CreateTemplate(def)); }
     return json(200, { made, list: (await d360Templates()).list || [] });
   }
+  if (b.action === 'learn') {
+    const k = String(Date.now());
+    const base = process.env.URL || new URL(req.url).origin;
+    const r = await fetch(`${base}/.netlify/functions/wa-learn-background`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, sig: learnSig(k), by: actorLabel(req) }) }).catch(() => null);
+    return json(r && r.status < 300 ? 200 : 502, { ok: !!(r && r.status < 300) });
+  }
+  if (b.action === 'learned') { await setConfig({ learned: String(b.learned ?? '').replace(/\r/g, '').slice(0, 6000), learnBy: actorLabel(req) + ' (düzenleme)' }); return json(200, { ok: true }); }
+  if (b.action === 'learnAuto') { await setConfig({ learnAuto: b.on !== false }); return json(200, { ok: true }); }
   if (b.action === 'teach') { await setConfig({ teach: String(b.teach ?? '').replace(/\r/g, '').slice(0, 8000) }); return json(200, { ok: true, teach: await teachText() }); }
   if (b.action === 'setup') {
     if (!via360()) return json(400, { error: 'not_360' });

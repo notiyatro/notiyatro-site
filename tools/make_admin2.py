@@ -148,6 +148,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
  .stp{display:none}
  #v-home .pr .l{flex-wrap:wrap;gap:2px 10px}#v-home .pr .l span{white-space:normal}
 }
+.wa-learn{margin:0 0 16px;border:2px solid #000;border-radius:16px;padding:12px 16px;background:#F3EFD8}.wa-learn summary{font-weight:800;cursor:pointer}.wa-learn textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.5;padding:12px;border:1.5px solid #bbb;border-radius:12px;margin:8px 0;background:#fff}.wa-learn .wlm{font-size:13px;color:#555;margin:6px 0}.wa-learn .wlr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wa-learn label{font-size:14px;display:inline-flex;gap:6px;align-items:center}
 </style>'''
 
 JS = r'''<script id="a2-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P)return;
@@ -470,6 +471,26 @@ greet();setInterval(greet,15000);
 // Panel açılınca Özet ile başla
 let first=true;const start=()=>{if(!P.hidden&&first){first=false;ht.click()}};new MutationObserver(start).observe(P,{attributes:true,attributeFilter:["hidden"]});setTimeout(start,50);
 setInterval(()=>{if(!hv.hidden&&!document.hidden)loadHome()},120000);
+// WhatsApp: yanıtlarımızdan öğrenilenler
+(()=>{const vw=$("v-wa"),tw=document.querySelector(".wa-teach");if(!vw||!tw||$("wa-learn"))return;
+const d=document.createElement("details");d.className="wa-learn";d.id="wa-learn";
+d.innerHTML='<summary>Yanıtlarımızdan öğrendikleri</summary><p class="caphelp">Asistan, senin ve ekibin WhatsApp\'ta (telefondan ya da panelden) verdiğiniz gerçek yanıtları okuyup kendine bir yanıt rehberi çıkarır: hitap, üslup ve sık sorulara nasıl cevap verdiğimiz. Telefon, e-posta ve IBAN gibi bilgiler gizlenir; tarih, fiyat ve iade kararı buradan alınmaz. Rehber her gece kendiliğinden güncellenir. Yanlış bir şey görürsen buradan düzeltip kaydedebilirsin.</p><p class="wlm" id="wl-meta"></p><textarea id="wl-txt" rows="16" maxlength="6000" placeholder="Henüz rehber yok. “Şimdi öğren” ile başlat."></textarea><div class="wlr"><button class="btn solid" type="button" id="wl-run">Şimdi öğren</button><button class="btn ghost" type="button" id="wl-save">Düzeltmeyi kaydet</button><label><input type="checkbox" id="wl-auto"> Her gece otomatik güncelle</label><span class="codemsg" id="wl-msg"></span></div>';
+tw.after(d);
+const post=b=>fetch("/api/admin/wa",{method:"POST",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.ok?r.json():r.json().then(x=>({err:x.error||r.status}))).catch(()=>({err:"ağ"}));
+let dirty=false;$("wl-txt").addEventListener("input",()=>{dirty=true});
+const fill=async()=>{const r=await get("/api/admin/wa");if(!r||!r.config)return null;const c=r.config;
+if(!dirty)$("wl-txt").value=c.learned||"";$("wl-auto").checked=c.learnAuto!==false;
+$("wl-meta").textContent=c.learnAt?("Son güncelleme: "+new Date(c.learnAt).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short"})+(c.learnPairs?" · "+c.learnPairs+" yanıttan":"")+(c.learnBy?" · "+c.learnBy:"")+(c.learnNote?" · "+c.learnNote:"")):"Henüz öğrenme yapılmadı.";return c};
+let shown=false;new MutationObserver(()=>{if(!vw.hidden&&!shown){shown=true;fill()}}).observe(vw,{attributes:true,attributeFilter:["hidden"]});if(!vw.hidden){shown=true;fill()}
+$("wl-run").addEventListener("click",async e=>{const b=e.target;b.disabled=true;$("wl-msg").textContent="Yanıtlar okunuyor, rehber hazırlanıyor… (1-2 dakika)";const before=(await fill()||{}).learnAt||"";
+const r=await post({action:"learn"});if(r.err){$("wl-msg").textContent="Başlatılamadı: "+r.err;b.disabled=false;return}
+for(let i=0;i<24;i++){await new Promise(o=>setTimeout(o,7000));dirty=false;const c=await fill();if(c&&c.learnAt&&c.learnAt!==before){$("wl-msg").textContent=c.learnNote?c.learnNote:"Rehber güncellendi. Asistan bir sonraki mesajdan itibaren bunu kullanır.";b.disabled=false;return}}
+$("wl-msg").textContent="Hâlâ hazırlanıyor; birkaç dakika sonra sayfayı yenile.";b.disabled=false});
+$("wl-save").addEventListener("click",async e=>{e.target.disabled=true;const r=await post({action:"learned",learned:$("wl-txt").value});e.target.disabled=false;
+$("wl-msg").textContent=r.err?(r.err==="owner_only"?"Bu düzenleme yalnızca Serkan'ın hesabıyla yapılabilir.":"Kaydedilemedi."):"Kaydedildi.";if(!r.err)dirty=false});
+$("wl-auto").addEventListener("change",async e=>{const r=await post({action:"learnAuto",on:e.target.checked});$("wl-msg").textContent=r.err?"Kaydedilemedi.":(e.target.checked?"Her gece otomatik güncellenecek.":"Otomatik güncelleme kapandı.")});
+})();
+
 })()</script>'''
 
 
