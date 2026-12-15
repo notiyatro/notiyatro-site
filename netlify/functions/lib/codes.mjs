@@ -46,7 +46,7 @@ export async function evaluate(raw, program, email, phone, name) {
     return { ok: true, code, discount, total: r2(price - discount), gift: true, balance: bal, label: `${bal} TL` };
   }
   let discount = c.type === 'amount' ? Number(c.value) : price * Number(c.value) / 100;
-  // Üst sınır (cap): ör. hediye çarkı kodlarında indirim en fazla 1.300 TL olur.
+  // Üst sınır (cap): elle tanımlanan kodlarda uygulanır.
   // Hediye çarkı kodlarında üst sınır 15.12.2026'da kaldırıldı (önceden verilmiş kodlar dahil).
   if (Number(c.cap) > 0 && !c.wheel) discount = Math.min(discount, Number(c.cap));
   discount = r2(Math.min(discount, price));
