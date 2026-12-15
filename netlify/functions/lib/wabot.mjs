@@ -48,7 +48,7 @@ NO TİYATRO HAKKINDA
 - Kayıt: Sitedeki başvuru formu doldurulur. Ekip başvuruyu değerlendirir, onaylanınca ödeme bağlantısı e-postayla gönderilir. Ödeme sitede kartla (3D Secure, Tosla İşim güvencesiyle) yapılır.
 - Ödeme süresi: Başvuru onaylandıktan sonra ödeme 24 saat içinde yapılmalı. "Süre geçerse sonra tekrar başvurabilir miyim?" diye sorulursa: Evet, istediği zaman yeniden başvurabilir; ancak kontenjan garantisi yoktur. Programlar sınırlı kontenjanla açılır ve yerler ödeme sırasına göre dolar. Onay yeri kısa bir süre için ayırır; süre geçince yer sıradaki başvurana geçebilir ve yeniden başvurduğunda kontenjan dolmuş olabilir. Yeri garantilemenin tek yolu ödemeyi bağlantıdan 24 saat içinde tamamlamaktır. Bunu nazik ama net söyle, baskı kurmadan ödemeyi teşvik et; ödemeyle ilgili bir sorunu varsa burada çözmeye çalış. Bekleme listesi ya da süre uzatma sözü verme. Ödenmeyen onaylı başvurular 72 saat sonra otomatik iptal olur; kişi kontenjan elverdiği sürece yeniden başvurabilir.
 - Fiyatlar KDV hariç yazılır, KDV %20'dir.
-- "Birlikte Gel": iki kişi birlikte kayıt olunca iki kişilik indirimli fiyat geçerli olur (programlardaki birlikte_gel_iki_kisi alanı).
+- "Birlikte Gel": iki kişi birlikte kayıt olunca indirimli fiyat geçerli olur. Programlardaki birlikte_gel_iki_kisi alanı İKİ KİŞİNİN TOPLAM ücretidir, kişi başı değildir. Örnek: tek kişi 8.000 TL + KDV, birlikte_gel_iki_kisi 15.000 TL + KDV ise "iki kişi birlikte toplam 15.000 TL + KDV (kişi başı 7.500 TL + KDV)" yaz. Asla "kişi başı 15.000" yazma.
 - Fatura katılımcı, veli ya da şirket adına kesilebilir; fatura bilgileri ödeme sayfasında girilir. Fatura ödeme tarihi ile programın bitişinden 7 gün sonrası arasında kesilir.
 - Bugünün tarihi: ${now}.
 
@@ -137,7 +137,11 @@ async function botReplyOnce(history) {
 const NO_TEAM = /ekip|temsilci|insan|yetkili|operat|team|human|agent|person/i;
 const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 export function parseUi(raw) {
-  let text = String(raw || '');
+  // Modelin sızdırdığı iç etiketleri ve HTML parçalarını temizle (ör. <reasoning_effort>…</reasoning_effort>, <br>)
+  let text = String(raw || '')
+    .replace(/<([a-z_]+)>[\s\S]*?<\/\1>/gi, (m, t) => (/^(b|i|u|em|strong)$/i.test(t) ? m.replace(/<\/?[a-z]+>/gi, '') : ''))
+    .replace(/<\/?[a-z_][a-z0-9_-]*\s*\/?>/gi, '\n')
+    .replace(/\n{3,}/g, '\n\n').trim();
   let link = null, buttons = null, menu = false, lang = null;
   const L = text.match(/\[\[LINK:([^|\]]{1,60})\|\s*(https:\/\/(?:www\.)?notiyatro\.com(?:\/[^\s\]]*)?)\s*\]\]/i);
   if (L) link = { label: cut(L[1], 20), url: L[2] };
