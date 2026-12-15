@@ -1,5 +1,5 @@
 // Hediye çarkı (/api/wheel): sitede herkese açık, ücretsiz, "boş yok" çark.
-// Ödüller: %5 / %10 atölye-kamp indirimi (en fazla CAP TL), NO Tiyatro hediye çantası, seçili oyunlarda 2 kişilik tiyatro bileti.
+// Ödüller: %5–%25 atölye-kamp indirimi (15.12.2026'dan beri üst sınırsız), NO Tiyatro hediye çantası, seçili oyunlarda 2 kişilik tiyatro bileti.
 // Hukuki çerçeve: Milli Piyango İdaresi Karşılığı Nakit Olmayan Piyangolar ve Çekilişler Hakkında Yönetmelik m.2/1-(f):
 // bir kişinin kazanabileceği ikramiyenin rayiç bedeli VİVK m.4/(e) istisna tutarının %2'sinin altında kalan düzenlemeler
 // yönetmelik kapsamı dışındadır. 2026 için istisna 66.935 TL → %2'si 1.338,70 TL. Bu yüzden:
@@ -31,8 +31,8 @@ const PRIZES = [
   { id: 'bag', kind: 'item', w: 1, value: 689 },     // çanta 499 TL + şehir dışı kargo 190 TL
   { id: 'ticket', kind: 'item', w: 2, value: CAP },  // seçili oyunlar; iki biletin toplamı CAP'i aşmaz
 ];
-const TERMS_VER = '2026-12-15';
-if (CAP >= LIMIT || PRIZES.some((p) => (p.value || 0) > CAP)) throw new Error('prize value must stay below the legal limit');
+const TERMS_VER = '2026-12-15b';
+// 15.12.2026: Serkan'ın kararıyla indirim üst sınırı kaldırıldı; indirimler kazanılan oranın tamamı kadar uygulanır.
 
 const store = () => getStore({ name: 'wheel', consistency: 'strong' });
 const LANGS = ['tr', 'en', 'de', 'ru', 'fr', 'es', 'it', 'el'];
@@ -79,23 +79,23 @@ async function newCode() {
 const fmt = (d, lang) => new Date(d + 'T12:00:00+03:00').toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const MAIL = {
   tr: {
-    pct: (n, p, code, until) => ({ s: `Yeni Perde Çarkı: %${p.pct} indirimin hazır · NO Tiyatro`, p: [`Merhaba ${n},`, `Yeni Perde Çarkı’ndan %${p.pct} indirim kazandın (en fazla ${CAP.toLocaleString('tr-TR')} TL).`, `İndirim kodun: ${code}`, `Kodu ${until} tarihine kadar, notiyatro.com'daki atölye ve kamp ödemelerinde, ödeme sayfasındaki "İndirim kodun ya da hediye çekin var mı?" alanına yazarak kullanabilirsin. Kod yalnızca senin adına ve bu e-posta adresine tanımlıdır, bir kez kullanılabilir.`, 'Sevgiyle,\nNO Tiyatro'], b: 'Atölyeleri gör', u: 'https://notiyatro.com/atolyeler/' }),
+    pct: (n, p, code, until) => ({ s: `Yeni Perde Çarkı: %${p.pct} indirimin hazır · NO Tiyatro`, p: [`Merhaba ${n},`, `Yeni Perde Çarkı’ndan %${p.pct} indirim kazandın.`, `İndirim kodun: ${code}`, `Kodu ${until} tarihine kadar, notiyatro.com'daki atölye ve kamp ödemelerinde, ödeme sayfasındaki "İndirim kodun ya da hediye çekin var mı?" alanına yazarak kullanabilirsin. Kod yalnızca senin adına ve bu e-posta adresine tanımlıdır, bir kez kullanılabilir.`, 'Sevgiyle,\nNO Tiyatro'], b: 'Atölyeleri gör', u: 'https://notiyatro.com/atolyeler/' }),
     bag: (n, p, code, until) => ({ s: 'Yeni Perde Çarkı: NO Tiyatro çantası kazandın!', p: [`Merhaba ${n},`, 'Yeni Perde Çarkı’ndan NO Tiyatro’nun kendi tasarımı bir hediye çantası kazandın.', `Ödül numaran: ${code}`, `Çantanı bir atölyemizde elden teslim alabilir ya da kargoyla isteyebilirsin; kargo ücreti bizden. 3 iş günü içinde bu e-posta adresinden sana yazacağız. Ödül ${until} tarihine kadar geçerli.`, 'Sevgiyle,\nNO Tiyatro'], b: 'Hediyelere göz at', u: 'https://notiyatro.com/#hediyeler' }),
     ticket: (n, p, code, until) => ({ s: 'Yeni Perde Çarkı: 2 kişilik tiyatro bileti kazandın!', p: [`Merhaba ${n},`, 'Yeni Perde Çarkı’ndan seçili oyunlarda geçerli 2 kişilik tiyatro bileti kazandın.', `Ödül numaran: ${code}`, `3 iş günü içinde bu e-posta adresinden sana yazıp o dönem için seçebileceğin oyunları ve tarihleri ileteceğiz. Biletler, seçtiğin oyun ve tarihte yer olmasına bağlıdır. Ödül ${until} tarihine kadar geçerli.`, 'Sevgiyle,\nNO Tiyatro'], b: 'NO Tiyatro', u: 'https://notiyatro.com/' }),
   },
   en: {
-    pct: (n, p, code, until) => ({ s: `New Curtain Wheel: your ${p.pct}% discount is ready · NO Theatre`, p: [`Hi ${n},`, `You won a ${p.pct}% discount on the New Curtain Wheel (up to ${CAP.toLocaleString('en-GB')} TL).`, `Your discount code: ${code}`, `Use it by ${until} on any workshop or camp payment on notiyatro.com: enter it in the "Have a discount code or gift voucher?" field on the payment page. The code is linked to your name and this email address and can be used once.`, 'Warm wishes,\nNO Theatre'], b: 'See the workshops', u: 'https://notiyatro.com/en/workshops/' }),
+    pct: (n, p, code, until) => ({ s: `New Curtain Wheel: your ${p.pct}% discount is ready · NO Theatre`, p: [`Hi ${n},`, `You won a ${p.pct}% discount on the New Curtain Wheel.`, `Your discount code: ${code}`, `Use it by ${until} on any workshop or camp payment on notiyatro.com: enter it in the "Have a discount code or gift voucher?" field on the payment page. The code is linked to your name and this email address and can be used once.`, 'Warm wishes,\nNO Theatre'], b: 'See the workshops', u: 'https://notiyatro.com/en/workshops/' }),
     bag: (n, p, code, until) => ({ s: 'New Curtain Wheel: you won a NO Theatre tote bag!', p: [`Hi ${n},`, 'You won a NO Theatre tote bag with one of our own designs on the New Curtain Wheel.', `Your prize number: ${code}`, `You can collect it at one of our workshops or have it shipped — shipping is on us. We will email you from this address within 3 working days. The prize is valid until ${until}.`, 'Warm wishes,\nNO Theatre'], b: 'See our gifts', u: 'https://notiyatro.com/en/#hediyeler' }),
     ticket: (n, p, code, until) => ({ s: 'New Curtain Wheel: you won two theatre tickets!', p: [`Hi ${n},`, 'You won two theatre tickets for selected plays on the New Curtain Wheel.', `Your prize number: ${code}`, `Within 3 working days we will email you from this address with the plays and dates you can choose from. Tickets are subject to availability for the play and date you choose. The prize is valid until ${until}.`, 'Warm wishes,\nNO Theatre'], b: 'NO Theatre', u: 'https://notiyatro.com/en/' }),
   },
 };
 
-const out = (e, again) => ({ ok: true, again: !!again, prize: e.prize || ('p' + (e.pct || 5)), pct: e.pct || null, code: e.code, until: e.until, cap: CAP });
+const out = (e, again) => ({ ok: true, again: !!again, prize: e.prize || ('p' + (e.pct || 5)), pct: e.pct || null, code: e.code, until: e.until, cap: null });
 
 export default async (req) => {
   if (req.method === 'GET') {
     const c = await wheelCfg();
-    return json(200, { open: isOpen(c), cap: CAP }, { 'Cache-Control': 'no-store' });
+    return json(200, { open: isOpen(c), cap: null }, { 'Cache-Control': 'no-store' });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   const limited = await limit(req, 'wheel', 6, 3600); if (limited) return limited;
@@ -125,12 +125,12 @@ export default async (req) => {
   await bump(p.id);
   if (p.kind === 'pct') {
     await codes().setJSON(code, {
-      code, type: 'percent', value: p.pct, cap: CAP, active: true, from: null, until, maxUses: 1, onePerPerson: true,
+      code, type: 'percent', value: p.pct, cap: null, active: true, from: null, until, maxUses: 1, onePerPerson: true,
       programs: [], types: ['atolye', 'kamp'], allow: [email, 'n:' + nameKey(name)], uses: 0, usedBy: [],
-      note: `Hediye çarkı · ${name} · %${p.pct} (en fazla ${CAP} TL)`, wheel: true, createdAt: now,
+      note: `Hediye çarkı · ${name} · %${p.pct}`, wheel: true, createdAt: now,
     });
   }
-  await logEvidence('wheel_spin', code, { name, email, prize: p.id, pct: p.pct || null, cap: CAP, until, lang, news: entry.news, terms: { accepted: true, version: TERMS_VER } }, req);
+  await logEvidence('wheel_spin', code, { name, email, prize: p.id, pct: p.pct || null, cap: null, until, lang, news: entry.news, terms: { accepted: true, version: TERMS_VER } }, req);
   // İsteğe bağlı e-bülten kutusu işaretlendiyse: işaretleme açık rızadır (ayrı onay e-postası gönderilmez).
   // Onay kaydı (zaman, metin sürümü, dil, kaynak, IP özeti) İYS bildirimi ve KVKK ispatı için saklanır.
   if (entry.news) {
