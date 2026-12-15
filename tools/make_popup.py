@@ -69,7 +69,7 @@ W = {'tr': ('Oyunculuk', 'Yönetmenlik', 'Yazarlık'), 'en': ('Acting', 'Directi
      'de': ('Schauspiel', 'Regie', 'Szenisches Schreiben'), 'ru': ('Актёрское мастерство', 'Режиссура', 'Драматургия'),
      'fr': ('Jeu d’acteur', 'Mise en scène', 'Écriture dramatique'), 'es': ('Interpretación', 'Dirección', 'Dramaturgia'),
      'it': ('Recitazione', 'Regia', 'Drammaturgia'), 'el': ('Υποκριτική', 'Σκηνοθεσία', 'Θεατρική γραφή')}
-WHO = ('Giles Terera', 'Max Webster', 'Fredrik Brattberg')
+WHO = ('Giles Terera', 'Max Webster')
 WT = {'tr': '3 atölye · 3 usta', 'en': '3 workshops · 3 masters', 'de': '3 Workshops · 3 Meister', 'ru': '3 мастерские · 3 мастера',
       'fr': '3 ateliers · 3 maîtres', 'es': '3 talleres · 3 maestros', 'it': '3 laboratori · 3 maestri', 'el': '3 εργαστήρια · 3 δάσκαλοι'}
 INC = {'tr': ('Dahil', 'Konaklama', '3 öğün yemek', 'Atölye programı'), 'en': ('Included', 'Accommodation', '3 meals a day', 'Workshop programme'),

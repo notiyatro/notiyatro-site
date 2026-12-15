@@ -11,14 +11,14 @@ CD = {'tr': ('Son', 'gün'), 'en': ('Only', 'days left'), 'de': ('Noch', 'Tage')
 DATE = {'tr': '28–31 Ocak 2027', 'en': '28–31 January 2027', 'de': '28.–31. Januar 2027', 'ru': '28–31 января 2027',
         'fr': '28–31 janvier 2027', 'es': '28–31 de enero de 2027', 'it': '28–31 gennaio 2027', 'el': '28–31 Ιανουαρίου 2027'}
 K = {  # kicker, satır
- 'tr': ('Kış kampı', ['Konaklamalı 4 gün', '3 öğün dahil', '3 atölye: Oyunculuk · Yönetmenlik · Yazarlık']),
- 'en': ('Winter camp', ['4 residential days', '3 meals included', '3 workshops: Acting · Directing · Playwriting']),
- 'de': ('Wintercamp', ['4 Tage mit Unterkunft', '3 Mahlzeiten inklusive', '3 Workshops: Schauspiel · Regie · Szenisches Schreiben']),
- 'ru': ('Зимний лагерь', ['4 дня с проживанием', 'Трёхразовое питание', '3 мастерские: актёрское мастерство · режиссура · драматургия']),
- 'fr': ('Stage d’hiver', ['4 jours en résidence', '3 repas inclus', '3 ateliers : jeu · mise en scène · écriture']),
- 'es': ('Campamento de invierno', ['4 días con alojamiento', '3 comidas incluidas', '3 talleres: interpretación · dirección · dramaturgia']),
- 'it': ('Campus invernale', ['4 giorni residenziali', '3 pasti inclusi', '3 laboratori: recitazione · regia · drammaturgia']),
- 'el': ('Χειμερινή κατασκήνωση', ['4 μέρες με διαμονή', '3 γεύματα την ημέρα', '3 εργαστήρια: υποκριτική · σκηνοθεσία · γραφή']),
+ 'tr': ('Kış kampı', ['Konaklamalı 4 gün', '3 öğün dahil', '2 atölye: Oyunculuk · Yönetmenlik']),
+ 'en': ('Winter camp', ['4 residential days', '3 meals included', '2 workshops: Acting · Directing']),
+ 'de': ('Wintercamp', ['4 Tage mit Unterkunft', '3 Mahlzeiten inklusive', '2 Workshops: Schauspiel · Regie']),
+ 'ru': ('Зимний лагерь', ['4 дня с проживанием', 'Трёхразовое питание', '2 мастерские: актёрское мастерство · режиссура']),
+ 'fr': ('Stage d’hiver', ['4 jours en résidence', '3 repas inclus', '2 ateliers : jeu · mise en scène']),
+ 'es': ('Campamento de invierno', ['4 días con alojamiento', '3 comidas incluidas', '2 talleres: interpretación · dirección']),
+ 'it': ('Campus invernale', ['4 giorni residenziali', '3 pasti inclusi', '2 laboratori: recitazione · regia']),
+ 'el': ('Χειμερινή κατασκήνωση', ['4 μέρες με διαμονή', '3 γεύματα την ημέρα', '2 εργαστήρια: υποκριτική · σκηνοθεσία']),
 }
 CSS = '''<style id="feat-css">
 #h-sezon{text-transform:uppercase;display:inline-flex;align-items:center;gap:14px}

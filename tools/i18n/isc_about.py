@@ -1,6 +1,6 @@
 # ISC Winter Edition — Program hakkında (8 dil). Paragraf aralari \n\n.
 A = {
-'tr': '''Dünya tiyatrosundan üç usta, ilk kez aynı programda. **International Stage Camp**, beşinci edisyonunda **Max Webster**, **Giles Terera** ve **Fredrik Brattberg**’i Narköy’ün ormanlarla çevrili sessiz vadisinde, sahneye tutkuyla bağlı katılımcılarla buluşturuyor. NO ve Vajra Theatre organizasyonuyla 28–31 Ocak 2027’de gerçekleşecek bu dört gün, şehrin temposundan uzakta yalnızca sahneye, üretime ve ustalarla birebir çalışmaya ayrıldı.
+'tr': '''Dünya tiyatrosunun en parlak iki ismi, ilk kez aynı programda ve ilk kez Türkiye’de. **International Stage Camp**, beşinci edisyonunda **Max Webster** ve **Giles Terera**’yı Narköy’ün ormanlarla çevrili sessiz vadisinde, sahneye tutkuyla bağlı katılımcılarla buluşturuyor. NO ve Vajra Theatre organizasyonuyla 28–31 Ocak 2027’de gerçekleşecek bu dört gün, şehrin temposundan uzakta yalnızca sahneye, üretime ve ustalarla birebir çalışmaya ayrıldı.
 
 ## MAX WEBSTER · YÖNETMENLİK ATÖLYESİ
 
@@ -25,24 +25,18 @@ Atölyenin sonunda hedef; politika, estetik, tasarım, oyunculuk çalışması v
 - Metin çözümlemesi
 - Sahne varlığı ve hikâye anlatıcılığı
 
-## FREDRIK BRATTBERG · YAZARLIK ATÖLYESİ
-
-**Fredrik Brattberg**, 1978 doğumlu Norveçli oyun yazarı ve besteci. 2012’de The Returning (Tilbakekomstene) ile Norveç İbsen Ödülü’nü, ardından Ferdinand Vaněk Ödülü’nü kazandı. Oyunları yaklaşık yirmi dile çevrildi; Schauspiel Frankfurt ve Théâtre du Rond-Point gibi sahneler başta olmak üzere dünyanın dört bir yanında sahneleniyor. Kampta oyun yazarları ve yazar adaylarından oluşan küçük bir grupla çalışacak.
-
-- Yazım sürecine dair belirli bir teknik ve yaklaşım
-- Üzerinde çalıştığın bir oyunu geliştirmek ya da atölyede yeni bir oyuna başlamak
-
 ## NARKÖY’DE DÖRT GÜN
 
 Kamp, Kandıra’da yaklaşık 120 dönümlük bir vadiye kurulu Narköy Ekolojik Otel’de gerçekleşiyor. Doğanın içinde geçen günler ve yoğun atölye seansları boyunca katılımcılar hem ustalarla hem birbirleriyle gerçek bir yaratıcı topluluk kuruyor. Konaklama ve üç öğün yemek programa dahil; oda eşleşmeleri kamp öncesinde paylaşılacak bir anketle, katılımcıların tercihleri gözetilerek yapılır.
 
 ## NEDEN BU KAMP?
 
-- **Üç usta, tek programda:** Max Webster, Giles Terera ve Fredrik Brattberg ile aynı kampta çalışma fırsatı.
-- **Kendi alanına odaklan:** Her katılımcı oyunculuk, yönetmenlik ya da yazarlık atölyesinden birine katılır ve dört gün boyunca o ustayla çalışır.
+- **İlk kez Türkiye’de:** Max Webster ve Giles Terera ile aynı programda çalışma fırsatı.
+- **Kendi alanına odaklan:** Her katılımcı oyunculuk ya da yönetmenlik atölyesinden birine katılır ve dört gün boyunca o ustayla çalışır.
 - **Dil engel değil:** Tüm seanslar ardıl Türkçe çeviriyle.
 - **Her şey dahil:** Konaklama, üç öğün yemek ve atölye programı tek pakette.''',
-'en': '''Three masters of world theatre, together in one programme for the first time. In its fifth edition, **International Stage Camp** brings **Max Webster**, **Giles Terera** and **Fredrik Brattberg** to the quiet, forested valley of Narköy to work with participants who share a passion for the stage. Organised by NO and Vajra Theatre on 28–31 January 2027, these four days are set apart from the pace of the city and devoted entirely to the stage, to making work and to working closely with masters of their craft.
+
+'en': '''Two of the brightest names in world theatre, together in one programme for the first time, and in Türkiye for the first time. In its fifth edition, **International Stage Camp** brings **Max Webster** and **Giles Terera** to the quiet, forested valley of Narköy to work with participants who share a passion for the stage. Organised by NO and Vajra Theatre on 28–31 January 2027, these four days are set apart from the pace of the city and devoted entirely to the stage, to making work and to working closely with two masters of their craft.
 
 ## MAX WEBSTER · DIRECTING WORKSHOP
 
@@ -67,24 +61,18 @@ By the end of the workshop, the aim is to make clear how all these layers (the p
 - Text analysis
 - Stage presence and storytelling
 
-## FREDRIK BRATTBERG · PLAYWRITING WORKSHOP
-
-**Fredrik Brattberg**, born in 1978, is a Norwegian playwright and composer. He won the Norwegian Ibsen Award in 2012 for The Returning (Tilbakekomstene), and later the Ferdinand Vaněk Prize. His plays have been translated into around twenty languages and staged around the world, at theatres including Schauspiel Frankfurt and the Théâtre du Rond-Point. At the camp he will work with a small group of playwrights and aspiring playwrights.
-
-- A specific technique and approach to the writing process
-- Developing a play you are already working on, or starting a new one during the workshop
-
 ## FOUR DAYS IN NARKÖY
 
 The camp takes place at Narköy Ecological Hotel, set in a valley of about 30 acres in Kandıra. Over days spent in nature and intensive workshop sessions, participants form a true creative community, with the tutors and with one another. Accommodation and three meals a day are included; room shares are arranged through a questionnaire sent before the camp, with participants’ preferences in mind.
 
 ## WHY THIS CAMP?
 
-- **Three masters, one programme:** the chance to work at the same camp as Max Webster, Giles Terera and Fredrik Brattberg.
-- **Focus on your own field:** each participant joins the acting, directing or playwriting workshop and works with that master for all four days.
+- **A first for Türkiye:** the chance to work in the same programme as Max Webster and Giles Terera.
+- **Focus on your craft:** each participant joins either the acting or the directing workshop and works with that tutor for four days.
 - **Language is no barrier:** every session has consecutive Turkish interpretation.
 - **All inclusive:** accommodation, three meals a day and the workshop programme in one package.''',
-'de': '''Drei Meister des Welttheaters, erstmals gemeinsam in einem Programm. In seiner fünften Ausgabe bringt das **International Stage Camp** **Max Webster**, **Giles Terera** und **Fredrik Brattberg** in das stille, bewaldete Tal von Narköy, wo sie mit Teilnehmenden arbeiten, die die Leidenschaft für die Bühne teilen. Organisiert von NO und Vajra Theatre, sind diese vier Tage vom 28. bis 31. Januar 2027 fern vom Tempo der Stadt ganz der Bühne, dem künstlerischen Schaffen und der direkten Arbeit mit Meistern ihres Fachs gewidmet.
+
+'de': '''Zwei der strahlendsten Namen des Welttheaters, erstmals gemeinsam in einem Programm und erstmals in der Türkei. In seiner fünften Ausgabe bringt das **International Stage Camp** **Max Webster** und **Giles Terera** in das stille, bewaldete Tal von Narköy, wo sie mit Teilnehmenden arbeiten, die die Leidenschaft für die Bühne teilen. Organisiert von NO und Vajra Theatre, sind diese vier Tage vom 28. bis 31. Januar 2027 fern vom Tempo der Stadt ganz der Bühne, dem künstlerischen Schaffen und der direkten Arbeit mit zwei Meistern ihres Fachs gewidmet.
 
 ## MAX WEBSTER · REGIE-WORKSHOP
 
@@ -109,24 +97,18 @@ Am Ende des Workshops soll klar sein, wie all diese Ebenen (Politik, Ästhetik, 
 - Textanalyse
 - Bühnenpräsenz und Erzählen
 
-## FREDRIK BRATTBERG · WORKSHOP SZENISCHES SCHREIBEN
-
-**Fredrik Brattberg**, geboren 1978, ist ein norwegischer Dramatiker und Komponist. 2012 erhielt er für Die Rückkehr (Tilbakekomstene) den norwegischen Ibsen-Preis, später den Ferdinand-Vaněk-Preis. Seine Stücke wurden in rund zwanzig Sprachen übersetzt und weltweit gespielt, unter anderem am Schauspiel Frankfurt und am Théâtre du Rond-Point. Im Camp arbeitet er mit einer kleinen Gruppe von Autorinnen und Autoren sowie angehenden Dramatikerinnen und Dramatikern.
-
-- Eine bestimmte Technik und Herangehensweise an den Schreibprozess
-- Ein Stück weiterentwickeln, an dem du bereits arbeitest, oder im Workshop ein neues beginnen
-
 ## VIER TAGE IN NARKÖY
 
 Das Camp findet im Narköy Ökohotel statt, das in einem rund 12 Hektar großen Tal in Kandıra liegt. In Tagen inmitten der Natur und intensiven Workshop-Einheiten entsteht eine echte kreative Gemeinschaft, mit den Dozenten und untereinander. Unterkunft und drei Mahlzeiten täglich sind inbegriffen; die Zimmeraufteilung erfolgt über einen Fragebogen, der vor dem Camp verschickt wird, unter Berücksichtigung der Wünsche der Teilnehmenden.
 
 ## WARUM DIESES CAMP?
 
-- **Drei Meister, ein Programm:** die Gelegenheit, im selben Camp wie Max Webster, Giles Terera und Fredrik Brattberg zu arbeiten.
-- **Konzentration auf das eigene Fach:** Jede Person nimmt am Schauspiel-, Regie- oder Schreib-Workshop teil und arbeitet alle vier Tage mit diesem Meister.
+- **Eine Premiere für die Türkei:** die Chance, im selben Programm wie Max Webster und Giles Terera zu arbeiten.
+- **Konzentration auf das eigene Fach:** Alle Teilnehmenden besuchen entweder den Schauspiel- oder den Regie-Workshop und arbeiten vier Tage lang mit diesem Dozenten.
 - **Sprache ist keine Hürde:** Alle Einheiten werden konsekutiv ins Türkische gedolmetscht.
 - **Alles inklusive:** Unterkunft, drei Mahlzeiten täglich und das Workshop-Programm in einem Paket.''',
-'ru': '''Три мастера мирового театра — впервые в одной программе. В своём пятом выпуске **International Stage Camp** приглашает **Макса Вебстера**, **Джайлса Терреру** и **Фредрика Браттберга** в тихую лесную долину Narköy, чтобы работать с участниками, которых объединяет страсть к сцене. Эти четыре дня, 28–31 января 2027 года, организованные NO и Vajra Theatre, проходят вдали от городского ритма и целиком посвящены сцене, творчеству и работе бок о бок с мастерами своего дела.
+
+'ru': '''Два самых ярких имени мирового театра — впервые в одной программе и впервые в Турции. В своём пятом выпуске **International Stage Camp** приглашает **Макса Вебстера** и **Джайлса Терреру** в тихую лесную долину Narköy, чтобы работать с участниками, которых объединяет страсть к сцене. Эти четыре дня, 28–31 января 2027 года, организованные NO и Vajra Theatre, проходят вдали от городского ритма и целиком посвящены сцене, творчеству и работе бок о бок с двумя мастерами своего дела.
 
 ## МАКС ВЕБСТЕР · РЕЖИССЁРСКИЙ МАСТЕР-КЛАСС
 
@@ -151,24 +133,18 @@ Das Camp findet im Narköy Ökohotel statt, das in einem rund 12 Hektar großen 
 - Анализ текста
 - Сценическое присутствие и искусство рассказывать истории
 
-## ФРЕДРИК БРАТТБЕРГ · МАСТЕР-КЛАСС ПО ДРАМАТУРГИИ
-
-**Фредрик Браттберг** (род. 1978) — норвежский драматург и композитор. В 2012 году получил норвежскую Ибсеновскую премию за пьесу «Возвращения» (Tilbakekomstene), позднее — премию Фердинанда Ванека. Его пьесы переведены примерно на двадцать языков и идут по всему миру, в том числе в Schauspiel Frankfurt и Théâtre du Rond-Point. В лагере он будет работать с небольшой группой драматургов и начинающих авторов.
-
-- Определённая техника и подход к процессу письма
-- Развитие пьесы, над которой вы уже работаете, или начало новой во время мастер-класса
-
 ## ЧЕТЫРЕ ДНЯ В NARKÖY
 
 Лагерь проходит в эко-отеле Narköy, расположенном в долине площадью около 12 гектаров в Кандыре. Дни на природе и интенсивные занятия превращают участников в настоящее творческое сообщество — с педагогами и друг с другом. Проживание и трёхразовое питание включены; расселение по номерам организуется с учётом пожеланий участников по анкете, которую мы отправим перед лагерем.
 
 ## ПОЧЕМУ ЭТОТ ЛАГЕРЬ?
 
-- **Три мастера, одна программа:** возможность работать в одном лагере с Максом Вебстером, Джайлсом Террерой и Фредриком Браттбергом.
-- **Сосредоточьтесь на своём:** каждый участник выбирает мастер-класс по актёрскому мастерству, режиссуре или драматургии и все четыре дня работает с этим мастером.
+- **Впервые в Турции:** возможность работать в одной программе с Максом Вебстером и Джайлсом Террерой.
+- **Сосредоточьтесь на своём:** каждый участник выбирает актёрский или режиссёрский мастер-класс и четыре дня работает с этим педагогом.
 - **Язык — не преграда:** все занятия сопровождаются последовательным переводом на турецкий.
 - **Всё включено:** проживание, трёхразовое питание и программа мастер-классов в одном пакете.''',
-'fr': '''Trois maîtres du théâtre mondial, réunis pour la première fois dans un même programme. Pour sa cinquième édition, **International Stage Camp** accueille **Max Webster**, **Giles Terera** et **Fredrik Brattberg** dans la vallée boisée et paisible de Narköy, aux côtés de participants qui partagent la même passion pour la scène. Organisés par NO et Vajra Theatre du 28 au 31 janvier 2027, ces quatre jours, loin du rythme de la ville, sont entièrement consacrés à la scène, à la création et au travail au plus près de maîtres de leur art.
+
+'fr': '''Deux des plus grands noms du théâtre mondial, réunis pour la première fois dans un même programme, et pour la première fois en Turquie. Pour sa cinquième édition, **International Stage Camp** accueille **Max Webster** et **Giles Terera** dans la vallée boisée et paisible de Narköy, aux côtés de participants qui partagent la même passion pour la scène. Organisés par NO et Vajra Theatre du 28 au 31 janvier 2027, ces quatre jours, loin du rythme de la ville, sont entièrement consacrés à la scène, à la création et au travail au plus près de deux maîtres de leur art.
 
 ## MAX WEBSTER · ATELIER DE MISE EN SCÈNE
 
@@ -193,24 +169,18 @@ L’atelier aborde les étapes clés de la mise en scène d’une pièce existan
 - L’analyse de texte
 - La présence scénique et l’art du récit
 
-## FREDRIK BRATTBERG · ATELIER D’ÉCRITURE DRAMATIQUE
-
-**Fredrik Brattberg**, né en 1978, est un dramaturge et compositeur norvégien. Il a reçu le prix Ibsen norvégien en 2012 pour Les Retours (Tilbakekomstene), puis le prix Ferdinand Vaněk. Ses pièces ont été traduites dans une vingtaine de langues et jouées dans le monde entier, notamment au Schauspiel Frankfurt et au Théâtre du Rond-Point. Au stage, il travaillera avec un petit groupe d’auteurs et d’autrices de théâtre, confirmés ou en devenir.
-
-- Une technique et une approche précises du processus d’écriture
-- Développer une pièce déjà en cours, ou en commencer une nouvelle pendant l’atelier
-
 ## QUATRE JOURS À NARKÖY
 
 Le stage se déroule à l’hôtel écologique Narköy, niché dans une vallée d’environ 12 hectares à Kandıra. Au fil de journées en pleine nature et de séances d’atelier intensives, les participants forment une véritable communauté créative, avec les intervenants comme entre eux. L’hébergement et trois repas par jour sont inclus ; la répartition des chambres se fait grâce à un questionnaire envoyé avant le stage, en tenant compte des préférences de chacun.
 
 ## POURQUOI CE STAGE ?
 
-- **Trois maîtres, un seul programme :** l’occasion de travailler dans le même stage que Max Webster, Giles Terera et Fredrik Brattberg.
-- **Concentrez-vous sur votre domaine :** chaque participant rejoint l’atelier de jeu, de mise en scène ou d’écriture et travaille avec ce maître pendant les quatre jours.
+- **Une première en Turquie :** l’occasion de travailler dans le même programme que Max Webster et Giles Terera.
+- **Concentrez-vous sur votre pratique :** chaque participant suit soit l’atelier de jeu, soit l’atelier de mise en scène, et travaille quatre jours avec cet intervenant.
 - **La langue n’est pas un obstacle :** toutes les séances bénéficient d’une interprétation consécutive en turc.
 - **Tout compris :** hébergement, trois repas par jour et programme des ateliers en une seule formule.''',
-'es': '''Tres maestros del teatro mundial, juntos por primera vez en un mismo programa. En su quinta edición, **International Stage Camp** lleva a **Max Webster**, **Giles Terera** y **Fredrik Brattberg** al tranquilo valle boscoso de Narköy para trabajar con participantes que comparten la pasión por el escenario. Organizados por NO y Vajra Theatre del 28 al 31 de enero de 2027, estos cuatro días, lejos del ritmo de la ciudad, están dedicados por completo al escenario, a la creación y al trabajo de cerca con maestros de su oficio.
+
+'es': '''Dos de los nombres más brillantes del teatro mundial, juntos por primera vez en un mismo programa y por primera vez en Turquía. En su quinta edición, **International Stage Camp** lleva a **Max Webster** y **Giles Terera** al tranquilo valle boscoso de Narköy para trabajar con participantes que comparten la pasión por el escenario. Organizados por NO y Vajra Theatre del 28 al 31 de enero de 2027, estos cuatro días, lejos del ritmo de la ciudad, están dedicados por completo al escenario, a la creación y al trabajo de cerca con dos maestros de su oficio.
 
 ## MAX WEBSTER · TALLER DE DIRECCIÓN
 
@@ -235,24 +205,18 @@ Al final del taller, el objetivo es dejar claro cómo todas estas capas (la pol�
 - Análisis de texto
 - Presencia escénica y arte de contar historias
 
-## FREDRIK BRATTBERG · TALLER DE DRAMATURGIA
-
-**Fredrik Brattberg**, nacido en 1978, es un dramaturgo y compositor noruego. En 2012 recibió el Premio Ibsen noruego por Los regresos (Tilbakekomstene) y, más tarde, el Premio Ferdinand Vaněk. Sus obras se han traducido a unos veinte idiomas y se representan en todo el mundo, en teatros como el Schauspiel Frankfurt y el Théâtre du Rond-Point. En el campamento trabajará con un grupo reducido de dramaturgos y aspirantes a dramaturgos.
-
-- Una técnica y un enfoque concretos del proceso de escritura
-- Desarrollar una obra en la que ya estés trabajando o empezar una nueva durante el taller
-
 ## CUATRO DÍAS EN NARKÖY
 
 El campamento se celebra en el hotel ecológico Narköy, situado en un valle de unas 12 hectáreas en Kandıra. Entre días en plena naturaleza y sesiones de taller intensivas, los participantes forman una verdadera comunidad creativa, con los docentes y entre sí. El alojamiento y tres comidas al día están incluidos; la distribución de habitaciones se organiza mediante un cuestionario enviado antes del campamento, teniendo en cuenta las preferencias de los participantes.
 
 ## ¿POR QUÉ ESTE CAMPAMENTO?
 
-- **Tres maestros, un solo programa:** la oportunidad de trabajar en el mismo campamento con Max Webster, Giles Terera y Fredrik Brattberg.
-- **Céntrate en tu campo:** cada participante se une al taller de interpretación, dirección o dramaturgia y trabaja con ese maestro durante los cuatro días.
+- **Una primicia en Turquía:** la oportunidad de trabajar en el mismo programa que Max Webster y Giles Terera.
+- **Céntrate en tu oficio:** cada participante se une al taller de interpretación o al de dirección y trabaja cuatro días con ese docente.
 - **El idioma no es un obstáculo:** todas las sesiones cuentan con interpretación consecutiva al turco.
 - **Todo incluido:** alojamiento, tres comidas al día y el programa de talleres en un solo paquete.''',
-'it': '''Tre maestri del teatro mondiale, insieme per la prima volta in un unico programma. Nella sua quinta edizione, **International Stage Camp** porta **Max Webster**, **Giles Terera** e **Fredrik Brattberg** nella tranquilla valle boscosa di Narköy, a lavorare con partecipanti che condividono la passione per il palcoscenico. Organizzati da NO e Vajra Theatre dal 28 al 31 gennaio 2027, questi quattro giorni, lontani dai ritmi della città, sono dedicati interamente alla scena, alla creazione e al lavoro a stretto contatto con maestri del loro mestiere.
+
+'it': '''Due tra i nomi più brillanti del teatro mondiale, insieme per la prima volta in un unico programma e per la prima volta in Turchia. Nella sua quinta edizione, **International Stage Camp** porta **Max Webster** e **Giles Terera** nella tranquilla valle boscosa di Narköy, a lavorare con partecipanti che condividono la passione per il palcoscenico. Organizzati da NO e Vajra Theatre dal 28 al 31 gennaio 2027, questi quattro giorni, lontani dai ritmi della città, sono dedicati interamente alla scena, alla creazione e al lavoro a stretto contatto con due maestri del loro mestiere.
 
 ## MAX WEBSTER · WORKSHOP DI REGIA
 
@@ -277,24 +241,18 @@ Alla fine del workshop, l’obiettivo è chiarire come tutti questi livelli (la 
 - Analisi del testo
 - Presenza scenica e arte del racconto
 
-## FREDRIK BRATTBERG · WORKSHOP DI DRAMMATURGIA
-
-**Fredrik Brattberg**, nato nel 1978, è un drammaturgo e compositore norvegese. Nel 2012 ha vinto il Premio Ibsen norvegese con I ritorni (Tilbakekomstene) e, in seguito, il Premio Ferdinand Vaněk. Le sue opere sono state tradotte in una ventina di lingue e messe in scena in tutto il mondo, in teatri come lo Schauspiel Frankfurt e il Théâtre du Rond-Point. Al campus lavorerà con un piccolo gruppo di drammaturghi e aspiranti drammaturghi.
-
-- Una tecnica e un approccio precisi al processo di scrittura
-- Sviluppare un testo su cui stai già lavorando o iniziarne uno nuovo durante il workshop
-
 ## QUATTRO GIORNI A NARKÖY
 
 Il campus si svolge all’hotel ecologico Narköy, in una valle di circa 12 ettari a Kandıra. Tra giornate immerse nella natura e sessioni di workshop intensive, i partecipanti formano una vera comunità creativa, con i docenti e tra di loro. Alloggio e tre pasti al giorno sono inclusi; la sistemazione nelle camere è organizzata tramite un questionario inviato prima del campus, tenendo conto delle preferenze dei partecipanti.
 
 ## PERCHÉ QUESTO CAMPUS?
 
-- **Tre maestri, un solo programma:** l’occasione di lavorare nello stesso campus con Max Webster, Giles Terera e Fredrik Brattberg.
-- **Concentrati sul tuo ambito:** ogni partecipante segue il workshop di recitazione, regia o drammaturgia e lavora con quel maestro per tutti e quattro i giorni.
+- **Una prima volta in Turchia:** l’occasione di lavorare nello stesso programma con Max Webster e Giles Terera.
+- **Concentrati sul tuo mestiere:** ogni partecipante segue il workshop di recitazione o quello di regia e lavora quattro giorni con quel docente.
 - **La lingua non è un ostacolo:** tutte le sessioni hanno l’interpretazione consecutiva in turco.
 - **Tutto incluso:** alloggio, tre pasti al giorno e programma dei workshop in un unico pacchetto.''',
-'el': '''Τρεις μάστορες του παγκόσμιου θεάτρου, για πρώτη φορά μαζί στο ίδιο πρόγραμμα. Στην πέμπτη του έκδοση, το **International Stage Camp** φέρνει τον **Max Webster**, τον **Giles Terera** και τον **Fredrik Brattberg** στην ήσυχη, δασωμένη κοιλάδα του Narköy, για να δουλέψουν με συμμετέχοντες που μοιράζονται το πάθος για τη σκηνή. Με τη διοργάνωση του NO και του Vajra Theatre, στις 28–31 Ιανουαρίου 2027, αυτές οι τέσσερις μέρες, μακριά από τους ρυθμούς της πόλης, είναι αφιερωμένες αποκλειστικά στη σκηνή, στη δημιουργία και στη δουλειά από κοντά με μάστορες της τέχνης τους.
+
+'el': '''Δύο από τα πιο λαμπερά ονόματα του παγκόσμιου θεάτρου, για πρώτη φορά μαζί στο ίδιο πρόγραμμα και για πρώτη φορά στην Τουρκία. Στην πέμπτη του έκδοση, το **International Stage Camp** φέρνει τον **Max Webster** και τον **Giles Terera** στην ήσυχη, δασωμένη κοιλάδα του Narköy, για να δουλέψουν με συμμετέχοντες που μοιράζονται το πάθος για τη σκηνή. Με τη διοργάνωση του NO και του Vajra Theatre, στις 28–31 Ιανουαρίου 2027, αυτές οι τέσσερις μέρες, μακριά από τους ρυθμούς της πόλης, είναι αφιερωμένες αποκλειστικά στη σκηνή, στη δημιουργία και στη δουλειά από κοντά με δύο μάστορες της τέχνης τους.
 
 ## MAX WEBSTER · ΕΡΓΑΣΤΗΡΙΟ ΣΚΗΝΟΘΕΣΙΑΣ
 
@@ -319,21 +277,14 @@ Il campus si svolge all’hotel ecologico Narköy, in una valle di circa 12 etta
 - Ανάλυση κειμένου
 - Σκηνική παρουσία και αφήγηση
 
-## FREDRIK BRATTBERG · ΕΡΓΑΣΤΗΡΙΟ ΘΕΑΤΡΙΚΗΣ ΓΡΑΦΗΣ
-
-Ο **Fredrik Brattberg**, γεννημένος το 1978, είναι Νορβηγός θεατρικός συγγραφέας και συνθέτης. Το 2012 τιμήθηκε με το νορβηγικό Βραβείο Ίψεν για το έργο Οι επιστροφές (Tilbakekomstene) και αργότερα με το Βραβείο Ferdinand Vaněk. Τα έργα του έχουν μεταφραστεί σε περίπου είκοσι γλώσσες και ανεβαίνουν σε όλο τον κόσμο, σε θέατρα όπως το Schauspiel Frankfurt και το Théâtre du Rond-Point. Στην κατασκήνωση θα δουλέψει με μια μικρή ομάδα θεατρικών συγγραφέων και υποψήφιων συγγραφέων.
-
-- Μια συγκεκριμένη τεχνική και προσέγγιση στη διαδικασία της γραφής
-- Ανάπτυξη ενός έργου που ήδη γράφεις ή αρχή ενός νέου μέσα στο εργαστήριο
-
 ## ΤΕΣΣΕΡΙΣ ΜΕΡΕΣ ΣΤΟ NARKÖY
 
 Η κατασκήνωση πραγματοποιείται στο οικολογικό ξενοδοχείο Narköy, σε μια κοιλάδα περίπου 12 εκταρίων στην Kandıra. Μέσα από μέρες στη φύση και εντατικές συνεδρίες εργαστηρίου, οι συμμετέχοντες σχηματίζουν μια αληθινή δημιουργική κοινότητα, με τους διδάσκοντες και μεταξύ τους. Η διαμονή και τρία γεύματα την ημέρα περιλαμβάνονται· η κατανομή των δωματίων γίνεται μέσω ερωτηματολογίου που αποστέλλεται πριν από την κατασκήνωση, λαμβάνοντας υπόψη τις προτιμήσεις των συμμετεχόντων.
 
 ## ΓΙΑΤΙ ΑΥΤΗ Η ΚΑΤΑΣΚΗΝΩΣΗ;
 
-- **Τρεις μάστορες, ένα πρόγραμμα:** η ευκαιρία να δουλέψεις στην ίδια κατασκήνωση με τον Max Webster, τον Giles Terera και τον Fredrik Brattberg.
-- **Εστίασε στο πεδίο σου:** κάθε συμμετέχων παρακολουθεί το εργαστήριο υποκριτικής, σκηνοθεσίας ή γραφής και δουλεύει και τις τέσσερις μέρες με αυτόν τον μάστορα.
+- **Πρώτη φορά στην Τουρκία:** η ευκαιρία να δουλέψετε στο ίδιο πρόγραμμα με τον Max Webster και τον Giles Terera.
+- **Εστιάστε στην τέχνη σας:** κάθε συμμετέχων παρακολουθεί είτε το εργαστήριο υποκριτικής είτε το εργαστήριο σκηνοθεσίας και δουλεύει τέσσερις μέρες με αυτόν τον διδάσκοντα.
 - **Η γλώσσα δεν είναι εμπόδιο:** όλες οι συνεδρίες έχουν διαδοχική διερμηνεία στα τουρκικά.
 - **Όλα περιλαμβάνονται:** διαμονή, τρία γεύματα την ημέρα και το πρόγραμμα των εργαστηρίων σε ένα πακέτο.''',
 }
