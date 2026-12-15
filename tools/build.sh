@@ -13,6 +13,7 @@ python3 make_lang.py
 python3 inject_icons.py
 python3 seo.py
 node make_programs.mjs
+python3 pfs_consulate.py /home/claude/notiyatro  # Çek Başkonsolosluğu desteği (15.12.2026)
 node make_landing.mjs
 python3 make_membership.py
 python3 make_support.py
