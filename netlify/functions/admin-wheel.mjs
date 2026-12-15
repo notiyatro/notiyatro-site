@@ -9,6 +9,8 @@ import { T } from './lib/templates.mjs';
 
 // 15.12.2026: 1.300 TL sınırı kaldırıldı. İndirim kodunu henüz kullanmamış, süresi dolmamış %-ödül sahiplerine bir kez bilgi e-postası.
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+// Sınır 15.12.2026 14:15 TSİ'de kaldırıldı; sonra çevirenler zaten sınırsız kazanç e-postası aldı.
+const NOCAP_CUTOFF = '2026-12-15T11:15:00.000Z';
 const NOCAP = {
   tr: (n, pct, code, until) => ['Yeni Perde Çarkı: indiriminin üst sınırı kaldırıldı', [
     n ? `Merhaba ${n},` : 'Merhaba,',
@@ -38,7 +40,7 @@ export default async (req) => {
     const used = new Set();
     await Promise.all(items.filter((e) => e.pct).map(async (e) => { const c = await codes().get(e.code, { type: 'json' }).catch(() => null); if (c && c.uses > 0) used.add(e.code); }));
     const counts = (await store().get('counts', { type: 'json' }).catch(() => null)) || {};
-    const nocapPending = items.filter((e) => e.pct && !used.has(e.code) && !e.nocapMailAt && (!e.until || e.until >= today())).length;
+    const nocapPending = items.filter((e) => e.pct && String(e.at) < NOCAP_CUTOFF && !used.has(e.code) && !e.nocapMailAt && (!e.until || e.until >= today())).length;
     const nocapSent = items.filter((e) => e.nocapMailAt).length;
     items.sort((a, b) => String(b.at).localeCompare(String(a.at)));
     return json(200, { active: cfg.active !== false, until: cfg.until || null, stock: cfg.stock || {}, counts, nocapPending, nocapSent,
@@ -50,7 +52,7 @@ export default async (req) => {
     const t0 = Date.now(); const { blobs } = await store().list({ prefix: 'e/' }); let sent = 0, failed = 0, left = 0;
     for (const x of blobs) {
       const e = await store().get(x.key, { type: 'json' }).catch(() => null);
-      if (!e || !e.pct || e.nocapMailAt || (e.until && e.until < today()) || !e.email) continue;
+      if (!e || !e.pct || !(String(e.at) < NOCAP_CUTOFF) || e.nocapMailAt || (e.until && e.until < today()) || !e.email) continue;
       const c = await codes().get(e.code, { type: 'json' }).catch(() => null);
       if (!c || c.uses > 0) continue;
       if (Date.now() - t0 > 7000) { left++; continue; }
