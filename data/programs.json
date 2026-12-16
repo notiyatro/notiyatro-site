@@ -29,6 +29,7 @@
   },
   {
       "id": "isc-winter-2027",
+      "consentLink": true,
       "title": {
         "tr": "International Stage Camp (ISC) — Winter Edition",
         "en": "International Stage Camp (ISC) — Winter Edition"
@@ -91,7 +92,7 @@
    "vat": 20,
    "capacity": 36,
    "lastSeats": 4,
-   "consentLink": true,
+      "consentLink": true,
    "consentSlug": "royal-central"
   },
   {
