@@ -33,6 +33,8 @@ export async function waNotify(app, kind, { program, link, hon } = {}) {
   try {
     const name = TPL[kind] && (process.env[TPL[kind][0]] || TPL[kind][1]);
     if (!name || !waReady() || !app || app.waOptIn !== true) return false;
+    // Onaylı 'kayıt aktarıldı' şablonu tarih değişikliğini anlatıyor; ISC Winter'da eğitmen değişti, bu yüzden şablon gönderilmez.
+    if (kind === 'transferred' && app.programId === 'isc-winter-2027') return false;
     const to = waId(app.phone);
     if (!to) return false;
     const chat = await getChat(to);
