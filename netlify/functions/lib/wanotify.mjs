@@ -16,7 +16,7 @@ const BTN = {
   reminder: { tr: ['Ödemeyi tamamla', 'https://notiyatro.com/odeme/?b={{1}}'], en: ['Complete payment', 'https://notiyatro.com/en/payment/?b={{1}}'] },
   expired: { tr: ['Yeniden başvur', 'https://notiyatro.com/basvuru/'], en: ['Apply again', 'https://notiyatro.com/en/apply/'] },
   // Haber listesi: kayıtlar açıldı ({{1}} = program id; buton program sayfasına gider)
-  opened: { tr: ['Başvur', 'https://notiyatro.com/program/{{1}}/'], en: ['Apply', 'https://notiyatro.com/en/program/{{1}}/'] },
+  opened: { tr: ['Başvur', 'https://notiyatro.com/program/{{1}}'], en: ['Apply', 'https://notiyatro.com/en/program/{{1}}'] },
 };
 const tokenOf = (link) => { try { return new URL(link).searchParams.get('b') || ''; } catch { return ''; } };
 // Yeni şablonlar Meta onayını beklerken eski onaylı şablonla gönderilir.
@@ -107,7 +107,7 @@ export function templateDefs() {
       const n = (text.match(/\{\{\d\}\}/g) || []).length;
       const components = [{ type: 'BODY', text, example: { body_text: [EX[lang].slice(0, n)] } }];
       const b = BTN[kind]?.[lang];
-      if (b) components.push({ type: 'BUTTONS', buttons: [{ type: 'URL', text: b[0], url: b[1], ...(b[1].includes('{{1}}') ? { example: [b[1].replace('{{1}}', kind === 'opened' ? 'gitis-2027-02' : lang === 'en' ? 'sample' : 'ornek')] } : {}) }] });
+      if (b) components.push({ type: 'BUTTONS', buttons: [{ type: 'URL', text: b[0], url: b[1], ...(b[1].includes('{{1}}') ? { example: [b[1].replace('{{1}}', kind === 'opened' ? 'gitis-2027-02/' : lang === 'en' ? 'sample' : 'ornek')] } : {}) }] });
       out.push({ name: templateName(kind), category: kind === 'opened' ? 'MARKETING' : 'UTILITY', language: lang, components });
     }
   }
@@ -124,7 +124,7 @@ export async function waOpened(r, program) {
     const first = w ? w.charAt(0).toLocaleUpperCase('tr') + w.slice(1).toLocaleLowerCase('tr') : '';
     const lang = r.lang === 'tr' ? 'tr' : 'en';
     const params = [first, program.title.en];
-    const res = await sendTemplate(to, templateName('opened'), lang, params, 'system', `${PREVIEW.opened(params)} · [Buton: ${BTN.opened[lang][0]}]`, program.id);
+    const res = await sendTemplate(to, templateName('opened'), lang, params, 'system', `${PREVIEW.opened(params)} · [Buton: ${BTN.opened[lang][0]}]`, program.id + '/');
     return !!res.ok;
   } catch (e) { console.error('wa opened', e.message); return false; }
 }
