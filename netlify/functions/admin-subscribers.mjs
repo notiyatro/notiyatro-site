@@ -34,9 +34,14 @@ export default async (req) => {
     let b = {}; try { b = await req.json(); } catch {}
     const start = Math.max(0, parseInt(b.offset, 10) || 0), t0 = Date.now(), res = { added: 0, exists: 0, errors: 0, codes: {} };
     let i = start;
-    for (; i < list.length && Date.now() - t0 < 7000; i += 5) {
-      const r = await Promise.all(list.slice(i, i + 5).map((x) => octopusAdd(x.email, x.name, x.lang, x.sources)));
-      r.forEach((x) => { if (x === 'added') res.added++; else if (x === 'exists') res.exists++; else { res.errors++; res.codes[x] = (res.codes[x] || 0) + 1; } });
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    // EmailOctopus hız sınırı (429): tek tek, aralıklı; 429 gelirse bekleyip yeniden dene.
+    for (; i < list.length && Date.now() - t0 < 7000; i += 1) {
+      const x0 = list[i];
+      let one = await octopusAdd(x0.email, x0.name, x0.lang, x0.sources);
+      for (let k = 0; k < 3 && one === 'error 429'; k++) { await wait(1200); one = await octopusAdd(x0.email, x0.name, x0.lang, x0.sources); }
+      await wait(250);
+      [one].forEach((x) => { if (x === 'added') res.added++; else if (x === 'exists') res.exists++; else { res.errors++; res.codes[x] = (res.codes[x] || 0) + 1; } });
     }
     return json(200, { ...res, next: i < list.length ? i : null, total: list.length });
   }
