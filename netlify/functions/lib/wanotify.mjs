@@ -8,13 +8,15 @@
 // Şablon henüz onaylanmamışsa gönderim başarısız olur ve sessizce geçilir (e-posta yine gider).
 import { waReady, waId, getChat, sendTemplate } from './wa.mjs';
 
-const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v3'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v4'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v3'], paid: ['WA_TPL_PAID', 'odeme_alindi_v3'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi_v3'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma_v4'], expired: ['WA_TPL_EXPIRED', 'basvuru_iptal_v4'] };
+const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v3'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v4'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v3'], paid: ['WA_TPL_PAID', 'odeme_alindi_v3'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi_v3'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma_v4'], expired: ['WA_TPL_EXPIRED', 'basvuru_iptal_v4'], opened: ['WA_TPL_OPENED', 'kayitlar_acildi_v1'] };
 // v4: ödeme ve yeniden başvuru bağlantısı metinde değil, dokunulabilir butonda. Meta onaylayana kadar v3 (link metinde) kullanılır.
 const PREV_V3 = { approved: 'basvuru_onaylandi_v3', reminder: 'odeme_hatirlatma_v3', expired: 'basvuru_iptal_v3' };
 const BTN = {
   approved: { tr: ['Ödemeyi tamamla', 'https://notiyatro.com/odeme/?b={{1}}'], en: ['Complete payment', 'https://notiyatro.com/en/payment/?b={{1}}'] },
   reminder: { tr: ['Ödemeyi tamamla', 'https://notiyatro.com/odeme/?b={{1}}'], en: ['Complete payment', 'https://notiyatro.com/en/payment/?b={{1}}'] },
   expired: { tr: ['Yeniden başvur', 'https://notiyatro.com/basvuru/'], en: ['Apply again', 'https://notiyatro.com/en/apply/'] },
+  // Haber listesi: kayıtlar açıldı ({{1}} = program id; buton program sayfasına gider)
+  opened: { tr: ['Başvur', 'https://notiyatro.com/program/{{1}}/'], en: ['Apply', 'https://notiyatro.com/en/program/{{1}}/'] },
 };
 const tokenOf = (link) => { try { return new URL(link).searchParams.get('b') || ''; } catch { return ''; } };
 // Yeni şablonlar Meta onayını beklerken eski onaylı şablonla gönderilir.
@@ -27,6 +29,7 @@ const PREVIEW = {
   transferred: (p) => `Kayıt aktarım bildirimi: ${p[1]}`,
   reminder: (p) => `Ödeme hatırlatması: ${p[1]}`,
   expired: (p) => `Başvuru iptal bildirimi (ödeme süresi doldu): ${p[1]}`,
+  opened: (p) => `Kayıtlar açıldı bildirimi (haber listesi): ${p[1]}`,
 };
 
 export async function waNotify(app, kind, { program, link, hon } = {}) {
@@ -87,6 +90,10 @@ export const TEMPLATE_TEXT = {
     tr: "Merhaba {{1}},\n\n*{{2}}* başvurunuz onaylanmıştı; ancak ödeme *72 saat* içinde tamamlanmadığı için başvurunuzu iptal ettik ve yerinizi bekleyenlere açtık.\n\nHâlâ katılmak isterseniz *kontenjan elverdiği sürece* aşağıdaki butondan yeniden başvurabilirsiniz. Ödemeyi zaten yaptıysanız bu mesajı yanıtlamanız yeterli.\n\nSevgiyle,\n*NO Tiyatro*",
     en: "Hello {{1}},\n\nYour application for *{{2}}* had been approved, but as the payment was not completed within *72 hours,* we have cancelled it and released the place.\n\nIf you would still like to join, you are welcome to apply again with the button below, *subject to availability.* If you have already paid, simply reply to this message.\n\nWarm regards,\n*NO Tiyatro*",
   },
+  opened: {
+    tr: "Merhaba {{1}},\n\nBeklediğin haber geldi: *{{2}}* için kayıtlar *şimdi açıldı!*\n\nHaber listesine katıldığın için ilk sen öğreniyorsun. Kontenjan sınırlı; başvurunu aşağıdaki *Başvur* butonundan yapabilirsin.\n\nSevgiyle,\n*NO Tiyatro*",
+    en: "Hello {{1}},\n\nThe news you were waiting for: registration for *{{2}}* is *now open!*\n\nYou are hearing it first because you joined the notification list. Places are limited; you can apply with the *Apply* button below.\n\nWarm regards,\n*NO Tiyatro*",
+  },
   paid: {
     tr: "Merhaba {{1}},\n\nÖdemen bize ulaştı; *{{2}}* kaydın *kesinleşti.*\n\nProgram bilgilerini e-posta adresine gönderdik. Tarih yaklaştığında saat, mekân ve hazırlık notlarını ayrıca paylaşacağız.\n\nSahnede görüşmek üzere,\n*NO Tiyatro*",
     en: "Hello {{1}},\n\nWe have received your payment; your place on *{{2}}* is *confirmed.*\n\nThe programme details are in your inbox. Closer to the date, we will share the schedule, venue and preparation notes.\n\nSee you on stage,\n*NO Tiyatro*",
@@ -100,9 +107,24 @@ export function templateDefs() {
       const n = (text.match(/\{\{\d\}\}/g) || []).length;
       const components = [{ type: 'BODY', text, example: { body_text: [EX[lang].slice(0, n)] } }];
       const b = BTN[kind]?.[lang];
-      if (b) components.push({ type: 'BUTTONS', buttons: [{ type: 'URL', text: b[0], url: b[1], ...(b[1].includes('{{1}}') ? { example: [b[1].replace('{{1}}', lang === 'en' ? 'sample' : 'ornek')] } : {}) }] });
-      out.push({ name: templateName(kind), category: 'UTILITY', language: lang, components });
+      if (b) components.push({ type: 'BUTTONS', buttons: [{ type: 'URL', text: b[0], url: b[1], ...(b[1].includes('{{1}}') ? { example: [b[1].replace('{{1}}', kind === 'opened' ? 'gitis-2027-02' : lang === 'en' ? 'sample' : 'ornek')] } : {}) }] });
+      out.push({ name: templateName(kind), category: kind === 'opened' ? 'MARKETING' : 'UTILITY', language: lang, components });
     }
   }
   return out;
+}
+
+// Haber listesindekilere "kayıtlar açıldı" WhatsApp mesajı (Meta onaylı pazarlama şablonu, buton program sayfasına gider).
+export async function waOpened(r, program) {
+  try {
+    if (!waReady() || !r || !r.phone || r.waOptIn !== true) return false;
+    const to = waId(r.phone); if (!to) return false;
+    const chat = await getChat(to); if (chat?.optOut) return false;
+    const w = String(r.name || '').trim().split(/\s+/)[0].replace(/[^\p{L}'’-]/gu, '');
+    const first = w ? w.charAt(0).toLocaleUpperCase('tr') + w.slice(1).toLocaleLowerCase('tr') : '';
+    const lang = r.lang === 'tr' ? 'tr' : 'en';
+    const params = [first, program.title.en];
+    const res = await sendTemplate(to, templateName('opened'), lang, params, 'system', `${PREVIEW.opened(params)} · [Buton: ${BTN.opened[lang][0]}]`, program.id);
+    return !!res.ok;
+  } catch (e) { console.error('wa opened', e.message); return false; }
 }

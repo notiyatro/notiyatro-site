@@ -1,6 +1,7 @@
 // Zamanlanmış: kayıt açılış saati gelen programlarda "haber ver" listesine e-posta gönderir (her kişiye bir kez).
 import { notifyStore } from './notify.mjs';
 import { sendMail } from './lib/mail.mjs';
+import { waOpened } from './lib/wanotify.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -18,7 +19,9 @@ export default async () => {
     for (const { key } of blobs) {
       if (sent >= 60) break;
       const r = await notifyStore().get(key, { type: 'json' });
-      if (!r || r.sentAt) continue;
+      if (!r) continue;
+      if (r.phone && r.waOptIn && !r.waSentAt) { const w = await waOpened(r, p); if (w) await notifyStore().setJSON(key, { ...r, waSentAt: new Date().toISOString() }); }
+      if (r.sentAt) continue;
       const tr = r.lang === 'tr', T = (tr ? TX.tr : TX.en)(esc(r.name.split(/\s+/)[0]), esc(p.title.en), esc(tr ? p.date.tr : p.date.en));
       const link = `${origin}/${tr ? 'basvuru/' : (PATH[r.lang] || 'en/') + 'apply/'}?p=${p.id}`;
       const html = `<!doctype html><html lang="${r.lang}"><body style="margin:0;background:#f4f2ea;font-family:Helvetica,Arial,sans-serif;color:#111"><table width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-radius:16px;overflow:hidden">
@@ -26,7 +29,7 @@ export default async () => {
 <tr><td style="padding:30px 28px;font-size:16px;line-height:1.6"><p style="margin:0 0 14px">${T.h}</p>${T.p.map((x) => `<p style="margin:0 0 14px">${x}</p>`).join('')}
 <p style="margin:10px 0 24px"><a href="${link}" style="display:inline-block;background:#E4452F;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px">${T.b}</a></p><p style="margin:0">${T.f}</p></td></tr></table></td></tr></table></body></html>`;
       const ok = await sendMail(r.email, { subject: T.s, html, text: `${T.h}\n\n${T.p.join('\n\n').replace(/<[^>]+>/g, '')}\n\n${link}` }).catch(() => false);
-      if (ok) { await notifyStore().setJSON(key, { ...r, sentAt: new Date().toISOString() }); sent++; }
+      if (ok) { const cur = (await notifyStore().get(key, { type: 'json' })) || r; await notifyStore().setJSON(key, { ...cur, sentAt: new Date().toISOString() }); sent++; }
     }
   }
 };

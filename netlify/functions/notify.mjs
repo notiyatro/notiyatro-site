@@ -1,6 +1,6 @@
 // "Kayıtlar açılınca haber ver" listesi (ör. GITIS, kayıtlar 17.12.2026 16:00 TSİ).
 // POST /api/notify { program, name, email, phone?, lang, consent:true, website(bot tuzağı) }
-// Veri yalnızca kayıtların açıldığını bildirmek için kullanılır; bülten aboneliği değildir.
+// Veri yalnızca kayıtların açıldığını bildirmek için kullanılır (e-posta; numara yazana WhatsApp); bülten aboneliği değildir.
 import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { limit, clientIp } from './lib/guard.mjs';
@@ -28,7 +28,7 @@ export default async (req) => {
   const old = await notifyStore().get(key, { type: 'json' });
   const now = new Date().toISOString();
   await notifyStore().setJSON(key, {
-    ...(old || {}), program: p.id, email, name, phone: clean(b.phone, 25) || old?.phone || '', lang: LANGS.includes(b.lang) ? b.lang : 'tr',
+    ...(old || {}), program: p.id, email, name, phone: clean(b.phone, 25) || old?.phone || '', waOptIn: !!(clean(b.phone, 25) || old?.phone), lang: LANGS.includes(b.lang) ? b.lang : 'tr',
     at: old?.at || now, updatedAt: now, ip: crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 24), sentAt: old?.sentAt || null,
   });
   return json(200, { ok: true, already: !!old });

@@ -88,8 +88,8 @@ export const T = {
     if (!a || a.programId !== 'isc-winter-2027') return [];
     const site = process.env.URL || 'https://notiyatro.com';
     return en
-      ? [`<b>Camp perk: 50% off GITIS.</b> As an ISC Winter Edition participant, you get 50% off the <a href="${site}/en/program/gitis-2027-02/">GITIS — Stanislavski Technique</a> workshop on 5–7 February 2027 in Istanbul. Apply, and when you pay, enter the code <b>KAMP-GITIS50</b> (it works only with your email address or phone number).`]
-      : [`<b>Kampa özel: GITIS’te %50 indirim.</b> ISC Winter Edition katılımcısı olarak 5–7 Şubat 2027’de İstanbul’daki <a href="${site}/program/gitis-2027-02/">GITIS — Stanislavski Technique</a> atölyesinde ücretin yarısını ödersin. Başvurunu yap, ödeme sayfasında <b>KAMP-GITIS50</b> kodunu yaz (kod yalnızca senin e-posta adresin ya da telefon numaranla çalışır).`];
+      ? [`<b>Camp perk: 50% off GITIS.</b> As an ISC Winter Edition participant, you get 50% off the <a href="${site}/en/program/gitis-2027-02/">GITIS — Stanislavski Technique</a> workshop on 5–7 February 2027 in Istanbul. Just apply with the same email address or phone number you registered for the camp with: the discount is applied automatically on the payment page, no code needed.`]
+      : [`<b>Kampa özel: GITIS’te %50 indirim.</b> ISC Winter Edition katılımcısı olarak 5–7 Şubat 2027’de İstanbul’daki <a href="${site}/program/gitis-2027-02/">GITIS — Stanislavski Technique</a> atölyesinde ücretin yarısını ödersin. Kampa kayıt olduğun e-posta adresi ya da telefonla başvurman yeterli: indirim ödeme sayfasında kendiliğinden uygulanır, kod yazmana gerek yok.`];
   },
   transferred(a, link) {
     const en = a.lang === 'en';
