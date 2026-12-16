@@ -6,6 +6,7 @@ import { getStore } from '@netlify/blobs';
 import { limit, clientIp } from './lib/guard.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
 import { sendMail } from './lib/mail.mjs';
+import { octopusSubscribe } from './lib/octopus.mjs';
 
 // Listeye katılım onayı e-postası + isteğe bağlı bülten katılımı (çift onay: düğmeye basan bültene eklenir).
 const subs = () => getStore({ name: 'subscribers', consistency: 'strong' });
@@ -59,6 +60,16 @@ export default async (req) => {
     ...(old || {}), program: p.id, email, name, phone: clean(b.phone, 25) || old?.phone || '', waOptIn: !!(clean(b.phone, 25) || old?.phone), lang: LANGS.includes(b.lang) ? b.lang : 'tr',
     at: old?.at || now, updatedAt: now, ip: crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 24), sentAt: old?.sentAt || null,
   });
+  // Ayrı, isteğe bağlı bülten kutusu işaretlendiyse: açık rıza kaydıyla bültene eklenir (İYS/KVKK ispatı için tarih, sürüm, IP özeti).
+  if (b.newsletter === true) {
+    const so = await subs().get(email, { type: 'json' });
+    if (!so || so.status !== 'confirmed') {
+      const sync = await octopusSubscribe(email, name, LANGS.includes(b.lang) ? b.lang : 'tr', `haber listesi ${p.id}`);
+      await subs().setJSON(email, { ...(so || {}), email, name, lang: LANGS.includes(b.lang) ? b.lang : 'tr', src: `haber-listesi ${p.id}`, status: 'confirmed', token: so?.token || crypto.randomBytes(18).toString('base64url'),
+        consentAt: now, confirmedAt: now, consentVersion: 'haber-listesi-2026-12-16', consentText: 'NO Tiyatro e-bültenine (atölye, kamp ve program duyuruları) katılmak istiyorum.', consentIp: crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 24), createdAt: so?.createdAt || now, octopus: sync });
+      const t2 = (await subs().get(email, { type: 'json' })).token; await toks().set(t2, email);
+    }
+  }
   const rec = await notifyStore().get(key, { type: 'json' });
   if (!rec.confMailAt) {
     const ok = await confirmMail(rec, p, process.env.URL || new URL(req.url).origin);
