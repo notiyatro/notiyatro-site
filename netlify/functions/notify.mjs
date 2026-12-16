@@ -5,6 +5,34 @@ import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { limit, clientIp } from './lib/guard.mjs';
 import data from '../../data/programs.json' with { type: 'json' };
+import { sendMail } from './lib/mail.mjs';
+
+// Listeye katılım onayı e-postası + isteğe bağlı bülten katılımı (çift onay: düğmeye basan bültene eklenir).
+const subs = () => getStore({ name: 'subscribers', consistency: 'strong' });
+const toks = () => getStore({ name: 'sub-tokens', consistency: 'strong' });
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CT = {
+  tr: (n, t, d) => ({ s: `Listedesin · ${t}`, h: `Merhaba ${n},`, p: [`<b>${t}</b> için haber listesine katıldın, teşekkürler!`, `Kayıtlar <b>17 Aralık, saat 16:00’da</b> açılıyor. Açıldığı an başvuru bağlantısını bu adrese göndereceğiz. Kontenjan sınırlı ve 12–17 yaş ile 18+ için ayrı gruplar var.`, 'Atölye, kamp ve yeni program duyurularımızı da kaçırmamak istersen NO Tiyatro e-bültenine katılabilirsin:'], b: 'Bültene de katıl', f: 'Görüşmek üzere,<br>NO Tiyatro', pg: 'Program sayfası' }),
+  en: (n, t, d) => ({ s: `You’re on the list · ${t}`, h: `Hello ${n},`, p: [`Thank you, you’ve joined the notification list for <b>${t}</b>!`, `Registration opens on <b>17 December at 16:00 (Istanbul time)</b>. We’ll email you the application link the moment it opens. Places are limited, with separate groups for ages 12–17 and 18+.`, 'If you’d also like to hear about our workshops, camps and new programmes, you can join the NO Tiyatro newsletter:'], b: 'Join the newsletter too', f: 'See you soon,<br>NO Tiyatro', pg: 'Programme page' }),
+};
+export async function confirmMail(r, p, origin) {
+  const tr = r.lang === 'tr';
+  let token = null;
+  const old = await subs().get(r.email, { type: 'json' });
+  if (!old || old.status !== 'confirmed') {
+    token = old?.token || crypto.randomBytes(18).toString('base64url');
+    if (!old) await subs().setJSON(r.email, { email: r.email, name: r.name, lang: r.lang, src: `haber-listesi ${p.id}`, status: 'pending', token, createdAt: new Date().toISOString(), consentNote: 'Bülten onayı e-postadaki düğmeye basınca verilir (çift onay).' });
+    await toks().set(token, r.email);
+  }
+  const T = (tr ? CT.tr : CT.en)(esc(String(r.name).split(/\s+/)[0]), esc(p.title.en));
+  const page = `${origin}/${tr ? '' : (r.lang || 'en') + '/'}program/${p.id}/`;
+  const btn = token ? `<p style="margin:6px 0 24px"><a href="${origin}/api/subscribe?confirm=${token}" style="display:inline-block;background:#E4452F;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px">${T.b}</a></p>` : '';
+  const paras = token ? T.p : T.p.slice(0, 2);
+  const html = `<!doctype html><html lang="${r.lang}"><body style="margin:0;background:#f4f2ea;font-family:Helvetica,Arial,sans-serif;color:#111"><table width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-radius:16px;overflow:hidden">
+<tr><td style="background:#000;padding:22px 28px"><img src="${origin}/img/mail-logo.png" width="150" alt="NO Tiyatro" style="display:block;border:0;width:150px;height:auto"></td></tr>
+<tr><td style="padding:30px 28px;font-size:16px;line-height:1.6"><p style="margin:0 0 14px">${T.h}</p>${paras.map((x) => `<p style="margin:0 0 14px">${x}</p>`).join('')}${btn}<p style="margin:0 0 14px;font-size:14px"><a href="${page}" style="color:#111">${T.pg}</a></p><p style="margin:0">${T.f}</p></td></tr></table></td></tr></table></body></html>`;
+  return sendMail(r.email, { subject: T.s, html, text: `${T.h}\n\n${paras.join('\n\n').replace(/<[^>]+>/g, '')}\n\n${page}` }).catch(() => false);
+}
 
 export const notifyStore = () => getStore({ name: 'notify-list', consistency: 'strong' });
 const json = (s, b) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -31,6 +59,11 @@ export default async (req) => {
     ...(old || {}), program: p.id, email, name, phone: clean(b.phone, 25) || old?.phone || '', waOptIn: !!(clean(b.phone, 25) || old?.phone), lang: LANGS.includes(b.lang) ? b.lang : 'tr',
     at: old?.at || now, updatedAt: now, ip: crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 24), sentAt: old?.sentAt || null,
   });
+  const rec = await notifyStore().get(key, { type: 'json' });
+  if (!rec.confMailAt) {
+    const ok = await confirmMail(rec, p, process.env.URL || new URL(req.url).origin);
+    if (ok) await notifyStore().setJSON(key, { ...rec, confMailAt: new Date().toISOString() });
+  }
   return json(200, { ok: true, already: !!old });
 };
 export const config = { path: '/api/notify' };
