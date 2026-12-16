@@ -131,20 +131,20 @@
     "tr": "5–7 Şubat 2027 · İstanbul",
     "en": "5–7 February 2027 · Istanbul"
    },
-   "price": 26400,
+   "price": 22800,
    "currency": "TRY",
    "maxInstallment": 1,
    "type": "atolye",
    "start": "2027-02-05",
    "priceText": {
-    "tr": "22.000 TL + KDV",
-    "en": "22,000 TL + VAT"
+    "tr": "19.000 TL + KDV",
+    "en": "19,000 TL + VAT"
    },
    "open": true,
-   "capacity": 40,
-   "net": 22000,
-   "pair": 48000,
-   "pairNet": 40000,
+   "capacity": 36,
+   "net": 19000,
+   "pair": 42000,
+   "pairNet": 35000,
    "vat": 20,
    "opensAt": "2026-12-17T13:00:00Z"
   },
