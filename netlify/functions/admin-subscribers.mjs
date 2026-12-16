@@ -32,11 +32,11 @@ export default async (req) => {
   if (req.method === 'POST') {
     if (!octopusReady()) return json(400, { error: 'octopus_not_configured' });
     let b = {}; try { b = await req.json(); } catch {}
-    const start = Math.max(0, parseInt(b.offset, 10) || 0), t0 = Date.now(), res = { added: 0, exists: 0, errors: 0 };
+    const start = Math.max(0, parseInt(b.offset, 10) || 0), t0 = Date.now(), res = { added: 0, exists: 0, errors: 0, codes: {} };
     let i = start;
     for (; i < list.length && Date.now() - t0 < 7000; i += 5) {
       const r = await Promise.all(list.slice(i, i + 5).map((x) => octopusAdd(x.email, x.name, x.lang, x.sources)));
-      r.forEach((x) => { if (x === 'added') res.added++; else if (x === 'exists') res.exists++; else res.errors++; });
+      r.forEach((x) => { if (x === 'added') res.added++; else if (x === 'exists') res.exists++; else { res.errors++; res.codes[x] = (res.codes[x] || 0) + 1; } });
     }
     return json(200, { ...res, next: i < list.length ? i : null, total: list.length });
   }

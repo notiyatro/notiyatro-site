@@ -13,6 +13,7 @@ async function call(method, body) {
   const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
   try {
     const r = await fetch(url(), { method, headers: headers(), body: JSON.stringify(body), signal: ctrl.signal });
+    if (r.status >= 400 && r.status !== 409) { try { console.error('emailoctopus', method, r.status, (await r.text()).slice(0, 300)); } catch {} }
     return r.status;
   } catch (e) { console.error('emailoctopus', method, e.message); return 0; }
   finally { clearTimeout(t); }
