@@ -700,7 +700,32 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
 @media(max-width:720px){#whl .wor,#whl .wsn{display:none}}
 @media(prefers-reduced-motion:reduce){#whl .wbx,#whl .wd circle,#whl .wor,#whl .wsn{animation:none!important}}
 @media print{#whl-b,#whl{display:none!important}}
-</style><style id="perk-css">.pgperk{margin:18px 0 0;padding:14px 16px;border:1.5px solid currentColor;border-radius:14px;font-size:15px;line-height:1.5}.pgperk a{text-decoration:underline}</style></head>
+</style><style id="perk-css">.pgperk{margin:18px 0 0;padding:14px 16px;border:1.5px solid currentColor;border-radius:14px;font-size:15px;line-height:1.5}.pgperk a{text-decoration:underline}</style><style id="gx-css">
+.gx{position:relative;margin:22px 0 6px;padding:22px 20px 20px;border-radius:20px;background:#000;color:#E0DBBA;overflow:hidden;isolation:isolate}
+.gx:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(228,69,47,.55) 80%,transparent 90%);animation:gxspin 6s linear infinite;z-index:-2}
+.gx:after{content:"";position:absolute;inset:2px;border-radius:18px;background:#000;z-index:-1}
+@keyframes gxspin{to{transform:rotate(360deg)}}
+.gx-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4452F}
+.gx-dot{width:10px;height:10px;border-radius:50%;background:#E4452F;box-shadow:0 0 0 0 rgba(228,69,47,.7);animation:gxpulse 1.4s infinite}
+@keyframes gxpulse{0%{box-shadow:0 0 0 0 rgba(228,69,47,.7)}70%{box-shadow:0 0 0 12px rgba(228,69,47,0)}100%{box-shadow:0 0 0 0 rgba(228,69,47,0)}}
+.gx h3{margin:10px 0 2px;font-size:clamp(24px,4vw,34px);line-height:1.1;background:linear-gradient(90deg,#E0DBBA 0%,#fff 45%,#E0DBBA 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gxshine 3s ease-in-out infinite}
+@keyframes gxshine{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.gx-when{margin:0 0 14px;font-weight:700;opacity:.9}
+.gx-cd{display:flex;gap:8px;margin:0 0 16px}
+.gx-cd div{min-width:62px;padding:10px 6px 8px;border-radius:12px;background:#E0DBBA;color:#000;text-align:center}
+.gx-cd b{display:block;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.gx-cd b.tk{animation:gxtick .35s ease-out}
+@keyframes gxtick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.gx-cd small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.gx form{display:grid;gap:8px}
+.gx h4{margin:4px 0 0;font-size:17px;color:#fff}.gx .gx-fp{margin:0 0 4px;font-size:14px;opacity:.85}
+.gx input[type=text],.gx input[type=email],.gx input[type=tel]{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #E0DBBA;background:#111;color:#fff;font:inherit;font-size:15px}
+.gx label.gx-cb{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}.gx label.gx-cb a{color:#E0DBBA;text-decoration:underline}
+.gx button{padding:14px 18px;border:0;border-radius:999px;background:#E4452F;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.gx button:disabled{opacity:.6}
+.gx-msg{margin:4px 0 0;font-size:14px;font-weight:700}.gx-hp{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){.gx:before,.gx-dot,.gx h3,.gx-cd b.tk{animation:none}}
+</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -745,7 +770,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.uno
         <h1>GITIS — Stanislavski Technique</h1>
         <p class="pgwhen">5–7 Φεβ. <span>2027 · Κωνσταντινούπολη, Τουρκία</span></p>
         <p class="pglead">Από την πηγή της παράδοσης του <b>Στανισλάφσκι</b> που διαμόρφωσε τη σύγχρονη υποκριτική: το <b>GITIS</b> της Μόσχας έρχεται για πρώτη φορά στην Τουρκία με δύο έμπειρους εκπαιδευτές. Τρεις μέρες για να χτίσουμε τον ρόλο από μέσα αντί να τον μιμηθούμε απ’ έξω.</p>
-        <div class="pgacts"><a class="btn solid pgap" data-ap="gitis-2027-02" href="/el/apply/?p=gitis-2027-02">Αίτηση</a><a class="btn ghost" href="https://wa.me/905304808292?text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B8%CE%B1%20%CE%AE%CE%B8%CE%B5%CE%BB%CE%B1%20%CF%80%CE%BB%CE%B7%CF%81%CE%BF%CF%86%CE%BF%CF%81%CE%AF%CE%B5%CF%82%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%BF%20GITIS%20%E2%80%94%20Stanislavski%20Technique." target="_blank" rel="noopener">Ρωτήστε στο WhatsApp</a></div>
+        <div class="gx" id="gx" data-open="2026-12-17T13:00:00Z"><span class="gx-badge"><i class="gx-dot"></i>Μεγάλα νέα</span><h3>Οι εγγραφές ανοίγουν αύριο</h3><p class="gx-when">17 Δεκεμβρίου, 16:00 (ώρα Κωνσταντινούπολης)</p><div class="gx-cd" aria-hidden="true"><div><b data-k="d">00</b><small>ημ.</small></div><div><b data-k="h">00</b><small>ώρ.</small></div><div><b data-k="m">00</b><small>λεπ.</small></div><div><b data-k="s">00</b><small>δευτ.</small></div></div><form id="gx-f" novalidate><h4>Θα σας ειδοποιήσουμε μόλις ανοίξουν</h4><p class="gx-fp">Αφήστε τα στοιχεία σας και θα σας στείλουμε τον σύνδεσμο με email μόλις ανοίξουν οι εγγραφές. Δεν είναι αίτηση, μόνο λίστα ειδοποίησης.</p><input type="text" name="name" autocomplete="name" placeholder="Ονοματεπώνυμο" aria-label="Ονοματεπώνυμο" required><input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" required><input type="tel" name="phone" autocomplete="tel" placeholder="Τηλέφωνο (προαιρετικό)" aria-label="Τηλέφωνο (προαιρετικό)"><input class="gx-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="gx-cb"><input type="checkbox" name="consent" required><span>Θέλω να λάβω email για αυτό το πρόγραμμα όταν ανοίξουν οι εγγραφές. Διάβασα την <a href="/el/legal/kvkk/" target="_blank" rel="noopener">Πολιτική απορρήτου</a>.</span></label><button type="submit">Ειδοποιήστε με</button><p class="gx-msg" role="status" aria-live="polite"></p></form></div><div class="pgacts"><a class="btn solid pgap" data-ap="gitis-2027-02" href="/el/apply/?p=gitis-2027-02">Αίτηση</a><a class="btn ghost" href="https://wa.me/905304808292?text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B8%CE%B1%20%CE%AE%CE%B8%CE%B5%CE%BB%CE%B1%20%CF%80%CE%BB%CE%B7%CF%81%CE%BF%CF%86%CE%BF%CF%81%CE%AF%CE%B5%CF%82%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%BF%20GITIS%20%E2%80%94%20Stanislavski%20Technique." target="_blank" rel="noopener">Ρωτήστε στο WhatsApp</a></div>
       </div>
     </div>
   </div>
@@ -868,5 +893,5 @@ fetch('/api/wheel',{method:'POST',headers:{'Content-Type':'application/json'},bo
 if(!d.ok){g.disabled=false;g.textContent=L.go;er.textContent=d.error==='closed'?L.e_closed:d.error==='name'?L.e_name:d.error==='email'?L.e_email:d.error==='terms'?L.e_terms:L.e_net;return}
 try{localStorage.setItem('no-wheel',JSON.stringify({code:d.code,pct:d.pct,prize:d.prize,until:d.until}))}catch(_){}
 try{window.noTrack&&window.noTrack('wheel')}catch(_){}
-spinTo(d.prize||('p'+(d.pct||5)),function(){show(d,!!d.again)})}).catch(function(x){$('.wd').style.transition='';g.disabled=false;g.textContent=L.go;er.textContent=x==='rate'?L.e_rate:L.e_net})})})();</script></body>
+spinTo(d.prize||('p'+(d.pct||5)),function(){show(d,!!d.again)})}).catch(function(x){$('.wd').style.transition='';g.disabled=false;g.textContent=L.go;er.textContent=x==='rate'?L.e_rate:L.e_net})})})();</script><script id="gx-js">(()=>{const M={"ok": "Τέλεια, είστε στη λίστα! Θα σας γράψουμε μόλις ανοίξουν οι εγγραφές.", "already": "Είστε ήδη στη λίστα· θα σας ειδοποιήσουμε όταν ανοίξουν οι εγγραφές.", "err": "Κάτι πήγε στραβά. Ελέγξτε τα στοιχεία σας και δοκιμάστε ξανά.", "cta": "Ειδοποιήστε με"},L="el";const g=document.getElementById("gx");if(!g)return;const O=Date.parse(g.dataset.open);const ap=[...document.querySelectorAll(".pgap")];const pre=()=>{ap.forEach(a=>{a.dataset.h=a.getAttribute("href");a.setAttribute("href","#gx");a.textContent=M.cta;a.classList.remove("pgap")})};if(Date.now()>=O){g.remove();return}pre();const B=k=>g.querySelector('[data-k="'+k+'"]');const p=n=>String(n).padStart(2,"0");let last={};const tick=()=>{let s=Math.max(0,Math.floor((O-Date.now())/1000));if(s<=0){location.reload();return}const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};for(const k in v){const e=B(k);const t=p(v[k]);if(last[k]!==t){e.textContent=t;e.classList.remove("tk");void e.offsetWidth;e.classList.add("tk");last[k]=t}}};tick();setInterval(tick,1000);const f=document.getElementById("gx-f"),msg=f.querySelector(".gx-msg");f.addEventListener("submit",async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(f));if(!d.name||!d.email||!f.consent.checked){msg.textContent=M.err;return}const b=f.querySelector("button");b.disabled=true;try{const r=await fetch("/api/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({program:"gitis-2027-02",name:d.name,email:d.email,phone:d.phone||"",lang:L,consent:true,website:d.website||""})});const j=await r.json();if(r.ok&&j.ok){msg.textContent=j.already?M.already:M.ok;f.querySelectorAll("input,button").forEach(x=>x.disabled=true)}else{msg.textContent=M.err;b.disabled=false}}catch(_){msg.textContent=M.err;b.disabled=false}})})()</script></body>
 </html>

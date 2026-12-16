@@ -959,5 +959,5 @@ fetch('/api/wheel',{method:'POST',headers:{'Content-Type':'application/json'},bo
 if(!d.ok){g.disabled=false;g.textContent=L.go;er.textContent=d.error==='closed'?L.e_closed:d.error==='name'?L.e_name:d.error==='email'?L.e_email:d.error==='terms'?L.e_terms:L.e_net;return}
 try{localStorage.setItem('no-wheel',JSON.stringify({code:d.code,pct:d.pct,prize:d.prize,until:d.until}))}catch(_){}
 try{window.noTrack&&window.noTrack('wheel')}catch(_){}
-spinTo(d.prize||('p'+(d.pct||5)),function(){show(d,!!d.again)})}).catch(function(x){$('.wd').style.transition='';g.disabled=false;g.textContent=L.go;er.textContent=x==='rate'?L.e_rate:L.e_net})})})();</script></body>
+spinTo(d.prize||('p'+(d.pct||5)),function(){show(d,!!d.again)})}).catch(function(x){$('.wd').style.transition='';g.disabled=false;g.textContent=L.go;er.textContent=x==='rate'?L.e_rate:L.e_net})})})();</script><script id="gx-apply">(()=>{if(Date.now()>=Date.parse("2026-12-17T13:00:00Z"))return;const q=new URLSearchParams(location.search);if(q.get("p")==="gitis-2027-02"){location.replace("/de/program/gitis-2027-02/#gx");return}const k=()=>document.querySelectorAll('input[name="prog"][value="gitis-2027-02"]').forEach(i=>{const l=i.closest("label");if(l)l.remove()});k();document.addEventListener("DOMContentLoaded",k)})()</script></body>
 </html>

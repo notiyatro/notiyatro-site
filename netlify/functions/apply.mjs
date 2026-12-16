@@ -56,6 +56,8 @@ export default async (req) => {
   const err = (k) => json(400, { error: k });
   // Üyelik kartları başvuru gerektirmez (doğrudan ödeme sayfasından alınır)
   if (!progs.length || progs.some((p) => !p || p.open === false || p.type === 'uyelik')) return err('program');
+  // Kayıtların açılış saati (ör. GITIS: 17 Aralık 2026 16:00 TSİ) gelmeden başvuru alınmaz.
+  if (progs.some((p) => p.opensAt && Date.now() < Date.parse(p.opensAt))) return err('program');
   const st = await computeStatus().catch(() => ({}));
   if (progs.some((p) => ['full', 'closed'].includes(st[p.id]?.state))) return err('full');
   if (f.name.length < 3) return err('name');
