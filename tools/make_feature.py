@@ -95,7 +95,7 @@ def js(l):
             f'w.insertAdjacentHTML("afterbegin",\'<div class="fhead"><span class="fk">{k}</span>\'+cd+\'</div><span class="fdate">{DATE[l]}</span>\');'
             f'const p=w.querySelector("p");p&&p.insertAdjacentHTML("afterend",\'<div class="fl">{fl}</div>\')}}'
             'const th=li.querySelector(".sthumb");if(th&&!th.dataset.sl){th.dataset.sl=1;const f=th.querySelector("img");if(f){f.loading="eager";f.classList.add("on")}'
-            'const G=["/img/s-isc-winter-2026.jpg","/img/p/isc-1.jpg","/img/p/isc-3.jpg","/img/p/fredrik-brattberg.jpg","/img/p/isc-5.jpg"];'
+            'const G=["/img/s-isc-winter-2026.jpg","/img/p/isc-1.jpg","/img/p/isc-3.jpg","/img/p/isc-5.jpg"];'
             'G.forEach(u=>{const im=document.createElement("img");im.src=u;im.alt="";im.decoding="async";im.loading="lazy";th.insertBefore(im,th.querySelector(".sdate"))});'
             'const all=[...th.querySelectorAll("img")];let k=0;if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{all[k].classList.remove("on");k=(k+1)%all.length;all[k].classList.add("on")},3800)}'
             'const sp=li.querySelector(".spl");if(sp&&sp.tagName!=="A"){const a=document.createElement("a");a.className="spl";a.href="https://www.google.com/maps/search/?api=1&query=Nark%C3%B6y+Ecologic+Hotel+Kand%C4%B1ra";a.target="_blank";a.rel="noopener";'
