@@ -6,6 +6,8 @@ import { removeApp } from './lib/remove.mjs';
 import { waNotify } from './lib/wanotify.mjs';
 import { logEvidence } from './lib/evidence.mjs';
 import { actorLabel } from './lib/adminauth.mjs';
+import { addIscPerk } from './lib/codes.mjs';
+const iscPerk = (a) => (a && a.programId === 'isc-winter-2027' && a.status === 'paid' ? addIscPerk(a, { email: a.participantEmail, phone: a.participantPhone }, a.partner).catch((e) => console.error('isc perk', e)) : null);
 
 
 export default async (req) => {
@@ -76,6 +78,7 @@ export default async (req) => {
       if (ok) { a.mails = [...(a.mails || []), { at: now, type: 'transfer' }]; if (needConsent) a.consentRequests = [...(a.consentRequests || []), { at: now, mail: true }]; }
       const wa = b.notify === false ? false : await waNotify(a, 'transferred').catch(() => false);
       if (wa) a.waSent = [...(a.waSent || []), { at: now, type: 'transferred' }];
+      await iscPerk(a);
       await store.setJSON(a.id, a);
       return json(200, { application: { ...a, payLink: payLink(req, a) }, mailed: ok, consentAsked: ok && needConsent, wa });
     }
@@ -87,6 +90,7 @@ export default async (req) => {
       Object.assign(a, { status: 'paid', paidAt: a.paidAt || now, paidBy: by, amountDue: amt || a.amountDue || null, paymentNote: clean(b.note || '', 200) || a.paymentNote || null });
       if (b.partnerName) Object.assign(a, { pair: true, partner: { ...(a.partner || {}), name: clean(b.partnerName, 100) } });
       a.history = [...(a.history || []), { at: now, status: 'paid', by: `${P} · ödeme kaydı: ${by === 'bank' ? 'havale' : by}${amt ? ' ' + amt + ' TL' : ''}` }];
+      await iscPerk(a);
       await store.setJSON(a.id, a);
       return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null } });
     }
@@ -161,6 +165,7 @@ export default async (req) => {
       a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
       if (a.partnerAppId && !a.pairSplit) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, `${P} · Birlikte Gel`); if (p && notify) { await sendMail(p.email, M.paid(p)).catch(() => {}); await requestPartnerConsent(req, p, a.name, sendMail, M).catch(() => {}); } }
     }
+    if (action === 'paid') await iscPerk(a);
     if (mailed) a.mails = [...(a.mails || []), { at: now, type: action }];
     await store.setJSON(a.id, a);
     return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, mailed, wa: waSent });

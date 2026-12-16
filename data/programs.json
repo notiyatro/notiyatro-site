@@ -28,44 +28,44 @@
    "capacity": 36
   },
   {
-      "id": "isc-winter-2027",
-      "consentLink": true,
-      "title": {
-        "tr": "International Stage Camp (ISC) — Winter Edition",
-        "en": "International Stage Camp (ISC) — Winter Edition"
-      },
-      "date": {
-        "tr": "28–31 Ocak 2027 · Narköy Ekolojik Otel, Kandıra",
-        "en": "28–31 January 2027 · Narköy Ecological Hotel, Kandıra"
-      },
-      "price": 42000,
-      "currency": "TRY",
-      "maxInstallment": 1,
-      "type": "kamp",
-      "start": "2027-01-28",
-      "priceText": {
-        "tr": "35.000 TL + KDV",
-        "en": "35,000 TL + VAT"
-      },
-      "open": true,
-      "net": 35000,
-      "pair": 72000,
-      "pairNet": 60000,
-      "vat": 20,
-      "capacity": 36,
-      "tracks": [
-        {
-          "id": "oyunculuk",
-          "tr": "Oyunculuk",
-          "en": "Acting"
-        },
-        {
-          "id": "yonetmenlik",
-          "tr": "Yönetmenlik",
-          "en": "Directing"
-        }
-      ]
+   "id": "isc-winter-2027",
+   "consentLink": true,
+   "title": {
+    "tr": "International Stage Camp (ISC) — Winter Edition",
+    "en": "International Stage Camp (ISC) — Winter Edition"
+   },
+   "date": {
+    "tr": "28–31 Ocak 2027 · Narköy Ekolojik Otel, Kandıra",
+    "en": "28–31 January 2027 · Narköy Ecological Hotel, Kandıra"
+   },
+   "price": 42000,
+   "currency": "TRY",
+   "maxInstallment": 1,
+   "type": "kamp",
+   "start": "2027-01-28",
+   "priceText": {
+    "tr": "35.000 TL + KDV",
+    "en": "35,000 TL + VAT"
+   },
+   "open": true,
+   "net": 35000,
+   "pair": 72000,
+   "pairNet": 60000,
+   "vat": 20,
+   "capacity": 36,
+   "tracks": [
+    {
+     "id": "oyunculuk",
+     "tr": "Oyunculuk",
+     "en": "Acting"
     },
+    {
+     "id": "yonetmenlik",
+     "tr": "Yönetmenlik",
+     "en": "Directing"
+    }
+   ]
+  },
   {
    "id": "central-2027-02",
    "title": {
@@ -92,7 +92,7 @@
    "vat": 20,
    "capacity": 36,
    "lastSeats": 4,
-      "consentLink": true,
+   "consentLink": true,
    "consentSlug": "royal-central"
   },
   {
@@ -119,6 +119,32 @@
    "net": 8000,
    "pair": 18000,
    "pairNet": 15000,
+   "vat": 20
+  },
+  {
+   "id": "gitis-2027-02",
+   "title": {
+    "tr": "GITIS — Stanislavski Technique",
+    "en": "GITIS — Stanislavski Technique"
+   },
+   "date": {
+    "tr": "5–7 Şubat 2027 · İstanbul",
+    "en": "5–7 February 2027 · Istanbul"
+   },
+   "price": 26400,
+   "currency": "TRY",
+   "maxInstallment": 1,
+   "type": "atolye",
+   "start": "2027-02-05",
+   "priceText": {
+    "tr": "22.000 TL + KDV",
+    "en": "22,000 TL + VAT"
+   },
+   "open": true,
+   "capacity": 40,
+   "net": 22000,
+   "pair": 48000,
+   "pairNet": 40000,
    "vat": 20
   },
   {

@@ -116,3 +116,15 @@ export async function createGift(o) {
     note: `Hediye çeki · ${o.name} → ${o.gift?.to || '-'}`, gift: { orderId: o.orderId, buyer: o.name, buyerEmail: o.email, to: o.gift?.to || '', toEmail: o.gift?.toEmail || '' }, createdAt: new Date().toISOString() });
   return { code, until };
 }
+
+// Kamp → GITIS: ISC Winter Edition kaydı kesinleşen herkes GITIS atölyesinde %50 indirim kodunu kullanabilir.
+// Kod tek; kişi e-posta ve telefonuyla kodun izin listesine eklenir (kod başkası için çalışmaz).
+export const ISC_GITIS_CODE = 'KAMP-GITIS50';
+export async function addIscPerk(...people) {
+  const ent = parseList(people.flatMap((x) => [x && x.email, x && x.phone]).filter(Boolean).join('\n'));
+  if (!ent.length) return false;
+  return update(ISC_GITIS_CODE, (c) => {
+    const allow = [...new Set([...(c.allow || []), ...ent])];
+    return allow.length === (c.allow || []).length ? false : { ...c, allow };
+  });
+}
