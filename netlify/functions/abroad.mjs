@@ -22,6 +22,7 @@ const L = {
   exp: { e0: 'Henüz yok', e1: 'Okul tiyatrosu', e2: 'Kurs / atölye', e3: 'Konservatuvar eğitimi', e4: 'Profesyonel sahne / kamera' },
   need: { school: 'Okul seçimi', audition: 'Seçme hazırlığı', statement: 'Niyet mektubu', lang: 'Dil / IELTS', portfolio: 'CV, fotoğraf, showreel', visa: 'Vize ve konaklama', funding: 'Burs' },
   bud: { b1: '25.000 TL’ye kadar', b2: '25.000–75.000 TL', b3: '75.000–150.000 TL', b4: '150.000 TL üzeri', b5: 'Belirtmek istemiyor' },
+  pk: { discover: 'Keşif', prepare: 'Hazırlık', journey: 'Yolculuk', full: 'Tam süreç', unsure: 'Henüz bilmiyor' },
   ref: { ig: 'Instagram', google: 'Google', friend: 'Arkadaş / tavsiye', ws: 'Atölyelerimiz', other: 'Diğer' },
 };
 export const ABROAD_LABELS = L;
@@ -44,7 +45,7 @@ export default async (req) => {
   const multi = (k) => (Array.isArray(b[k]) ? [...new Set(b[k].map((x) => pick(k, x)).filter(Boolean))] : []);
   const co = multi('co'), need = multi('need');
   const f = {
-    who: pick('who', b.who), age: pick('age', b.age), stat: pick('stat', b.stat), exp: pick('exp', b.exp), goal: pick('goal', b.goal), co, need, when: pick('when', b.when), lvl: pick('lvl', b.lvl), bud: pick('bud', b.bud), ref: pick('ref', b.ref),
+    pk: pick('pk', b.pk), who: pick('who', b.who), age: pick('age', b.age), stat: pick('stat', b.stat), exp: pick('exp', b.exp), goal: pick('goal', b.goal), co, need, when: pick('when', b.when), lvl: pick('lvl', b.lvl), bud: pick('bud', b.bud), ref: pick('ref', b.ref),
     school: clean(b.school, 300), city: clean(b.city, 60),
     name: clean(b.name, 100), email: clean(b.email, 120).toLowerCase(), phone: clean(b.phone, 25), msg: clean(b.msg, 2000),
     lang: ['tr', 'en', 'de', 'ru', 'fr', 'es', 'it', 'el'].includes(b.lang) ? b.lang : 'tr', consent: b.consent === true, contact: b.contact === true,
@@ -56,7 +57,7 @@ export default async (req) => {
   const rec = { id, at, ...f, status: 'yeni', consentText: 'KVKK Aydınlatma Metni okundu (ön değerlendirme amacıyla); ön değerlendirme için e-posta, telefon ve WhatsApp ile iletişim izni verildi', consentAt: at, ip: clientIp(req) };
   await getStore({ name: 'abroad', consistency: 'strong' }).setJSON(id, rec).catch(() => {});
   const origin = process.env.URL || new URL(req.url).origin;
-  const rows = [['Telefon', f.phone], ['Formu dolduran', L.who[f.who]], ['Yaş', L.age[f.age]], ['Durum', L.stat[f.stat] || '-'], ['Deneyim', L.exp[f.exp] || '-'], ['Eğitim', L.goal[f.goal]], ['Ülke', f.co.map((x) => L.co[x]).join(', ') || '-'], ['Başlangıç', L.when[f.when] || '-'], ['Dil seviyesi', L.lvl[f.lvl] || '-'], ['Destek', f.need.map((x) => L.need[x]).join(', ') || '-'], ['Bütçe', L.bud[f.bud] || '-'], ['İlgilendiği okullar', f.school || '-'], ['Şehir', f.city || '-'], ['Nereden duydu', L.ref[f.ref] || '-'], ['Sayfa dili', f.lang]];
+  const rows = [['Telefon', f.phone], ['Paket', L.pk[f.pk] || '-'], ['Formu dolduran', L.who[f.who]], ['Yaş', L.age[f.age]], ['Durum', L.stat[f.stat] || '-'], ['Deneyim', L.exp[f.exp] || '-'], ['Eğitim', L.goal[f.goal]], ['Ülke', f.co.map((x) => L.co[x]).join(', ') || '-'], ['Başlangıç', L.when[f.when] || '-'], ['Dil seviyesi', L.lvl[f.lvl] || '-'], ['Destek', f.need.map((x) => L.need[x]).join(', ') || '-'], ['Bütçe', L.bud[f.bud] || '-'], ['İlgilendiği okullar', f.school || '-'], ['Şehir', f.city || '-'], ['Nereden duydu', L.ref[f.ref] || '-'], ['Sayfa dili', f.lang]];
   const to = [...new Set([process.env.ADMIN_EMAIL || 'hello@notiyatro.com', 'serkan@notiyatro.com'])].join(', ');
   const ok = await sendMail(to, {
     subject: `Yurt dışı ön değerlendirme · ${L.goal[f.goal]} · ${f.name}`,

@@ -24,7 +24,7 @@ export default async (req) => {
     .sort((a, b) => String(b.at).localeCompare(String(a.at)))
     .map(({ ip, ...r }) => ({
       ...r,
-      t: { who: L.who[r.who] || '', age: L.age[r.age] || '', stat: L.stat?.[r.stat] || '', exp: L.exp?.[r.exp] || '', goal: L.goal[r.goal] || '', when: L.when[r.when] || '', lvl: L.lvl[r.lvl] || '', bud: L.bud?.[r.bud] || '', ref: L.ref?.[r.ref] || '',
+      t: { pk: L.pk?.[r.pk] || '', who: L.who[r.who] || '', age: L.age[r.age] || '', stat: L.stat?.[r.stat] || '', exp: L.exp?.[r.exp] || '', goal: L.goal[r.goal] || '', when: L.when[r.when] || '', lvl: L.lvl[r.lvl] || '', bud: L.bud?.[r.bud] || '', ref: L.ref?.[r.ref] || '',
         co: (r.co || []).map((x) => L.co[x]).join(', '), need: (r.need || []).map((x) => L.need?.[x] || x).join(', ') },
     }));
   return json(200, { count: rows.length, statuses: STATUS, rows });

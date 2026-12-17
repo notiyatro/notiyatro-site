@@ -1433,7 +1433,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
     $('abstats').innerHTML = `<div><b>${ABR.length}</b>toplam talep</div><div><b>${cnt('yeni')}</b>yeni (aranmadı)</div><div><b>${cnt('görüşme yapıldı') + cnt('teklif gönderildi')}</b>görüşme / teklif</div><div><b>${cnt('anlaşıldı')}</b>anlaşıldı</div>`;
     $('abrows').innerHTML = ABR.map(x => `<tr data-id="${esc(x.id)}"><td>${esc(dt(x.at))}<br><small>${esc((x.lang || '').toUpperCase())} · ${esc(x.id)}</small></td>
       <td><b>${esc(x.name)}</b><br><a href="mailto:${esc(x.email)}">${esc(x.email)}</a><br><a href="https://wa.me/${esc(String(x.phone || '').replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(x.phone || '')}</a>${x.city ? '<br>' + esc(x.city) : ''}</td>
-      <td>${esc(x.t.goal)}<br>${esc(x.t.co || '-')}<br><small>${esc(x.t.when || '')}</small>${x.school ? '<br><small>' + esc(x.school) + '</small>' : ''}</td>
+      <td>${esc(x.t.goal)}${x.t.pk ? ' · <b>' + esc(x.t.pk) + '</b>' : ''}<br>${esc(x.t.co || '-')}<br><small>${esc(x.t.when || '')}</small>${x.school ? '<br><small>' + esc(x.school) + '</small>' : ''}</td>
       <td>${esc(x.t.who)} · ${esc(x.t.age)}<br><small>${esc([x.t.stat, x.t.exp, x.t.lvl && ('Dil: ' + x.t.lvl)].filter(Boolean).join(' · '))}</small>${x.t.ref ? '<br><small>Kaynak: ' + esc(x.t.ref) + '</small>' : ''}</td>
       <td><small>${esc(x.t.need || '-')}</small><br>${esc(x.t.bud || '')}${x.msg ? '<br><small>“' + esc(x.msg) + '”</small>' : ''}</td>
       <td><select class="abst">${ABS.map(s => `<option${s === x.status ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select><br><input class="abnote" type="text" placeholder="Not" value="${esc(x.note || '')}" style="margin-top:6px;width:100%"></td></tr>`).join('') || '<tr><td colspan="6">Henüz talep yok.</td></tr>';
@@ -1448,8 +1448,8 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
     if (e.target.classList.contains('abnote')) abSave(tr, {note: e.target.value}); });
   $('abcsv').addEventListener('click', () => {
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const head = ['Tarih', 'Ad soyad', 'E-posta', 'Telefon', 'Şehir', 'Formu dolduran', 'Yaş', 'Durum', 'Deneyim', 'Eğitim', 'Ülke', 'Başlangıç', 'Dil seviyesi', 'Destek', 'Bütçe', 'Okullar', 'Nereden duydu', 'Mesaj', 'Dil', 'Takip durumu', 'Not'];
-    const rows = ABR.map(x => [x.at, x.name, x.email, x.phone, x.city, x.t.who, x.t.age, x.t.stat, x.t.exp, x.t.goal, x.t.co, x.t.when, x.t.lvl, x.t.need, x.t.bud, x.school, x.t.ref, x.msg, x.lang, x.status, x.note].map(q).join(','));
+    const head = ['Tarih', 'Ad soyad', 'E-posta', 'Telefon', 'Şehir', 'Formu dolduran', 'Yaş', 'Durum', 'Deneyim', 'Eğitim', 'Paket', 'Ülke', 'Başlangıç', 'Dil seviyesi', 'Destek', 'Bütçe', 'Okullar', 'Nereden duydu', 'Mesaj', 'Dil', 'Takip durumu', 'Not'];
+    const rows = ABR.map(x => [x.at, x.name, x.email, x.phone, x.city, x.t.who, x.t.age, x.t.stat, x.t.exp, x.t.goal, x.t.pk, x.t.co, x.t.when, x.t.lvl, x.t.need, x.t.bud, x.school, x.t.ref, x.msg, x.lang, x.status, x.note].map(q).join(','));
     const blob = new Blob(['\ufeff' + [head.map(q).join(','), ...rows].join('\n')], {type: 'text/csv;charset=utf-8'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'yurt-disi-talepleri.csv'; a.click();
   });
