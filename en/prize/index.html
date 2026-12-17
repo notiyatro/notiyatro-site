@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Your tote bag · New Curtain Wheel — NO Theatre</title><link rel="preload" href="/img/fonts/gilroy-extrabold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/img/fonts/trim-web-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.svg"><style>@font-face{font-family:"Trim Web";font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}
+@font-face{font-family:Gilroy;font-weight:300;font-display:swap;src:url(/img/fonts/gilroy-light.woff2) format("woff2")}
+@font-face{font-family:Gilroy;font-weight:800;font-display:swap;src:url(/img/fonts/gilroy-extrabold.woff2) format("woff2")}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#F3EFD8;color:#000;font:300 16px/1.6 Gilroy,Arial,sans-serif}
+.top{padding:22px 24px}.top img{height:30px;display:block}
+.c{max-width:780px;margin:0 auto 60px;background:#fff;border:2px solid #000;border-radius:22px;padding:30px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 "Trim Web",Arial,sans-serif;margin:0 0 14px}b{font-weight:800}
+.box{height:420px;overflow:auto;border:1px solid #ccc;border-radius:12px;padding:18px 20px;margin:20px 0 8px;font-size:14px;line-height:1.6;background:#FBFAF4}
+.box h1{font-size:26px}.box h2{font:700 18px/1.2 "Trim Web",Arial,sans-serif;margin:20px 0 8px}.box .kick2{display:none}.box dl,.box dd{margin:0}.box dt{font-weight:800;margin-top:6px}
+.hint{font-size:13px;color:#7a5600;margin:0 0 16px}.hint.ok{color:#1d7f4e}
+label.cb{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin:6px 0 14px}label.cb input{margin-top:4px;width:18px;height:18px}
+.g{display:block;font-size:14px;font-weight:800;margin:0 0 14px}.g input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid #000;border-radius:12px;font:inherit}
+button{background:#E4452F;color:#fff;border:0;border-radius:999px;font:800 16px Gilroy,Arial,sans-serif;padding:15px 28px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.msg{margin-top:14px;font-weight:800}.msg.err{color:#E4452F}.okbox{background:#E9FAF2;border:2px solid #1d7f4e;border-radius:14px;padding:18px;font-weight:800}.f{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:18px 0 6px}.f label{font-size:13px;font-weight:800;display:block}.f input,.f select{display:block;width:100%;margin-top:5px;padding:11px 13px;border:2px solid #000;border-radius:12px;font:300 15px Gilroy,Arial,sans-serif;background:#fff}
+.full{grid-column:1/-1}.mn{grid-column:1/-1;background:#FFF4E5;border:2px solid #E4452F;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800}@media(max-width:620px){.f{grid-template-columns:1fr}.c{padding:22px}}.radio{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}.radio label{display:flex;gap:8px;align-items:center;border:2px solid #000;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}.radio input{width:18px;height:18px;margin:0}.radio label:has(input:checked){background:#000;color:#fff}.hp{position:absolute;left:-9999px}.done{text-align:center;padding:10px 0}.done .ck{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:#E4452F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900}</style></head><body>
+<div class="top"><a href="/en/"><img src="/img/mail-mark.png" alt="NO Tiyatro"></a></div>
+<div class="c" id="main"><h1>How would you like your bag?</h1><p>You won a <b>NO Theatre tote bag</b> on the New Curtain Wheel. Enter your shipping address and we’ll send it to you, shipping on us. You can also collect it at one of our workshops.</p><p class="hint" id="al" hidden>We already have delivery details for this prize. You can send the form again to change them.</p>
+<form id="form" novalidate><div class="f">
+<label>Prize number<input id="code" required></label>
+<label>The email you used on the wheel<input id="email" type="email" autocomplete="email" required></label>
+<div class="radio full"><label><input type="radio" name="m" value="kargo" checked>Ship it to me</label><label><input type="radio" name="m" value="elden">I’ll collect it at a workshop</label></div>
+<label>Full name<input id="name" autocomplete="name" required></label>
+<label>Phone<input id="phone" type="tel" autocomplete="tel" required></label>
+<label class="full k">Full address (street, number, flat)<input id="address" autocomplete="street-address"></label>
+<label class="k">District<input id="district" autocomplete="address-level2"></label>
+<label class="k">City<input id="city" autocomplete="address-level1"></label>
+<label class="k">Postcode (optional)<input id="postal" autocomplete="postal-code" inputmode="numeric"></label>
+<label class="full e" hidden>Which workshop would you like to collect it at? (optional)<input id="workshop"></label>
+<label class="full">Note (optional)<input id="note"></label>
+<input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+</div>
+<label class="cb"><input type="checkbox" id="cb"><span>I agree that my details are used only to deliver the bag and shared with the courier. I have read the <a href="/en/legal/kvkk/" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
+<button type="submit" id="btn">Send</button><p class="msg err" id="msg"></p></form></div>
+<script>(()=>{const E={"email": "This email does not match the one you used on the wheel.", "not_found": "Prize number not found. Please try again with the link in your email.", "name": "Please enter your full name.", "phone": "Please check your phone number.", "address": "Please enter your full address.", "city": "Please enter your city.", "district": "Please enter your district.", "consent": "Please tick the consent box.", "x": "Something went wrong, please try again."},OK1="We’ve received your details. We’ll ship your bag soon and send you the tracking information.",OK2="We’ve received your details. We’ll hand you the bag at the workshop and email you the details.",OKH="Thank you!";const $=i=>document.getElementById(i);const q=new URLSearchParams(location.search);const c=q.get('c');if(c)$('code').value=c;
+const sync=()=>{const el=document.querySelector('input[name=m]:checked').value==='elden';document.querySelectorAll('.k').forEach(x=>x.hidden=el);document.querySelectorAll('.e').forEach(x=>x.hidden=!el)};document.querySelectorAll('input[name=m]').forEach(r=>r.addEventListener('change',sync));sync();
+if(c)fetch('/api/prize-claim?c='+encodeURIComponent(c)).then(r=>r.json()).then(j=>{if(j.done)$('al').hidden=false;if(j.error==='not_found')$('msg').textContent=E.not_found}).catch(()=>{});
+$('form').addEventListener('submit',async ev=>{ev.preventDefault();const m=document.querySelector('input[name=m]:checked').value;if(!$('cb').checked){$('msg').textContent=E.consent;return}const b={code:$('code').value,email:$('email').value,method:m,name:$('name').value,phone:$('phone').value,address:$('address').value,district:$('district').value,city:$('city').value,postal:$('postal').value,workshop:$('workshop').value,note:$('note').value,website:$('website').value,consent:true};
+$('btn').disabled=true;$('msg').textContent='';try{const r=await fetch('/api/prize-claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(r.ok&&j.ok){$('main').innerHTML='<div class="done"><div class="ck">✓</div><h1></h1><p></p></div>';$('main').querySelector('h1').textContent=OKH;$('main').querySelector('p').textContent=m==='elden'?OK2:OK1;scrollTo(0,0);return}$('msg').textContent=E[j.error]||E.x}catch(_){$('msg').textContent=E.x}$('btn').disabled=false})})()</script>
+</body></html>
