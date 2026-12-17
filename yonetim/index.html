@@ -2153,7 +2153,7 @@ const sync=()=>{el.hidden=hv.hidden;if(!hv.hidden)load()};new MutationObserver(s
 async function load(){const el=document.getElementById("tk");if(!el)return;try{const tok=sessionStorage.getItem("no_adm")||localStorage.getItem("no_adm");const r=await fetch("/api/admin/changelog",{headers:{Authorization:"Bearer "+tok}});if(!r.ok)throw 0;rows=(await r.json()).rows||[]}catch(_){return}
 const today=ist(new Date().toISOString()).slice(0,10);let list=rows.filter(x=>ist(x.at).startsWith(today)),lbl="BUGÜN";
 if(!list.length){const last=rows[0]?ist(rows[0].at).slice(0,10):"";list=rows.filter(x=>ist(x.at).startsWith(last));lbl="SON GÜN · "+last.slice(8,10)+"."+last.slice(5,7)}
-const short=s=>{const t=s.split(/[;:(]/)[0].trim();return t.length>90?t.slice(0,88)+"…":t};
+const short=s=>{const t=s.split(/[;(]/)[0].trim();return t.length>110?t.slice(0,108).replace(/\s\S*$/,"")+"…":t};
 el.querySelector(".tkb").textContent=lbl+" · "+list.length+" güncelleme";
 const sp=el.querySelector(".tkm span");sp.textContent=list.map(x=>ist(x.at).slice(11,16)+" ✓ "+short(x.s)).join("     •     ")||"Bugün henüz güncelleme yok";sp.style.setProperty("--d",Math.max(30,list.length*9)+"s");
 el.querySelector("pre").innerHTML=list.map(x=>'<span class="ok">['+ist(x.at).slice(11,16)+'] ✓</span> '+x.s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))).join("\n")}
