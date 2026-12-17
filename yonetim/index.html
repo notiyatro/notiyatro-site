@@ -2134,5 +2134,28 @@ $("wl-msg").textContent=r.err?(r.err==="owner_only"?"Bu düzenleme yalnızca Ser
 $("wl-auto").addEventListener("change",async e=>{const r=await post({action:"learnAuto",on:e.target.checked});$("wl-msg").textContent=r.err?"Kaydedilemedi.":(e.target.checked?"Her gece otomatik güncellenecek.":"Otomatik güncelleme kapandı.")});
 })();
 
-})()</script></body>
+})()</script><style id="tk-css">#tk{margin:0 0 18px;background:#0d0d0d;color:#e8e6dc;border-radius:14px;overflow:hidden;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#tk .tkbar{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;user-select:none}
+#tk .tkb{flex:none;background:#E4452F;color:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-family:Gilroy,system-ui,sans-serif;font-size:12px;letter-spacing:.04em}
+#tk .tkm{flex:1;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#tk .tkm span{display:inline-block;padding-left:100%;animation:tkr var(--d,60s) linear infinite}#tk:hover .tkm span{animation-play-state:paused}
+@keyframes tkr{to{transform:translateX(-100%)}}
+#tk .tkt{flex:none;opacity:.75;font-family:Gilroy,system-ui,sans-serif;font-weight:700;font-size:12px}
+#tk pre{margin:0;padding:4px 16px 16px;white-space:pre-wrap;word-break:break-word;max-height:50vh;overflow:auto;border-top:1px solid rgba(255,255,255,.12)}
+#tk .ok{color:#7bd88f}@media (prefers-reduced-motion:reduce){#tk .tkm span{animation:none;padding-left:0}}</style>
+<script id="tk-js">(()=>{const ist=iso=>new Date(iso).toLocaleString("sv-SE",{timeZone:"Europe/Istanbul"});let rows=null,open=false;
+function mount(){const head=document.getElementById("a2head"),hv=document.getElementById("v-home");if(!head||!hv)return false;if(document.getElementById("tk"))return true;
+const el=document.createElement("div");el.id="tk";el.hidden=true;el.innerHTML='<div class="tkbar" role="button" tabindex="0" aria-expanded="false"><span class="tkb">BUGÜN</span><div class="tkm"><span>Yükleniyor…</span></div><span class="tkt">Tümü ▾</span></div><pre hidden></pre>';
+head.after(el);const bar=el.querySelector(".tkbar"),pre=el.querySelector("pre");
+const tog=()=>{open=!open;pre.hidden=!open;bar.setAttribute("aria-expanded",open);el.querySelector(".tkt").textContent=open?"Kapat ▴":"Tümü ▾"};
+bar.addEventListener("click",tog);bar.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}});
+const sync=()=>{el.hidden=hv.hidden;if(!hv.hidden)load()};new MutationObserver(sync).observe(hv,{attributes:true,attributeFilter:["hidden"]});sync();return true}
+async function load(){const el=document.getElementById("tk");if(!el)return;try{const tok=sessionStorage.getItem("no_adm")||localStorage.getItem("no_adm");const r=await fetch("/api/admin/changelog",{headers:{Authorization:"Bearer "+tok}});if(!r.ok)throw 0;rows=(await r.json()).rows||[]}catch(_){return}
+const today=ist(new Date().toISOString()).slice(0,10);let list=rows.filter(x=>ist(x.at).startsWith(today)),lbl="BUGÜN";
+if(!list.length){const last=rows[0]?ist(rows[0].at).slice(0,10):"";list=rows.filter(x=>ist(x.at).startsWith(last));lbl="SON GÜN · "+last.slice(8,10)+"."+last.slice(5,7)}
+const short=s=>{const t=s.split(/[;:(]/)[0].trim();return t.length>90?t.slice(0,88)+"…":t};
+el.querySelector(".tkb").textContent=lbl+" · "+list.length+" güncelleme";
+const sp=el.querySelector(".tkm span");sp.textContent=list.map(x=>ist(x.at).slice(11,16)+" ✓ "+short(x.s)).join("     •     ")||"Bugün henüz güncelleme yok";sp.style.setProperty("--d",Math.max(30,list.length*9)+"s");
+el.querySelector("pre").innerHTML=list.map(x=>'<span class="ok">['+ist(x.at).slice(11,16)+'] ✓</span> '+x.s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))).join("\n")}
+if(!mount()){const iv=setInterval(()=>{if(mount())clearInterval(iv)},400);setTimeout(()=>clearInterval(iv),20000)}setInterval(()=>{const hv=document.getElementById("v-home");if(hv&&!hv.hidden&&!document.hidden)load()},300000)})();</script></body>
 </html>
