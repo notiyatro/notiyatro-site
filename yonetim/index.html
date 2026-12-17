@@ -910,10 +910,12 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
         <button class="tab" role="tab" data-v="gifts" aria-selected="false">Hediyeler <span class="n" id="n-gifts"></span></button>
         <button class="tab" role="tab" data-v="cap" aria-selected="false">Programlar</button>
         <button class="tab" role="tab" data-v="src" aria-selected="false">Kaynak raporu</button>
+        <button class="tab" role="tab" data-v="log" aria-selected="false">Güncellemeler <span class="n" id="n-log"></span></button>
         <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
         <button class="tab" role="tab" data-v="subs" aria-selected="false">Bülten listesi <span class="n" id="n-subs"></span></button>
         <button class="tab" role="tab" data-v="abroad" aria-selected="false">Yurt dışı talepleri <span class="n" id="n-abroad"></span></button>
         <button class="tab" role="tab" data-v="rev" aria-selected="false">Yorumlar <span class="n" id="n-rev"></span></button>
+        <button class="tab" role="tab" data-v="evl" aria-selected="false">Değerlendirmeler <span class="n" id="n-evl"></span></button>
         <button class="tab" role="tab" data-v="wa" aria-selected="false">WhatsApp <span class="n" id="n-wa"></span></button>
         <button class="tab" role="tab" data-v="vis" aria-selected="false">Ziyaretçiler <span class="n" id="n-vis"></span></button>
         </div>
@@ -986,6 +988,19 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
         <div class="adm-bar"><button class="btn ghost" id="abcsv" type="button">Listeyi indir (CSV)</button><span id="abmsg" class="codemsg"></span></div>
         <div class="adm-stats" id="abstats"></div>
         <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Kişi</th><th>Hedef</th><th>Profil</th><th>Destek / bütçe</th><th>Durum ve not</th></tr></thead><tbody id="abrows"></tbody></table></div>
+      </div>
+      <div id="v-log" hidden>
+        <p class="caphelp">Web sitesinde yapılan tüm güncellemeler, gün ve saatiyle (İstanbul saati). Her yayında kendiliğinden güncellenir.</p>
+        <div class="adm-bar"><select id="logday"></select> <input id="logq" type="search" placeholder="Ara…" style="min-width:220px"></div>
+        <pre id="logbox" style="background:#0d0d0d;color:#e8e6dc;border-radius:14px;padding:18px 20px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:70vh;overflow:auto;margin:0"></pre>
+      </div>
+      <div id="v-evl" hidden>
+        <p class="caphelp">Program bittikten sonra “Formu gönder” ile o programın ödemesi tamamlanmış katılımcılarına kişiye özel değerlendirme formu bağlantısı e-postayla gider (aynı kişiye ikinci kez gitmez). Genel bağlantıyı WhatsApp grubunda da paylaşabilirsin: <b>notiyatro.com/degerlendirme/?p=PROGRAM-KODU</b>. Yorumunun paylaşılmasına izin verenlerin yorumu “Yorumlar” sekmesine onay bekleyen olarak düşer.</p>
+        <div class="adm-bar"><span id="evmsg" class="codemsg"></span></div>
+        <div class="tblw"><table class="adm"><thead><tr><th>Program</th><th>Katılımcı (ödendi)</th><th>Form gönderildi</th><th>Yanıt</th><th>Ort. puan (5)</th><th>NPS</th><th></th></tr></thead><tbody id="evsum"></tbody></table></div>
+        <h3 style="margin:26px 0 10px">Yanıtlar</h3>
+        <div class="adm-bar"><button class="btn ghost" id="evcsv" type="button">Yanıtları indir (CSV)</button></div>
+        <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Kişi</th><th>Program</th><th>Puanlar</th><th>En değerli / değişsin</th><th>Yorum ve izin</th></tr></thead><tbody id="evrows"></tbody></table></div>
       </div>
       <div id="v-rev" hidden>
         <p class="caphelp">Katılımcıların notiyatro.com/yorum/ sayfasından gönderdiği yorumlar. Hepsi yayın iznini işaretlemiş olarak gelir. Metni düzeltebilir (imla, yazım), “Onaylandı” yaptığında ana sayfada ve Oyunculuk Eğitimi sayfasında görünür (ad + soyadın baş harfi). “Öne çıkar” işaretliler önce gösterilir. Katılımcıya gönderilecek bağlantı: <b>notiyatro.com/yorum/</b></p>
@@ -1285,8 +1300,8 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    $('v-apps').hidden = t.dataset.v !== 'apps' && t.dataset.v !== 'bank'; if (t.dataset.v === 'apps' || t.dataset.v === 'bank') { APP_MODE = t.dataset.v; renderApps(); } $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs(); $('v-abroad').hidden = t.dataset.v !== 'abroad'; if (t.dataset.v === 'abroad') loadAbroad(); $('v-rev').hidden = t.dataset.v !== 'rev'; if (t.dataset.v === 'rev') loadRev();
-    $('v-src').hidden = t.dataset.v !== 'src'; if (t.dataset.v === 'src') loadSrc();
+    $('v-apps').hidden = t.dataset.v !== 'apps' && t.dataset.v !== 'bank'; if (t.dataset.v === 'apps' || t.dataset.v === 'bank') { APP_MODE = t.dataset.v; renderApps(); } $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs(); $('v-abroad').hidden = t.dataset.v !== 'abroad'; if (t.dataset.v === 'abroad') loadAbroad(); $('v-rev').hidden = t.dataset.v !== 'rev'; if (t.dataset.v === 'rev') loadRev(); $('v-evl').hidden = t.dataset.v !== 'evl'; if (t.dataset.v === 'evl') loadEvl();
+    $('v-src').hidden = t.dataset.v !== 'src'; $('v-log').hidden = t.dataset.v !== 'log'; if (t.dataset.v === 'log') loadLog(); if (t.dataset.v === 'src') loadSrc();
   }));
 
   // ---- WhatsApp gelen kutusu
@@ -1430,6 +1445,47 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
   $('srcdays').addEventListener('change', loadSrc); $('srcref').addEventListener('click', loadSrc);
   let CPROGS = [], CODES = [];
   const day = s => s ? s.split('-').reverse().join('.') : '';
+  let LOG = [];
+  const ist = iso => new Date(iso).toLocaleString('sv-SE', {timeZone: 'Europe/Istanbul'}).replace('T', ' ');
+  async function loadLog() {
+    if (!LOG.length) { const r = await api('/api/admin/changelog').catch(() => null); if (!r || !r.ok) { $('logbox').textContent = 'Yüklenemedi.'; return; } LOG = ((await r.json()).rows || []).map(x => ({...x, t: ist(x.at)})); 
+      const days = [...new Set(LOG.map(x => x.t.slice(0, 10)))]; const today = ist(new Date().toISOString()).slice(0, 10);
+      $('logday').innerHTML = '<option value="">Tüm günler</option>' + days.map(d => `<option value="${d}"${d === days[0] ? ' selected' : ''}>${d}${d === today ? ' (bugün)' : ''} · ${LOG.filter(x => x.t.startsWith(d)).length} güncelleme</option>`).join('');
+      $('n-log').textContent = LOG.filter(x => x.t.startsWith(today)).length || ''; }
+    const d = $('logday').value, q = $('logq').value.trim().toLocaleLowerCase('tr');
+    const rows = LOG.filter(x => (!d || x.t.startsWith(d)) && (!q || x.s.toLocaleLowerCase('tr').includes(q)));
+    let cur = '', out = [];
+    for (const x of rows) { const day = x.t.slice(0, 10); if (day !== cur) { cur = day; out.push((out.length ? '\n' : '') + '// ' + day); } out.push(`[${x.t.slice(11, 16)}] ✓ ${x.s}`); }
+    $('logbox').textContent = out.join('\n') || 'Kayıt yok.';
+  }
+  $('logday').addEventListener('change', loadLog); $('logq').addEventListener('input', loadLog);
+  let EVL = [];
+  async function loadEvl() {
+    const r = await api('/api/admin/evals').catch(() => null);
+    if (!r || !r.ok) { $('evsum').innerHTML = '<tr><td colspan="7">Yüklenemedi.</td></tr>'; return; }
+    const d = await r.json(); EVL = d.rows || [];
+    $('evsum').innerHTML = (d.summary || []).map(p => `<tr><td><b>${esc(p.program || p.programId)}</b><br><small>${esc(p.programId)}</small></td><td>${p.paid}</td><td>${p.sent}</td><td>${p.count}</td><td>${p.avg ?? '-'}</td><td>${p.nps ?? '-'}</td><td><button class="btn solid evsend" type="button" data-p="${esc(p.programId)}" data-n="${p.paid - p.sent}"${p.paid - p.sent > 0 ? '' : ' disabled'}>Formu gönder${p.paid - p.sent > 0 ? ' (' + (p.paid - p.sent) + ')' : ''}</button></td></tr>`).join('') || '<tr><td colspan="7">Ödemesi tamamlanmış katılımcısı olan program yok.</td></tr>';
+    const av = o => { const v = Object.values(o || {}); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '-'; };
+    const SH = {name: 'Adıyla paylaşılabilir', anon: 'İsimsiz paylaşılabilir', no: 'Paylaşılmasın'};
+    $('evrows').innerHTML = EVL.map(x => `<tr><td>${esc(dt(x.at))}</td><td><b>${esc(x.name)}</b><br><a href="mailto:${esc(x.email)}">${esc(x.email)}</a></td><td>${esc(x.program)}</td>
+      <td>Genel <b>${x.overall}</b>/5 · NPS <b>${x.nps}</b>/10<br>Eğitmen ${x.tutor}/5 · Değer ${x.value ?? '-'}/5<br><small>İçerik ort. ${av(x.agree)} · Eğitim ort. ${av(x.teach)} · Organizasyon ort. ${av(x.org)}</small></td>
+      <td><small>${esc(x.best || '-')}</small><br><small style="opacity:.7">${esc(x.change || '')}</small></td>
+      <td><small>${esc(x.testimonial || '-')}</small><br><b style="font-size:12px">${esc(SH[x.share] || '')}</b></td></tr>`).join('') || '<tr><td colspan="6">Henüz yanıt yok.</td></tr>';
+  }
+  $('evsum').addEventListener('click', async e => { const b = e.target.closest('.evsend'); if (!b) return;
+    if (!confirm(`${b.dataset.n} katılımcıya değerlendirme formu e-postası gönderilecek. Onaylıyor musun?`)) return;
+    b.disabled = true; $('evmsg').textContent = 'Gönderiliyor…';
+    const r = await api('/api/admin/evals', {method: 'POST', body: JSON.stringify({action: 'send', programId: b.dataset.p})}).catch(() => null);
+    const d = r && r.ok ? await r.json() : null;
+    $('evmsg').textContent = d ? `${d.sent} kişiye gönderildi${d.skipped ? ', ' + d.skipped + ' kişiye daha önce gönderilmişti' : ''}.` : (r && r.status === 403 ? 'Bu işlem yalnızca Serkan’ın hesabıyla yapılabilir.' : 'Gönderilemedi.');
+    loadEvl(); });
+  $('evcsv').addEventListener('click', () => {
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const head = ['Tarih', 'Program', 'Ad soyad', 'E-posta', 'Dolduran', 'Daha önce', 'Nereden', 'Genel', 'Beklenti', 'NPS', 'Eğitmen', 'Değer', 'İçerik', 'Eğitim', 'Organizasyon', 'En değerli', 'Değişsin', 'Organizasyon notu', 'Kurumlar', 'Alanlar', 'Formatlar', 'Yurt dışı', 'Yorum', 'Paylaşım', 'Bülten'];
+    const rows = EVL.map(x => [x.at, x.program, x.name, x.email, x.who, x.before, (x.heard || []).join(' '), x.overall, x.expect, x.nps, x.tutor, x.value, JSON.stringify(x.agree), JSON.stringify(x.teach), JSON.stringify(x.org), x.best, x.change, x.orgnote, (x.inst || []).join(' '), (x.area || []).join(' '), (x.format || []).join(' '), x.abroad, x.testimonial, x.share, x.news ? 'evet' : ''].map(q).join(','));
+    const blob = new Blob(['\ufeff' + [head.map(q).join(','), ...rows].join('\n')], {type: 'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'degerlendirmeler.csv'; a.click();
+  });
   let REV = [];
   async function loadRev() {
     const r = await api('/api/admin/reviews').catch(() => null);
@@ -1734,7 +1790,7 @@ fetch("/api/admin/session",{method:"POST",headers:{Authorization:"Bearer "+t}}).
 let was=P.hidden;new MutationObserver(()=>{if(was&&!P.hidden)renew();was=P.hidden;if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(P,{attributes:true,attributeFilter:["hidden"]});
 new MutationObserver(()=>{if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(L,{attributes:true,attributeFilter:["hidden"]});
 if(!P.hidden)renew();const o=$("out");o&&o.addEventListener("click",drop)})()</script><script id="a2-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P)return;
-const ICON={kat:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 11l2 2 4-4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',rev:'<path d="M4 5h16v11H9l-5 4z"/>',abroad:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',src:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/>',inv:'<path d="M6 2h9l3 3v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',exp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16" stroke-dasharray="2 2"/>'};
+const ICON={kat:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 11l2 2 4-4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',log:'<path d="M4 6h16M4 12h10M4 18h13"/>',evl:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',rev:'<path d="M4 5h16v11H9l-5 4z"/>',abroad:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',src:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/>',inv:'<path d="M6 2h9l3 3v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',exp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16" stroke-dasharray="2 2"/>'};
 const META={home:["Özet","Bugün ne yapman gerektiği, gelen para, programların doluluğu ve sitedeki hareket tek bakışta."],
 apps:["Başvurular","Sitedeki başvuru formundan gelenler. Her kartta kişinin hangi aşamada olduğu görünür: Başvuru → Onay → Ödeme."],
 orders:["Kartlı ödemeler","Sitede kartla yapılan atölye, kamp ve ürün ödemeleri; Tosla linkiyle alınanlar da burada."],
@@ -1744,6 +1800,8 @@ cap:["Programlar","Her programın fiyatı, Birlikte Gel fiyatı, taksiti, konten
 src:["Kaynak raporu","Başvuruların hangi kanaldan geldiği: Google reklamı, Google arama, Instagram, WhatsApp… Kaçı onaylandı, kaçı ödedi, ne kadar ciro getirdi."],
 codes:["İndirim kodları","Kişiye özel ya da genel indirim kodları ve kullanım durumları."],
 subs:["Bülten listesi","E-bültene kaydolanlar."],
+log:["Güncellemeler","Sitede yapılan tüm değişiklikler, gün ve saatiyle."],
+evl:["Değerlendirmeler","Program sonrası değerlendirme formları: gönder, sonuçları gör."],
 rev:["Yorumlar","Katılımcı yorumları: düzelt, onayla, sitede yayınla."],
 abroad:["Yurt dışı talepleri","Yurt dışı eğitim sayfasındaki ücretsiz ön değerlendirme formundan gelenler; kimin arandığını buradan takip et."],
 wa:["WhatsApp","Gelen WhatsApp mesajları ve otomatik asistanın konuşmaları."],
@@ -1751,7 +1809,7 @@ kat:["Katılımcı listeleri","Atölye ve kamp başına tam katılımcı listesi
 inv:["Faturalar","Kesilen e-Arşiv / e-Fatura kayıtları ve faturası henüz kesilmemiş ödemeler. Fatura kes ile fatura eLogo üzerinden kesilir ve buraya kendiliğinden işlenir; portaldan kestiklerini Fatura ekle ile işle."],
 tix:["Bilet paylaşımları","WhatsApp'tan gelen ücretsiz bilet paylaşımları. Asistan etkinliği bilet sitelerinde doğrular, kanal metnini hazırlar; paylaşan kişi 'bitti' yazınca işaretlenir."],
 vis:["Ziyaretçiler","Siteye kimin, nereden geldiği ve başvuru hunisi. Çerezsiz sayım, kişisel veri tutulmaz."]};
-const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts","inv","exp"]],["Programlar",["cap","kat","codes"]],["İletişim",["wa","tix","subs","abroad","rev"]],["Analiz",["vis","src"]]];
+const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts","inv","exp"]],["Programlar",["cap","kat","codes"]],["İletişim",["wa","tix","subs","abroad","rev","evl"]],["Analiz",["vis","src","log"]]];
 // Giriş ekranı: başlık ve "Beni hatırla"
 {const h=document.querySelector("main h1");if(h)h.textContent="Yönetim paneline giriş";const L=$("login"),btn=L&&L.querySelector("button[type=submit]");
 if(L&&btn&&!$("rem")){let on=true;try{on=localStorage.getItem("no_adm_rem")!=="0"}catch(_){}btn.insertAdjacentHTML("beforebegin",'<label class="rem"><input type="checkbox" id="rem"'+(on?" checked":"")+'> Beni hatırla <span style="font-weight:500;color:#888">(30 gün)</span></label>');

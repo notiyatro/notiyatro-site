@@ -16,7 +16,7 @@ export default async (req) => {
     const { blobs } = await reviews().list();
     const rows = (await Promise.all(blobs.map(({ key }) => reviews().get(key, { type: 'json' })))).filter((r) => r && r.status === 'onaylandı' && r.publish)
       .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.at).localeCompare(String(a.at)))
-      .map((r) => ({ id: r.id, name: shortName(r.name), program: r.program, text: r.text, city: r.city || '' }));
+      .map((r) => ({ id: r.id, name: r.anon ? '' : shortName(r.name), program: r.program, text: r.text, city: r.city || '' }));
     return json(200, { rows }, { 'Cache-Control': 'public, max-age=120' });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
