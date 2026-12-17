@@ -31,11 +31,11 @@ const pick = (k, v) => (L[k][v] ? v : '');
 const MAIL = {
   tr: { s: 'Ön değerlendirme talebini aldık · Yurt dışında oyunculuk eğitimi', hi: (n) => `Merhaba ${n},`, p1: 'Yurt dışında oyunculuk eğitimi için ücretsiz ön değerlendirme talebini aldık, teşekkürler.', nx: 'Sonra ne olacak?',
     steps: ['Kısa süre içinde e-posta ya da WhatsApp üzerinden sana ulaşacağız.', '30–45 dakikalık ücretsiz bir görüşme yapacağız: hedefin, deneyimin, dil seviyen ve bütçen.', 'Görüşmeden sonra sana özel yol haritasını ve yazılı teklifi göndereceğiz.'],
-    tip: 'Hazırladığın bir monolog ya da self-tape varsa görüşmeye getirebilirsin.', sum: 'Gönderdiğin bilgiler', btn: 'Yurt dışı eğitim sayfası', sign: 'Görüşmek üzere,<br><br>Lara Berktaş<br>Participant Relations',
+    tip: 'Hazırladığın bir monolog ya da self-tape varsa görüşmeye getirebilirsin.', sum: 'Gönderdiğin bilgiler', btn: 'Yurt dışı eğitim sayfası', sign: 'Görüşmek üzere,<br>NO Tiyatro',
     k: { pk: 'Paket', goal: 'Eğitim', co: 'Ülke', when: 'Başlangıç' } },
   en: { s: 'We received your request · Study acting abroad', hi: (n) => `Hello ${n},`, p1: 'Thank you, we have received your request for a free initial assessment about studying acting abroad.', nx: 'What happens next?',
     steps: ['We will contact you soon by email or WhatsApp.', 'We will have a free 30–45 minute meeting about your goal, experience, language level and budget.', 'After the meeting we will send your personal roadmap and a written quote.'],
-    tip: 'If you have a monologue or self-tape ready, feel free to bring it along.', sum: 'What you sent us', btn: 'Study abroad page', sign: 'See you soon,<br><br>Lara Berktaş<br>Participant Relations',
+    tip: 'If you have a monologue or self-tape ready, feel free to bring it along.', sum: 'What you sent us', btn: 'Study abroad page', sign: 'See you soon,<br>NO Tiyatro',
     k: { pk: 'Package', goal: 'Programme', co: 'Country', when: 'Start' } },
 };
 const EN = { pk: { discover: 'Discover', prepare: 'Prepare', journey: 'Journey', full: 'Full process', unsure: 'Not sure yet' }, goal: { ba: 'BA', ma: 'MA / MFA', short: 'Summer school / short programme', unsure: 'Not sure yet' },
