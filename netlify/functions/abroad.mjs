@@ -29,13 +29,37 @@ export const ABROAD_LABELS = L;
 const pick = (k, v) => (L[k][v] ? v : '');
 
 const MAIL = {
-  tr: (n) => ({ s: 'Ön değerlendirme talebini aldık · Yurt dışında oyunculuk eğitimi', p: [`Merhaba ${n},`, 'Yurt dışında oyunculuk eğitimi için ücretsiz ön değerlendirme talebini aldık, teşekkürler.', 'Kısa süre içinde e-posta ya da WhatsApp üzerinden sana ulaşıp 30–45 dakikalık görüşme için bir zaman belirleyeceğiz. Görüşmede hedefini, deneyimini, dil seviyeni ve bütçeni konuşacağız; istersen hazırladığın bir monolog ya da self-tape varsa onu da getirebilirsin.', 'Görüşmek üzere,<br><br>Lara Berktaş<br>Participant Relations'] }),
-  en: (n) => ({ s: 'We received your request · Study acting abroad', p: [`Hello ${n},`, 'Thank you, we have received your request for a free initial assessment about studying acting abroad.', 'We will contact you soon by email or WhatsApp to arrange a 30–45 minute meeting. We will talk about your goal, experience, language level and budget; if you have a monologue or self-tape ready, feel free to bring it along.', 'See you soon,<br><br>Lara Berktaş<br>Participant Relations'] }),
+  tr: { s: 'Ön değerlendirme talebini aldık · Yurt dışında oyunculuk eğitimi', hi: (n) => `Merhaba ${n},`, p1: 'Yurt dışında oyunculuk eğitimi için ücretsiz ön değerlendirme talebini aldık, teşekkürler.', nx: 'Sonra ne olacak?',
+    steps: ['Kısa süre içinde e-posta ya da WhatsApp üzerinden sana ulaşacağız.', '30–45 dakikalık ücretsiz bir görüşme yapacağız: hedefin, deneyimin, dil seviyen ve bütçen.', 'Görüşmeden sonra sana özel yol haritasını ve yazılı teklifi göndereceğiz.'],
+    tip: 'Hazırladığın bir monolog ya da self-tape varsa görüşmeye getirebilirsin.', sum: 'Gönderdiğin bilgiler', btn: 'Yurt dışı eğitim sayfası', sign: 'Görüşmek üzere,<br><br>Lara Berktaş<br>Participant Relations',
+    k: { pk: 'Paket', goal: 'Eğitim', co: 'Ülke', when: 'Başlangıç' } },
+  en: { s: 'We received your request · Study acting abroad', hi: (n) => `Hello ${n},`, p1: 'Thank you, we have received your request for a free initial assessment about studying acting abroad.', nx: 'What happens next?',
+    steps: ['We will contact you soon by email or WhatsApp.', 'We will have a free 30–45 minute meeting about your goal, experience, language level and budget.', 'After the meeting we will send your personal roadmap and a written quote.'],
+    tip: 'If you have a monologue or self-tape ready, feel free to bring it along.', sum: 'What you sent us', btn: 'Study abroad page', sign: 'See you soon,<br><br>Lara Berktaş<br>Participant Relations',
+    k: { pk: 'Package', goal: 'Programme', co: 'Country', when: 'Start' } },
 };
-const page = (lang, origin) => `<!doctype html><html lang="${lang}"><body style="margin:0;background:#f4f2ea;font-family:Helvetica,Arial,sans-serif;color:#111"><table width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#fff;border-radius:16px;overflow:hidden">
-<tr><td style="background:#000;padding:22px 28px"><img src="${origin}/img/mail-logo.png" width="150" alt="NO Tiyatro" style="display:block;border:0;width:150px;height:auto"></td></tr>
-<tr><td style="padding:30px 28px;font-size:16px;line-height:1.6">__BODY__</td></tr>
-<tr><td style="padding:18px 28px;border-top:1px solid #eee;font-size:13px;color:#666"><b style="color:#111">NO Tiyatro</b> · hello@notiyatro.com</td></tr></table></td></tr></table></body></html>`;
+const EN = { pk: { discover: 'Discover', prepare: 'Prepare', journey: 'Journey', full: 'Full process', unsure: 'Not sure yet' }, goal: { ba: 'BA', ma: 'MA / MFA', short: 'Summer school / short programme', unsure: 'Not sure yet' },
+  co: { uk: 'UK', de: 'Germany', fr: 'France', undecided: 'Not decided' }, when: { y1: 'Within 1 year', y2: 'In 1–2 years', y3: 'In more than 2 years', unsure: 'Not sure' } };
+function confirmHtml(f, origin) {
+  const tr = f.lang === 'tr', T = tr ? MAIL.tr : MAIL.en, lab = (k, v) => (tr ? L[k][v] : EN[k][v]) || '';
+  const rows = [['pk', lab('pk', f.pk)], ['goal', lab('goal', f.goal)], ['co', f.co.map((x) => lab('co', x)).join(', ')], ['when', lab('when', f.when)]].filter(([, v]) => v);
+  const page = `${origin}${tr ? '/yurt-disi-egitim/' : `/${f.lang === 'tr' ? 'en' : f.lang}/study-abroad/`}`;
+  const body = `<p style="margin:0 0 14px">${T.hi(esc(f.name.split(/\s+/)[0]))}</p><p style="margin:0 0 20px">${T.p1}</p>
+<p style="margin:0 0 10px;font-weight:700;font-size:17px">${T.nx}</p>
+<table cellpadding="0" cellspacing="0" style="margin:0 0 18px">${T.steps.map((x, i) => `<tr><td valign="top" style="padding:0 12px 10px 0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:${i === 2 ? '#E4452F' : '#000'};color:#fff;font-weight:700;font-size:14px">${i + 1}</span></td><td style="padding:2px 0 10px">${x}</td></tr>`).join('')}</table>
+<p style="margin:0 0 20px;background:#f4f2ea;border-radius:12px;padding:12px 14px;font-size:15px">${T.tip}</p>
+${rows.length ? `<p style="margin:0 0 8px;font-weight:700;font-size:14px;color:#666;text-transform:uppercase;letter-spacing:.04em">${T.sum}</p><table cellpadding="0" cellspacing="0" style="margin:0 0 22px;font-size:15px">${rows.map(([k, v]) => `<tr><td style="padding:3px 16px 3px 0;color:#777">${T.k[k]}</td><td style="padding:3px 0"><b>${esc(v)}</b></td></tr>`).join('')}</table>` : ''}
+<p style="margin:0 0 24px"><a href="${page}" style="display:inline-block;background:#000;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px">${T.btn}</a></p>
+<p style="margin:0">${T.sign}</p>`;
+  const text = [T.hi(f.name.split(/\s+/)[0]), T.p1, T.nx, ...T.steps.map((x, i) => `${i + 1}. ${x}`), T.tip, page, T.sign.replace(/<br>/g, '\n')].join('\n\n');
+  return { subject: T.s, html: wrap(tr ? 'tr' : 'en', body, origin), text };
+}
+const wrap = (lang, body, origin) => `<!doctype html><html lang="${lang}"><body style="margin:0;background:#f4f2ea;font-family:Helvetica,Arial,sans-serif;color:#111"><table width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden">
+<tr><td style="background:#000;padding:22px 28px"><img src="${origin}/img/mail-logo.png" width="170" alt="NO Tiyatro" style="display:block;border:0;width:170px;height:auto"></td></tr>
+<tr><td style="background:#E4452F;color:#fff;padding:14px 28px;font-weight:700;font-size:14px;letter-spacing:.04em">${lang === 'tr' ? 'YURT DIŞI EĞİTİM · ÜCRETSİZ ÖN DEĞERLENDİRME' : 'STUDY ABROAD · FREE INITIAL ASSESSMENT'}</td></tr>
+<tr><td style="padding:28px;font-size:16px;line-height:1.6">${body}</td></tr>
+<tr><td style="padding:18px 28px;border-top:1px solid #eee;font-size:13px;color:#666"><b style="color:#111">NO Tiyatro</b> · Özel Sanat Kulübü<br>hello@notiyatro.com · notiyatro.com<br>Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, İstanbul</td></tr></table></td></tr></table></body></html>`;
+export { confirmHtml };
 
 export default async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'method' });
@@ -65,9 +89,8 @@ export default async (req) => {
     text: `${f.name} <${f.email}>\n${rows.map((r) => r.join(': ')).join('\n')}\n\n${f.msg}\n\n${id} · ${at}`,
     html: `<p><b>${esc(f.name)}</b> &lt;${esc(f.email)}&gt;</p><table cellpadding="4" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="color:#777">${k}</td><td><b>${esc(v)}</b></td></tr>`).join('')}</table>${f.msg ? `<p style="white-space:pre-wrap">${esc(f.msg)}</p>` : ''}<p style="color:#777;font-size:12px">${id} · ${at} · “Yanıtla” dediğinizde e-posta doğrudan kişiye gider. Kişiye alındı e-postası gönderildi. Tüm talepler: notiyatro.com/yonetim → İletişim → Yurt dışı talepleri.</p>`,
   }).catch(() => false);
-  const T = (f.lang === 'tr' ? MAIL.tr : MAIL.en)(esc(f.name.split(/\s+/)[0]));
-  const body = T.p.map((x) => `<p style="margin:0 0 14px">${x}</p>`).join('');
-  await sendMail(f.email, { subject: T.s, html: page(f.lang === 'tr' ? 'tr' : 'en', origin).replace('__BODY__', body), text: T.p.join('\n\n').replace(/<br>/g, '\n') }).catch(() => false);
+  const cm = confirmHtml(f, origin);
+  await sendMail(f.email, cm).catch(() => false);
   return ok ? json(200, { ok: true }) : json(502, { error: 'mail' });
 };
 export const config = { path: '/api/abroad' };
