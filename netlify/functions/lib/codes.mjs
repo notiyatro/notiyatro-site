@@ -38,6 +38,14 @@ export async function evaluate(raw, program, email, phone, name) {
   }
   if (c.onePerPerson && email && (c.usedBy || []).includes(String(email).toLowerCase())) return { ok: false, reason: 'used_by_you' };
   const price = program.price;
+  // Üyelik kartı (Premium/Stage Pass) kodu: kapsadığı programlarda ücretin tamamı düşer (0 TL, kart gerekmez).
+  // Kapsam: passTypes (ör. tüm atölyeler) + passPrograms (ör. tek bir kış kampı). Her program kişi başı bir kez.
+  if (c.type === 'pass') {
+    const okProg = (c.passTypes || []).includes(program.type || 'atolye') || (c.passPrograms || []).includes(program.id);
+    if (!okProg || program.isPair) return { ok: false, reason: 'program' };
+    if ((c.passUsed || []).includes(program.id)) return { ok: false, reason: 'used_by_you' };
+    return { ok: true, code, discount: r2(price), total: 0, pass: true, label: c.passLabel || 'Üyelik kartı' };
+  }
   // Hediye çeki: bakiyesi kadar düşer; programın tamamını karşılayabilir (toplam 0 TL olabilir).
   if (c.type === 'gift') {
     const bal = available(c);
@@ -92,10 +100,11 @@ export async function releaseGift(raw, orderId) {
 
 // Ödeme tamamlandığında (kart) ya da havale bildiriminde kullanım sayısını artırır.
 // Hediye çekinde kullanılan tutar (amount) bakiyeden düşülür ve varsa o siparişin ayırması kaldırılır.
-export async function markUsed(raw, email, amount, orderId) {
+export async function markUsed(raw, email, amount, orderId, programId) {
   const code = norm(raw); if (!code) return;
   await update(code, (c) => {
     const n = { ...c, uses: (c.uses || 0) + 1, lastUsedAt: new Date().toISOString() };
+    if (c.type === 'pass' && programId) n.passUsed = [...new Set([...(c.passUsed || []), programId])];
     if (c.type === 'gift') { n.balance = Math.max(0, r2((Number(c.balance) || 0) - (Number(amount) || 0))); n.holds = liveHolds(c, orderId); }
     if (email) n.usedBy = [...new Set([...(c.usedBy || []), String(email).toLowerCase()])].slice(-2000);
     return n;

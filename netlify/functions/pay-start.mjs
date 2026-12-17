@@ -118,13 +118,13 @@ export default async (req) => {
   });
 
   // Hediye çeki fiyatın tamamını karşılıyorsa kart gerekmez: kayıt doğrudan "ödendi" olur.
-  if (total === 0 && disc && disc.gift) {
+  if (total === 0 && disc && (disc.gift || disc.pass)) {
     const orderId = `NG${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-    if (!(await holdGift(disc.code, orderId, disc.discount))) return json(400, { error: 'code', reason: 'used_up' });
-    const o = record(orderId, { installment: 1, instRate: 0, status: 'paid', paidBy: 'gift', updatedAt: new Date().toISOString() });
+    if (disc.gift && !(await holdGift(disc.code, orderId, disc.discount))) return json(400, { error: 'code', reason: 'used_up' });
+    const o = record(orderId, { installment: 1, instRate: 0, status: 'paid', paidBy: disc.pass ? 'pass' : 'gift', updatedAt: new Date().toISOString() });
     await orders().setJSON(orderId, o);
-    await logEvidence('order_acceptance', orderId, { appId: o.appId, programId: o.programId, program: o.program, name, email, phone, minor, guardian, consent, acceptance, amount: 0, paidBy: 'gift', pair: wantPair, partner }, req);
-    await afterPaid(o).catch((e) => console.error('afterPaid gift', orderId, e));
+    await logEvidence('order_acceptance', orderId, { appId: o.appId, programId: o.programId, program: o.program, name, email, phone, minor, guardian, consent, acceptance, amount: 0, paidBy: o.paidBy, pair: wantPair, partner }, req);
+    await afterPaid(o).catch((e) => console.error('afterPaid free', orderId, e));
     const path = lang === 'en' ? '/en/payment/result/' : '/odeme/sonuc/';
     return json(200, { orderId, free: true, redirect: `${path}?${new URLSearchParams({ status: 'ok', order: orderId, p: program.id })}` });
   }

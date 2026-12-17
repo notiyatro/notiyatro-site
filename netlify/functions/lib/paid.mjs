@@ -16,7 +16,7 @@ export async function afterPaid(order) {
   await logEvidence('payment', order.orderId, { appId: order.appId || null, programId: order.programId, program: order.program, name: order.name, email: order.email, amount: order.amount, installment: order.installment, paidBy: order.paidBy || 'card', bankCode: order.bankCode || null, mdStatus: order.mdStatus || null, acceptance: order.acceptance || null, consent: order.consent || null });
   const orderId = order.orderId;
   if (order.programId === 'isc-winter-2027') await addIscPerk(order, order.partner).catch((e) => console.error('isc perk', e));
-  if (order.code) await markUsed(order.code, order.email, order.discount, order.orderId).catch((e) => console.error('code use', e));
+  if (order.code) await markUsed(order.code, order.email, order.discount, order.orderId, order.programId).catch((e) => console.error('code use', e));
   if (order.type === 'uyelik') {
     await sendMail(order.email, memberMail(order)).catch((e) => console.error('member mail', e));
     await sendMail(ADMIN(), memberAdminMail(order)).catch((e) => console.error('member admin mail', e));

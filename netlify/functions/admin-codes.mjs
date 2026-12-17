@@ -29,6 +29,15 @@ export default async (req) => {
           note: clean(b.note, 120) || 'Hediye çeki (panel)', gift: { orderId: null, buyer: 'NO Tiyatro', to: clean(b.to, 100), toEmail: clean(b.toEmail, 120) }, createdAt: new Date().toISOString() });
         return json(200, { ok: true });
       }
+      if (b.type === 'pass') {
+        // Üyelik kartı kodu: kapsadığı programlarda ücretsiz katılım (0 TL)
+        const ids0 = new Set(data.programs.map((p) => p.id));
+        await s.setJSON(code, { ...(old || { uses: 0, usedBy: [], passUsed: [], createdAt: new Date().toISOString() }), code, type: 'pass', value: 100,
+          passTypes: (Array.isArray(b.passTypes) ? b.passTypes : []).filter((x) => ['atolye', 'kamp'].includes(x)),
+          passPrograms: (Array.isArray(b.passPrograms) ? b.passPrograms : []).filter((x) => ids0.has(x)), passLabel: clean(b.passLabel, 60) || 'Üyelik kartı',
+          programs: [], types: [], from: day(b.from), until: day(b.until), maxUses: 0, onePerPerson: false, active: b.active !== false, note: clean(b.note, 120), allow: parseList(b.allow) });
+        return json(200, { ok: true });
+      }
       const type = b.type === 'amount' ? 'amount' : 'percent';
       const value = Number(b.value);
       if (!(value > 0) || (type === 'percent' && value > 99)) return json(400, { error: 'value' });
