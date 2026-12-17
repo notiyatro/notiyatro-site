@@ -913,6 +913,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
         <button class="tab" role="tab" data-v="codes" aria-selected="false">İndirim kodları</button>
         <button class="tab" role="tab" data-v="subs" aria-selected="false">Bülten listesi <span class="n" id="n-subs"></span></button>
         <button class="tab" role="tab" data-v="abroad" aria-selected="false">Yurt dışı talepleri <span class="n" id="n-abroad"></span></button>
+        <button class="tab" role="tab" data-v="rev" aria-selected="false">Yorumlar <span class="n" id="n-rev"></span></button>
         <button class="tab" role="tab" data-v="wa" aria-selected="false">WhatsApp <span class="n" id="n-wa"></span></button>
         <button class="tab" role="tab" data-v="vis" aria-selected="false">Ziyaretçiler <span class="n" id="n-vis"></span></button>
         </div>
@@ -985,6 +986,11 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
         <div class="adm-bar"><button class="btn ghost" id="abcsv" type="button">Listeyi indir (CSV)</button><span id="abmsg" class="codemsg"></span></div>
         <div class="adm-stats" id="abstats"></div>
         <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Kişi</th><th>Hedef</th><th>Profil</th><th>Destek / bütçe</th><th>Durum ve not</th></tr></thead><tbody id="abrows"></tbody></table></div>
+      </div>
+      <div id="v-rev" hidden>
+        <p class="caphelp">Katılımcıların notiyatro.com/yorum/ sayfasından gönderdiği yorumlar. Hepsi yayın iznini işaretlemiş olarak gelir. Metni düzeltebilir (imla, yazım), “Onaylandı” yaptığında ana sayfada ve Oyunculuk Eğitimi sayfasında görünür (ad + soyadın baş harfi). “Öne çıkar” işaretliler önce gösterilir. Katılımcıya gönderilecek bağlantı: <b>notiyatro.com/yorum/</b></p>
+        <div class="adm-bar"><span id="rvmsg" class="codemsg"></span></div>
+        <div class="tblw"><table class="adm"><thead><tr><th>Tarih</th><th>Kişi</th><th>Program</th><th style="min-width:340px">Yorum (düzenlenebilir)</th><th>Durum</th></tr></thead><tbody id="rvrows"></tbody></table></div>
       </div>
       <div id="v-orders" hidden>
         <div class="adm-stats" id="stats"></div>
@@ -1279,7 +1285,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
   });
   document.querySelectorAll('.adm-tabs .tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.adm-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
-    $('v-apps').hidden = t.dataset.v !== 'apps' && t.dataset.v !== 'bank'; if (t.dataset.v === 'apps' || t.dataset.v === 'bank') { APP_MODE = t.dataset.v; renderApps(); } $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs(); $('v-abroad').hidden = t.dataset.v !== 'abroad'; if (t.dataset.v === 'abroad') loadAbroad();
+    $('v-apps').hidden = t.dataset.v !== 'apps' && t.dataset.v !== 'bank'; if (t.dataset.v === 'apps' || t.dataset.v === 'bank') { APP_MODE = t.dataset.v; renderApps(); } $('v-orders').hidden = t.dataset.v !== 'orders' && t.dataset.v !== 'gifts'; if (t.dataset.v === 'orders' || t.dataset.v === 'gifts') { ORD_MODE = t.dataset.v; renderOrders(); } $('v-cap').hidden = t.dataset.v !== 'cap'; $('v-codes').hidden = t.dataset.v !== 'codes'; $('v-subs').hidden = t.dataset.v !== 'subs'; $('v-wa').hidden = t.dataset.v !== 'wa'; WA_ON = t.dataset.v === 'wa'; if (WA_ON) loadWa(); if (t.dataset.v === 'cap') loadCap(); if (t.dataset.v === 'codes') loadCodes(); if (t.dataset.v === 'subs') loadSubs(); $('v-abroad').hidden = t.dataset.v !== 'abroad'; if (t.dataset.v === 'abroad') loadAbroad(); $('v-rev').hidden = t.dataset.v !== 'rev'; if (t.dataset.v === 'rev') loadRev();
     $('v-src').hidden = t.dataset.v !== 'src'; if (t.dataset.v === 'src') loadSrc();
   }));
 
@@ -1424,6 +1430,27 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
   $('srcdays').addEventListener('change', loadSrc); $('srcref').addEventListener('click', loadSrc);
   let CPROGS = [], CODES = [];
   const day = s => s ? s.split('-').reverse().join('.') : '';
+  let REV = [];
+  async function loadRev() {
+    const r = await api('/api/admin/reviews').catch(() => null);
+    if (!r || !r.ok) { $('rvrows').innerHTML = '<tr><td colspan="5">Yüklenemedi.</td></tr>'; return; }
+    const d = await r.json(); REV = d.rows || []; $('n-rev').textContent = REV.filter(x => x.status === 'bekliyor').length || '';
+    $('rvrows').innerHTML = REV.map(x => `<tr data-id="${esc(x.id)}"><td>${esc(dt(x.at))}<br><small>${esc((x.lang || '').toUpperCase())}</small></td>
+      <td><b>${esc(x.name)}</b>${x.email ? '<br><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>' : ''}${x.city ? '<br>' + esc(x.city) : ''}</td>
+      <td><input class="rvprog" type="text" value="${esc(x.program)}" style="width:100%"></td>
+      <td><textarea class="rvtext" rows="5" style="width:100%">${esc(x.text)}</textarea>${x.original && x.original !== x.text ? '<details><summary><small>Orijinal metin</small></summary><small>' + esc(x.original) + '</small></details>' : ''}<button class="btn ghost rvsave" type="button" style="margin-top:6px">Metni kaydet</button></td>
+      <td><select class="rvst">${(d.statuses || []).map(s => `<option${s === x.status ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select><label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" class="rvfeat"${x.featured ? ' checked' : ''}> Öne çıkar</label></td></tr>`).join('') || '<tr><td colspan="5">Henüz yorum yok.</td></tr>';
+  }
+  async function rvSave(tr, body) {
+    const r = await api('/api/admin/reviews', {method: 'POST', body: JSON.stringify({id: tr.dataset.id, ...body})}).catch(() => null);
+    $('rvmsg').textContent = r && r.ok ? 'Kaydedildi.' : (r && r.status === 403 ? 'Bu işlem yalnızca Serkan’ın hesabıyla yapılabilir.' : 'Kaydedilemedi.');
+    if (r && r.ok) { const x = REV.find(y => y.id === tr.dataset.id); if (x) Object.assign(x, body); $('n-rev').textContent = REV.filter(x => x.status === 'bekliyor').length || ''; }
+  }
+  $('rvrows').addEventListener('change', e => { const tr = e.target.closest('tr'); if (!tr) return;
+    if (e.target.classList.contains('rvst')) rvSave(tr, {status: e.target.value});
+    if (e.target.classList.contains('rvfeat')) rvSave(tr, {featured: e.target.checked});
+    if (e.target.classList.contains('rvprog')) rvSave(tr, {program: e.target.value}); });
+  $('rvrows').addEventListener('click', e => { if (!e.target.classList.contains('rvsave')) return; const tr = e.target.closest('tr'); rvSave(tr, {text: tr.querySelector('.rvtext').value}); });
   let ABR = [], ABS = [];
   async function loadAbroad() {
     const r = await api('/api/admin/abroad').catch(() => null);
@@ -1707,7 +1734,7 @@ fetch("/api/admin/session",{method:"POST",headers:{Authorization:"Bearer "+t}}).
 let was=P.hidden;new MutationObserver(()=>{if(was&&!P.hidden)renew();was=P.hidden;if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(P,{attributes:true,attributeFilter:["hidden"]});
 new MutationObserver(()=>{if(!L.hidden){let t="";try{t=sessionStorage.getItem("no_adm")||""}catch(_){}if(!t)drop()}}).observe(L,{attributes:true,attributeFilter:["hidden"]});
 if(!P.hidden)renew();const o=$("out");o&&o.addEventListener("click",drop)})()</script><script id="a2-js">(()=>{const $=i=>document.getElementById(i),P=$("panel"),L=$("login");if(!P)return;
-const ICON={kat:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 11l2 2 4-4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',abroad:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',src:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/>',inv:'<path d="M6 2h9l3 3v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',exp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16" stroke-dasharray="2 2"/>'};
+const ICON={kat:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 11l2 2 4-4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',apps:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/>',orders:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',gifts:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 1 6-1-4-3-6 1"/>',cap:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 1 0 0-6M21 20c0-3-2-5-4-5.5"/>',codes:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',subs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',rev:'<path d="M4 5h16v11H9l-5 4z"/>',abroad:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/>',vis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',src:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/>',inv:'<path d="M6 2h9l3 3v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',exp:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16" stroke-dasharray="2 2"/>'};
 const META={home:["Özet","Bugün ne yapman gerektiği, gelen para, programların doluluğu ve sitedeki hareket tek bakışta."],
 apps:["Başvurular","Sitedeki başvuru formundan gelenler. Her kartta kişinin hangi aşamada olduğu görünür: Başvuru → Onay → Ödeme."],
 orders:["Kartlı ödemeler","Sitede kartla yapılan atölye, kamp ve ürün ödemeleri; Tosla linkiyle alınanlar da burada."],
@@ -1717,13 +1744,14 @@ cap:["Programlar","Her programın fiyatı, Birlikte Gel fiyatı, taksiti, konten
 src:["Kaynak raporu","Başvuruların hangi kanaldan geldiği: Google reklamı, Google arama, Instagram, WhatsApp… Kaçı onaylandı, kaçı ödedi, ne kadar ciro getirdi."],
 codes:["İndirim kodları","Kişiye özel ya da genel indirim kodları ve kullanım durumları."],
 subs:["Bülten listesi","E-bültene kaydolanlar."],
+rev:["Yorumlar","Katılımcı yorumları: düzelt, onayla, sitede yayınla."],
 abroad:["Yurt dışı talepleri","Yurt dışı eğitim sayfasındaki ücretsiz ön değerlendirme formundan gelenler; kimin arandığını buradan takip et."],
 wa:["WhatsApp","Gelen WhatsApp mesajları ve otomatik asistanın konuşmaları."],
 kat:["Katılımcı listeleri","Atölye ve kamp başına tam katılımcı listesi: gün gün kimin geldiği ve sertifika alıp almadığı."], exp:["Gelirler-Giderler","Program başına gelir, gider ve kâr. Gelir faturaları, eğitmen ücreti, otel, mekân gibi giderler ve site dışı gelirler; kâr kendiliğinden hesaplanır."],
 inv:["Faturalar","Kesilen e-Arşiv / e-Fatura kayıtları ve faturası henüz kesilmemiş ödemeler. Fatura kes ile fatura eLogo üzerinden kesilir ve buraya kendiliğinden işlenir; portaldan kestiklerini Fatura ekle ile işle."],
 tix:["Bilet paylaşımları","WhatsApp'tan gelen ücretsiz bilet paylaşımları. Asistan etkinliği bilet sitelerinde doğrular, kanal metnini hazırlar; paylaşan kişi 'bitti' yazınca işaretlenir."],
 vis:["Ziyaretçiler","Siteye kimin, nereden geldiği ve başvuru hunisi. Çerezsiz sayım, kişisel veri tutulmaz."]};
-const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts","inv","exp"]],["Programlar",["cap","kat","codes"]],["İletişim",["wa","tix","subs","abroad"]],["Analiz",["vis","src"]]];
+const GROUPS=[["",["home"]],["Kayıtlar",["apps","orders","bank","gifts","inv","exp"]],["Programlar",["cap","kat","codes"]],["İletişim",["wa","tix","subs","abroad","rev"]],["Analiz",["vis","src"]]];
 // Giriş ekranı: başlık ve "Beni hatırla"
 {const h=document.querySelector("main h1");if(h)h.textContent="Yönetim paneline giriş";const L=$("login"),btn=L&&L.querySelector("button[type=submit]");
 if(L&&btn&&!$("rem")){let on=true;try{on=localStorage.getItem("no_adm_rem")!=="0"}catch(_){}btn.insertAdjacentHTML("beforebegin",'<label class="rem"><input type="checkbox" id="rem"'+(on?" checked":"")+'> Beni hatırla <span style="font-weight:500;color:#888">(30 gün)</span></label>');
