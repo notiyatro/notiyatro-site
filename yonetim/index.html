@@ -1850,7 +1850,7 @@ const bk=document.createElement("div");bk.id="a2back";document.body.append(bk);
 const tag=bar&&bar.querySelector(".admtag");tag?tag.after(mb):bar&&bar.prepend(mb);
 const close=()=>document.body.classList.remove("a2nav");mb.addEventListener("click",()=>document.body.classList.toggle("a2nav"));bk.addEventListener("click",close);
 side.addEventListener("click",e=>{if(e.target.closest(".tab,.foot a,.foot button"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-const cnt=()=>{let n=0;side.querySelectorAll(".tab .n").forEach(x=>n+=+x.textContent||0);$("a2menuN").textContent=n?String(n):""};new MutationObserver(cnt).observe(side,{subtree:true,childList:true,characterData:true});cnt();}
+const cnt=()=>{const h=side.querySelector('.tab[data-v="home"] .n'),a=side.querySelector('.tab[aria-selected="true"]');const nm=a?[...a.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join("").trim():"";mb.querySelector("span").textContent=nm||"Menü";$("a2menuN").textContent=h&&+h.textContent?h.textContent:""};new MutationObserver(cnt).observe(side,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-selected"]});cnt();}
 $("a2out").addEventListener("click",()=>{const o=$("out");o&&o.click()});
 const setHead=v=>{const m=META[v]||[v,""];$("a2t").textContent=m[0];$("a2d").textContent=m[1];$("a2head").classList.toggle("big",v==="home")};
 const sync=()=>document.body.classList.toggle("a2in",!P.hidden);new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["hidden"]});sync();
