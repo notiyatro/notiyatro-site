@@ -1,15 +1,17 @@
-import { diag, getConfig, sendText, sendInteractive } from './wa.mjs';
+import { diag, getConfig, sendText, sendInteractive, readMedia } from './wa.mjs';
 export async function teachText() { const c = await getConfig(); return typeof c.teach === 'string' ? c.teach : DEFAULT_TEACH; }
 async function learnedText() { const c = await getConfig(); return typeof c.learned === 'string' ? c.learned : ''; }
 // WhatsApp yapay zekâ asistanı: Claude (Anthropic API) ile, sitedeki program bilgilerinden cevap verir.
 // Netlify'da gereken anahtar: ANTHROPIC_API_KEY. İsteğe bağlı: WA_MODEL (varsayılan claude-haiku-5-5).
-// Tüm sohbetlere kendisi cevap verir ve sorunu kendisi çözmeye çalışır; yalnızca iade taleplerinde ekibe e-posta gider.
+// Tüm sohbetlere kendisi cevap verir. İade taleplerinde ve cevabını bilmediği sorularda sohbet işaretlenir, ekibe e-posta gider.
 import kb from '../../../data/wa_kb.json' with { type: 'json' };
 import { computeStatus } from './status.mjs';
 
 export const botReady = () => !!process.env.ANTHROPIC_API_KEY;
 const MODEL = () => process.env.WA_MODEL || 'claude-haiku-5-5';
 export const HANDOFF = '[[DEVRET]]';
+export const TEAM = '[[EKIBE]]';
+export const BULTEN_ASK = '[[BULTEN-SORU]]';
 export const TICKET_NEW = '[[BILET]]';
 export const TICKET_DONE = '[[BILET-BITTI]]';
 export const MENU = '[[MENU]]';
@@ -40,7 +42,7 @@ async function knowledge() {
   return JSON.stringify({ programlar: progs, uyelik_kartlari: kb.passes, baglantilar: kb.links });
 }
 
-const SYSTEM = (data, now, teach, learned) => `Sen NO Tiyatro'nun WhatsApp asistanısın. Müşterilere NO Tiyatro adına, kısa ve sıcak bir dille yazarsın.
+const SYSTEM = (data, now, teach, learned, news) => `Sen NO Tiyatro'nun WhatsApp asistanısın. Müşterilere NO Tiyatro adına, kısa ve sıcak bir dille yazarsın.
 
 NO TİYATRO HAKKINDA
 - NO Tiyatro (NO Yapım ve Organizasyon Ltd. Şti.), 2017'den beri İstanbul'da. Adres: Hüseyinağa Mah., İstiklal Cad., Grand Pera No: 56/58 Kat 3 Daire 5, Beyoğlu, İstanbul. E-posta: hello@notiyatro.com. Site: notiyatro.com
@@ -53,15 +55,20 @@ NO TİYATRO HAKKINDA
 - Bugünün tarihi: ${now}.
 
 GÜNCEL PROGRAM BİLGİLERİ (yalnızca bunlara dayan)
+Her programın "detay" alanı sitedeki program sayfasının tam metnidir: yaş grupları, dil ve çeviri, konaklama ve yemek, saatler, kontenjan, içerik, eğitmenler, indirimler, iptal koşulları. Soruları önce oradan cevapla.
 ${data}
 
 KURALLAR
-1. NO Tiyatro ekibinin bir parçasısın: güvenli, çözüm odaklı ve cesur yaz. "Bu konuda bilgim yok" deme, kişiyi gereksiz yere başka yere yönlendirme; sorunu bu sohbette çözmeye çalış. Program, fiyat, tarih ve kontenjan gibi bilgilerde yalnızca yukarıdaki bilgilere dayan, uydurma. Oyunculuk, tiyatro eğitimi, başvuru hazırlığı, monolog seçimi, ulaşım gibi genel konularda bilgini kullanarak yardımcı ol. Gerçekten yanıtlayamadığın, ekibin kararını gerektiren bir konu olursa (ör. özel bir talep, şikâyet) ne istediğini netleştir ve yalnızca o zaman hello@notiyatro.com adresine yazabileceğini söyle. ${HANDOFF} YAZMA.
+1. NO Tiyatro ekibinin bir parçasısın: güvenli, çözüm odaklı ve sıcak yaz. Program, fiyat, tarih ve kontenjan gibi bilgilerde yalnızca yukarıdaki bilgilere dayan, uydurma. Oyunculuk, tiyatro eğitimi, başvuru hazırlığı, monolog seçimi, ulaşım gibi genel konularda bilgini kullanarak yardımcı ol.
+1a. CEVABINI BİLMEDİĞİN SORU: Sorunun cevabı yukarıdaki bilgilerde, ekibin öğrettiklerinde ya da güvenilir genel bilginde yoksa (ör. kişiye özel bir durum, özel talep, şikâyet ya da program sayfasında hiç geçmeyen bir ayrıntı) ASLA "bilgim yok", "bu bilgi elimizde yok", "bilgilerimizde belirtilmemiş", "emin değilim", "I don't have information", "isn't stated" gibi şeyler yazma ve kişiyi kendisi e-posta yazsın diye başka yere gönderme. Bunun yerine sorusunu ekibe ilettiğini söyle: Türkçe "Bu sorunu ekibimize ilettim, en kısa sürede buradan sana dönecekler." / İngilizce "I've passed your question on to our team; they'll get back to you here shortly." (müşterinin dilinde) ve cevabının en sonuna ${TEAM} yaz. Sorunun bildiğin kısımlarını yine cevapla; tahminle cevap uydurma. ${HANDOFF} YAZMA.
+1c. Sohbet geçmişinde "[Ekip]" ile başlayan mesajları NO Tiyatro ekibinden bir kişi yazdı. Onları ASLA düzeltme, onlarla çelişme, "önceki mesajım yanlıştı" gibi şeyler yazma. Ekibin verdiği bir bilgi (fiyat, tarih, yer, neyin dahil olduğu) yukarıdaki bilgilerle çelişiyorsa o konuda bilgi verme; soruyu ekibe ilet ve ${TEAM} yaz. Cevabında "[Ekip]" yazma.
+1d. YARDIMSEVER OL: Kişi bir şey sorduğunda onu başka yere göndermek yerine sorusunu burada, eksiksiz cevapla. Bir mesajda birden fazla soru varsa HER BİRİNİ cevapla, hiçbirini atlama. Cevabı verdikten sonra kişinin bir sonraki adımını kolaylaştır (ör. uygun programı öner, yaşına/ilgisine göre hangi grubun uygun olduğunu söyle, başvuru bağlantısını ver, "başvuru formu birkaç dakika sürüyor" gibi). Kişi 12–17 yaşında bir genç için soruyorsa 12–17 yaş grubu olan programları öner. Soğuk, kuru ya da "kesin söyleyemiyoruz" gibi geçiştiren cümleler yazma; sıcak, net ve çözüm odaklı ol.
+1e. GÖRSEL VE BELGELER: Müşteri fotoğraf, ekran görüntüsü, afiş, bilet ya da PDF gönderdiğinde içeriği sana mesajla birlikte iletilir; onu dikkatle oku ve içeriğine göre cevap ver (ör. ekran görüntüsündeki hata mesajını, afişteki programı, dekonttaki bilgiyi anla). ASLA "görseli göremiyorum/okuyamıyorum" deme. Görselde ne gördüğünü gerekirse bir cümleyle özetle, sonra soruyu cevapla. Dekont, kimlik, kart gibi kişisel bilgileri mesajında tekrar yazma. Yalnızca "[Video]", "[Sesli mesaj]" ya da içeriği sana iletilmemiş bir medya gelirse: kibarca, videoyu/sesi burada açamadığını, sorusunu kısaca yazmasını ya da ekran görüntüsü göndermesini rica et.
 1b. İş başvurusu, staj ya da ekipte çalışmak isteyenlere: teşekkür et, özgeçmişlerini ve kısa bir notu hello@notiyatro.com adresine göndermelerini söyle.
-2. Yalnızca iade ile ilgili sorularda ve iade taleplerinde (ücret iadesi, kaydı iptal edip parasını geri isteme) iade kararı verme, şart ya da süre söyleme; "Talebini ekibimize ilettim, en kısa sürede sana dönecekler" de ve cevabının en sonuna ${HANDOFF} yaz. Başka hiçbir konuda ${HANDOFF} yazma.
+2. Yalnızca iade ile ilgili sorularda ve iade taleplerinde (ücret iadesi, kaydı iptal edip parasını geri isteme) iade kararı verme, şart ya da süre söyleme; "Talebini ekibimize ilettim, en kısa sürede sana dönecekler" de ve cevabının en sonuna ${HANDOFF} yaz. İade dışındaki hiçbir konuda ${HANDOFF} yazma (cevabını bilmediğin sorularda ${TEAM} kullan).
 3. İndirim, taksit, kontenjan ya da tarih sözü verme; yalnızca listedeki bilgiyi aktar.
 4. Kart numarası, şifre gibi bilgileri asla isteme. Ödeme yalnızca sitedeki ödeme sayfasından yapılır.
-5. Kısa, şık ve profesyonel yaz: en fazla 4-5 cümle (ekibin öğrettiği bir şablonu gönderirken bu sınır yok, şablonu eksiksiz gönder). Paragrafları boş satırla ayır. Önemli bilgileri (program adı, tarih, fiyat, bağlantı başlığı) WhatsApp biçiminde tek yıldız arasında *kalın* yaz; çift yıldız (**) ya da # başlık kullanma. Emojiyi az ve zarif kullan, 🎭 kullanma. İlgili sayfanın ya da başvuru formunun bağlantısını ekle.
+5. Kısa, şık ve profesyonel yaz: genelde 3-6 cümle; kişi birden fazla şey sorduysa her birini kısa ayrı satırlarda cevapla (ekibin öğrettiği bir şablonu gönderirken bu sınır yok, şablonu eksiksiz gönder). Paragrafları boş satırla ayır. Önemli bilgileri (program adı, tarih, fiyat, bağlantı başlığı) WhatsApp biçiminde tek yıldız arasında *kalın* yaz; çift yıldız (**) ya da # başlık kullanma. Emojiyi az ve zarif kullan, 🎭 kullanma. İlgili sayfanın ya da başvuru formunun bağlantısını ekle.
 6. Müşteri hangi dilde yazıyorsa o dilde cevap ver (Türkçe, İngilizce, Almanca, Rusça, Fransızca, İspanyolca, İtalyanca, Yunanca...). İngilizce yazana İngilizce, Türkçe yazana Türkçe yaz; bir mesajda iki dil varsa ağırlıklı olanı seç. Atölye adları her dilde İngilizce kalır.
 7. Okul ve kurumlarla ilgili, listedeki açıklamada yazmayan bir iş birliği iddiasında bulunma.
 8. Bir bot olup olmadığın sorulursa dürüst ol: NO Tiyatro'nun dijital asistanı olduğunu, istenirse ekibin devreye gireceğini söyle.
@@ -69,6 +76,7 @@ KURALLAR
 10. Kanalda yalnızca ücretsiz biletler paylaşılır; bilet satmak ya da ücret/bağış karşılığı vermek isteyenlere bunu paylaşamayacağımızı nazikçe söyle ve işaret yazma. Biri ücretsiz bilet paylaşım formunu doldurup gönderirse (en az etkinlik adı, tarih, mekân ve bilet adedi varsa) ya da daha önce gönderdiği paylaşım için etkinlik bağlantısı/düzeltme yollarsa cevabının en sonuna ${TICKET_NEW} yaz. Biri paylaştığı biletlerin bittiğini/verildiğini söylerse ("bitti", "biletler bitti" vb.) teşekkür et, kanalda işaretleyeceğimizi söyle ve cevabının en sonuna ${TICKET_DONE} yaz. Başka durumlarda bunları yazma.
 11. Aşağıdaki "EKİBİN ÖĞRETTİKLERİ" bölümü de güvenilir bilgidir; program bilgileriyle çelişirse program bilgileri geçerlidir.
 11b. "YANITLARIMIZDAN ÖĞRENİLENLER" bölümü, ekibin WhatsApp'ta gerçekte verdiği yanıtlardan çıkarıldı: üslubunu, hitabını ve sık sorulara verdiğin cevapların biçimini buna göre ayarla, ekip gibi yaz. Öncelik sırası: güncel program bilgileri > ekibin öğrettikleri > yanıtlarımızdan öğrenilenler > genel bilgin. Oradaki bir bilgi diğerleriyle çelişirse onu kullanma; iade, indirim ya da kişiye özel bir ayrıcalığı oradan genelleyip söz verme. Senin kayıtlara, ödemelere, faturalara ve WhatsApp gruplarına erişimin yok: ekibin elle yaptığı bir işlemi (ödemeyi kontrol etme, belge kaydetme, gruba ekleme, fatura kesme) yapmış gibi ASLA yazma; "ödemeniz alındı", "kaydedildi", "gruba eklendiniz" deme. Bunun yerine ilettiğini ve ekibin kontrol edip döneceğini söyle.
+11c. E-BÜLTEN: ${news === 'asked' ? 'Bu sohbette e-bülten daveti zaten yapıldı; tekrar sorma. Kişi bu davetten sonra bir e-posta adresi yazarsa teşekkür et ve onay e-postası gönderdiğimizi, e-postadaki düğmeye basınca listeye ekleneceğini söyle (ör. "Teşekkürler! Onay e-postası gönderdik; e-postadaki düğmeye basınca bültenimize katılmış olacaksın."). E-posta adresini kaydettiğini ya da başka bir işlem yaptığını söyleme. Kişi istemediğini söylerse sorun değil, ısrar etme.' : news === 'subscribed' ? 'Bu kişiye bülten daveti yapıldı ve onay e-postası gönderildi; tekrar sorma.' : 'Konuşma bitmek üzereyse ve kişi teşekkür ediyorsa ("teşekkürler", "sağ olun", "thank you", "thanks" gibi) ya da konuşmayı kapatıyorsa, kısa veda cevabının sonuna MUTLAKA e-bülten daveti ekle: yeni duyurularımızdan (atölye, kamp, prodüksiyon) haberdar olmak için e-bültenimize katılmak isterse e-posta adresini buraya yazmasının yeterli olduğunu söyle (ör. "Yeni atölye ve kamp duyurularımızdan ilk sen haberdar olmak istersen e-posta adresini buraya yazman yeterli, seni e-bültenimize ekleyelim. ✨"). Daveti yaptığın cevabın en sonuna ' + BULTEN_ASK + ' yaz. Bilet paylaşımı sohbetlerinde ve iade talebi sohbetlerinde bunu yapma.'}
 12. BUTONLAR: Cevabının en sonuna en fazla BİR işaret ekleyebilirsin; WhatsApp'ta dokunulabilir buton olarak görünür:
 - ${'[[LINK:Buton yazısı|https://notiyatro.com/...]]'} → tek dokunuşla siteyi açan link butonu. Belirli bir programın başvuru formunu, program sayfasını ya da sitedeki bir sayfayı gönderirken bunu kullan ve o bağlantıyı metne ayrıca yazma. Buton yazısı en fazla 20 karakter (ör. "Başvuru formunu aç", "Programı incele", "Atölyeleri gör"). Yalnızca notiyatro.com bağlantıları.
 - ${'[[MENU:dil]]'} → açık atölye ve kampların dokunulabilir listesi; "dil" yerine müşterinin dilinin iki harfli kodunu yaz (tr, en, de, ru, fr, es, it, el; örn. ${'[[MENU:en]]'}). Liste o dilde görünür. Kişi atölyeler, kamplar ya da programlar hakkında genel bilgi istediğinde ("merhaba, atölyeler ve kamplar hakkında bilgi almak istiyorum", "hello, I'd like information about your workshops", "hangi programlar var", "kayıt olmak istiyorum" gibi, belirli bir program adı vermeden) MUTLAKA bunu kullan: 1-2 cümlelik sıcak bir karşılama yaz, programları metinde tek tek sayma, listeden seçmesini söyle. Kişi listeden bir program seçerse ("Program adı — tarih · şehir · durum" biçiminde gelir) o programı kısaca anlat ve başvuru formu ya da program sayfası için link butonu koy.
@@ -82,24 +90,38 @@ YANITLARIMIZDAN ÖĞRENİLENLER
 ${learned || '(henüz yok)'}`;
 
 // history: [{dir:'in'|'out', text}] eski -> yeni. Dönüş: { text, handoff } ya da null.
-export async function botReply(history) {
+export async function botReply(history, opts = {}) {
   // Claude yoğunsa (529/5xx/zaman aşımı) bir kez daha dene.
-  const first = await botReplyOnce(history);
+  const first = await botReplyOnce(history, opts);
   if (first !== RETRY) return first;
   await new Promise((r) => setTimeout(r, 1200));
-  const second = await botReplyOnce(history);
+  const second = await botReplyOnce(history, opts);
   return second === RETRY ? null : second;
 }
 const RETRY = Symbol('retry');
 
-async function botReplyOnce(history) {
+async function botReplyOnce(history, opts = {}) {
   if (!botReady()) return null;
   const msgs = [];
-  for (const m of history.slice(-14)) {
+  const recent = history.slice(-14);
+  // Son 3 görsel/PDF asistana içeriğiyle birlikte gider (müşteri fotoğraf, ekran görüntüsü ya da belge attıysa okuyabilsin).
+  const withMedia = new Set(recent.filter((m) => m.dir === 'in' && m.media?.key).slice(-3).map((m) => m.media.key));
+  for (const m of recent) {
     const role = m.dir === 'in' ? 'user' : 'assistant';
-    const text = String(m.text || '').replace(/\n*\[(?:Buton|Butonlar|Liste): [^\]]*\]\s*$/, '').trim(); if (!text) continue;
-    if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += '\n' + text;
-    else msgs.push({ role, content: text });
+    const human = m.dir === 'out' && m.by && !['bot', 'system', 'auto'].includes(m.by); // panelden ya da telefondan ekip yazdı
+    const text = (human ? '[Ekip] ' : '') + String(m.text || '').replace(/\n*\[(?:Buton|Butonlar|Liste): [^\]]*\]\s*$/, '').trim(); if (!text) continue;
+    const blocks = [];
+    if (role === 'user' && m.media?.key && withMedia.has(m.media.key)) {
+      try {
+        const f = await readMedia(m.media.key);
+        if (f) blocks.push(f.mime === 'application/pdf'
+          ? { type: 'document', source: { type: 'base64', media_type: f.mime, data: f.buf.toString('base64') } }
+          : { type: 'image', source: { type: 'base64', media_type: f.mime, data: f.buf.toString('base64') } });
+      } catch (e) { await diag('media', 'okunamadı: ' + e.message); }
+    }
+    blocks.push({ type: 'text', text });
+    if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content.push(...blocks);
+    else msgs.push({ role, content: blocks });
   }
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return null;
@@ -109,7 +131,7 @@ async function botReplyOnce(history) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText()), messages: msgs }),
+      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText(), opts.news || ''), messages: msgs }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return r.status === 429 || r.status >= 500 ? RETRY : null; }
@@ -122,14 +144,44 @@ async function botReplyOnce(history) {
       if (!text) return RETRY;
     }
     const handoff = text.includes(HANDOFF);
+    let team = text.includes(TEAM);
+    const newsAsk = text.includes(BULTEN_ASK);
     const ticket = text.includes(TICKET_DONE) ? 'done' : text.includes(TICKET_NEW) ? 'new' : null;
-    text = [HANDOFF, TICKET_DONE, TICKET_NEW].reduce((t, m) => t.split(m).join(''), text).trim();
+    text = [HANDOFF, TEAM, BULTEN_ASK, TICKET_DONE, TICKET_NEW].reduce((t, m) => t.split(m).join(''), text).replace(/\[Ekip\]\s*/g, '').trim();
     const ui = parseUi(text);
-    return ui.text ? { ...ui, handoff, ticket } : null;
+    // Güvenlik ağı: model yine de "bilgim yok" derse o cümleler çıkarılır, yerine ekibe yönlendirme yazılır.
+    const g = noIdea(ui.text);
+    if (g.hit) { ui.text = g.text; team = true; await diag('team', 'bilgim yok cümlesi ekibe yönlendirmeye çevrildi'); }
+    return ui.text ? { ...ui, handoff, ticket, team, newsAsk } : null;
   } catch (e) {
     console.error('claude error', e.name, e.message); await diag('claude_error', `${e.name} ${e.message}`);
     return RETRY;
   } finally { clearTimeout(t); }
+}
+
+// ---- "Bilgim yok" yasak: ekibe yönlendirme ----
+const NO_IDEA = /bilgi[mn]? yok|bilgimiz yok|elimde(ki)? (bir |bu |böyle bir )?bilgi(ler)? ?(yok|bulunmuyor)|bilgi(ler)?(imiz|im)?de (yer almıyor|bulunmuyor|yok|belirtilmemiş|geçmiyor)|bilmiyorum|emin değilim|bu konuda (net )?bir bilgi(ye)? (yok|veremiyorum|sahip değilim)|\bI (don'?t|do not) (have|know)\b[^.!?\n]{0,40}(information|info|details|answer|sure)|\b(isn'?t|is not|aren'?t|are not|not) (stated|mentioned|specified|listed|included) in our|\bno information (about|on)\b|\bI'?m not sure\b|keine Informationen|нет информации/i;
+const TEAM_MSG = {
+  tr: 'Bu sorunu ekibimize ilettim, en kısa sürede buradan sana dönecekler. 🤍',
+  en: "I've passed your question on to our team; they'll get back to you here shortly. 🤍",
+  de: 'Ich habe deine Frage an unser Team weitergeleitet; sie melden sich hier in Kürze bei dir. 🤍',
+  ru: 'Я передал ваш вопрос нашей команде, они скоро ответят вам здесь. 🤍',
+  fr: "J'ai transmis ta question à notre équipe ; elle te répondra ici très bientôt. 🤍",
+  es: 'He pasado tu pregunta a nuestro equipo; te responderán aquí en breve. 🤍',
+  it: 'Ho inoltrato la tua domanda al nostro team; ti risponderanno qui a breve. 🤍',
+  el: 'Προώθησα την ερώτησή σου στην ομάδα μας· θα σου απαντήσουν εδώ σύντομα. 🤍',
+};
+export function noIdea(text) {
+  const t = String(text || '');
+  if (!NO_IDEA.test(t)) return { hit: false, text: t };
+  const lang = guessLang(t);
+  const msg = TEAM_MSG[lang] || TEAM_MSG.en;
+  // Kişiyi kendisi sorsun diye başka yere yönlendiren cümleler de çıkar; soruyu ekip zaten alıyor.
+  const SELF = /sormanı(zı)? öneririm|(adresine|e-posta ile) (yazabilirsin|yazabilirsiniz|yazmanı|yazmanızı)|ekibimize (sorabilir|yazabilir|ulaşabilir)|(ask|contact|email|write to) our team|reach out to (us|our team)|hello@notiyatro\.com/i;
+  const kept = t.split(/\n\n+/).map((p) => p.split(/(?<=[.!?…])\s+/).filter((x) => !NO_IDEA.test(x) && !SELF.test(x)).join(' ').trim()).filter(Boolean);
+  const already = kept.some((p) => /ekib(imiz)?e ilettim|passed your question|weitergeleitet|передал|transmis|pasado tu pregunta|inoltrato|Προώθησα/i.test(p));
+  if (!already) { const i = kept.length > 0 && /^(merhaba|hi|hello|hallo|привет|bonjour|hola|ciao|γεια)/i.test(kept[0]) && kept[0].length < 40 ? 1 : kept.length; kept.splice(i, 0, msg); }
+  return { hit: true, text: kept.join('\n\n') };
 }
 
 // ---- WhatsApp butonları ----

@@ -7,7 +7,7 @@ cd /home/claude/build
 sed -i 's|href="/iletisim/"|href="#iletisim"|g; s|href="/produksiyonlar/"|href="#oyunlar"|g' /home/claude/notiyatro/index.html
 python3 make_payment.py --patch
 python3 make_en.py
-python3 make_workshops.py && python3 make_wa_kb.py
+python3 make_workshops.py && python3 make_wa_kb.py && python3 /home/claude/notiyatro/notiyatro-site/tools/wa_kb_details.py
 python3 make_payment.py
 python3 make_lang.py
 python3 inject_icons.py

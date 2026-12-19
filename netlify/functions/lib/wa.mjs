@@ -59,7 +59,7 @@ export async function saveChat(c) { await waStore().setJSON(chatKey(c.waid), c);
 // Panel hızlı açılsın diye tüm sohbetlerin özeti tek bir "index" kaydında tutulur.
 // Yazmalar koşullu (etag) yapılır; çakışmada yeniden denenir. Index 15 dakikada bir baştan kurulur.
 export const chatSummary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt || null, lastText: String(c.lastText || '').slice(0, 140), lastDir: c.lastDir || null, unread: c.unread || 0,
-  botOff: !!c.botOff, pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, ticket: c.ticket || null, optOut: !!c.optOut, lastInAt: c.lastInAt || null });
+  botOff: !!c.botOff, pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, teamQ: !!c.teamQ, ticket: c.ticket || null, optOut: !!c.optOut, lastInAt: c.lastInAt || null });
 export async function touchIndex(waid, sum) {
   const st = waStore();
   for (let i = 0; i < 5; i++) {
@@ -123,7 +123,7 @@ export async function addMessage(waid, msg, extra = {}, past = false) {
     const saved = await waStore().get(`contact/${waid}`);
     c = { waid, name: saved || '', contactName: saved || '', createdAt: now, msgs: [], unread: 0, botOff: false, pausedUntil: null, handoff: false };
   }
-  const m = { id: msg.id || 'local-' + crypto.randomBytes(6).toString('hex'), dir: msg.dir, by: msg.by, type: msg.type || 'text', text: String(msg.text || '').slice(0, 4000), at: msg.at || now, status: msg.status || null };
+  const m = { id: msg.id || 'local-' + crypto.randomBytes(6).toString('hex'), dir: msg.dir, by: msg.by, type: msg.type || 'text', text: String(msg.text || '').slice(0, 4000), at: msg.at || now, status: msg.status || null, ...(msg.media ? { media: msg.media } : {}) };
   if (c.msgs.some((x) => x.id === m.id)) return c;
   c.msgs.push(m);
   if (past) c.msgs.sort((a, b) => String(a.at).localeCompare(String(b.at)));
@@ -176,6 +176,46 @@ export async function diag(step, info = '') {
     cur.push({ at: new Date().toISOString(), step, info: String(info).slice(0, 300) });
     await st.setJSON('diag', cur.slice(-30));
   } catch { /* teşhis yazılamazsa sessiz geç */ }
+}
+
+// ---- Gelen medya (fotoğraf, ekran görüntüsü, PDF): indirilip saklanır; asistan görseli okuyabilsin, panelde görünsün ----
+export const mediaStore = () => getStore({ name: 'wa-media', consistency: 'strong' });
+const MEDIA_MAX = 5 * 1024 * 1024; // Claude görsel/PDF sınırı için
+export const MEDIA_OK = /^(image\/(jpeg|png|gif|webp)|application\/pdf)$/;
+async function downloadMedia(mediaId) {
+  if (via360()) {
+    const h = { 'D360-API-KEY': process.env.WA_360_KEY };
+    const r = await fetch(`${D360}/${encodeURIComponent(mediaId)}`, { headers: h });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.url) throw new Error('media url ' + r.status);
+    const u = new URL(d.url); // 360dialog: Meta adresinin alan adı 360dialog'unkiyle değiştirilir
+    const f = await fetch(`${D360}${u.pathname}${u.search}`, { headers: h });
+    if (!f.ok) throw new Error('media dl ' + f.status);
+    return { mime: (d.mime_type || f.headers.get('content-type') || '').split(';')[0], buf: Buffer.from(await f.arrayBuffer()) };
+  }
+  const h = { Authorization: `Bearer ${process.env.WA_TOKEN}` };
+  const r = await fetch(`https://graph.facebook.com/${VER()}/${encodeURIComponent(mediaId)}`, { headers: h });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.url) throw new Error('media url ' + r.status);
+  const f = await fetch(d.url, { headers: h });
+  if (!f.ok) throw new Error('media dl ' + f.status);
+  return { mime: (d.mime_type || f.headers.get('content-type') || '').split(';')[0], buf: Buffer.from(await f.arrayBuffer()) };
+}
+// Mesajdaki medyayı indirip saklar; başarılıysa { key, mime } döner (yoksa null).
+export async function saveIncomingMedia(msgId, mediaId, hintMime = '') {
+  if (!waReady() || !mediaId) return null;
+  try {
+    const { mime, buf } = await downloadMedia(mediaId);
+    const type = mime || hintMime;
+    if (!MEDIA_OK.test(type) || buf.length > MEDIA_MAX) { await diag('media', `atlandı: ${type} ${buf.length} bayt`); return { mime: type, skipped: true }; }
+    const key = 'm' + crypto.createHash('sha256').update(String(msgId)).digest('hex').slice(0, 32);
+    await mediaStore().set(key, buf, { metadata: { mime: type } });
+    return { key, mime: type };
+  } catch (e) { await diag('media', 'indirilemedi: ' + e.message); return null; }
+}
+export async function readMedia(key) {
+  const r = await mediaStore().getWithMetadata(key, { type: 'arrayBuffer' });
+  return r ? { mime: r.metadata?.mime || 'application/octet-stream', buf: Buffer.from(r.data) } : null;
 }
 
 async function graph(body, retry = true) {

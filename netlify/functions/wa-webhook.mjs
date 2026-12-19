@@ -1,8 +1,10 @@
 // WhatsApp Cloud API webhook: Meta gelen mesajları ve durum bilgilerini buraya gönderir.
 // GET: Meta'nın kurulum doğrulaması. POST: imza kontrolü, kayıt, gerekirse asistan cevabı.
-import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore, diag, userKey } from './lib/wa.mjs';
+import { json, validHook, firstTime, addMessage, addHistory, setContactName, getChat, saveChat, setStatus, getConfig, sendText, markRead, waStore, diag, userKey, saveIncomingMedia } from './lib/wa.mjs';
 import { botReady, botReply, sendBotReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
+import { startSubscribe } from './subscribe.mjs';
+import { guessLang } from './lib/wabot.mjs';
 import { newTicket, saveTicket, latestTicketOf, markChannelDone } from './lib/tickets.mjs';
 import { sig as ticketSig } from './ticket-check-background.mjs';
 
@@ -54,7 +56,18 @@ async function maybeReply(waid, msgId) {
   if (used >= CHAT_DAILY) return diag('skip', 'sohbet günlük sınırı');
   if ((await bumpGlobal()) > GLOBAL_DAILY()) return diag('skip', 'genel günlük sınır');
   await markRead(msgId, true);
-  const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, text: m.text })));
+  // E-bülten: davet yapıldıysa ve kişi e-posta adresini yazdıysa çift onaylı kayıt başlatılır (onay e-postası gider).
+  const mail = c.newsAsked && !c.newsEmail && String(last.text || '').match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i);
+  if (mail) {
+    const email = mail[0].toLowerCase().replace(/[.]+$/, '');
+    const askMsg = [...c.msgs].reverse().find((m) => m.dir === 'out' && m.newsAsk);
+    const sub = await startSubscribe({ email, name: c.name || '', lang: guessLang(askMsg ? askMsg.text : last.text), src: 'whatsapp', ipHash: 'wa:' + waid.slice(-4),
+      consentNote: `WhatsApp +${waid} · ${new Date().toISOString()} · davet: ${askMsg ? askMsg.text.slice(-300) : ''} · yanıt: ${String(last.text).slice(0, 200)}` }).catch((e) => ({ ok: false, error: e.message }));
+    await diag('bulten', `+${waid} ${email} ${sub.ok ? (sub.already ? 'zaten kayıtlı' : 'onay e-postası gitti') : 'hata ' + sub.error}`);
+    if (sub.ok) { c.newsEmail = email; await saveChat(c); }
+  }
+  const news = c.newsEmail ? 'subscribed' : c.newsAsked ? 'asked' : '';
+  const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, by: m.by, type: m.type, text: m.text, media: m.media })), { news });
   if (!r) {
     // Asistan susmasın: Claude'a ulaşılamazsa sabit bir karşılama gider (aynı sohbette 3 saatte en fazla bir kez).
     await diag('fallback', 'Claude cevap üretmedi');
@@ -73,7 +86,11 @@ async function maybeReply(waid, msgId) {
   c.botDay = d; c.botCount = used + 1;
   // İade talebi: sohbet işaretlenir, asistan devam eder. Aynı sohbetten 6 saat içinde ikinci e-posta gitmez.
   const mailIt = r.handoff && !(c.handoffAt && Date.now() - Date.parse(c.handoffAt) < 6 * 3600e3);
+  if (r.newsAsk) { c.newsAsked = new Date().toISOString(); const lm = [...c.msgs].reverse().find((m) => m.dir === 'out' && m.by === 'bot'); if (lm) lm.newsAsk = true; }
   if (r.handoff) { c.handoff = true; if (mailIt) c.handoffAt = new Date().toISOString(); }
+  // Asistanın cevaplayamadığı soru: sohbet "Ekibe soru" olarak işaretlenir, hello@ adresine e-posta gider (aynı sohbetten 6 saatte bir).
+  const teamMail = r.team && !r.handoff && !(c.teamAt && Date.now() - Date.parse(c.teamAt) < 6 * 3600e3);
+  if (r.team && !r.handoff) { c.teamQ = true; if (teamMail) c.teamAt = new Date().toISOString(); }
   // Bilet paylaşımı: e-posta yok. Yeni paylaşım arka planda web'de doğrulanır ve kanala hazırlanır; "bitti" kanalda işaretlenir.
   if (r.ticket) { c.ticket = r.ticket; c.ticketAt = new Date().toISOString(); }
   await saveChat(c);
@@ -88,6 +105,14 @@ async function maybeReply(waid, msgId) {
   if (r.ticket === 'done') {
     const t = await latestTicketOf(waid);
     if (t) { const m = await markChannelDone(t); t.status = 'done'; t.doneAt = new Date().toISOString(); t.doneMarked = !!m.ok; await saveTicket(t); }
+  }
+  if (teamMail) {
+    const q = [...c.msgs].reverse().find((m) => m.dir === 'in');
+    const lines = c.msgs.slice(-10).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : m.by === 'bot' ? 'Asistan' : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
+    await sendMail(REFUND_TO(), {
+      subject: `Ekibe soru (WhatsApp): ${c.name || '+' + waid}`,
+      html: `<p>WhatsApp asistanı bir soruyu cevaplayamadı ve müşteriye "sorunu ekibimize ilettim, en kısa sürede dönecekler" dedi. Müşteriye yönetim panelinin WhatsApp sekmesinden ya da WhatsApp Business uygulamasından dönebilirsin; cevap verince işaret kalkar.</p><p><b>Soru:</b> ${esc(q ? q.text : '')}</p><p>+${esc(waid)} · <a href="https://wa.me/${esc(waid)}">WhatsApp'ta aç</a></p>${lines}<p><a href="https://notiyatro.com/yonetim/">Yönetim paneli</a></p>`,
+    }).catch(() => {});
   }
   if (mailIt) {
     const lines = c.msgs.slice(-8).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
@@ -133,7 +158,10 @@ async function handle(body) {
           const at = new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString();
           const text = textOf(m);
           const stop = m.type === 'text' && /^\s*(dur|stop|iptal|abonelik iptal)\s*$/i.test(text);
-          const c = await addMessage(waid, { id: m.id, dir: 'in', by: 'customer', type: m.type, text, at }, { ...(names[waid] ? { name: names[waid] } : {}), ...(stop ? { optOut: true } : {}) });
+          // Fotoğraf, ekran görüntüsü ya da PDF: indirilir, asistan içeriğini okur, panelde görünür.
+          const mo = m.type === 'image' ? m.image : m.type === 'document' ? m.document : null;
+          const media = mo?.id ? await saveIncomingMedia(m.id, mo.id, mo.mime_type || '') : null;
+          const c = await addMessage(waid, { id: m.id, dir: 'in', by: 'customer', type: m.type, text, at, ...(media ? { media } : {}) }, { ...(names[waid] ? { name: names[waid] } : {}), ...(stop ? { optOut: true } : {}) });
           if (m.type !== 'reaction' && !c.botOff) jobs.push(maybeReply(waid, m.id));
         }
         for (const s of v.statuses || []) await setStatus(userKey(s.recipient_id) || userKey(s.recipient_user_id), s.id, s.status);
@@ -172,7 +200,7 @@ async function handle(body) {
           const lastIn = prev && [...(prev.msgs || [])].reverse().find((x) => x.dir === 'in');
           const auto = lastIn && Date.now() - Date.parse(lastIn.at) < 20000;
           await addMessage(waid, { id: m.id, dir: 'out', by: auto ? 'auto' : 'phone', type: m.type, text: textOf(m), at: new Date(Number(m.timestamp) * 1000 || Date.now()).toISOString(), status: 'sent' },
-            auto ? {} : { pausedUntil: new Date(Date.now() + HUMAN_PAUSE_H * 3600e3).toISOString(), unread: 0 });
+            auto ? {} : { pausedUntil: new Date(Date.now() + HUMAN_PAUSE_H * 3600e3).toISOString(), unread: 0, teamQ: false });
           if (!auto) await diag('paused', `+${waid} telefondan yazıldı`);
         }
       }

@@ -51,14 +51,23 @@ export default async (req) => {
   const email = clean(b.email, 120).toLowerCase();
   if (!EMAIL.test(email)) return json(400, { error: 'email' });
   if (b.consent !== true) return json(400, { error: 'consent' });
-  const lang = LANGS.includes(b.lang) ? b.lang : 'tr';
+  const r = await startSubscribe({ email, name: b.name, lang: b.lang, src: b.src || 'site', ipHash: crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 24), origin });
+  if (r.already) return json(200, { ok: true, already: true });
+  return json(200, { ok: true });
+};
+// Çift onaylı kayıt başlatır: kişi "bekliyor" olarak kaydedilir ve onay e-postası gider; listeye ancak onaylayınca girer.
+// Site formu ve WhatsApp asistanı (sohbette e-postasını yazan kişi) bunu kullanır.
+export async function startSubscribe({ email, name = '', lang = 'tr', src = 'site', ipHash = '', origin = process.env.URL || 'https://notiyatro.com', consentNote = '' }) {
+  email = clean(email, 120).toLowerCase();
+  if (!EMAIL.test(email)) return { ok: false, error: 'email' };
+  lang = LANGS.includes(lang) ? lang : 'tr';
   const old = await subs().get(email, { type: 'json' });
-  if (old && old.status === 'confirmed') return json(200, { ok: true, already: true });
+  if (old && old.status === 'confirmed') return { ok: true, already: true };
   const token = old?.token || crypto.randomBytes(18).toString('base64url');
   const now = new Date().toISOString();
   await subs().setJSON(email, {
-    ...(old || {}), email, name: clean(b.name, 100) || old?.name || '', lang, src: clean(b.src, 40) || 'site', status: 'pending', token,
-    consentAt: now, consentVersion: CONSENT_VERSION, consentIp: crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 24),
+    ...(old || {}), email, name: clean(name, 100) || old?.name || '', lang, src: clean(src, 40) || 'site', status: 'pending', token,
+    consentAt: now, consentVersion: CONSENT_VERSION, consentIp: ipHash, ...(consentNote ? { consentNote: clean(consentNote, 600) } : {}),
     createdAt: old?.createdAt || now,
   });
   await toks().set(token, email);
@@ -69,6 +78,6 @@ export default async (req) => {
 <p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#E4452F;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px">${esc(t.b)}</a></p>
 <p style="margin:0;font-size:13px;color:#666">${esc(t.n)}</p></td></tr></table></td></tr></table></body></html>`;
   await sendMail(email, { subject: t.s, html, text: `${t.h}\n\n${t.p}\n\n${link}\n\n${t.n}` });
-  return json(200, { ok: true });
-};
+  return { ok: true };
+}
 export const config = { path: '/api/subscribe' };

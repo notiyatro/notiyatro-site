@@ -1,6 +1,6 @@
 // Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
 import { adminGate } from './lib/apps.mjs';
-import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate } from './lib/wa.mjs';
+import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate, readMedia } from './lib/wa.mjs';
 import { templateDefs } from './lib/wanotify.mjs';
 import { botReady, teachText } from './lib/wabot.mjs';
 import { actorLabel } from './lib/adminauth.mjs';
@@ -8,12 +8,18 @@ import { learnSig } from './lib/walearn.mjs';
 
 const cleanId = (v) => userKey(v);
 const summary = (c) => ({ waid: c.waid, name: c.name || '', lastAt: c.lastAt, lastText: c.lastText, lastDir: c.lastDir, unread: c.unread || 0,
-  botOff: !!c.botOff, paused: !!(c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()), pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, ticket: c.ticket || null, optOut: !!c.optOut, window: windowOpen(c) });
+  botOff: !!c.botOff, paused: !!(c.pausedUntil && Date.parse(c.pausedUntil) > Date.now()), pausedUntil: c.pausedUntil || null, handoff: !!c.handoff, teamQ: !!c.teamQ, ticket: c.ticket || null, optOut: !!c.optOut, window: windowOpen(c) });
 
 export default async (req) => {
   const denied = await adminGate(req, { ownerOnly: true }); if (denied) return denied;
   const url = new URL(req.url);
   if (req.method === 'GET') {
+    const mk = url.searchParams.get('media');
+    if (mk) {
+      const f = await readMedia(String(mk).replace(/[^\w.=:-]/g, '').slice(0, 200)).catch(() => null);
+      if (!f) return json(404, { error: 'not_found' });
+      return new Response(f.buf, { status: 200, headers: { 'Content-Type': f.mime, 'Cache-Control': 'private, max-age=3600' } });
+    }
     const id = cleanId(url.searchParams.get('id'));
     if (id) {
       const c = await getChat(id); if (!c) return json(404, { error: 'not_found' });
@@ -67,11 +73,12 @@ export default async (req) => {
     const r = await sendText(id, text, actorLabel(req));
     if (!r.ok) return json(502, { error: r.error, detail: r.detail });
     const n = await getChat(id);
-    n.pausedUntil = new Date(Date.now() + 1 * 3600e3).toISOString(); n.unread = 0;
+    n.pausedUntil = new Date(Date.now() + 1 * 3600e3).toISOString(); n.unread = 0; n.teamQ = false; // ekip cevap verdi
     await saveChat(n);
     return json(200, { ok: true });
   }
   if (b.action === 'bot') { c.botOff = b.off === true; if (!c.botOff) { c.pausedUntil = null; c.handoff = false; } await saveChat(c); return json(200, { ok: true }); }
+  if (b.action === 'team') { c.teamQ = false; await saveChat(c); return json(200, { ok: true }); }
   if (b.action === 'ticket') { c.ticket = null; await saveChat(c); return json(200, { ok: true }); }
   if (b.action === 'resume') { c.pausedUntil = null; c.handoff = false; await saveChat(c); return json(200, { ok: true }); }
   if (b.action === 'delete' && b.confirm === true) { await waStore().delete(`chat/${id}`); await touchIndex(id, null); return json(200, { ok: true }); }
