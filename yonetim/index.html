@@ -771,6 +771,7 @@ body.a2in #out{display:none!important}
 #a2side .foot a,#a2side .foot button{all:unset;cursor:pointer;color:#555;font:700 14px Gilroy,system-ui,sans-serif;padding:8px 12px;border-radius:10px}
 #a2side .foot a:hover,#a2side .foot button:hover{background:#E0DBBA;color:#000}
 #a2main{padding:28px 34px 60px;min-width:0}
+#a2menu{display:none;align-items:center;gap:8px;border:2px solid #111;background:#fff;color:#111;border-radius:999px;padding:0 16px;min-height:42px;font:800 15px Gilroy,system-ui,sans-serif;cursor:pointer;margin-right:auto;margin-left:12px}#a2menu b{background:#E4452F;color:#fff;border-radius:999px;font-size:11px;padding:2px 7px}#a2menu b:empty{display:none}
 #a2head{display:flex;flex-direction:column;gap:2px;margin-bottom:20px}
 #a2head h2{font:700 30px/1.05 "Trim Web",Gilroy,sans-serif;margin:10px 0 0}
 #a2head p{margin:6px 0 0;color:#555;font-size:14px;max-width:760px}
@@ -867,11 +868,13 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 @media(max-width:1100px){#v-home .hk{grid-template-columns:repeat(2,minmax(0,1fr))}#v-home .hg{grid-template-columns:1fr}}
 @media(max-width:860px){
  #a2{grid-template-columns:1fr}
- #a2side{position:sticky;top:72px;height:auto;z-index:40;padding:8px 10px;flex-direction:row;overflow-x:auto;scrollbar-width:none}
- #a2side::-webkit-scrollbar{display:none}
- #a2side .adm-tabs{flex-direction:row!important}
- #a2side .grp,#a2side .foot,#a2side .ic{display:none!important}
- #a2side .tab{white-space:nowrap;width:auto;padding:8px 12px!important;font-size:14px!important}
+ #a2side{position:fixed;top:0;left:0;bottom:0;height:100dvh;width:min(290px,84vw);z-index:1001;padding:22px 14px 24px;transform:translateX(-102%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.18);overscroll-behavior:contain}
+ body.a2nav #a2side{transform:none}
+ #a2back{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s}
+ body.a2nav #a2back{opacity:1;pointer-events:auto}
+ body.a2nav{overflow:hidden}
+ #a2menu{display:inline-flex!important;margin-left:4px}
+ #top.admhead .admtag,#top.admhead .admsite{display:none!important}
  #a2main{padding:18px 14px 50px}
  #a2head h2{font-size:24px}#a2head.big .who .g{font-size:38px!important}#a2head .who .g{font-size:26px!important}
  body.a2in #panel>[id^="v-"]{padding:14px}
@@ -1842,6 +1845,12 @@ const a2=document.createElement("div");a2.id="a2";const side=document.createElem
 main.innerHTML='<div id="a2head"><div><h2 id="a2t">Özet</h2><p id="a2d"></p></div><span class="who" id="a2who"></span></div>';
 P.parentNode.insertBefore(a2,P);side.append(tabs);side.insertAdjacentHTML("beforeend",'<div class="foot"><a href="/?nome=1" target="_blank" rel="noopener">Siteyi aç ↗</a><button type="button" id="a2out">Çıkış</button></div>');
 a2.append(side,main);main.append(P);
+{const bar=document.querySelector("#top .bar"),mb=document.createElement("button");mb.type="button";mb.id="a2menu";mb.setAttribute("aria-label","Menüyü aç");mb.innerHTML='☰ <span>Menü</span><b id="a2menuN"></b>';
+const bk=document.createElement("div");bk.id="a2back";document.body.append(bk);
+const tag=bar&&bar.querySelector(".admtag");tag?tag.after(mb):bar&&bar.prepend(mb);
+const close=()=>document.body.classList.remove("a2nav");mb.addEventListener("click",()=>document.body.classList.toggle("a2nav"));bk.addEventListener("click",close);
+side.addEventListener("click",e=>{if(e.target.closest(".tab,.foot a,.foot button"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const cnt=()=>{let n=0;side.querySelectorAll(".tab .n").forEach(x=>n+=+x.textContent||0);$("a2menuN").textContent=n?String(n):""};new MutationObserver(cnt).observe(side,{subtree:true,childList:true,characterData:true});cnt();}
 $("a2out").addEventListener("click",()=>{const o=$("out");o&&o.click()});
 const setHead=v=>{const m=META[v]||[v,""];$("a2t").textContent=m[0];$("a2d").textContent=m[1];$("a2head").classList.toggle("big",v==="home")};
 const sync=()=>document.body.classList.toggle("a2in",!P.hidden);new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:["hidden"]});sync();
