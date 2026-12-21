@@ -44,7 +44,7 @@ export default async (req) => {
     const nocapSent = items.filter((e) => e.nocapMailAt).length;
     items.sort((a, b) => String(b.at).localeCompare(String(a.at)));
     return json(200, { active: cfg.active !== false, until: cfg.until || null, stock: cfg.stock || {}, counts, nocapPending, nocapSent,
-      items: items.map((e) => ({ key: e.key, at: e.at, name: e.name || '', email: e.email || '', prize: e.prize || (e.pct === 10 ? 'p10' : 'p5'), code: e.code, until: e.until, news: !!e.news, status: e.status || null, used: used.has(e.code), lang: e.lang })) });
+      items: items.map((e) => ({ key: e.key, at: e.at, name: e.name || '', email: e.email || '', prize: e.prize || (e.pct === 10 ? 'p10' : 'p5'), code: e.code, until: e.until, news: !!e.news, status: e.status || null, used: used.has(e.code), lang: e.lang, delivery: e.delivery || null, updatedAt: e.updatedAt || null })) });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
