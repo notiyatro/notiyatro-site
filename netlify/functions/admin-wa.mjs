@@ -1,7 +1,8 @@
 // Yönetim paneli: WhatsApp gelen kutusu. ADMIN_PASSWORD ile korunur.
 import { adminGate } from './lib/apps.mjs';
-import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate, readMedia } from './lib/wa.mjs';
-import { templateDefs } from './lib/wanotify.mjs';
+import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate, readMedia, sendTemplate } from './lib/wa.mjs';
+import { templateDefs, templateName } from './lib/wanotify.mjs';
+const PREVIEW_TPL = { shipped: (p) => `Kargo bildirimi: ${p[1]} · ${p[2]}`, code: (p) => `İndirim kodu bildirimi: ${p[1]} · ${p[2]}` };
 import { botReady, teachText } from './lib/wabot.mjs';
 import { actorLabel } from './lib/adminauth.mjs';
 import { learnSig } from './lib/walearn.mjs';
@@ -63,6 +64,14 @@ export default async (req) => {
       if (have.ok) { const exists = new Set(have.list.map((t) => `${t.name}/${t.language}`)); for (const def of templateDefs()) if (!exists.has(`${def.name}/${def.language}`)) templates.push(await d360CreateTemplate(def)); }
     } catch (e) { console.error('templates', e.message); }
     return json(r.ok ? 200 : 502, r.ok ? { ok: true, url, templates } : { error: 'setup_failed', detail: r.detail, templates });
+  }
+  if (b.action === 'sendtpl') {
+    const kind = String(b.kind || ''); if (!['shipped', 'code'].includes(kind)) return json(400, { error: 'kind' });
+    const params = (Array.isArray(b.params) ? b.params : []).map((x) => String(x ?? '').slice(0, 200)).slice(0, 5);
+    const tid = cleanId(b.id); if (!tid) return json(400, { error: 'id' });
+    const r = await sendTemplate(tid, templateName(kind), 'tr', params, actorLabel(req), PREVIEW_TPL[kind](params), String(b.urlParam || ''));
+    if (!r.ok) return json(502, { error: r.error, detail: r.detail });
+    return json(200, { ok: true });
   }
   const id = cleanId(b.id);
   const c = id && await getChat(id); if (!c) return json(404, { error: 'not_found' });

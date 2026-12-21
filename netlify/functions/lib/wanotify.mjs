@@ -8,10 +8,11 @@
 // Şablon henüz onaylanmamışsa gönderim başarısız olur ve sessizce geçilir (e-posta yine gider).
 import { waReady, waId, getChat, sendTemplate } from './wa.mjs';
 
-const TPL = { received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v3'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v4'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v3'], paid: ['WA_TPL_PAID', 'odeme_alindi_v3'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi_v3'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma_v4'], expired: ['WA_TPL_EXPIRED', 'basvuru_iptal_v4'], opened: ['WA_TPL_OPENED', 'kayitlar_acildi_v1'] };
+const TPL = { shipped: ['WA_TPL_SHIPPED', 'kargo_gonderildi_v1'], code: ['WA_TPL_CODE', 'indirim_kodu_v1'], received: ['WA_TPL_RECEIVED', 'basvuru_alindi_v3'], approved: ['WA_TPL_APPROVED', 'basvuru_onaylandi_v4'], rejected: ['WA_TPL_REJECTED', 'basvuru_sonucu_v3'], paid: ['WA_TPL_PAID', 'odeme_alindi_v3'], transferred: ['WA_TPL_TRANSFERRED', 'kayit_aktarildi_v3'], reminder: ['WA_TPL_REMINDER', 'odeme_hatirlatma_v4'], expired: ['WA_TPL_EXPIRED', 'basvuru_iptal_v4'], opened: ['WA_TPL_OPENED', 'kayitlar_acildi_v1'] };
 // v4: ödeme ve yeniden başvuru bağlantısı metinde değil, dokunulabilir butonda. Meta onaylayana kadar v3 (link metinde) kullanılır.
 const PREV_V3 = { approved: 'basvuru_onaylandi_v3', reminder: 'odeme_hatirlatma_v3', expired: 'basvuru_iptal_v3' };
 const BTN = {
+  code: { tr: ['Ödemeyi tamamla', 'https://notiyatro.com/odeme/?b={{1}}'] },
   approved: { tr: ['Ödemeyi tamamla', 'https://notiyatro.com/odeme/?b={{1}}'], en: ['Complete payment', 'https://notiyatro.com/en/payment/?b={{1}}'] },
   reminder: { tr: ['Ödemeyi tamamla', 'https://notiyatro.com/odeme/?b={{1}}'], en: ['Complete payment', 'https://notiyatro.com/en/payment/?b={{1}}'] },
   expired: { tr: ['Yeniden başvur', 'https://notiyatro.com/basvuru/'], en: ['Apply again', 'https://notiyatro.com/en/apply/'] },
@@ -22,6 +23,8 @@ const tokenOf = (link) => { try { return new URL(link).searchParams.get('b') || 
 // Yeni şablonlar Meta onayını beklerken eski onaylı şablonla gönderilir.
 const LEGACY = { received: 'basvuru_alindi_v2', approved: 'basvuru_onaylandi_v2', rejected: 'basvuru_sonucu_v2', paid: 'odeme_alindi_v2', transferred: 'kayit_aktarildi', reminder: 'odeme_hatirlatma', expired: 'basvuru_iptal' };
 const PREVIEW = {
+  shipped: (p) => `Kargo bildirimi: ${p[1]} · ${p[2]}`,
+  code: (p) => `İndirim kodu bildirimi: ${p[1]} · ${p[2]}`,
   received: (p) => `Başvuru alındı bildirimi: ${p[1]}`,
   approved: (p) => `Başvuru onay bildirimi: ${p[1]} · ${p[2]}`,
   rejected: (p) => `Başvuru sonuç bildirimi (olumsuz): ${p[1]}`,
@@ -65,7 +68,14 @@ export async function waNotify(app, kind, { program, link, hon } = {}) {
 
 // Şablon metinleri (Meta onayı için). Değişken metnin başında ya da sonunda olamaz.
 const EX = { tr: ['Ayşe Hanım', 'Prague Film School — Acting for Film', 'https://notiyatro.com/odeme/?b=ornek'], en: ['Ayşe', 'Prague Film School — Acting for Film', 'https://notiyatro.com/en/payment/?b=sample'] };
+const EXK = { shipped: { tr: ['Ayşe', 'Aras Kargo', '6096570000000'] }, code: { tr: ['Ayşe Hanım', 'GITIS — Stanislavski Technique', 'ORNEK10'] } };
 export const TEMPLATE_TEXT = {
+  shipped: {
+    tr: "Merhaba {{1}},\n\nNO Tiyatro gönderin *{{2}}* ile kargoya verildi.\n\nTakip numaran: *{{3}}*\n\nTakip bağlantısını e-posta adresine de gönderdik.\n\nSevgiyle,\n*NO Tiyatro*",
+  },
+  code: {
+    tr: "Merhaba {{1}},\n\n*{{2}}* için sana özel indirim kodun hazır: *{{3}}*\n\nÖdeme sayfasında \"İndirim kodun ya da hediye çekin var mı?\" alanına yazman yeterli. Ayrıntıları e-posta adresine de gönderdik.\n\nSevgiyle,\n*NO Tiyatro*",
+  },
   received: {
     tr: "Merhaba {{1}},\n\n*{{2}}* başvurun bize ulaştı, teşekkür ederiz.\n\nEkibimiz başvurunu özenle inceliyor. Sonucu *birkaç gün içinde* e-posta ve WhatsApp üzerinden bildireceğiz.\n\nSevgiyle,\n*NO Tiyatro*",
     en: "Hello {{1}},\n\nThank you, your application for *{{2}}* has reached us.\n\nOur team is reviewing it with care. We will share the outcome *within a few days* by email and WhatsApp.\n\nWarm regards,\n*NO Tiyatro*",
@@ -105,10 +115,11 @@ export function templateDefs() {
   for (const [kind, langs] of Object.entries(TEMPLATE_TEXT)) {
     for (const [lang, text] of Object.entries(langs)) {
       const n = (text.match(/\{\{\d\}\}/g) || []).length;
-      const components = [{ type: 'BODY', text, example: { body_text: [EX[lang].slice(0, n)] } }];
+      const ex = EXK[kind]?.[lang] || EX[lang];
+      const components = [{ type: 'BODY', text, example: { body_text: [ex.slice(0, n)] } }];
       const b = BTN[kind]?.[lang];
       if (b) components.push({ type: 'BUTTONS', buttons: [{ type: 'URL', text: b[0], url: b[1], ...(b[1].includes('{{1}}') ? { example: [b[1].replace('{{1}}', kind === 'opened' ? 'gitis-2027-02/' : lang === 'en' ? 'sample' : 'ornek')] } : {}) }] });
-      out.push({ name: templateName(kind), category: kind === 'opened' ? 'MARKETING' : 'UTILITY', language: lang, components });
+      out.push({ name: templateName(kind), category: kind === 'opened' || kind === 'code' ? 'MARKETING' : 'UTILITY', language: lang, components });
     }
   }
   return out;
