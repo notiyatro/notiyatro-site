@@ -1226,8 +1226,9 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
   $('alist').addEventListener('click', async e => {
     const ev = e.target.closest('[data-evidence]');
     if (ev) { const w = window.open('', '_blank'); if (w) w.document.write('<p style="font:14px Arial;padding:20px">Delil dosyası hazırlanıyor…</p>');
-      const r = await api('/api/admin/evidence?id=' + encodeURIComponent(ev.dataset.evidence)).catch(() => null);
-      if (!r || !r.ok) { if (w) w.close(); notify('Delil dosyası hazırlanamadı.'); return; }
+      const get = () => api('/api/admin/evidence?id=' + encodeURIComponent(ev.dataset.evidence) + '&_=' + Date.now()).catch(() => null);
+      let r = await get(); if (!r || r.status >= 500) { await new Promise((x) => setTimeout(x, 1500)); r = await get(); }
+      if (!r || !r.ok) { if (w) w.close(); notify('Delil dosyası hazırlanamadı: ' + (!r ? 'bağlantı kurulamadı, tekrar dene.' : r.status === 401 ? 'oturumun süresi dolmuş, sayfayı yenileyip tekrar giriş yap.' : r.status === 404 ? 'bu başvuruya bağlı kayıt bulunamadı.' : 'sunucu yanıt vermedi (' + r.status + '), birkaç saniye sonra tekrar dene.')); return; }
       const h = await r.text(); if (w) { w.document.open(); w.document.write(h); w.document.close(); } else { const u = URL.createObjectURL(new Blob([h], { type: 'text/html' })); location.href = u; } return; }
     const tf = e.target.closest('[data-transfer]');
     if (tf) { const ap = APPS.find(x => x.id === tf.dataset.transfer); if (!await askOk(`${ap ? ap.name : ''} önceki kayıttan yeni tarihe aktarılsın mı?\n\nBaşvuru "Ödendi" olur (ödeme önceden yapılmış sayılır, havale listesine girmez). Kişiye "Kaydın yeni tarihe aktarıldı, onaylandı" e-postası gider; sözleşme onayı yoksa e-postada güncel sözleşmeyi onaylama bağlantısı da olur.`)) return;
@@ -1902,7 +1903,7 @@ const rows=$("rows");
 const evBtn=()=>rows&&rows.querySelectorAll("tr").forEach(tr=>{if(tr.querySelector("[data-oev]"))return;const del=tr.querySelector("[data-odel]");let q="";if(del)q="order="+encodeURIComponent(del.dataset.odel);else{const m=tr.textContent.match(/\bB\d{6}[A-Z0-9]{4}\b/);if(m)q="id="+m[0]}if(!q)return;const td=tr.lastElementChild;td&&td.insertAdjacentHTML("afterbegin",`<button class="btn ghost" data-oev="${q}" style="padding:6px 14px;font-size:13px;white-space:nowrap;margin-bottom:6px">Delil dosyası</button><br>`)});
 rows&&new MutationObserver(evBtn).observe(rows,{childList:true});
 rows&&rows.addEventListener("click",async e=>{const b=e.target.closest("[data-oev]");if(!b)return;e.stopPropagation();const w=window.open("","_blank");if(w)w.document.write('<p style="font:14px Arial;padding:20px">Delil dosyası hazırlanıyor…</p>');
-const r=await fetch("/api/admin/evidence?"+b.dataset.oev,{headers:{Authorization:"Bearer "+tok()}}).catch(()=>null);if(!r||!r.ok){if(w)w.close();alert("Delil dosyası hazırlanamadı.");return}const h=await r.text();if(w){w.document.open();w.document.write(h);w.document.close()}},true);
+const get=()=>fetch("/api/admin/evidence?"+b.dataset.oev+"&_="+Date.now(),{headers:{Authorization:"Bearer "+tok()},cache:"no-store"}).catch(()=>null);let r=await get();if(!r||r.status>=500){await new Promise(x=>setTimeout(x,1500));r=await get()}if(!r||!r.ok){if(w)w.close();alert("Delil dosyası hazırlanamadı: "+(!r?"bağlantı kurulamadı, internetini kontrol edip tekrar dene.":r.status===401?"oturumun süresi dolmuş, sayfayı yenileyip tekrar giriş yap.":r.status===404?"bu ödemeye bağlı kayıt bulunamadı.":"sunucu yanıt vermedi ("+r.status+"), birkaç saniye sonra tekrar dene."));return}const h=await r.text();if(w){w.document.open();w.document.write(h);w.document.close()}},true);
 // Faturalar
 let INV=[],PAYS=[],GIFTS=[],EI={programs:{}},CAT="all";
 const CATS=[["all","Tümü"],["program","Atölye / Kamp"],["membership","Üyelik"],["shop","Hediyeler"],["giftcard","Hediye Çeki"]];
