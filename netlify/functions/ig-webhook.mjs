@@ -17,6 +17,7 @@ const utm = (path, kw) => `https://notiyatro.com${path}${path.includes('?') ? '&
 export const KEYWORDS = {
   liste: { url: '/hazirlik/', dm: (u) => `Merhaba! 🎟️ İstediğin *Seçmelere Hazırlık Kontrol Listesi* burada:\n\n${u}\n\nE-posta adresini bırakman yeterli, liste hemen gelen kutuna düşüyor. Sahnede görüşmek üzere!\n\n*NO Tiyatro*` },
   kamp: { url: '/program/isc-winter-2027/', dm: (u) => `Merhaba! ❄️ *International Stage Camp — Winter Edition* tüm ayrıntılarıyla burada:\n\n${u}\n\nKontenjan sınırlı; aklına takılan her şeyi buradan sorabilirsin.\n\n*NO Tiyatro*` },
+  rehber: { url: '/yapay-zeka-rehberi/', reply: 'Rehberin bağlantısını mesaj olarak gönderdik. Göremezseniz mesaj isteklerinize bakabilirsiniz.', dm: (u) => `Merhaba, ilginiz için teşekkür ederiz. Oyuncunun Yapay Zeka Rehberi'ni buradan ücretsiz alabilirsiniz:\n\n${u}\n\nSevgiyle,\nNO Tiyatro` },
   hediye: { url: '/hediye/', dm: (u) => `Merhaba! 🎁 Sevdiğin birine bir atölye hediye etmek için:\n\n${u}\n\nHediye çeki anında e-postayla gönderilir.\n\n*NO Tiyatro*` },
 };
 const PUBLIC_REPLY = ['DM\'den gönderdik ✨', 'Mesaj kutuna bak, gönderdik ✨', 'Gönderdik, DM\'ine bak 🎟️'];
@@ -40,7 +41,7 @@ async function onComment(v) {
   await store().set(seen, '1');
   const k = KEYWORDS[kw];
   const dm = await api(`/${(!igToken() && process.env.IG_PAGE_ID) || me}/messages`, { recipient: { comment_id: v.id }, message: { text: k.dm(utm(k.url, kw)) } });
-  if (dm.ok) await api(`/${v.id}/replies`, { message: PUBLIC_REPLY[Math.floor(Math.random() * PUBLIC_REPLY.length)] });
+  if (dm.ok) await api(`/${v.id}/replies`, { message: k.reply || PUBLIC_REPLY[Math.floor(Math.random() * PUBLIC_REPLY.length)] });
   const day = new Date().toISOString().slice(0, 10);
   const ck = `n/${day}/${kw}`; await store().set(ck, String((Number(await store().get(ck)) || 0) + 1));
   if (!dm.ok) console.error('ig private reply', kw, JSON.stringify(dm.d).slice(0, 300));
