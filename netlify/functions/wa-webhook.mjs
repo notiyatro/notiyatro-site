@@ -88,7 +88,7 @@ async function maybeReply(waid, msgId) {
   const mailIt = r.handoff && !(c.handoffAt && Date.now() - Date.parse(c.handoffAt) < 6 * 3600e3);
   if (r.newsAsk) { c.newsAsked = new Date().toISOString(); const lm = [...c.msgs].reverse().find((m) => m.dir === 'out' && m.by === 'bot'); if (lm) lm.newsAsk = true; }
   if (r.handoff) { c.handoff = true; if (mailIt) c.handoffAt = new Date().toISOString(); }
-  // Asistanın cevaplayamadığı soru: sohbet "Ekibe soru" olarak işaretlenir, hello@ adresine e-posta gider (aynı sohbetten 6 saatte bir).
+  // Asistanın cevaplayamadığı soru: sohbet panelde yalnızca "Ekibe soru" olarak işaretlenir. E-posta gönderilmez (Serkan, 22.12.2026: e-postalar birikiyordu).
   const teamMail = r.team && !r.handoff && !(c.teamAt && Date.now() - Date.parse(c.teamAt) < 6 * 3600e3);
   if (r.team && !r.handoff) { c.teamQ = true; if (teamMail) c.teamAt = new Date().toISOString(); }
   // Bilet paylaşımı: e-posta yok. Yeni paylaşım arka planda web'de doğrulanır ve kanala hazırlanır; "bitti" kanalda işaretlenir.
@@ -105,14 +105,6 @@ async function maybeReply(waid, msgId) {
   if (r.ticket === 'done') {
     const t = await latestTicketOf(waid);
     if (t) { const m = await markChannelDone(t); t.status = 'done'; t.doneAt = new Date().toISOString(); t.doneMarked = !!m.ok; await saveTicket(t); }
-  }
-  if (teamMail) {
-    const q = [...c.msgs].reverse().find((m) => m.dir === 'in');
-    const lines = c.msgs.slice(-10).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : m.by === 'bot' ? 'Asistan' : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
-    await sendMail(REFUND_TO(), {
-      subject: `Ekibe soru (WhatsApp): ${c.name || '+' + waid}`,
-      html: `<p>WhatsApp asistanı bir soruyu cevaplayamadı ve müşteriye "sorunu ekibimize ilettim, en kısa sürede dönecekler" dedi. Müşteriye yönetim panelinin WhatsApp sekmesinden ya da WhatsApp Business uygulamasından dönebilirsin; cevap verince işaret kalkar.</p><p><b>Soru:</b> ${esc(q ? q.text : '')}</p><p>+${esc(waid)} · <a href="https://wa.me/${esc(waid)}">WhatsApp'ta aç</a></p>${lines}<p><a href="https://notiyatro.com/yonetim/">Yönetim paneli</a></p>`,
-    }).catch(() => {});
   }
   if (mailIt) {
     const lines = c.msgs.slice(-8).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
