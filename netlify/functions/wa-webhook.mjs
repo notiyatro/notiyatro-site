@@ -87,6 +87,7 @@ async function maybeReply(waid, msgId) {
   // İade talebi: sohbet işaretlenir, asistan devam eder. Aynı sohbetten 6 saat içinde ikinci e-posta gitmez.
   const mailIt = r.handoff && !(c.handoffAt && Date.now() - Date.parse(c.handoffAt) < 6 * 3600e3);
   if (r.newsAsk) { c.newsAsked = new Date().toISOString(); const lm = [...c.msgs].reverse().find((m) => m.dir === 'out' && m.by === 'bot'); if (lm) lm.newsAsk = true; }
+  // İade talebi: yalnızca panelde "İade talebi" etiketi; e-posta gönderilmez (Serkan, 22.12.2026).
   if (r.handoff) { c.handoff = true; if (mailIt) c.handoffAt = new Date().toISOString(); }
   // Asistanın cevaplayamadığı soru: sohbet panelde yalnızca "Ekibe soru" olarak işaretlenir. E-posta gönderilmez (Serkan, 22.12.2026: e-postalar birikiyordu).
   const teamMail = r.team && !r.handoff && !(c.teamAt && Date.now() - Date.parse(c.teamAt) < 6 * 3600e3);
@@ -106,13 +107,7 @@ async function maybeReply(waid, msgId) {
     const t = await latestTicketOf(waid);
     if (t) { const m = await markChannelDone(t); t.status = 'done'; t.doneAt = new Date().toISOString(); t.doneMarked = !!m.ok; await saveTicket(t); }
   }
-  if (mailIt) {
-    const lines = c.msgs.slice(-8).map((m) => `<p style="margin:4px 0"><b>${m.dir === 'in' ? esc(c.name || '+' + waid) : 'NO Tiyatro'}:</b> ${esc(m.text)}</p>`).join('');
-    await sendMail(REFUND_TO(), {
-      subject: `İade talebi (WhatsApp): ${c.name || '+' + waid}`,
-      html: `<p>WhatsApp'ta bir müşteri iadeyle ilgili yazdı. Asistan talebin ekibe iletildiğini söyledi; iade konusunda karar ya da şart bildirmedi. Müşteriye WhatsApp Business uygulamasından ya da yönetim panelinin WhatsApp sekmesinden dönebilirsin.</p><p>+${esc(waid)} · <a href="https://wa.me/${esc(waid)}">WhatsApp'ta aç</a></p>${lines}<p><a href="https://notiyatro.com/yonetim/">Yönetim paneli</a></p>`,
-    }).catch(() => {});
-  }
+
 }
 
 export default async (req, context) => {
