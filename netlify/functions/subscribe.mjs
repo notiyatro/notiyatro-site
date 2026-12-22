@@ -36,7 +36,7 @@ export default async (req) => {
     if (!s) return Response.redirect(`${origin}${home(lang)}?bulten=hata#bulten`, 303);
     const now = new Date().toISOString();
     if (confirm) {
-      const sync = await octopusSubscribe(email, s.name, lang, 'bulten formu');
+      const sync = await octopusSubscribe(email, s.name, lang, s.src === 'rehber' ? 'Rehber' : 'bulten formu');
       await subs().setJSON(email, { ...s, status: 'confirmed', confirmedAt: s.confirmedAt || now, confirmIp: crypto.createHash('sha256').update(clientIp(req)).digest('hex').slice(0, 24), octopus: sync });
     } else {
       const sync = await octopusUnsubscribe(email);

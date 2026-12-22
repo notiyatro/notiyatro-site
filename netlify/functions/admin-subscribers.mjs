@@ -24,7 +24,7 @@ export default async (req) => {
     if (cur) { if (!cur.sources.includes(src)) cur.sources.push(src); if (!cur.name && name) cur.name = name; return; }
     map.set(email, { email, name: name || '', lang: lang || 'tr', sources: [src], consentAt: at || '' });
   };
-  subs.filter((s) => s.status === 'confirmed').forEach((s) => add(s.email, s.name, s.lang, s.src === 'whatsapp' ? 'WhatsApp' : 'bülten formu', s.confirmedAt));
+  subs.filter((s) => s.status === 'confirmed').forEach((s) => add(s.email, s.name, s.lang, s.src === 'whatsapp' ? 'WhatsApp' : s.src === 'rehber' ? 'Rehber' : 'bülten formu', s.confirmedAt));
   applications.filter((a) => a.marketing === true).forEach((a) => add(a.email, a.name, a.lang, 'başvuru formu', a.createdAt));
   ords.filter((o) => o.marketing === true && (o.status === 'paid' || o.type === 'shop')).forEach((o) => add(o.email, o.name, o.lang, o.type === 'gift' ? 'hediye çeki' : o.type === 'shop' ? 'mağaza' : 'ödeme', o.createdAt));
   const list = [...map.values()].sort((a, b) => String(b.consentAt).localeCompare(String(a.consentAt)));
