@@ -17,16 +17,20 @@ button{background:#E4452F;color:#fff;border:0;border-radius:999px;font:800 16px 
 <label>Alıcı e-posta<input id="to" type="email" required></label>
 <label>Konu<input id="subject" required maxlength="160"></label>
 <label>Metin (paragrafları boş bir satırla ayır)<textarea id="body" required></textarea></label>
+<label>İmza (son paragraf, satırlar korunur)<textarea id="sig" style="min-height:96px">Görüşmek üzere,
+
+Lara Berktaş
+Participant Relations</textarea></label>
 <div class="r"><label>Düğme bağlantısı (isteğe bağlı, https://…)<input id="href"></label><label>Düğme yazısı<input id="label" maxlength="60"></label></div>
 <div class="r"><label>Dil<select id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label><label>Kayıt etiketi (isteğe bağlı)<input id="ref" maxlength="60"></label></div>
 <button id="btn" type="submit">Gönder</button><p class="msg" id="m" role="status"></p></form></div>
 <script>(()=>{const $=i=>document.getElementById(i);const tok=sessionStorage.getItem('no_adm');if(!tok){$('nologin').hidden=false;$('btn').disabled=true}
 $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('m');m.className='msg err';m.textContent='';
-const paragraphs=$('body').value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);const href=$('href').value.trim();
+const paragraphs=$('body').value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);const sig=$('sig').value.trim();if(sig)paragraphs.push(sig);const href=$('href').value.trim();
 if(!$('to').value.trim()||!$('subject').value.trim()||!paragraphs.length){m.textContent='Alıcı, konu ve metin gerekli.';return}
 if(href&&!/^https:\/\//.test(href)){m.textContent='Düğme bağlantısı https:// ile başlamalı.';return}
 $('btn').disabled=true;m.className='msg';m.textContent='Gönderiliyor…';
 try{const r=await fetch('/api/admin/mail',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({to:$('to').value.trim(),subject:$('subject').value.trim(),paragraphs,button:href?{href,label:$('label').value.trim()||'Aç'}:null,lang:$('lang').value,ref:$('ref').value.trim()})});
-const j=await r.json().catch(()=>({}));if(r.ok&&j.mailed){m.className='msg ok';m.textContent='Gönderildi: '+$('to').value.trim()+' · '+new Date().toLocaleString('tr-TR');$('f').reset();$('btn').disabled=false;return}
+const j=await r.json().catch(()=>({}));if(r.ok&&j.mailed){m.className='msg ok';m.textContent='Gönderildi: '+$('to').value.trim()+' · '+new Date().toLocaleString('tr-TR');$('to').value='';$('subject').value='';$('body').value='';$('href').value='';$('label').value='';$('ref').value='';$('btn').disabled=false;return}
 m.className='msg err';m.textContent=r.status===401?'Oturum süresi dolmuş, panele yeniden giriş yap.':r.status===403?'Bu hesabın e-posta gönderme yetkisi yok.':'Gönderilemedi ('+(j.error||r.status)+').'}catch(_){m.className='msg err';m.textContent='Bağlantı hatası, tekrar dene.'}$('btn').disabled=false})})()</script>
 </body></html>
