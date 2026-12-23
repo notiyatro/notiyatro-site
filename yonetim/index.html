@@ -952,7 +952,7 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
         <p class="caphelp">Ödeme sayfasındaki "İndirim kodun var mı?" alanında kullanılır. İndirim sunucuda hesaplanır; kartla ödemede tutar Tosla'ya indirimli gider, havalede beklenen tutar sana gelen bildirim e-postasında yazar. Kullanım, ödeme tamamlanınca (havalede bildirimle) sayılır.</p>
         <form class="codef" id="codef">
           <label>Kod<input name="code" required maxlength="24" placeholder="YENIYIL27" autocomplete="off" style="text-transform:uppercase"></label>
-          <label>İndirim türü<select name="type"><option value="percent">Yüzde (%)</option><option value="amount">Tutar (TL)</option></select></label>
+          <label>İndirim türü<select name="type"><option value="percent">Yüzde (%)</option><option value="amount">Tutar (TL)</option><option value="gift">Kredi / hediye çeki (bakiyeli, TL)</option></select></label>
           <label>Değer<input name="value" type="number" min="1" step="any" required placeholder="15"></label>
           <label>Başlangıç<input name="from" type="date"></label>
           <label>Bitiş<input name="until" type="date"></label>
@@ -1608,8 +1608,11 @@ body.a2in .acard[open]{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
     const body = {code: f.code.value, type: f.type.value, value: f.value.value, from: f.from.value, until: f.until.value, maxUses: f.maxUses.value, onePerPerson: f.onePerPerson.checked, note: f.note.value, allow: f.allow.value,
       programs: [...$('codeprogs').querySelectorAll('input:checked')].map(i => i.value), isNew: !f.dataset.edit};
     if (body.type === 'percent' && +body.value > 99) { $('codemsg').textContent = 'Yüzde en fazla 99 olabilir.'; return; }
+    // Bakiyeli kredi: kalan tutar sonraki ödemelerde kullanılır. Seçili programlarda kamp yoksa yalnızca atölyelerde geçerli olur.
+    const giftTypes = body.type === 'gift' && body.programs.length && !body.programs.some(x => /isc|kamp|camp/i.test(x)) ? ['atolye'] : null;
     b.disabled = true;
     const r = await api('/api/admin/codes', {method:'POST', body: JSON.stringify(body)}).catch(() => null);
+    if (r && r.ok && giftTypes && body.isNew) await api('/api/admin/codes', {method:'POST', body: JSON.stringify({code: body.code, type: 'gift', until: body.until, note: body.note, types: giftTypes})}).catch(() => null);
     b.disabled = false;
     if (!r || !r.ok) { const j = r ? await r.json().catch(() => ({})) : {}; $('codemsg').textContent = j.error === 'exists' ? 'Bu kod zaten var. Düzenlemek için listeden "Düzenle"ye bas.' : 'Kaydedilemedi.'; return; }
     f.reset(); delete f.dataset.edit; f.code.readOnly = false; $('codeprogs').querySelectorAll('input').forEach(i => i.checked = false);
