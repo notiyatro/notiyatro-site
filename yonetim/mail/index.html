@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>E-posta gönder · Yönetim — NO Tiyatro</title><link rel="icon" href="/favicon.svg">
+<style>@font-face{font-family:"Trim Web";font-display:swap;src:url(/img/fonts/trim-web-bold.woff2) format("woff2")}
+@font-face{font-family:Gilroy;font-weight:300;font-display:swap;src:url(/img/fonts/gilroy-light.woff2) format("woff2")}
+@font-face{font-family:Gilroy;font-weight:800;font-display:swap;src:url(/img/fonts/gilroy-extrabold.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;background:#F3EFD8;color:#000;font:300 16px/1.5 Gilroy,Arial,sans-serif}
+.c{max-width:760px;margin:30px auto;background:#fff;border:2px solid #000;border-radius:22px;padding:28px}
+h1{font:700 34px/1.05 "Trim Web",Arial,sans-serif;margin:0 0 6px}p.s{margin:0 0 20px;color:#555;font-size:14px}
+label{display:block;font-size:13px;font-weight:800;margin:0 0 14px}input,textarea,select{display:block;width:100%;margin-top:6px;padding:11px 13px;border:2px solid #000;border-radius:12px;font:300 15px/1.5 Gilroy,Arial,sans-serif;background:#fff}
+textarea{min-height:260px}.r{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+button{background:#E4452F;color:#fff;border:0;border-radius:999px;font:800 16px Gilroy,Arial,sans-serif;padding:14px 26px;cursor:pointer}button:disabled{opacity:.45}
+.msg{margin-top:14px;font-weight:800}.ok{color:#1d7f4e}.err{color:#E4452F}a{color:#000}
+@media(max-width:620px){.r{grid-template-columns:1fr}}</style></head><body>
+<div class="c"><h1>E-posta gönder</h1><p class="s">Tek bir kişiye NO Tiyatro tasarımıyla e-posta. Her gönderim delil kaydına yazılır. <a href="/yonetim/">← Panele dön</a></p>
+<p class="msg err" id="nologin" hidden>Panel oturumu bulunamadı. Önce <a href="/yonetim/">panele giriş yap</a>, sonra bu sayfayı aynı sekmede aç.</p>
+<form id="f" novalidate>
+<label>Alıcı e-posta<input id="to" type="email" required></label>
+<label>Konu<input id="subject" required maxlength="160"></label>
+<label>Metin (paragrafları boş bir satırla ayır)<textarea id="body" required></textarea></label>
+<div class="r"><label>Düğme bağlantısı (isteğe bağlı, https://…)<input id="href"></label><label>Düğme yazısı<input id="label" maxlength="60"></label></div>
+<div class="r"><label>Dil<select id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label><label>Kayıt etiketi (isteğe bağlı)<input id="ref" maxlength="60"></label></div>
+<button id="btn" type="submit">Gönder</button><p class="msg" id="m" role="status"></p></form></div>
+<script>(()=>{const $=i=>document.getElementById(i);const tok=sessionStorage.getItem('no_adm');if(!tok){$('nologin').hidden=false;$('btn').disabled=true}
+$('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('m');m.className='msg err';m.textContent='';
+const paragraphs=$('body').value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);const href=$('href').value.trim();
+if(!$('to').value.trim()||!$('subject').value.trim()||!paragraphs.length){m.textContent='Alıcı, konu ve metin gerekli.';return}
+if(href&&!/^https:\/\//.test(href)){m.textContent='Düğme bağlantısı https:// ile başlamalı.';return}
+$('btn').disabled=true;m.className='msg';m.textContent='Gönderiliyor…';
+try{const r=await fetch('/api/admin/mail',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({to:$('to').value.trim(),subject:$('subject').value.trim(),paragraphs,button:href?{href,label:$('label').value.trim()||'Aç'}:null,lang:$('lang').value,ref:$('ref').value.trim()})});
+const j=await r.json().catch(()=>({}));if(r.ok&&j.mailed){m.className='msg ok';m.textContent='Gönderildi: '+$('to').value.trim()+' · '+new Date().toLocaleString('tr-TR');$('f').reset();$('btn').disabled=false;return}
+m.className='msg err';m.textContent=r.status===401?'Oturum süresi dolmuş, panele yeniden giriş yap.':r.status===403?'Bu hesabın e-posta gönderme yetkisi yok.':'Gönderilemedi ('+(j.error||r.status)+').'}catch(_){m.className='msg err';m.textContent='Bağlantı hatası, tekrar dene.'}$('btn').disabled=false})})()</script>
+</body></html>

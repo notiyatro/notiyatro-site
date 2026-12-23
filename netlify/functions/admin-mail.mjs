@@ -6,7 +6,7 @@ import { T } from './lib/templates.mjs';
 import { logEvidence } from './lib/evidence.mjs';
 
 export default async (req) => {
-  const denied = await adminGate(req); if (denied) return denied;
+  const denied = await adminGate(req, { ownerOnly: true }); if (denied) return denied;
   if (req.method !== 'POST') return json(405, { error: 'method' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
   const to = clean(b.to, 120).toLowerCase();
