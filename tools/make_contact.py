@@ -11,6 +11,7 @@ FRA = 'Neue Mainzer Straße 84 (Alte Oper), 60311 Frankfurt am Main'
 IST_MAP = 'https://www.google.com/maps/search/?api=1&amp;query=Grand+Pera+%C4%B0stiklal+Caddesi+56+Beyo%C4%9Flu+%C4%B0stanbul'
 FRA_MAP = 'https://www.google.com/maps/search/?api=1&amp;query=Neue+Mainzer+Stra%C3%9Fe+84+60311+Frankfurt+am+Main'
 WA = 'https://wa.me/905304808292'
+HQ = {'tr':'Merkez','en':'Headquarters','de':'Hauptsitz','ru':'штаб-квартира','fr':'Siège','es':'Sede central','it':'Sede centrale','el':'Έδρα'}
 T = {
  'tr': dict(title='İletişim', kick='İletişim', h='Bize yazın, perde arkasında okuyoruz.', lead='Atölyeler, kamplar, yurt dışı eğitim, prodüksiyon ya da iş birliği… Sorunuz ne olursa olsun formu doldurun; ilgili ekibimiz size e-postayla dönsün. Bize en hızlı WhatsApp ve e-postadan ulaşabilirsiniz.',
    f_name='Ad soyad', f_email='E-posta', f_phone='Telefon (isteğe bağlı)', f_topic='Konu', f_msg='Mesajınız', pick='Seçin',
@@ -113,8 +114,8 @@ if(r.ok){m.className='msg ok';m.textContent=M.ok;f.reset()}else{const d=await r.
 <button type="submit">{t["send"]}</button><p class="msg" id="ctmsg" role="status" aria-live="polite"></p>
 </form>
 <div class="cts">
+<div class="ctc"><h3>{t["fra"]} ({HQ[l]})</h3><p>{FRA}</p><a class="lk" href="{FRA_MAP}" target="_blank" rel="noopener">{t["map"]}</a></div>
 <div class="ctc"><h3>{t["ist"]}</h3><p>{IST}</p><a class="lk" href="{IST_MAP}" target="_blank" rel="noopener">{t["map"]}</a></div>
-<div class="ctc"><h3>{t["fra"]}</h3><p>{FRA}</p><a class="lk" href="{FRA_MAP}" target="_blank" rel="noopener">{t["map"]}</a></div>
 <div class="ctc dk"><h3>{t["direct"]}</h3><dl><dt>{t["mail_g"]}</dt><dd><a href="mailto:hello@notiyatro.com">hello@notiyatro.com</a></dd><dt>{t["wa"]}</dt><dd>+90 530 480 82 92</dd></dl>
 <p style="margin:12px 0 10px;font-size:14px;opacity:.85">{t["wa_note"]}</p><a class="wa" href="{WA}" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 </div></div></div></section><script>{js}</script>'''
