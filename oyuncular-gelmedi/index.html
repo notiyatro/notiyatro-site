@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oyuncular Gelmedi | NO Tiyatro ve Vajra Theatre</title>
+<meta name="theme-color" content="#14080c">
+<link rel="canonical" href="https://notiyatro.com/oyuncular-gelmedi/">
+<meta property="og:title" content="Oyuncular Gelmedi">
+<meta property="og:site_name" content="NO Tiyatro">
+<meta property="og:image" content="https://notiyatro.com/img/oyuncular-gelmedi-og.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://notiyatro.com/oyuncular-gelmedi/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#14080c;overflow:hidden}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#s{position:fixed;inset:0;display:grid;place-items:center;border:0;padding:0;width:100%;height:100%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#s:focus-visible{outline:4px solid #FFF6D6;outline-offset:-10px}
+#v{display:block;width:min(100vw,82vh,860px);width:min(100vw,82svh,860px);aspect-ratio:1;overflow:visible}
+#b{position:fixed;z-index:2;top:max(14px,env(safe-area-inset-top));left:14px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#000;opacity:0;transition:opacity .5s}
+#b.on,#b:focus-visible{opacity:1}
+#b:focus-visible{outline:3px solid #000}
+</style>
+</head>
+<body>
+<h1>Oyuncular Gelmedi</h1>
+<a id="b" href="/" aria-label="NO Tiyatro ana sayfa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>
+<button id="s" type="button" aria-label="Oyuncular gelmedi. Animasyonu oynat"><svg id="v" viewBox="0 0 1000 1000" aria-hidden="true"></svg></button>
+<script>
+(function(){
+var G=[[211.1,452.0,99.6,"M41 -39Q51 -40 69 -40Q87 -41 95 -41Q127 -41 150 -32Q172 -22 181 -13L189 17L27 450V544H195L266 251H284L351 544H507V451L339 -91Q327 -105 308 -120Q290 -134 265 -145Q240 -156 208 -163Q175 -170 135 -170Q107 -170 81 -167Q55 -164 41 -159Z"],[307.7,452.0,105.6,"M41 544H217V151Q222 143 237 132Q252 121 281 121Q305 121 321 128Q337 134 347 144V544H523V0H360V55Q337 27 302 8Q267 -11 216 -11Q177 -11 147 2Q117 14 96 32Q75 51 62 73Q48 95 41 115Z"],[410.4,452.0,106.6,"M42 544H205V488Q228 517 264 536Q299 556 351 556Q390 556 420 544Q451 531 472 512Q494 492 508 470Q522 447 529 428V0H353V392Q348 401 332 412Q315 423 286 423Q262 423 245 416Q228 410 218 400V0H42Z"],[513.9,452.0,102.5,"M37 422Q46 443 65 468Q84 492 114 512Q144 533 186 546Q228 560 283 560Q338 560 379 546Q420 533 448 514Q476 496 493 476Q510 457 517 445V325H355V390Q348 405 329 416Q310 428 283 428Q256 428 238 416Q220 405 213 390V154Q220 140 238 128Q256 117 283 117Q310 117 329 128Q348 140 355 154V219H517V99Q511 87 494 68Q477 49 448 30Q420 12 379 -2Q338 -15 283 -15Q228 -15 186 -2Q144 12 114 32Q84 52 65 76Q46 101 37 122Z"],[613.4,452.0,105.6,"M41 544H217V151Q222 143 237 132Q252 121 281 121Q305 121 321 128Q337 134 347 144V544H523V0H360V55Q337 27 302 8Q267 -11 216 -11Q177 -11 147 2Q117 14 96 32Q75 51 62 73Q48 95 41 115Z"],[716.0,452.0,48.4,"M42 700H218V0H42Z"],[761.4,452.0,105.3,"M36 233Q42 245 54 261Q67 277 88 292Q109 306 139 316Q169 327 209 327Q255 327 289 313Q323 299 347 279V390Q339 406 321 417Q303 428 277 428Q250 428 233 418Q216 408 210 398V363H47V453Q54 462 70 480Q86 498 114 516Q141 534 181 547Q221 560 277 560Q332 560 374 546Q415 533 445 512Q475 492 494 468Q513 443 523 422V0H353V38Q328 15 293 0Q258 -15 209 -15Q169 -15 139 -6Q109 3 88 16Q66 29 54 44Q41 58 36 68ZM208 123Q214 115 230 105Q245 95 274 95Q301 95 319 103Q337 111 347 122V188Q337 199 318 208Q300 216 274 216Q245 216 229 206Q213 197 208 190Z"],[863.7,452.0,73.1,"M42 544H205V469Q225 501 258 522Q292 544 350 544H357Q362 544 370 543V387Q362 388 355 388H344Q294 388 263 379Q232 370 218 357V0H42Z"],[66.2,640.0,105.6,"M43 32H213V-8Q218 -17 234 -28Q251 -38 278 -38Q306 -38 324 -28Q341 -17 348 -2V120Q325 97 292 82Q260 67 215 67Q176 67 146 80Q115 92 94 111Q72 130 58 152Q44 175 37 195V428Q44 447 58 470Q72 492 94 512Q115 531 146 544Q176 556 215 556Q263 556 298 538Q332 521 355 495V544H524V-34Q514 -56 495 -80Q476 -104 446 -124Q417 -143 375 -156Q333 -168 278 -168Q222 -168 182 -155Q141 -142 113 -124Q85 -106 68 -86Q51 -66 43 -51ZM348 399Q337 409 320 416Q303 423 279 423Q251 423 234 412Q218 401 213 392V229Q218 219 234 208Q251 197 280 197Q303 197 320 204Q337 210 348 221Z"],[168.8,640.0,103.2,"M37 422Q46 443 65 468Q84 492 114 512Q144 533 186 546Q228 560 283 560Q338 560 379 546Q420 533 448 514Q477 496 494 476Q510 457 517 445V226H213V154Q220 140 238 128Q256 117 283 117Q310 117 329 128Q348 140 355 154V186H517V99Q510 87 494 68Q477 48 448 30Q420 12 379 -2Q338 -15 283 -15Q228 -15 186 -2Q144 12 114 32Q84 52 65 76Q46 101 37 122ZM355 331V391Q348 406 329 417Q310 428 283 428Q256 428 238 417Q220 406 213 391V331Z"],[269.0,640.0,48.4,"M42 700H218V0H42Z"],[314.5,640.0,157.0,"M42 544H205V493Q227 520 260 538Q293 556 341 556Q395 556 430 532Q465 509 485 480Q507 512 542 534Q577 556 631 556Q670 556 698 544Q727 531 748 512Q768 494 780 472Q793 449 800 430V0H624V395Q619 405 606 414Q593 423 567 423Q546 423 532 417Q517 411 509 403V0H333V395Q328 405 315 414Q302 423 276 423Q255 423 240 417Q226 411 218 403V0H42Z"],[468.5,640.0,103.2,"M37 422Q46 443 65 468Q84 492 114 512Q144 533 186 546Q228 560 283 560Q338 560 379 546Q420 533 448 514Q477 496 494 476Q510 457 517 445V226H213V154Q220 140 238 128Q256 117 283 117Q310 117 329 128Q348 140 355 154V186H517V99Q510 87 494 68Q477 48 448 30Q420 12 379 -2Q338 -15 283 -15Q228 -15 186 -2Q144 12 114 32Q84 52 65 76Q46 101 37 122ZM355 331V391Q348 406 329 417Q310 428 283 428Q256 428 238 417Q220 406 213 391V331Z"],[568.7,640.0,105.6,"M37 428Q44 447 58 470Q72 492 94 512Q115 531 146 544Q176 556 215 556Q260 556 292 541Q325 526 348 503V700H524V0H355V49Q332 23 298 6Q263 -11 215 -11Q176 -11 146 2Q115 14 94 33Q72 52 58 74Q44 97 37 117ZM348 399Q337 409 320 416Q303 423 279 423Q251 423 234 412Q218 401 213 392V153Q218 143 234 132Q251 121 280 121Q303 121 320 128Q337 134 348 145Z"],[671.3,640.0,49.0,"M40 706Q48 723 70 738Q92 754 131 754Q171 754 193 738Q215 723 223 706V642Q215 625 193 610Q171 594 131 594Q92 594 70 610Q48 625 40 642ZM43 544H219V0H43Z"],[717.3,640.0,45.2,"M30 121Q38 137 60 153Q82 169 121 169Q161 169 184 153Q206 137 213 121V35Q206 19 184 3Q161 -13 121 -13Q82 -13 60 3Q38 19 30 35Z"]],CX=134.64,CY=386.56,R=68.44,K=0.18696,OY=452.0;
+var N='http://www.w3.org/2000/svg',v=document.getElementById('v'),B=document.getElementById('b'),D=document.documentElement,DB=document.body;
+function el(t,a){var e=document.createElementNS(N,t);for(var k in a)e.setAttribute(k,a[k]);v.appendChild(e);return e}
+var beam=el('path',{fill:'#E7A3B0'}),dots=[],i;
+for(i=29;i>=0;i--)dots[i]=el('ellipse',{fill:'#FFF6D6'});
+var L=G.map(function(g){return el('path',{d:g[3],fill:'#000'})});
+function cl(x){return x<0?0:x>1?1:x}
+function io(x){x=cl(x);return x*x*x*(x*(6*x-15)+10)}
+function back(x){x=cl(x)-1;return 1+2.2*x*x*x+1.2*x*x}
+function mix(a,b,t){return'rgb('+a.map(function(p,i){return Math.round(p+(b[i]-p)*t)})+')'}
+var DK=[20,8,12],PK=[214,128,146],LT=[255,246,214],ON=1,MV=2.45,ME=3.2,TD=4.62,END=5.2,burst=-9;
+function light(t){if(t>=ON)return cl((t-ON)/.09);return t>=.45&&t<.52?.55:t>=.66&&t<.7?.3:t>=.78&&t<.88?.75:0}
+function put(n,q,dy){var g=G[n];L[n].setAttribute('transform','translate('+(g[0]+g[2]/2)+' '+(g[1]+dy)+') scale('+q+') translate('+(-g[2]/2)+' 0) scale('+K+' '+(-K)+')')}
+function draw(t){
+ var li=light(t),room=t>=ON?io((t-ON)/.7):li*.16,m=io((t-MV)/(ME-MV)),bg=mix(DK,PK,room),op=cl(1-(t-MV-.12)/.5)*li,hw=70-40*m;
+ D.style.background=DB.style.background=bg;
+ var x=500+(CX-500)*m,y=690+(CY-690)*m-90*Math.sin(Math.PI*m),rx=313+(R-313)*m,ry=98+(R-98)*io((t-MV)/(ME-MV)*1.1);
+ beam.setAttribute('d','M'+(500-hw)+',-1400H'+(500+hw)+'L'+(x+rx)+','+y+'H'+(x-rx)+'Z');beam.setAttribute('opacity',li?op*(.45+.55*room):0);
+ var c=mix(room>.5?PK:DK,LT,li);
+ for(var i=0;i<30;i++){
+  var e=dots[i],X=x,Y=y,A=rx,Z=ry,o=li;
+  if(i){A=Z=R*.96;o=0}
+  var w=t-burst;
+  if(t>END&&w>=0&&w<4){
+   var d=(i*7%30)*.012,u=io((w-d)/.6)*(1-io((w-2.5-d)/.6)),tx=95+(i%10)*90,ty=800+Math.floor(i/10)*92;
+   {X=CX+(tx-CX)*u;Y=CY+(ty-CY)*u-Math.sin(Math.PI*u)*60-(u>.99?Math.abs(Math.sin(Math.PI*(w*2.53+(i%2)*.5)))*20:0);A=Z=R+(34-R)*u;o=u>.004||!i?1:0}
+  }
+  e.setAttribute('cx',X);e.setAttribute('cy',Y);e.setAttribute('rx',A);e.setAttribute('ry',Z);e.setAttribute('opacity',o);if(!i)e.setAttribute('fill',c)
+ }
+ for(var n=0;n<L.length-1;n++){var a=n<8?3.1+.065*n:3.78+.065*(n-8),q=(t-a)/.3;put(n,t>a?Math.max(back(q),.001):.0001,Math.pow(1-cl(q),2)*46)}
+ var s=(t-TD+.3)/.3,z=t-TD;put(L.length-1,s>0?1:.0001,s<1?-(OY+1100)*(1-s*s):z<.22?-26*Math.abs(Math.sin(z*Math.PI/.22)):0);
+ B.className=t>ME?'on':'';
+}
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=null,now=0,run=false;
+function loop(p){if(t0===null)t0=p-now*1000;now=(p-t0)/1000;draw(now);if(now<END+.1||now-burst<4)requestAnimationFrame(loop);else run=false}
+function go(){if(!run){run=true;t0=null;requestAnimationFrame(loop)}}
+if(still){now=99;draw(99)}else go();
+document.getElementById('s').addEventListener('click',function(){if(still||now<END||now-burst<4)return;burst=now;go()});
+})();
+</script>
+</body>
+</html>
