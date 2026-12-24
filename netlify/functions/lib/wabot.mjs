@@ -42,6 +42,17 @@ async function knowledge() {
   return JSON.stringify({ programlar: progs, uyelik_kartlari: kb.passes, baglantilar: kb.links });
 }
 
+
+// ---- Yılbaşı tatili: ekip 4 Ocak 2027'ye kadar ofiste değil ----
+const HOLIDAY_END = '2027-01-04'; // bu tarihte ekip döner (Europe/Istanbul)
+export function teamAway(d = new Date()) {
+  const today = d.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
+  return today < HOLIDAY_END;
+}
+const AWAY_RULE = `
+EKİP TATİLDE (geçici kural): NO Tiyatro ekibi yılbaşı tatili nedeniyle 4 Ocak 2027'ye kadar ofiste değil. Kişi ekiple görüşmek isterse ya da sorusu ekibin elle bakması gereken bir konuysa (iade, fatura, ödeme kontrolü, kayıt değişikliği, kişiye özel talep, şikâyet vb.), cevabında ekibin yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste olmadığını ve dönüşlerin 4 Ocak ve sonrasında yapılacağını kibarca söyle (ör. "Ekibimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste değil; talebini ilettim, 4 Ocak ve sonrasında sana buradan dönecekler. 🤍"). Bu durumda "en kısa sürede dönecekler" deme. ${TEAM} ve ${HANDOFF} işaretlerini yine kurallara göre kullan. Program bilgisi gibi kendin cevaplayabildiğin sorularda tatilden söz etme.
+`;
+
 const SYSTEM = (data, now, teach, learned, news) => `Sen NO Tiyatro'nun WhatsApp asistanısın. Müşterilere NO Tiyatro adına, kısa ve sıcak bir dille yazarsın.
 
 NO TİYATRO HAKKINDA
@@ -53,7 +64,7 @@ NO TİYATRO HAKKINDA
 - "Birlikte Gel": iki kişi birlikte kayıt olunca indirimli fiyat geçerli olur. Programlardaki birlikte_gel_iki_kisi alanı İKİ KİŞİNİN TOPLAM ücretidir, kişi başı değildir. Örnek: tek kişi 8.000 TL + KDV, birlikte_gel_iki_kisi 15.000 TL + KDV ise "iki kişi birlikte toplam 15.000 TL + KDV (kişi başı 7.500 TL + KDV)" yaz. Asla "kişi başı 15.000" yazma.
 - Fatura katılımcı, veli ya da şirket adına kesilebilir; fatura bilgileri ödeme sayfasında girilir. Fatura ödeme tarihi ile programın bitişinden 7 gün sonrası arasında kesilir.
 - Bugünün tarihi: ${now}.
-
+${teamAway() ? AWAY_RULE : ''}
 GÜNCEL PROGRAM BİLGİLERİ (yalnızca bunlara dayan)
 Her programın "detay" alanı sitedeki program sayfasının tam metnidir: yaş grupları, dil ve çeviri, konaklama ve yemek, saatler, kontenjan, içerik, eğitmenler, indirimler, iptal koşulları. Soruları önce oradan cevapla.
 ${data}
@@ -174,11 +185,21 @@ const TEAM_MSG = {
   it: 'Ho inoltrato la tua domanda al nostro team; ti risponderanno qui a breve. 🤍',
   el: 'Προώθησα την ερώτησή σου στην ομάδα μας· θα σου απαντήσουν εδώ σύντομα. 🤍',
 };
+const AWAY_MSG = {
+  tr: "Bu sorunu ekibimize ilettim. Ekibimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste değil; 4 Ocak ve sonrasında buradan sana dönecekler. 🤍",
+  en: "I've passed your question on to our team. They're away for the New Year holiday until 4 January and will get back to you here on or after 4 January. 🤍",
+  de: "Ich habe deine Frage an unser Team weitergeleitet. Das Team ist bis zum 4. Januar im Neujahrsurlaub und meldet sich ab dem 4. Januar hier bei dir. 🤍",
+  ru: "Я передал ваш вопрос нашей команде. Из-за новогодних праздников команда не в офисе до 4 января и ответит вам здесь начиная с 4 января. 🤍",
+  fr: "J'ai transmis ta question à notre équipe. Elle est en congé du Nouvel An jusqu'au 4 janvier et te répondra ici à partir du 4 janvier. 🤍",
+  es: "He pasado tu pregunta a nuestro equipo. Están de vacaciones de Año Nuevo hasta el 4 de enero y te responderán aquí a partir del 4 de enero. 🤍",
+  it: "Ho inoltrato la tua domanda al nostro team. Sono in ferie per Capodanno fino al 4 gennaio e ti risponderanno qui dal 4 gennaio. 🤍",
+  el: "Προώθησα την ερώτησή σου στην ομάδα μας. Λόγω των γιορτών της Πρωτοχρονιάς δεν είναι στο γραφείο έως τις 4 Ιανουαρίου και θα σου απαντήσουν εδώ από τις 4 Ιανουαρίου. 🤍",
+};
 export function noIdea(text) {
   const t = String(text || '');
   if (!NO_IDEA.test(t)) return { hit: false, text: t };
   const lang = guessLang(t);
-  const msg = TEAM_MSG[lang] || TEAM_MSG.en;
+  const msg = teamAway() ? (AWAY_MSG[lang] || AWAY_MSG.en) : (TEAM_MSG[lang] || TEAM_MSG.en);
   // Kişiyi kendisi sorsun diye başka yere yönlendiren cümleler de çıkar; soruyu ekip zaten alıyor.
   const SELF = /sormanı(zı)? öneririm|(adresine|e-posta ile) (yazabilirsin|yazabilirsiniz|yazmanı|yazmanızı)|ekibimize (sorabilir|yazabilir|ulaşabilir)|(ask|contact|email|write to) our team|reach out to (us|our team)|hello@notiyatro\.com/i;
   const kept = t.split(/\n\n+/).map((p) => p.split(/(?<=[.!?…])\s+/).filter((x) => !NO_IDEA.test(x) && !SELF.test(x)).join(' ').trim()).filter(Boolean);

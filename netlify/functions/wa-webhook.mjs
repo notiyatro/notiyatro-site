@@ -4,7 +4,7 @@ import { json, validHook, firstTime, addMessage, addHistory, setContactName, get
 import { botReady, botReply, sendBotReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { startSubscribe } from './subscribe.mjs';
-import { guessLang } from './lib/wabot.mjs';
+import { guessLang, teamAway } from './lib/wabot.mjs';
 import { newTicket, saveTicket, latestTicketOf, markChannelDone } from './lib/tickets.mjs';
 import { sig as ticketSig } from './ticket-check-background.mjs';
 
@@ -73,8 +73,9 @@ async function maybeReply(waid, msgId) {
     await diag('fallback', 'Claude cevap üretmedi');
     if (c.fallbackAt && Date.now() - Date.parse(c.fallbackAt) < 3 * 3600e3) return;
     const en = /^[\x00-\x7F\s]*$/.test(last.text || '') && !/\b(merhaba|selam|tesekkur|nasil|fiyat|kayit|atolye)\b/i.test(last.text || '');
-    const fb = en ? 'Hi! Thanks for your message. Our team will get back to you shortly. You can also find all programmes at notiyatro.com or write to hello@notiyatro.com.'
-      : 'Merhaba! Mesajını aldık, ekibimiz en kısa sürede sana dönecek. Tüm programlara notiyatro.com adresinden ulaşabilir, hello@notiyatro.com adresine de yazabilirsin.';
+    const away = teamAway();
+    const fb = en ? (away ? 'Hi! Thanks for your message. Our team is away for the New Year holiday until 4 January and will get back to you on or after 4 January. You can find all programmes at notiyatro.com.' : 'Hi! Thanks for your message. Our team will get back to you shortly. You can also find all programmes at notiyatro.com or write to hello@notiyatro.com.')
+      : (away ? "Merhaba! Mesajını aldık. Ekibimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste değil; 4 Ocak ve sonrasında sana dönecek. Tüm programlara notiyatro.com adresinden ulaşabilirsin." : 'Merhaba! Mesajını aldık, ekibimiz en kısa sürede sana dönecek. Tüm programlara notiyatro.com adresinden ulaşabilir, hello@notiyatro.com adresine de yazabilirsin.');
     const s2 = await sendText(waid, fb, 'bot');
     if (s2.ok) { const c2 = await getChat(waid); c2.fallbackAt = new Date().toISOString(); await saveChat(c2); }
     return;
