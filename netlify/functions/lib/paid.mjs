@@ -5,7 +5,7 @@ import { apps, syncPartnerApp, findAppForOrder, requestPartnerConsent, linkSplit
 import { customerMail, adminMail } from './shopmail.mjs';
 import { sendMail } from './mail.mjs';
 import { T } from './templates.mjs';
-import { markUsed, createGift, addIscPerk } from './codes.mjs';
+import { markUsed, createGift, addIscPerk, addAnkaraPerk } from './codes.mjs';
 import { memberMail, memberAdminMail } from './membermail.mjs';
 import { giftMail, giftBuyerMail, giftAdminMail } from './giftmail.mjs';
 import { waNotify } from './wanotify.mjs';
@@ -16,6 +16,8 @@ export async function afterPaid(order) {
   await logEvidence('payment', order.orderId, { appId: order.appId || null, programId: order.programId, program: order.program, name: order.name, email: order.email, amount: order.amount, installment: order.installment, paidBy: order.paidBy || 'card', bankCode: order.bankCode || null, mdStatus: order.mdStatus || null, acceptance: order.acceptance || null, consent: order.consent || null });
   const orderId = order.orderId;
   if (order.programId === 'isc-winter-2027') await addIscPerk(order, order.partner).catch((e) => console.error('isc perk', e));
+  // Ankara ikilisi: David Glass ⇄ Konstantinos Moraitis, diğer atölyede %50
+  await addAnkaraPerk(order.programId, order, order.partner).catch((e) => console.error('ankara perk', e));
   if (order.code) await markUsed(order.code, order.email, order.discount, order.orderId, order.programId).catch((e) => console.error('code use', e));
   if (order.type === 'uyelik') {
     await sendMail(order.email, memberMail(order)).catch((e) => console.error('member mail', e));

@@ -34,7 +34,7 @@ export async function evaluate(raw, program, email, phone, name) {
   if (Array.isArray(c.types) && c.types.length && !c.types.includes(program.type || 'atolye')) return { ok: false, reason: 'program' };
   if (Array.isArray(c.allow) && c.allow.length) {
     if (!email && !phone && !name) return { ok: false, reason: 'need_contact' };
-    if (!listed(c, email, phone, name)) return { ok: false, reason: 'not_listed' };
+    if (!listed(c, email, phone, name) && !(c.perk === 'ankara' && await ankaraEligible(code, c, email, phone, name))) return { ok: false, reason: 'not_listed' };
   }
   if (c.onePerPerson && email && (c.usedBy || []).includes(String(email).toLowerCase())) return { ok: false, reason: 'used_by_you' };
   const price = program.price;
@@ -137,3 +137,52 @@ export async function addIscPerk(...people) {
     return allow.length === (c.allow || []).length ? false : { ...c, allow };
   });
 }
+
+// 24.12.2026 (Serkan): "Ankara ikilisi". David Glass (3–4 Nisan 2027) ve Konstantinos Moraitis (8–9 Mayıs 2027)
+// atölyeleri birbirine bağlı: birine katılan (ödemesi tamamlanan), Ankara'daki diğer atölyede %50 indirim alır.
+// Kod, diğer atölyenin ödeme sayfasında kişiye otomatik uygulanır; kişi listesi ödeme anında dolar,
+// daha önce ödeme yapmış olanlar ise ilk denemede kayıtlardan bulunup listeye eklenir.
+export const ANKARA_OTHER = { 'glass-2027-03': 'moraitis-2027-05', 'moraitis-2027-05': 'glass-2027-03' };
+export const ANKARA_CODE = { 'glass-2027-03': 'ANKARA-GLASS50', 'moraitis-2027-05': 'ANKARA-MORAITIS50' }; // kod: geçerli olduğu atölye
+const ANKARA_NAME = { 'glass-2027-03': 'David Glass', 'moraitis-2027-05': 'Konstantinos Moraitis' };
+async function ensureAnkara(target) {
+  const code = ANKARA_CODE[target];
+  const from = ANKARA_OTHER[target];
+  await codes().setJSON(code, { code, type: 'percent', value: 50, active: true, from: null, until: null, maxUses: 0, onePerPerson: true, programs: [target], types: [], allow: [], uses: 0, usedBy: [],
+    perk: 'ankara', perkFrom: from, note: `Ankara ikilisi: ${ANKARA_NAME[from]} katılımcılarına ${ANKARA_NAME[target]} atölyesinde %50 (otomatik)`, createdAt: new Date().toISOString() }, { onlyIfNew: true }).catch(() => {});
+  return code;
+}
+const peopleOf = (people) => parseList(people.flatMap((x) => [x && x.email, x && x.phone, x && x.name]).filter(Boolean).join('\n'));
+export async function addAnkaraPerk(programId, ...people) {
+  const target = ANKARA_OTHER[programId];
+  if (!target) return false;
+  const ent = peopleOf(people);
+  if (!ent.length) return false;
+  const code = await ensureAnkara(target);
+  return update(code, (c) => {
+    const allow = [...new Set([...(c.allow || []), ...ent])];
+    return allow.length === (c.allow || []).length ? false : { ...c, allow };
+  });
+}
+// Ödemesi tamamlanmış başvuru ya da sipariş var mı (kaynak atölye)? Varsa kişi listeye eklenir.
+async function ankaraEligible(code, c, email, phone, name) {
+  const from = c.perkFrom; if (!from) return false;
+  const e = String(email || '').trim().toLowerCase();
+  const p = String(phone || '').replace(/\D/g, '').slice(-10);
+  const nk = name ? nameKey(name) : '';
+  const hit = (x) => x && ((e && String(x.email || '').toLowerCase() === e) || (p.length >= 10 && String(x.phone || '').replace(/\D/g, '').slice(-10) === p));
+  const scan = async (store, ok) => {
+    const s = getStore({ name: store, consistency: 'strong' });
+    const { blobs } = await s.list();
+    for (const b of blobs) {
+      const x = await s.get(b.key, { type: 'json' }).catch(() => null);
+      if (!x || x.programId !== from || !ok(x)) continue;
+      if (hit(x) || hit(x.partner)) return true;
+    }
+    return false;
+  };
+  const found = await scan('applications', (a) => a.status === 'paid').catch(() => false) || await scan('orders', (o) => o.status === 'paid').catch(() => false);
+  if (found) await update(code, (cur) => { const allow = [...new Set([...(cur.allow || []), ...peopleOf([{ email, phone, name }])])]; return { ...cur, allow }; }).catch(() => {});
+  return found;
+}
+export async function ensureAnkaraCodes() { await ensureAnkara('glass-2027-03'); await ensureAnkara('moraitis-2027-05'); }

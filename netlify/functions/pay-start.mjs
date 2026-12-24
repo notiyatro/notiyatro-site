@@ -6,7 +6,7 @@ import { findProgram, pairOf, readPartner, PAIR_LABEL } from './lib/catalog.mjs'
 import { orders } from './lib/store.mjs';
 import { byToken, resolvePair, splitShare } from './lib/apps.mjs';
 import { readGuardian, consentRecord } from './lib/minor.mjs';
-import { evaluate, holdGift, releaseGift } from './lib/codes.mjs';
+import { evaluate, holdGift, releaseGift, ensureAnkaraCodes } from './lib/codes.mjs';
 import { MEMBERSHIP } from './lib/contracts.mjs';
 import { afterPaid } from './lib/paid.mjs';
 import { limit } from './lib/guard.mjs';
@@ -101,6 +101,7 @@ export default async (req) => {
   // İndirim kodu: sunucuda yeniden doğrulanır; geçersizse ödeme başlamaz, kullanıcı uyarılır.
   let disc = null;
   if (b.code) {
+    if (/^ANKARA-/i.test(String(b.code))) await ensureAnkaraCodes().catch(() => {});
     disc = await evaluate(b.code, program, email, phone, name);
     if (!disc.ok) return json(400, { error: 'code', reason: disc.reason });
     // Birlikte Gel zaten indirimli: yalnızca hediye çeki birlikte kullanılabilir.
