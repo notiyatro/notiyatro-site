@@ -1,5 +1,5 @@
 // Hediye çarkı (/api/wheel): sitede herkese açık, ücretsiz, "boş yok" çark.
-// Ödüller: %5–%25 atölye-kamp indirimi (15.12.2026'dan beri üst sınırsız), NO Tiyatro hediye çantası, seçili oyunlarda 2 kişilik tiyatro bileti.
+// Ödüller (24.12.2026'dan beri): %5–%30 atölye-kamp indirimi, üst sınırsız; %15/%20/%25/%30 sınırlı adet. 24.12 öncesi: çanta ve bilet de vardı.
 // Hukuki çerçeve: Milli Piyango İdaresi Karşılığı Nakit Olmayan Piyangolar ve Çekilişler Hakkında Yönetmelik m.2/1-(f):
 // bir kişinin kazanabileceği ikramiyenin rayiç bedeli VİVK m.4/(e) istisna tutarının %2'sinin altında kalan düzenlemeler
 // yönetmelik kapsamı dışındadır. 2026 için istisna 66.935 TL → %2'si 1.338,70 TL. Bu yüzden:
@@ -21,17 +21,17 @@ const LIMIT = 1338.7;          // 2026: 66.935 TL × %2
 const CAP = 1300;              // ödül başına en fazla rayiç bedel (TL, KDV dahil)
 const DAYS = 30;               // indirim kodu geçerlilik süresi
 const ITEM_DAYS = 60;          // eşya ödülünün teslim/kullanım süresi
-// Varsayılan olasılıklar (%). Panelden stok sınırı konabilir; stok biten ödül çarktan düşer.
+// Olasılık ağırlıkları. 24.12.2026 (Serkan): ödüller %5–%30 indirim; çanta ve bilet çarktan kalktı.
+// Sınırlı ödüller (cap): 24.12.2026'dan itibaren sayılır ('counts-v2'); adet dolunca o ödül çarktan düşer, %5 ve %10 sınırsız.
 const PRIZES = [
-  { id: 'p5', kind: 'pct', pct: 5, w: 55 },
-  { id: 'p10', kind: 'pct', pct: 10, w: 25 },
-  { id: 'p15', kind: 'pct', pct: 15, w: 10 },
-  { id: 'p20', kind: 'pct', pct: 20, w: 5 },
-  { id: 'p25', kind: 'pct', pct: 25, w: 2 },
-  { id: 'bag', kind: 'item', w: 1, value: 689 },     // çanta 499 TL + şehir dışı kargo 190 TL
-  { id: 'ticket', kind: 'item', w: 2, value: CAP },  // seçili oyunlar; iki biletin toplamı CAP'i aşmaz
+  { id: 'p5', kind: 'pct', pct: 5, w: 45 },
+  { id: 'p10', kind: 'pct', pct: 10, w: 30 },
+  { id: 'p15', kind: 'pct', pct: 15, w: 10, cap: 25 },
+  { id: 'p20', kind: 'pct', pct: 20, w: 7, cap: 20 },
+  { id: 'p25', kind: 'pct', pct: 25, w: 5, cap: 15 },
+  { id: 'p30', kind: 'pct', pct: 30, w: 3, cap: 10 },
 ];
-const TERMS_VER = '2026-12-15b';
+const TERMS_VER = '2026-12-24';
 // 15.12.2026: Serkan'ın kararıyla indirim üst sınırı kaldırıldı; indirimler kazanılan oranın tamamı kadar uygulanır.
 
 const store = () => getStore({ name: 'wheel', consistency: 'strong' });
@@ -57,14 +57,31 @@ async function bump(id) {
   }
 }
 
-async function pick(cfg) {
-  const counts = (await store().get('counts', { type: 'json' }).catch(() => null)) || {};
-  const pool = PRIZES.filter((p) => { const lim = cfg.stock[p.id]; return lim == null || lim === '' || (counts[p.id] || 0) < Number(lim); });
-  const list = pool.length ? pool : PRIZES.filter((p) => p.kind === 'pct');
-  const total = list.reduce((a, p) => a + p.w, 0);
-  let r = crypto.randomInt(0, total);
-  for (const p of list) { if (r < p.w) return p; r -= p.w; }
-  return list[0];
+// Sınırlı ödül için yer ayırır (etag ile, eşzamanlı çevirmelerde adet aşılmaz).
+async function reserve(p) {
+  const s = store();
+  for (let i = 0; i < 8; i++) {
+    const r = await s.getWithMetadata('counts-v2', { type: 'json' });
+    const cur = (r && r.data) || {};
+    if ((cur[p.id] || 0) >= p.cap) return false;
+    const w = await s.setJSON('counts-v2', { ...cur, [p.id]: (cur[p.id] || 0) + 1 }, r && r.etag ? { onlyIfMatch: r.etag } : { onlyIfNew: true });
+    if (!w || w.modified !== false) return true;
+    await new Promise((res) => setTimeout(res, 30 + Math.random() * 90));
+  }
+  return false;
+}
+
+async function pick() {
+  const c2 = (await store().get('counts-v2', { type: 'json' }).catch(() => null)) || {};
+  let list = PRIZES.filter((p) => !p.cap || (c2[p.id] || 0) < p.cap);
+  for (let t = 0; t < 6; t++) {
+    const total = list.reduce((a, p) => a + p.w, 0);
+    let r = crypto.randomInt(0, total), got = list[0];
+    for (const p of list) { if (r < p.w) { got = p; break; } r -= p.w; }
+    if (!got.cap || await reserve(got)) return got;
+    list = list.filter((p) => p !== got);
+  }
+  return PRIZES[0];
 }
 
 async function newCode() {
@@ -114,7 +131,7 @@ export default async (req) => {
   const prev = await store().get(key, { type: 'json' });
   if (prev) return json(200, out(prev, true));
 
-  const p = await pick(cfg);
+  const p = await pick();
   const code = await newCode();
   const until = new Date(Date.now() + (p.kind === 'pct' ? DAYS : ITEM_DAYS) * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
   const now = new Date().toISOString();
