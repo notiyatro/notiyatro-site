@@ -44,7 +44,7 @@ export default async (req) => {
     const nocapPending = items.filter((e) => e.pct && String(e.at) < NOCAP_CUTOFF && !used.has(e.code) && !e.nocapMailAt && (!e.until || e.until >= today())).length;
     const nocapSent = items.filter((e) => e.nocapMailAt).length;
     items.sort((a, b) => String(b.at).localeCompare(String(a.at)));
-    return json(200, { active: cfg.active !== false, until: cfg.until || null, stock: cfg.stock || {}, counts, counts2, caps: { p30: 10, p25: 15, p20: 20, p15: 25 }, nocapPending, nocapSent,
+    return json(200, { active: cfg.active !== false, until: cfg.until || null, stock: cfg.stock || {}, counts, counts2, caps: { p30: 5, p25: 10, p20: 30, p15: 40, p10: 50, p5: 50 }, nocapPending, nocapSent,
       items: items.map((e) => ({ key: e.key, at: e.at, name: e.name || '', email: e.email || '', prize: e.prize || (e.pct === 10 ? 'p10' : 'p5'), code: e.code, until: e.until, news: !!e.news, status: e.status || null, used: used.has(e.code), lang: e.lang, delivery: e.delivery || null, updatedAt: e.updatedAt || null })) });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });

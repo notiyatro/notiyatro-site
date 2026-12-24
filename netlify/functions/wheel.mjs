@@ -21,17 +21,17 @@ const LIMIT = 1338.7;          // 2026: 66.935 TL × %2
 const CAP = 1300;              // ödül başına en fazla rayiç bedel (TL, KDV dahil)
 const DAYS = 30;               // indirim kodu geçerlilik süresi
 const ITEM_DAYS = 60;          // eşya ödülünün teslim/kullanım süresi
-// Olasılık ağırlıkları. 24.12.2026 (Serkan): ödüller %5–%30 indirim; çanta ve bilet çarktan kalktı.
-// Sınırlı ödüller (cap): 24.12.2026'dan itibaren sayılır ('counts-v2'); adet dolunca o ödül çarktan düşer, %5 ve %10 sınırsız.
+// 24.12.2026 (Serkan, 2. karar): her ödülün adedi sınırlı; toplam 185 hak. Sayım 24.12.2026'dan itibaren ('counts-v2').
+// Olasılık, kalan adetle orantılıdır (ödüller birlikte azalır). Hepsi dolunca çark kapanır.
 const PRIZES = [
-  { id: 'p5', kind: 'pct', pct: 5, w: 45 },
-  { id: 'p10', kind: 'pct', pct: 10, w: 30 },
-  { id: 'p15', kind: 'pct', pct: 15, w: 10, cap: 25 },
-  { id: 'p20', kind: 'pct', pct: 20, w: 7, cap: 20 },
-  { id: 'p25', kind: 'pct', pct: 25, w: 5, cap: 15 },
-  { id: 'p30', kind: 'pct', pct: 30, w: 3, cap: 10 },
+  { id: 'p5', kind: 'pct', pct: 5, cap: 50 },
+  { id: 'p10', kind: 'pct', pct: 10, cap: 50 },
+  { id: 'p15', kind: 'pct', pct: 15, cap: 40 },
+  { id: 'p20', kind: 'pct', pct: 20, cap: 30 },
+  { id: 'p25', kind: 'pct', pct: 25, cap: 10 },
+  { id: 'p30', kind: 'pct', pct: 30, cap: 5 },
 ];
-const TERMS_VER = '2026-12-24';
+const TERMS_VER = '2026-12-24b';
 // 15.12.2026: Serkan'ın kararıyla indirim üst sınırı kaldırıldı; indirimler kazanılan oranın tamamı kadar uygulanır.
 
 const store = () => getStore({ name: 'wheel', consistency: 'strong' });
@@ -71,17 +71,19 @@ async function reserve(p) {
   return false;
 }
 
+const left = (c2) => PRIZES.map((p) => [p, Math.max(0, p.cap - (c2[p.id] || 0))]);
+async function counts2() { return (await store().get('counts-v2', { type: 'json' }).catch(() => null)) || {}; }
+
 async function pick() {
-  const c2 = (await store().get('counts-v2', { type: 'json' }).catch(() => null)) || {};
-  let list = PRIZES.filter((p) => !p.cap || (c2[p.id] || 0) < p.cap);
-  for (let t = 0; t < 6; t++) {
-    const total = list.reduce((a, p) => a + p.w, 0);
-    let r = crypto.randomInt(0, total), got = list[0];
-    for (const p of list) { if (r < p.w) { got = p; break; } r -= p.w; }
-    if (!got.cap || await reserve(got)) return got;
-    list = list.filter((p) => p !== got);
+  for (let t = 0; t < 8; t++) {
+    const rest = left(await counts2()).filter(([, n]) => n > 0);
+    const total = rest.reduce((a, [, n]) => a + n, 0);
+    if (!total) return null;
+    let r = crypto.randomInt(0, total), got = rest[0][0];
+    for (const [p, n] of rest) { if (r < n) { got = p; break; } r -= n; }
+    if (await reserve(got)) return got;
   }
-  return PRIZES[0];
+  return null;
 }
 
 async function newCode() {
@@ -112,7 +114,8 @@ const out = (e, again) => ({ ok: true, again: !!again, prize: e.prize || ('p' + 
 export default async (req) => {
   if (req.method === 'GET') {
     const c = await wheelCfg();
-    return json(200, { open: isOpen(c), cap: null }, { 'Cache-Control': 'no-store' });
+    const full = !left(await counts2()).some(([, n]) => n > 0);
+    return json(200, { open: isOpen(c) && !full, cap: null }, { 'Cache-Control': 'no-store' });
   }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   const limited = await limit(req, 'wheel', 6, 3600); if (limited) return limited;
@@ -132,6 +135,7 @@ export default async (req) => {
   if (prev) return json(200, out(prev, true));
 
   const p = await pick();
+  if (!p) return json(200, { ok: false, error: 'closed' });
   const code = await newCode();
   const until = new Date(Date.now() + (p.kind === 'pct' ? DAYS : ITEM_DAYS) * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
   const now = new Date().toISOString();
