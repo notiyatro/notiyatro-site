@@ -2,7 +2,7 @@
 import re, pathlib, collections
 R = pathlib.Path('/home/claude/notiyatro-site')
 BTN = '<a class="btn ogb" href="/oyuncular-gelmedi/">Oyuncular Gelmedi</a>'
-CSS = '<style id="ogb-css">.portals .btn.ogb{background:#D68092;border-color:#D68092;color:#000}.portals .btn.ogb:hover,.portals .btn.ogb:focus-visible{background:#000;border-color:#000;color:#D68092}</style>'
+CSS = '<style id="ogb-css">.portals .btn.ogb{background:#fff;border-color:#000;color:#000;gap:8px}.portals .btn.ogb::before{content:"";width:11px;height:11px;border-radius:50%;background:#D68092;flex:none;transition:transform .2s}.portals .btn.ogb:hover,.portals .btn.ogb:focus-visible{background:#D68092;border-color:#D68092;color:#000}.portals .btn.ogb:hover::before,.portals .btn.ogb:focus-visible::before{background:#FFF6D6;transform:scale(1.15)}@media(max-width:600px){.portals .btn.ogb{gap:0}.portals .btn.ogb::before{display:none}}</style>'
 PAT = re.compile(r'(<div class="portals">\s*<a class="btn ghost"[^>]*>.*?</a>)', re.S)
 c = collections.Counter(); miss = []
 for p in R.rglob('*.html'):
