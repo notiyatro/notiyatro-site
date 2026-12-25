@@ -91,7 +91,7 @@ export default async (req) => {
     const a = await byToken(clean(url.searchParams.get('b'), 60));
     if (!a) return json(404, { error: 'not_found' });
     return json(200, { name: a.name, program: a.program, kind: /^isc-/.test(a.programId || '') ? 'kamp' : 'atolye', lang: a.lang === 'en' ? 'en' : 'tr',
-      reason: a.paidBy === 'transfer' ? 'transfer' : 'pair', minor: !!a.minor, guardian: a.minor && a.guardian ? a.guardian.name : null, done: !!(a.consent && a.consent.at), doneAt: a.consent ? a.consent.at : null });
+      reason: a.paidBy === 'transfer' ? 'transfer' : a.paidBy === 'bank' ? 'bank' : 'pair', minor: !!a.minor, guardian: a.minor && a.guardian ? a.guardian.name : null, done: !!(a.consent && a.consent.at), doneAt: a.consent ? a.consent.at : null });
   }
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
@@ -103,13 +103,13 @@ export default async (req) => {
     let rec;
     if (a.minor) { const g = clean(b.guardianName, 100); if (g.length < 3) return json(400, { error: 'g_name' }); rec = consentRecord(req, 'guardian', g); }
     else rec = consentRecord(req, 'participant', a.name);
-    rec.via = a.paidBy === 'transfer' ? 'transfer_link' : 'pair_link';
+    rec.via = a.paidBy === 'transfer' ? 'transfer_link' : a.paidBy === 'bank' ? 'bank_link' : 'pair_link';
     rec.texts = legalBundle(/^isc-/.test(a.programId || '') ? 'kamp' : 'atolye', a.lang === 'en' ? 'en' : 'tr');
     rec.ua = String(req.headers.get('user-agent') || '').slice(0, 300);
     rec.media = b.media === true; a.media = b.media === true;
     a.consent = rec;
     await logEvidence('consent_' + rec.via, a.id, { programId: a.programId, program: a.program, name: a.name, email: a.email, minor: !!a.minor, consent: rec }, req);
-    a.history = [...(a.history || []), { at: rec.at, status: a.status, by: a.paidBy === 'transfer' ? 'Sözleşme onaylandı (aktarım bağlantısı)' : 'Sözleşme onaylandı (Birlikte Gel bağlantısı)' }];
+    a.history = [...(a.history || []), { at: rec.at, status: a.status, by: a.paidBy === 'transfer' ? 'Sözleşme onaylandı (aktarım bağlantısı)' : a.paidBy === 'bank' ? 'Sözleşme onaylandı (havale ödemesi onay bağlantısı)' : 'Sözleşme onaylandı (Birlikte Gel bağlantısı)' }];
     await apps().setJSON(a.id, a);
     return json(200, { ok: true });
   }
