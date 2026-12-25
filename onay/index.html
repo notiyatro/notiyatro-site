@@ -30,7 +30,7 @@ const cname=T[A.kind];$('cbt').innerHTML=T.cb.replace('{c}',cname).replace(/\{pr
 if(A.minor)$('gw').hidden=false;
 const h=await (await fetch(T.legal+(A.kind==='kamp'?'kamp':'atolye')+'-sozlesmesi/')).text();const d=new DOMParser().parseFromString(h,'text/html');const m=d.querySelector('main');
 m.querySelectorAll('a[href^="../"]').forEach(a=>{a.setAttribute('target','_blank')});$('box').innerHTML=m.innerHTML;$('form').hidden=false;$('load').hidden=true;
-const chk=()=>{const x=$('box');if(x.scrollTop+x.clientHeight>=x.scrollHeight-24&&!READ){READ=true;$('cb').disabled=false;$('hint').classList.add('ok');$('hint').textContent='✓'}};$('box').addEventListener('scroll',chk);chk();
+const ok=()=>{if(READ)return;READ=true;$('cb').disabled=false;$('hint').classList.add('ok');$('hint').textContent='✓'};const chk=()=>{const x=$('box');if(x.scrollHeight-x.clientHeight<=60||x.scrollTop+x.clientHeight>=x.scrollHeight-60)ok()};const bx=$('box');const em=document.createElement('div');em.style.cssText='height:1px';bx.appendChild(em);if('IntersectionObserver' in window){new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))ok()},{root:bx,threshold:0}).observe(em)}['scroll','touchend','scrollend','wheel'].forEach(ev=>bx.addEventListener(ev,()=>setTimeout(chk,60),{passive:true}));chk();setTimeout(chk,800);
 }catch(e){fail(T.err)}})();
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('msg').textContent='';$('msg').className='msg err';
 if(!$('cb').checked)return $('msg').textContent=T.need;const g=$('gn').value.trim();if(A.minor&&g.length<3)return $('msg').textContent=T.gneed;
