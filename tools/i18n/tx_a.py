@@ -115,11 +115,11 @@ T = {
 'Accommodation (twin or triple room), three meals a day, the workshop programme': ('Unterkunft (Zwei- oder Dreibettzimmer), drei Mahlzeiten täglich, das Workshop-Programm', 'Проживание (двух- или трёхместный номер), трёхразовое питание, программа мастер-классов'),
 'Travel (Kadıköy–Narköy transfer available for an extra fee), extra spending at the hotel': ('Anreise (Transfer Kadıköy–Narköy gegen Aufpreis), zusätzliche Ausgaben im Hotel', 'Дорога (трансфер Кадыкёй–Narköy за дополнительную плату), дополнительные расходы в отеле'),
 # Central
-'5–7 Feb': ('5.–7. Feb.', '5–7 февр.'),
+'19–21 Feb': ('19.–21. Feb.', '19–21 февр.'),
 'Audition preparation': ('Vorsprechvorbereitung', 'Подготовка к прослушиваниям'),
 'Istanbul': ('Istanbul', 'Стамбул'),
 'Three days of monologue and audition preparation with Mairi Hayes, ending with a mock audition.': ('Drei Tage Monolog- und Vorsprechvorbereitung mit Mairi Hayes, zum Abschluss ein simuliertes Vorsprechen.', 'Три дня подготовки монолога и прослушивания с Мэри Хейс, в завершение — пробное прослушивание.'),
-'5–7 February 2027': ('5.–7. Februar 2027', '5–7 февраля 2027'),
+'19–21 February 2027': ('19.–21. Februar 2027', '19–21 февраля 2027'),
 'English, with consecutive/simultaneous Turkish interpretation': ('Englisch, mit Konsekutiv- bzw. Simultandolmetschen ins Türkische', 'Английский, с последовательным/синхронным переводом на турецкий'),
 'All levels, from people wanting acting experience to professionals and those planning to apply to UK drama schools': ('Alle Niveaus: von Menschen, die Schauspielerfahrung sammeln möchten, bis zu Profis und allen, die sich an britischen Schauspielschulen bewerben wollen', 'Любой уровень: от тех, кто хочет получить актёрский опыт, до профессионалов и тех, кто планирует поступать в театральные школы Великобритании'),
 '22,000 TL + VAT · Come Together (2 people): 40,000 TL + VAT. Fees rise in stages as places fill.': ('22.000 TL + MwSt. · Gemeinsam kommen (2 Personen): 40.000 TL + MwSt. Der Preis steigt stufenweise, je mehr Plätze belegt sind.', '22 000 TL + НДС · Вместе (2 человека): 40 000 TL + НДС. Стоимость поэтапно растёт по мере заполнения мест.'),

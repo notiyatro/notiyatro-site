@@ -128,14 +128,14 @@
     "en": "GITIS — Stanislavski Technique"
    },
    "date": {
-    "tr": "5–7 Şubat 2027 · İstanbul",
-    "en": "5–7 February 2027 · Istanbul"
+    "tr": "19–21 Şubat 2027 · İstanbul",
+    "en": "19–21 February 2027 · Istanbul"
    },
    "price": 22800,
    "currency": "TRY",
    "maxInstallment": 1,
    "type": "atolye",
-   "start": "2027-02-05",
+   "start": "2027-02-19",
    "priceText": {
     "tr": "19.000 TL + KDV",
     "en": "19,000 TL + VAT"
