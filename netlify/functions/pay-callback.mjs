@@ -25,9 +25,10 @@ function normalize(obj) {
 
 export default async (req) => {
   const origin = process.env.URL || new URL(req.url).origin;
+  let planFlag = false; // parçalı ödeme: sonuç sayfası kalan tutar ve ödeme bağlantısını anlatır
   const go = (lang, status, orderId, programId) => {
     const path = lang === 'en' ? '/en/payment/result/' : '/odeme/sonuc/';
-    const q = new URLSearchParams({ status, ...(orderId ? { order: orderId } : {}), ...(programId ? { p: programId } : {}) });
+    const q = new URLSearchParams({ status, ...(orderId ? { order: orderId } : {}), ...(programId ? { p: programId } : {}), ...(planFlag ? { pl: '1' } : {}) });
     return Response.redirect(`${origin}${path}?${q}`, 303);
   };
 
@@ -43,6 +44,7 @@ export default async (req) => {
   const store = orders();
   const order = orderId ? await store.get(orderId, { type: 'json' }) : null;
   const lang = order?.lang || 'tr';
+  planFlag = !!(order && order.plan);
   if (!order) { console.error('callback for unknown order', orderId, req.method, Object.keys(d).join(',')); return go(lang, 'error', orderId || undefined); }
 
   // Banka sonucu hiç gelmediyse siparişi "başarısız" saymayız: kontrol edilmesi için işaretlenir, yönetime haber verilir.

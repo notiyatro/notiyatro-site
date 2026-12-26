@@ -9,6 +9,7 @@ import { limit } from './lib/guard.mjs';
 import { consentRecord, REL_TR } from './lib/minor.mjs';
 import { legalBundle, logEvidence } from './lib/evidence.mjs';
 import { applyOverrides } from './lib/progcfg.mjs';
+import { planFor, isOpen, bounds } from './lib/plan.mjs';
 
 export default async (req) => {
   await applyOverrides();
@@ -28,6 +29,10 @@ export default async (req) => {
       desc: process.env.IBAN_DESC || 'Atölye Eğitim ve Organizasyon Hizmet Bedeli',
       card: tosla && typeof p.price === 'number' && p.price > 0,
       // Birlikte Gel: arkadaşı kendi payını ödediyse bu kişi yalnızca kendi payını öder (ödeme sayfası kilitli açılır).
+      // Parçalı ödeme: seçenek (onaylı başvuru) ya da açık plan (ilk ödeme yapılmış) bilgisi.
+      plan: (() => { const c = planFor(a.programId); if (!c) return null; const o = { first: c.first, min: c.min, due: c.due, feePct: c.feePct, open: isOpen(c) };
+        if (a.plan && a.plan.kind === 'parcali') { const bd = bounds(a.plan, c); return { ...o, active: true, total: a.plan.total, paid: a.plan.paid, remaining: bd.rem, nextMin: bd.min, done: !!a.plan.done, payments: (a.plan.payments || []).map((x) => ({ amount: x.amount, at: x.at })) }; }
+        return a.status === 'approved' && !a.pairSplitWith ? o : null; })(),
       pairSplit: a.pairSplitWith && typeof p.pair === 'number' ? { partner: ((await apps().get(a.pairSplitWith, { type: 'json' }).catch(() => null)) || {}).name || '', share: splitShare(p.pair) } : null,
     });
   }

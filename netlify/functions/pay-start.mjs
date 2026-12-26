@@ -13,6 +13,7 @@ import { limit } from './lib/guard.mjs';
 import { readInvoice } from './lib/invoice.mjs';
 import { legalBundle, logEvidence } from './lib/evidence.mjs';
 import { applyOverrides } from './lib/progcfg.mjs';
+import { planFor, isOpen, bounds, r2 as pr2 } from './lib/plan.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -26,6 +27,26 @@ export default async (req) => {
 
   // Onaylı başvurudan gelen ödeme: kişi bilgileri başvurudan alınır
   const app = b.b ? await byToken(String(b.b)) : null;
+  // Parçalı ödemenin ara/son ödemesi: sözleşme ilk ödemede onaylandı; kişi ve fatura bilgileri başvurudan alınır.
+  if (b.planPay === true) {
+    const cfg = app && planFor(app.programId);
+    if (!app || !cfg || app.status !== 'paid' || !app.plan || app.plan.kind !== 'parcali') return json(403, { error: 'application' });
+    if (app.plan.done) return json(400, { error: 'plan_done' });
+    if (!isOpen(cfg)) return json(400, { error: 'plan_closed' });
+    const { min, max } = bounds(app.plan, cfg);
+    const amt = pr2(Number(String(b.amount ?? '').replace(',', '.')));
+    if (!(amt >= min && amt <= max)) return json(400, { error: 'plan_amount', min, max });
+    const prog = findProgram(app.programId); if (!prog) return json(400, { error: 'program' });
+    let c; try { c = tosla(); } catch { return json(503, { error: 'not_configured' }); }
+    const orderId = `NO${timeSpan().slice(2)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    const origin = process.env.URL || new URL(req.url).origin;
+    const res = await post(c, 'threeDPayment', signed(c, { callbackUrl: `${origin}/api/pay-callback?o=${encodeURIComponent(orderId)}`, orderId, amount: Math.round(amt * 100), currency: CURRENCY[prog.currency] || CURRENCY.TRY, installmentCount: 0 })).catch((e) => ({ Code: -1, Message: String(e) }));
+    if (res.Code !== 0 || !res.ThreeDSessionId) { console.error('threeDPayment failed (plan)', orderId, res.Code, res.Message); return json(502, { error: 'gateway', message: res.Message || '' }); }
+    const lang = b.lang === 'en' ? 'en' : (app.lang === 'en' ? 'en' : 'tr');
+    await orders().setJSON(orderId, { orderId, programId: prog.id, program: `${prog.title.tr} · Parçalı ödeme`, amount: amt, listPrice: prog.price, instRate: 0, installment: 1, currency: prog.currency, type: prog.type || 'kamp', plan: 'part', planTotal: app.plan.total, invoice: app.plan.invoice || app.invoice || null, name: app.name, email: app.email, phone: app.phone, minor: !!app.minor, guardian: app.guardian || null, lang, appId: app.id, status: 'pending', env: c.env, createdAt: new Date().toISOString() });
+    await logEvidence('order_plan_part', orderId, { appId: app.id, programId: prog.id, name: app.name, email: app.email, amount: amt, paidSoFar: app.plan.paid, total: app.plan.total }, req);
+    return json(200, { orderId, sessionId: res.ThreeDSessionId, gateway: `${c.base}/ProcessCardForm` });
+  }
   if (b.b && (!app || app.status !== 'approved')) return json(403, { error: 'application' });
   const single = findProgram(app ? app.programId : clean(b.program, 60));
   // Birlikte Gel: iki kişilik fiyat ve ikinci katılımcı
@@ -110,12 +131,19 @@ export default async (req) => {
   // Herkes kendi payını öderse: Birlikte Gel fiyatının yarısı; indirim kodu bu seçenekle birlikte kullanılamaz.
   if (split && b.code) return json(400, { error: 'code', reason: 'pair' });
   const share = split ? splitShare(program.price) : null;
-  const base = disc ? disc.total : split ? share : program.price;
-  const total = Math.round(base * (1 + rate / 100) * 100) / 100;
+  // Parçalı ödeme (yalnızca ISC Winter, kartla, onaylı başvuru): kayıtta sabit ilk ödeme; indirim, Birlikte Gel ve taksit yok.
+  const planCfg = b.plan === 'parcali' ? planFor(program.id) : null;
+  if (b.plan === 'parcali') {
+    if (!planCfg || !app || wantPair || program.isPair) return json(400, { error: 'plan' });
+    if (b.code) return json(400, { error: 'code', reason: 'plan' });
+    if (!isOpen(planCfg)) return json(400, { error: 'plan_closed' });
+  }
+  const base = planCfg ? planCfg.first : disc ? disc.total : split ? share : program.price;
+  const total = planCfg ? planCfg.first : Math.round(base * (1 + rate / 100) * 100) / 100;
 
   const record = (orderId, extra) => ({
     orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, split, splitSecond, splitShare: share, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, giftUsed: disc && disc.gift ? disc.discount : 0, currency: program.currency,
-    type: program.type || 'atolye', member, invoice, acceptance, installment, name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
+    type: program.type || 'atolye', member, invoice, acceptance, installment: planCfg ? 1 : installment, ...(planCfg ? { plan: 'first', planTotal: program.price, instRate: 0 } : {}), name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 
   // Hediye çeki fiyatın tamamını karşılıyorsa kart gerekmez: kayıt doğrudan "ödendi" olur.
@@ -142,7 +170,7 @@ export default async (req) => {
     orderId,
     amount: Math.round(total * 100),
     currency: CURRENCY[program.currency] || CURRENCY.TRY,
-    installmentCount: installment > 1 ? installment : 0,
+    installmentCount: planCfg ? 0 : installment > 1 ? installment : 0,
   })).catch((e) => ({ Code: -1, Message: String(e) }));
 
   if (res.Code !== 0 || !res.ThreeDSessionId) {

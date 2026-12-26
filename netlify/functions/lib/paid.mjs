@@ -9,12 +9,24 @@ import { markUsed, createGift, addIscPerk, addAnkaraPerk } from './codes.mjs';
 import { memberMail, memberAdminMail } from './membermail.mjs';
 import { giftMail, giftBuyerMail, giftAdminMail } from './giftmail.mjs';
 import { waNotify } from './wanotify.mjs';
+import { recordPlanPayment, planMail, tl as ptl } from './plan.mjs';
 
 const ADMIN = () => process.env.ADMIN_EMAIL || 'hello@notiyatro.com';
 
 export async function afterPaid(order) {
   await logEvidence('payment', order.orderId, { appId: order.appId || null, programId: order.programId, program: order.program, name: order.name, email: order.email, amount: order.amount, installment: order.installment, paidBy: order.paidBy || 'card', bankCode: order.bankCode || null, mdStatus: order.mdStatus || null, acceptance: order.acceptance || null, consent: order.consent || null });
   const orderId = order.orderId;
+  // Parçalı ödeme: plan başvuruya işlenir; kamp→GITIS indirimi ödemeler tamamlanınca tanımlanır.
+  if (order.plan === 'first' || order.plan === 'part') {
+    const r = await recordPlanPayment(order).catch((e) => { console.error('plan record', orderId, e); return null; });
+    if (!r) { await sendMail(ADMIN(), { subject: `Kontrol et: parçalı ödeme işlenemedi · ${order.name} · ${orderId}`, html: `<p>${order.name} · ${order.email}<br>${order.program} · ${order.amount} TL · ${orderId}</p>` }).catch(() => {}); return; }
+    if (r.dup) return;
+    const m = planMail(r.done ? 'done' : r.first ? 'first' : 'part', r.a, { amount: order.amount });
+    await sendMail(r.a.email, T.custom(m.lang, m.subject, m.paras, m.button)).catch((e) => console.error('plan mail', e));
+    if (r.done && order.programId === 'isc-winter-2027') await addIscPerk(r.a).catch((e) => console.error('isc perk', e));
+    await sendMail(ADMIN(), { subject: `Parçalı ödeme${r.done ? ' tamamlandı' : ''}: ${order.name} · ${ptl(order.amount)} · ${r.plan.paid}/${r.plan.total} TL`, html: `<p>${order.name} · ${order.email} · ${order.phone || ''}<br>${order.program}<br>Bu ödeme: ${ptl(order.amount)} · Ödenen: ${ptl(r.plan.paid)} · Kalan: ${ptl(r.plan.remaining)} · Son gün: ${r.plan.due}<br>Sipariş: ${orderId}</p>` }).catch(() => {});
+    return;
+  }
   if (order.programId === 'isc-winter-2027') await addIscPerk(order, order.partner).catch((e) => console.error('isc perk', e));
   // Ankara ikilisi: David Glass ⇄ Konstantinos Moraitis, diğer atölyede %50
   await addAnkaraPerk(order.programId, order, order.partner).catch((e) => console.error('ankara perk', e));
