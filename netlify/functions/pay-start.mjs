@@ -134,7 +134,8 @@ export default async (req) => {
   // Parçalı ödeme (yalnızca ISC Winter, kartla, onaylı başvuru): kayıtta sabit ilk ödeme; indirim, Birlikte Gel ve taksit yok.
   const planCfg = b.plan === 'parcali' ? planFor(program.id) : null;
   if (b.plan === 'parcali') {
-    if (!planCfg || !app || wantPair || program.isPair) return json(400, { error: 'plan' });
+    // Birlikte Gel yalnızca "herkes kendi payını öder" seçeneğiyle: kişi başı pay üzerinden parçalı ödeme.
+    if (!planCfg || !app || (wantPair && !split)) return json(400, { error: 'plan' });
     if (b.code) return json(400, { error: 'code', reason: 'plan' });
     if (!isOpen(planCfg)) return json(400, { error: 'plan_closed' });
   }
@@ -143,7 +144,7 @@ export default async (req) => {
 
   const record = (orderId, extra) => ({
     orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, split, splitSecond, splitShare: share, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, giftUsed: disc && disc.gift ? disc.discount : 0, currency: program.currency,
-    type: program.type || 'atolye', member, invoice, acceptance, installment: planCfg ? 1 : installment, ...(planCfg ? { plan: 'first', planTotal: program.price, instRate: 0 } : {}), name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
+    type: program.type || 'atolye', member, invoice, acceptance, installment: planCfg ? 1 : installment, ...(planCfg ? { plan: 'first', planTotal: split ? share : program.price, instRate: 0 } : {}), name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 
   // Hediye çeki fiyatın tamamını karşılıyorsa kart gerekmez: kayıt doğrudan "ödendi" olur.

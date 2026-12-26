@@ -121,6 +121,14 @@ export async function linkSplitPartner(req, payer, partnerAppId, second, { sendM
     const en = p.lang === 'en';
     const nm = String(p.guardian && p.guardian.name ? p.guardian.name : p.name).split(' ')[0];
     const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // Parçalı ödeme: ödeyen kişi kendi payının yalnızca ilk taksitini ödedi; eşe kendi seçenekleri anlatılır.
+    if (payer.plan) {
+      const ph = en
+        ? `<p>Hi ${esc(nm)},</p><p>${esc(payer.name)} has registered for <b>${esc(label)}</b> with Come Together, paying their own share in instalments. ${p.guardian ? esc(p.name) + '’s' : 'Your'} share is <b>${esc(payer.pairSplitShareText || '')}</b>.</p><p>You can pay it in full, or in instalments: 7,000 TL at registration and the rest in amounts of your choice by 25 January 2027. Complete it on our website: <a href="${link}">${link}</a></p><p>NO Tiyatro</p>`
+        : `<p>Merhaba ${esc(nm)},</p><p>${esc(payer.name)}, <b>${esc(label)}</b> için Birlikte Gel ile kaydını yaptı ve kendi payını parçalı ödüyor. ${p.guardian ? esc(p.name) + ' için pay' : 'Senin payın'} <b>${esc(payer.pairSplitShareText || '')}</b>.</p><p>Payını tek seferde ya da parçalı ödeyebilirsin: kayıtta 7.000 TL, kalanı 25 Ocak 2027'ye kadar dilediğin tutarlarda. Ödemeyi sitemizden tamamlayabilirsin: <a href="${link}">${link}</a></p><p>NO Tiyatro</p>`;
+      await sendMail(p.email, { subject: en ? 'Your Come Together share · NO Tiyatro' : 'Birlikte Gel payın · NO Tiyatro', html: ph }).catch(() => {});
+      return p;
+    }
     const html = en
       ? `<p>Hi ${esc(nm)},</p><p>${esc(payer.name)} has paid their own share for <b>${esc(label)}</b> with Come Together. ${p.guardian ? esc(p.name) + '’s' : 'Your'} share is <b>${esc(payer.pairSplitShareText || '')}</b>.</p><p>You can complete it on our website: <a href="${link}">${link}</a></p><p>NO Tiyatro</p>`
       : `<p>Merhaba ${esc(nm)},</p><p>${esc(payer.name)}, <b>${esc(label)}</b> için Birlikte Gel ile kendi payını ödedi. ${p.guardian ? esc(p.name) + ' için kalan pay' : 'Senin payın'} <b>${esc(payer.pairSplitShareText || '')}</b>.</p><p>Ödemeyi sitemizden tamamlayabilirsin: <a href="${link}">${link}</a></p><p>NO Tiyatro</p>`;

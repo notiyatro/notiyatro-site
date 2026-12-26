@@ -36,6 +36,9 @@ export async function recordPlanPayment(order) {
   const label = first ? `Parçalı ödeme · ilk ödeme ${tl(order.amount)}` : `Parçalı ödeme · ${tl(order.amount)} (toplam ${tl(plan.paid)} / ${tl(plan.total)})`;
   const next = { ...a, plan, history: [...(a.history || []), { at: now, status: first ? 'paid' : a.status, by: plan.done ? `${label} · tamamlandı` : label }] };
   if (first) Object.assign(next, { status: 'paid', paidAt: now, paidBy: 'card_plan', orderId: order.orderId, media: (order.acceptance && typeof order.acceptance.media === 'boolean') ? order.acceptance.media : (a.media ?? null), consent: a.consent || order.consent || (order.acceptance && order.acceptance.at ? { by: 'participant', name: order.name, at: order.acceptance.at, ip: order.acceptance.ip || null, orderId: order.orderId } : null) });
+  // Birlikte Gel (herkes kendi payını öder): ilk parçalı ödemede eşli kayıt bilgileri başvuruya yazılır.
+  if (first && order.pair) Object.assign(next, { pair: true, partner: order.partner || null, partnerAppId: order.partnerAppId || null, seats: 1, program: order.program || a.program,
+    pairSplit: !!order.split, pairSplitShare: order.splitShare || null, ...(order.splitSecond ? { pairWith: order.partnerAppId, pairSplitDone: true } : {}) });
   await store.setJSON(a.id, next);
   return { a: next, plan, first, done: !!plan.done };
 }

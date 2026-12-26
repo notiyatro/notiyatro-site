@@ -32,7 +32,7 @@ export default async (req) => {
       // Parçalı ödeme: seçenek (onaylı başvuru) ya da açık plan (ilk ödeme yapılmış) bilgisi.
       plan: (() => { const c = planFor(a.programId); if (!c) return null; const o = { first: c.first, min: c.min, due: c.due, feePct: c.feePct, open: isOpen(c) };
         if (a.plan && a.plan.kind === 'parcali') { const bd = bounds(a.plan, c); return { ...o, active: true, total: a.plan.total, paid: a.plan.paid, remaining: bd.rem, nextMin: bd.min, done: !!a.plan.done, payments: (a.plan.payments || []).map((x) => ({ amount: x.amount, at: x.at })) }; }
-        return a.status === 'approved' && !a.pairSplitWith ? o : null; })(),
+        return a.status === 'approved' ? o : null; })(),
       pairSplit: a.pairSplitWith && typeof p.pair === 'number' ? { partner: ((await apps().get(a.pairSplitWith, { type: 'json' }).catch(() => null)) || {}).name || '', share: splitShare(p.pair) } : null,
     });
   }
