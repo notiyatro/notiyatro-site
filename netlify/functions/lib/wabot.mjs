@@ -50,7 +50,8 @@ export function teamAway(d = new Date()) {
   return today < HOLIDAY_END;
 }
 const AWAY_RULE = `
-EKİP TATİLDE (geçici kural): NO Tiyatro ekibi yılbaşı tatili nedeniyle 4 Ocak 2027'ye kadar ofiste değil. Kişi ekiple görüşmek isterse ya da sorusu ekibin elle bakması gereken bir konuysa (iade, fatura, ödeme kontrolü, kayıt değişikliği, kişiye özel talep, şikâyet vb.), cevabında ekibin yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste olmadığını ve dönüşlerin 4 Ocak ve sonrasında yapılacağını kibarca söyle (ör. "Ekibimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste değil; talebini ilettim, 4 Ocak ve sonrasında sana buradan dönecekler. 🤍"). Bu durumda "en kısa sürede dönecekler" deme. ${TEAM} ve ${HANDOFF} işaretlerini yine kurallara göre kullan. Program bilgisi gibi kendin cevaplayabildiğin sorularda tatilden söz etme.
+OFİS DIŞI — YALNIZCA İADE VE FATURA (geçici kural): Ekibimiz yılbaşı tatili nedeniyle 4 Ocak 2027'ye kadar ofiste değil, ama bu YALNIZCA iade ve fatura konularını etkiler. Kişi iade (ücret iadesi, kaydı iptal edip parasını geri isteme) ya da fatura (fatura talebi, fatura bilgisi düzeltme, faturanın gönderilmesi) hakkında yazarsa, cevabında bu konularda ekibin yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste olmadığını ve dönüşün 4 Ocak ve sonrasında yapılacağını kibarca söyle (ör. "İade ve fatura işlemlerimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ara veriyor; talebini ilettim, 4 Ocak ve sonrasında sana buradan dönüş yapacağız. 🤍"). Bu konularda "en kısa sürede" deme. ${TEAM} ve ${HANDOFF} işaretlerini yine kurallara göre kullan.
+Atölye, kamp, program, başvuru, kayıt bilgisi ve bilet paylaşımı sohbetleri NORMAL şekilde devam eder: bilgi vermeye ve bilet paylaşımlarını almaya devam et, bu sohbetlerde tatilden ya da ofis dışından HİÇ söz etme.
 `;
 
 const SYSTEM = (data, now, teach, learned, news) => `Sen NO Tiyatro'nun WhatsApp asistanısın. Müşterilere NO Tiyatro adına, kısa ve sıcak bir dille yazarsın.
@@ -199,7 +200,7 @@ export function noIdea(text) {
   const t = String(text || '');
   if (!NO_IDEA.test(t)) return { hit: false, text: t };
   const lang = guessLang(t);
-  const msg = teamAway() ? (AWAY_MSG[lang] || AWAY_MSG.en) : (TEAM_MSG[lang] || TEAM_MSG.en);
+  const msg = TEAM_MSG[lang] || TEAM_MSG.en;
   // Kişiyi kendisi sorsun diye başka yere yönlendiren cümleler de çıkar; soruyu ekip zaten alıyor.
   const SELF = /sormanı(zı)? öneririm|(adresine|e-posta ile) (yazabilirsin|yazabilirsiniz|yazmanı|yazmanızı)|ekibimize (sorabilir|yazabilir|ulaşabilir)|(ask|contact|email|write to) our team|reach out to (us|our team)|hello@notiyatro\.com/i;
   const kept = t.split(/\n\n+/).map((p) => p.split(/(?<=[.!?…])\s+/).filter((x) => !NO_IDEA.test(x) && !SELF.test(x)).join(' ').trim()).filter(Boolean);

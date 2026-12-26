@@ -73,7 +73,7 @@ async function maybeReply(waid, msgId) {
     await diag('fallback', 'Claude cevap üretmedi');
     if (c.fallbackAt && Date.now() - Date.parse(c.fallbackAt) < 3 * 3600e3) return;
     const en = /^[\x00-\x7F\s]*$/.test(last.text || '') && !/\b(merhaba|selam|tesekkur|nasil|fiyat|kayit|atolye)\b/i.test(last.text || '');
-    const away = teamAway();
+    const away = false; // ofis dışı yalnızca iade/fatura için; genel karşılama normal kalır
     const fb = en ? (away ? 'Hi! Thanks for your message. Our team is away for the New Year holiday until 4 January and will get back to you on or after 4 January. You can find all programmes at notiyatro.com.' : 'Hi! Thanks for your message. Our team will get back to you shortly. You can also find all programmes at notiyatro.com or write to hello@notiyatro.com.')
       : (away ? "Merhaba! Mesajını aldık. Ekibimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste değil; 4 Ocak ve sonrasında sana dönecek. Tüm programlara notiyatro.com adresinden ulaşabilirsin." : 'Merhaba! Mesajını aldık, ekibimiz en kısa sürede sana dönecek. Tüm programlara notiyatro.com adresinden ulaşabilir, hello@notiyatro.com adresine de yazabilirsin.');
     const s2 = await sendText(waid, fb, 'bot');
