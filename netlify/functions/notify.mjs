@@ -78,6 +78,15 @@ export default async (req) => {
     const ok = await confirmMail(rec, p, process.env.URL || new URL(req.url).origin);
     if (ok) await notifyStore().setJSON(key, { ...rec, confMailAt: new Date().toISOString() });
   }
+  // Yönetime bildirim (Serkan, 27.12.2026): listeye her yeni kayıtta e-posta; kaçıncı kişi olduğu da yazılır.
+  if (!old) {
+    const { blobs } = await notifyStore().list({ prefix: `${p.id}/` }).catch(() => ({ blobs: [] }));
+    const e = (x) => esc(x);
+    await sendMail(process.env.ADMIN_EMAIL || ['hello', 'notiyatro.com'].join('@'), {
+      subject: `Haber listesi: ${p.title.tr} · ${blobs.length}. kişi`,
+      html: `<p><b>${e(name)}</b> “kayıtlar açılınca haber ver” listesine yazıldı.</p><p>Program: ${e(p.title.tr)}<br>E-posta: ${e(email)}${rec.phone ? `<br>WhatsApp: ${e(rec.phone)}` : ''}<br>Dil: ${e(rec.lang)}${b.newsletter === true ? '<br>E-bültene de katıldı' : ''}</p><p>Bu programın listesinde şu an <b>${blobs.length}</b> kişi var.</p>`,
+    }).catch(() => {});
+  }
   return json(200, { ok: true, already: !!old });
 };
 export const config = { path: '/api/notify' };
