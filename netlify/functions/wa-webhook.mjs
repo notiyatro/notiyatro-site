@@ -4,7 +4,8 @@ import { json, validHook, firstTime, addMessage, addHistory, setContactName, get
 import { botReady, botReply, sendBotReply } from './lib/wabot.mjs';
 import { sendMail } from './lib/mail.mjs';
 import { startSubscribe } from './subscribe.mjs';
-import { guessLang, teamAway, programListText } from './lib/wabot.mjs';
+import { guessLang, teamAway, programListText, programMenu, programCard } from './lib/wabot.mjs';
+import { sendInteractive } from './lib/wa.mjs';
 import { newTicket, saveTicket, latestTicketOf, markChannelDone } from './lib/tickets.mjs';
 import { sig as ticketSig } from './ticket-check-background.mjs';
 
@@ -69,15 +70,42 @@ async function maybeReply(waid, msgId) {
   const news = c.newsEmail ? 'subscribed' : c.newsAsked ? 'asked' : '';
   const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, by: m.by, type: m.type, text: m.text, media: m.media })), { news });
   if (!r) {
-    // Asistan susmasın: Claude'a ulaşılamazsa sabit bir karşılama gider (aynı sohbette 3 saatte en fazla bir kez).
+    // Asistan susmasın: Claude'a ulaşılamazsa butonlu program listesi gider.
     await diag('fallback', 'Claude cevap üretmedi');
+    const en = last.type === 'text' && /^[\x00-\x7F\s]*$/.test(last.text || '') && !/\b(merhaba|selam|tesekkur|nasil|fiyat|kayit|atolye|taksit|iade|fatura)\b/i.test(last.text || '');
+    const lang = en ? 'en' : 'tr';
+    const sign = en ? '\n\nWith love,\nNO Tiyatro' : '\n\nSevgiyle,\nNO Tiyatro';
+    // 1) Listeden program seçtiyse: o programın kartı + "Detaylar ve başvuru" butonu (bekleme süresi yok)
+    if (last.pick) {
+      const card = programCard(last.pick, lang);
+      if (card) {
+        const s1 = await sendInteractive(waid, { type: 'cta_url', body: { text: card.text }, action: { name: 'cta_url', parameters: { display_text: en ? 'Details & apply' : 'Detaylar ve başvuru', url: card.url } } }, `${card.text}\n\n[Buton: ${card.url}]`, 'bot');
+        if (!s1.ok) await sendText(waid, card.text + '\n\n' + card.url, 'bot');
+        return;
+      }
+    }
+    // 2) E-posta yazdıysa (bülten kaydı yukarıda başladı): teşekkür
+    if (mail) {
+      await sendText(waid, (en ? 'Thank you! We sent you a confirmation e-mail; tap the button in it to join our newsletter. 🤍' : 'Teşekkürler! Sana bir onay e-postası gönderdik; e-postadaki düğmeye basınca e-bültenimize katılmış olacaksın. 🤍') + sign, 'bot');
+      return;
+    }
+    // 3) İade / fatura: 4 Ocak notu
+    if (teamAway() && /iade|geri ödeme|fatura|refund|invoice/i.test(last.text || '')) {
+      if (c.fallbackFinAt && Date.now() - Date.parse(c.fallbackFinAt) < 3 * 3600e3) return;
+      const s3 = await sendText(waid, (en ? 'Thanks for your message. Our refund and invoice team is on New Year break until 4 January; we have noted your request and will get back to you here on or after 4 January. 🤍' : "Mesajın için teşekkür ederiz. İade ve fatura işlemlerimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ara veriyor; talebini not aldık, 4 Ocak ve sonrasında buradan sana dönüş yapacağız. 🤍") + sign, 'bot');
+      if (s3.ok) { const c3 = await getChat(waid); c3.fallbackFinAt = new Date().toISOString(); c3.teamQ = true; await saveChat(c3); }
+      return;
+    }
+    // 4) Karşılama: butonlu program listesi + e-posta daveti (aynı sohbette 3 saatte en fazla bir kez)
     if (c.fallbackAt && Date.now() - Date.parse(c.fallbackAt) < 3 * 3600e3) return;
-    const en = last.type === 'text' && /^[\x00-\x7F\s]*$/.test(last.text || '') && !/\b(merhaba|selam|tesekkur|nasil|fiyat|kayit|atolye)\b/i.test(last.text || '');
-    const fb = en
-      ? 'Hi! Thanks for your message. Here are our current programmes:\n\n' + programListText(true) + '\n\nWhich one interests you? Tell us your age and experience and we\'ll help you choose. 🤍\n\nWith love,\nNO Tiyatro'
-      : 'Merhaba! Yazdığın için teşekkür ederiz. Güncel programlarımız şöyle: ✨\n\n' + programListText(false) + '\n\nTüm programlar sertifikalı; her atölyede Türkçe çeviri var. Hangi program ilgini çekti? Yaşını ve deneyimini yazarsan sana en uygun olanı birlikte seçelim. 🤍\n\nSevgiyle,\nNO Tiyatro';
-    const s2 = await sendText(waid, fb, 'bot');
-    if (s2.ok) { const c2 = await getChat(waid); c2.fallbackAt = new Date().toISOString(); await saveChat(c2); }
+    const body = (en
+      ? "Hi! Thanks for your message. ✨\n\nTap *See programmes* below to browse our current workshops and camps; pick one to see its dates and application link.\n\nIf you'd like to hear about new programmes first, just type your e-mail address here and we'll add you to our newsletter."
+      : 'Merhaba! Yazdığın için teşekkür ederiz. ✨\n\nGüncel atölye ve kamplarımızı görmek için aşağıdaki *Programları gör* butonuna dokun; bir programı seçince tarihini ve başvuru bağlantısını görebilirsin.\n\nYeni programlardan ilk sen haberdar olmak istersen e-posta adresini buraya yazman yeterli, seni e-bültenimize ekleyelim.') + sign;
+    const sections = await programMenu(lang).catch(() => []);
+    let s2 = { ok: false };
+    if (sections.length) s2 = await sendInteractive(waid, { type: 'list', body: { text: body }, action: { button: en ? 'See programmes' : 'Programları gör', sections } }, body + '\n\n[Liste: Programları gör]', 'bot');
+    if (!s2.ok) s2 = await sendText(waid, body.replace(/\n\n(Sevgiyle|With love)[\s\S]*$/, '') + '\n\n' + programListText(en) + sign, 'bot');
+    if (s2.ok) { const c2 = await getChat(waid); c2.fallbackAt = new Date().toISOString(); if (!c2.newsEmail) { c2.newsAsked = c2.fallbackAt; const lm = [...c2.msgs].reverse().find((m) => m.dir === 'out' && m.by === 'bot'); if (lm) lm.newsAsk = true; } await saveChat(c2); }
     return;
   }
   const sent = await sendBotReply(waid, r);
@@ -149,7 +177,8 @@ async function handle(body) {
           // Fotoğraf, ekran görüntüsü ya da PDF: indirilir, asistan içeriğini okur, panelde görünür.
           const mo = m.type === 'image' ? m.image : m.type === 'document' ? m.document : null;
           const media = mo?.id ? await saveIncomingMedia(m.id, mo.id, mo.mime_type || '') : null;
-          const c = await addMessage(waid, { id: m.id, dir: 'in', by: 'customer', type: m.type, text, at, ...(media ? { media } : {}) }, { ...(names[waid] ? { name: names[waid] } : {}), ...(stop ? { optOut: true } : {}) });
+          const pick = m.interactive?.list_reply?.id || m.interactive?.button_reply?.id || '';
+          const c = await addMessage(waid, { id: m.id, dir: 'in', by: 'customer', type: m.type, text, at, ...(media ? { media } : {}), ...(pick ? { pick } : {}) }, { ...(names[waid] ? { name: names[waid] } : {}), ...(stop ? { optOut: true } : {}) });
           if (m.type !== 'reaction' && !c.botOff) jobs.push(maybeReply(waid, m.id));
         }
         for (const s of v.statuses || []) await setStatus(userKey(s.recipient_id) || userKey(s.recipient_user_id), s.id, s.status);

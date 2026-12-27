@@ -312,6 +312,18 @@ function shortTitle(p) {
   for (const x of w) { if ((o + ' ' + x).trim().length > 24) break; o = (o + ' ' + x).trim(); }
   return o || cut(base, 24);
 }
+export function programCard(id, lang = 'tr') {
+  const p = kb.programs.find((x) => x.id === id);
+  if (!p) return null;
+  const en = lang === 'en';
+  const lines = [`*${p.baslik}*`, `🗓️ ${p.tarih}`, `📍 ${String(p.yer).replace(/, Türkiye$/, '')}`];
+  if (p.egitmenler) lines.push((en ? '👤 Tutors: ' : '👤 Eğitmenler: ') + cut(p.egitmenler, 160));
+  if (p.aciklama) lines.push('', cut(p.aciklama, 450));
+  lines.push('', en ? 'All programmes are certified; Turkish interpretation is provided in every session.' : 'Tüm programlar sertifikalı; her oturumda Türkçe çeviri var.');
+  lines.push(en ? 'Apply on the page; after approval the payment link comes by e-mail.' : 'Başvuru program sayfasından yapılır; onaylanınca ödeme bağlantısı e-postana gelir.');
+  const t = lines.join('\n');
+  return { text: t.length > 1000 ? t.slice(0, 999) + '…' : t, url: p.sayfa };
+}
 export async function programMenu(lang = 'tr') {
   if (lang === true) lang = 'en'; if (!LANGS.includes(lang)) lang = 'en';
   let st = {};

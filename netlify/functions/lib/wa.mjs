@@ -123,7 +123,7 @@ export async function addMessage(waid, msg, extra = {}, past = false) {
     const saved = await waStore().get(`contact/${waid}`);
     c = { waid, name: saved || '', contactName: saved || '', createdAt: now, msgs: [], unread: 0, botOff: false, pausedUntil: null, handoff: false };
   }
-  const m = { id: msg.id || 'local-' + crypto.randomBytes(6).toString('hex'), dir: msg.dir, by: msg.by, type: msg.type || 'text', text: String(msg.text || '').slice(0, 4000), at: msg.at || now, status: msg.status || null, ...(msg.media ? { media: msg.media } : {}) };
+  const m = { id: msg.id || 'local-' + crypto.randomBytes(6).toString('hex'), dir: msg.dir, by: msg.by, type: msg.type || 'text', text: String(msg.text || '').slice(0, 4000), at: msg.at || now, status: msg.status || null, ...(msg.media ? { media: msg.media } : {}), ...(msg.pick ? { pick: String(msg.pick).slice(0, 200) } : {}) };
   if (c.msgs.some((x) => x.id === m.id)) return c;
   c.msgs.push(m);
   if (past) c.msgs.sort((a, b) => String(a.at).localeCompare(String(b.at)));
