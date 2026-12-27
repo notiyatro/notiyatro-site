@@ -40,6 +40,29 @@ async function bumpGlobal() {
   return n;
 }
 
+
+// E-bülten butonu (Serkan, 27.12.2026): sohbetin ilk cevabından hemen sonra, sohbet başına bir kez.
+// Buton yalnızca sitedeki bülten formuna gider (açık onay kutusu + onay e-postası); WhatsApp'tan kimse listeye eklenmez.
+const NEWS_BTN = {
+  tr: ['Yeni atölye ve kamplarımızdan, erken kayıt fırsatlarından ilk sen haberdar olmak ister misin? E-bültenimize katıl. ✨', 'E-bültene katıl'],
+  en: ['Want to be the first to hear about new workshops, camps and early registration? Join our newsletter. ✨', 'Join newsletter'],
+  de: ['Möchtest du als Erste:r von neuen Workshops, Camps und Frühbucherangeboten erfahren? Abonniere unseren Newsletter. ✨', 'Newsletter abonnieren'],
+  ru: ['Хотите первыми узнавать о новых мастер-классах, лагерях и ранней регистрации? Подпишитесь на нашу рассылку. ✨', 'Подписаться'],
+  fr: ['Tu veux être le premier informé des nouveaux ateliers, stages et inscriptions anticipées ? Abonne-toi à notre newsletter. ✨', "S'abonner"],
+  es: ['¿Quieres ser el primero en enterarte de nuevos talleres, campamentos e inscripciones anticipadas? Suscríbete a nuestro boletín. ✨', 'Suscribirme'],
+  it: ['Vuoi essere il primo a sapere di nuovi workshop, campus e iscrizioni anticipate? Iscriviti alla nostra newsletter. ✨', 'Iscriviti'],
+  el: ['Θέλεις να μαθαίνεις πρώτος για νέα εργαστήρια, κατασκηνώσεις και πρώιμες εγγραφές; Γράψου στο newsletter μας. ✨', 'Εγγραφή'],
+};
+async function newsButton(waid, text) {
+  const c = await getChat(waid);
+  if (!c || c.newsBtnAt || c.newsEmail) return;
+  const lang = NEWS_BTN[guessLang(text)] ? guessLang(text) : 'tr';
+  const [body, label] = NEWS_BTN[lang];
+  const url = `https://notiyatro.com${lang === 'tr' ? '/' : '/' + lang + '/'}?utm_source=whatsapp&utm_medium=bot#bulten`;
+  const r = await sendInteractive(waid, { type: 'cta_url', body: { text: body }, action: { name: 'cta_url', parameters: { display_text: label, url } } }, `${body}\n\n[Buton: ${url}]`, 'bot');
+  const c2 = await getChat(waid); c2.newsBtnAt = new Date().toISOString(); if (!r.ok) c2.newsBtnErr = String(r.error || 'send'); await saveChat(c2);
+}
+
 async function maybeReply(waid, msgId) {
   const cfg = await getConfig();
   if (!cfg.botEnabled || !botReady()) return diag('skip', !botReady() ? 'ANTHROPIC_API_KEY yok' : 'asistan kapalı');
@@ -106,11 +129,13 @@ async function maybeReply(waid, msgId) {
     if (sections.length) s2 = await sendInteractive(waid, { type: 'list', body: { text: body }, action: { button: en ? 'See programmes' : 'Programları gör', sections } }, body + '\n\n[Liste: Programları gör]', 'bot');
     if (!s2.ok) s2 = await sendText(waid, body.replace(/\n\n(Sevgiyle|With love)[\s\S]*$/, '') + '\n\n' + programListText(en) + sign, 'bot');
     if (s2.ok) { const c2 = await getChat(waid); c2.fallbackAt = new Date().toISOString(); if (!c2.newsEmail) { c2.newsAsked = c2.fallbackAt; const lm = [...c2.msgs].reverse().find((m) => m.dir === 'out' && m.by === 'bot'); if (lm) lm.newsAsk = true; } await saveChat(c2); }
+    if (s2.ok) await newsButton(waid, last.text).catch((e) => diag('bulten', 'buton ' + e.message));
     return;
   }
   const sent = await sendBotReply(waid, r);
   if (!sent.ok) return diag('send_failed', sent.error + ' ' + (sent.detail || ''));
   await diag('replied', '+' + waid);
+  await newsButton(waid, last.text).catch((e) => diag('bulten', 'buton ' + e.message));
   c = await getChat(waid);
   c.botDay = d; c.botCount = used + 1;
   // İade talebi: sohbet işaretlenir, asistan devam eder. Aynı sohbetten 6 saat içinde ikinci e-posta gitmez.
