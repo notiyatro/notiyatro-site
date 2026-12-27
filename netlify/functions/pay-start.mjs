@@ -66,6 +66,8 @@ export default async (req) => {
   const rate = RATES[installment] || 0;
 
   if (!program) return json(400, { error: 'program' });
+  // Kayıtları henüz açılmamış program (opensAt): ödeme alınmaz.
+  if (program.opensAt && Date.now() < Date.parse(program.opensAt)) return json(400, { error: 'program', reason: 'not_open' });
   if (name.length < 3) return json(400, { error: 'name' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'email' });
   if (phone.replace(/\D/g, '').length < 7) return json(400, { error: 'phone' });

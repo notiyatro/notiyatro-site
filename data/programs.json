@@ -149,6 +149,32 @@
    "opensAt": "2026-12-17T12:45:00Z"
   },
   {
+   "id": "bolero-2027-02",
+   "title": {
+    "tr": "BOLERO X — Joseph Kudra",
+    "en": "BOLERO X — Joseph Kudra"
+   },
+   "date": {
+    "tr": "27–28 Şubat 2027 · İstanbul",
+    "en": "27–28 February 2027 · Istanbul"
+   },
+   "price": 9600,
+   "currency": "TRY",
+   "maxInstallment": 1,
+   "type": "atolye",
+   "start": "2027-02-27",
+   "priceText": {
+    "tr": "8.000 TL + KDV",
+    "en": "8,000 TL + VAT"
+   },
+   "open": true,
+   "net": 8000,
+   "pair": 18000,
+   "pairNet": 15000,
+   "vat": 20,
+   "opensAt": "2026-12-28T09:00:00Z"
+  },
+  {
    "id": "frantic-2027-03",
    "title": {
     "tr": "Frantic Assembly — Scott Graham",

@@ -13,8 +13,8 @@ const subs = () => getStore({ name: 'subscribers', consistency: 'strong' });
 const toks = () => getStore({ name: 'sub-tokens', consistency: 'strong' });
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CT = {
-  tr: (n, t, d) => ({ s: `Listedesin · ${t}`, h: `Merhaba ${n},`, p: [`<b>${t}</b> için haber listesine katıldın, teşekkürler!`, `Kayıtlar <b>17 Aralık, saat 16:00’da</b> açılıyor. Açıldığı an başvuru bağlantısını bu adrese göndereceğiz. Kontenjan sınırlı ve 12–17 yaş ile 18+ için ayrı gruplar var.`, 'Atölye, kamp ve yeni program duyurularımızı da kaçırmamak istersen NO Tiyatro e-bültenine katılabilirsin:'], b: 'Bültene de katıl', f: 'Görüşmek üzere,<br>NO Tiyatro', pg: 'Program sayfası' }),
-  en: (n, t, d) => ({ s: `You’re on the list · ${t}`, h: `Hello ${n},`, p: [`Thank you, you’ve joined the notification list for <b>${t}</b>!`, `Registration opens on <b>17 December at 16:00 (Istanbul time)</b>. We’ll email you the application link the moment it opens. Places are limited, with separate groups for ages 12–17 and 18+.`, 'If you’d also like to hear about our workshops, camps and new programmes, you can join the NO Tiyatro newsletter:'], b: 'Join the newsletter too', f: 'See you soon,<br>NO Tiyatro', pg: 'Programme page' }),
+  tr: (n, t, d) => ({ s: `Listedesin · ${t}`, h: `Merhaba ${n},`, p: [`<b>${t}</b> için haber listesine katıldın, teşekkürler!`, `Kayıtlar <b>${d}’da</b> açılıyor. Açıldığı an başvuru bağlantısını bu adrese göndereceğiz. Kontenjan sınırlı.`, 'Atölye, kamp ve yeni program duyurularımızı da kaçırmamak istersen NO Tiyatro e-bültenine katılabilirsin:'], b: 'Bültene de katıl', f: 'Görüşmek üzere,<br>NO Tiyatro', pg: 'Program sayfası' }),
+  en: (n, t, d) => ({ s: `You’re on the list · ${t}`, h: `Hello ${n},`, p: [`Thank you, you’ve joined the notification list for <b>${t}</b>!`, `Registration opens on <b>${d} (Istanbul time)</b>. We’ll email you the application link the moment it opens. Places are limited.`, 'If you’d also like to hear about our workshops, camps and new programmes, you can join the NO Tiyatro newsletter:'], b: 'Join the newsletter too', f: 'See you soon,<br>NO Tiyatro', pg: 'Programme page' }),
 };
 export async function confirmMail(r, p, origin) {
   const tr = r.lang === 'tr';
@@ -25,7 +25,10 @@ export async function confirmMail(r, p, origin) {
     if (!old) await subs().setJSON(r.email, { email: r.email, name: r.name, lang: r.lang, src: `haber-listesi ${p.id}`, status: 'pending', token, createdAt: new Date().toISOString(), consentNote: 'Bülten onayı e-postadaki düğmeye basınca verilir (çift onay).' });
     await toks().set(token, r.email);
   }
-  const T = (tr ? CT.tr : CT.en)(esc(String(r.name).split(/\s+/)[0]), esc(p.title.en));
+  // Açılış zamanı programdan (opensAt) okunur, ör. "31 Aralık, saat 16:00" / "31 December at 16:00".
+  const od = new Date(p.opensAt), tz = { timeZone: 'Europe/Istanbul' };
+  const d = tr ? `${od.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', ...tz })}, saat ${od.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', ...tz })}` : `${od.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...tz })} at ${od.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', ...tz })}`;
+  const T = (tr ? CT.tr : CT.en)(esc(String(r.name).split(/\s+/)[0]), esc(p.title.en), d);
   const page = `${origin}/${tr ? '' : (r.lang || 'en') + '/'}program/${p.id}/`;
   const btn = token ? `<p style="margin:6px 0 24px"><a href="${origin}/api/subscribe?confirm=${token}" style="display:inline-block;background:#E4452F;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px">${T.b}</a></p>` : '';
   const paras = token ? T.p : T.p.slice(0, 2);
