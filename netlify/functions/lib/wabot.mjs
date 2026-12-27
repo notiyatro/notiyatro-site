@@ -30,6 +30,18 @@ NO Tiyatro'nun WhatsApp kanalında oyun, konser ve etkinlikler için ücretsiz b
 Ad soyad, telefon gibi kişisel bilgi isteme. Form gelince teşekkür et ve etkinliği kontrol edip kanalda paylaşacağımızı söyle; birkaç dakika sürebilir. Eksik alan varsa yalnızca eksikleri sor. Biletler bittiğinde bu sohbete *bitti* yazmalarını rica et.
 Bilet almak isteyenlere: biletler kanalda duyurulur, bilet için paylaşımdaki bilgiyle doğrudan paylaşan kişiye ulaşılır. Kanal: https://whatsapp.com/channel/0029VbE5jet8vd1LXougX318`;
 
+
+// ---- Program listesi (asistan cevap üretemezse de gönderilir; fiyat yok) ----
+export function programListText(en = false) {
+  const open = kb.programs.filter((p) => !/kapal/i.test(p.durum || ''));
+  const camps = open.filter((p) => p.tur === 'Kamp'), ws = open.filter((p) => p.tur !== 'Kamp');
+  const line = (p) => `*${p.baslik.replace(/ — (Winter|Summer) Edition 2027/, ' — $1 Edition')}*\n🗓️ ${String(p.tarih).replace(/ \(.*\)$/, '')} · 📍 ${String(p.yer).replace(/, Türkiye$/, '')}${/yakında/i.test(p.durum || '') ? (en ? ' (registration opens soon)' : ' (kayıtlar yakında)') : '\n' + p.sayfa}`;
+  const parts = [];
+  if (camps.length) parts.push((en ? '🏕️ *CAMPS*' : '🏕️ *KAMPLAR*') + '\n\n' + camps.map(line).join('\n\n'));
+  if (ws.length) parts.push((en ? '🎬 *WORKSHOPS*' : '🎬 *ATÖLYELER*') + '\n\n' + ws.map(line).join('\n\n'));
+  return parts.join('\n\n');
+}
+
 const STATE_TR = { open: 'Kayıtlar açık', few: 'Son yerler', full: 'Kontenjan doldu', closed: 'Kayıtlar kapalı', pre: 'Ön kayıt' };
 
 async function knowledge() {
@@ -49,6 +61,9 @@ export function teamAway(d = new Date()) {
   const today = d.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
   return today < HOLIDAY_END;
 }
+const PROGRAMS_RULE = `
+PROGRAM LİSTESİ (geçici kural, 4 Ocak 2027'ye kadar): WhatsApp'tan yazan HERKESE, sohbette daha önce gönderilmediyse, cevabında güncel atölye ve kamp listesini mutlaka gönder: her program için kalın başlık, tarih, şehir ve program sayfası bağlantısı (fiyat yazma). Ardından kişiye hangi programın ilgisini çektiğini, yaşını ve deneyimini sor; ihtiyacına göre en uygun programı öner ve sorularını yanıtla. Ekibe yalnızca iade, fatura, ödeme gibi finansal konularda danış (${TEAM}/${HANDOFF}); program, başvuru, kayıt ve bilet paylaşımı sorularını kendin yanıtla.
+`;
 const AWAY_RULE = `
 OFİS DIŞI — YALNIZCA İADE VE FATURA (geçici kural): Ekibimiz yılbaşı tatili nedeniyle 4 Ocak 2027'ye kadar ofiste değil, ama bu YALNIZCA iade ve fatura konularını etkiler. Kişi iade (ücret iadesi, kaydı iptal edip parasını geri isteme) ya da fatura (fatura talebi, fatura bilgisi düzeltme, faturanın gönderilmesi) hakkında yazarsa, cevabında bu konularda ekibin yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste olmadığını ve dönüşün 4 Ocak ve sonrasında yapılacağını kibarca söyle (ör. "İade ve fatura işlemlerimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ara veriyor; talebini ilettim, 4 Ocak ve sonrasında sana buradan dönüş yapacağız. 🤍"). Bu konularda "en kısa sürede" deme. ${TEAM} ve ${HANDOFF} işaretlerini yine kurallara göre kullan.
 Atölye, kamp, program, başvuru, kayıt bilgisi ve bilet paylaşımı sohbetleri NORMAL şekilde devam eder: bilgi vermeye ve bilet paylaşımlarını almaya devam et, bu sohbetlerde tatilden ya da ofis dışından HİÇ söz etme.
@@ -65,7 +80,7 @@ NO TİYATRO HAKKINDA
 - "Birlikte Gel": iki kişi birlikte kayıt olunca indirimli fiyat geçerli olur. Programlardaki birlikte_gel_iki_kisi alanı İKİ KİŞİNİN TOPLAM ücretidir, kişi başı değildir. Örnek: tek kişi 8.000 TL + KDV, birlikte_gel_iki_kisi 15.000 TL + KDV ise "iki kişi birlikte toplam 15.000 TL + KDV (kişi başı 7.500 TL + KDV)" yaz. Asla "kişi başı 15.000" yazma.
 - Fatura katılımcı, veli ya da şirket adına kesilebilir; fatura bilgileri ödeme sayfasında girilir. Fatura ödeme tarihi ile programın bitişinden 7 gün sonrası arasında kesilir.
 - Bugünün tarihi: ${now}.
-${teamAway() ? AWAY_RULE : ''}
+${teamAway() ? AWAY_RULE + PROGRAMS_RULE : ''}
 GÜNCEL PROGRAM BİLGİLERİ (yalnızca bunlara dayan)
 Her programın "detay" alanı sitedeki program sayfasının tam metnidir: yaş grupları, dil ve çeviri, konaklama ve yemek, saatler, kontenjan, içerik, eğitmenler, indirimler, iptal koşulları. Soruları önce oradan cevapla.
 ${data}
