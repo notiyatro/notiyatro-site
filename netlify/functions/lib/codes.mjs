@@ -13,9 +13,10 @@ const r2 = (n) => Math.round(n * 100) / 100;
 // Ad soyad büyük/küçük harf ve Türkçe karakter farkı gözetmeden karşılaştırılır; telefonlar son 10 haneyle.
 const ph = (v) => String(v || '').replace(/\D/g, '').slice(-10);
 export const nameKey = (v) => String(v || '').toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' }[c])).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
-const entry = (x) => (x.includes('@') ? x.toLowerCase() : /[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(x) ? 'n:' + nameKey(x) : ph(x));
+// Panelde kayıtlı listeyi tekrar kaydedince "n:" öneki ikiye katlanıyordu (n:n ad soyad); önek ayıklanır (29.12.2026).
+const entry = (x) => (x = x.replace(/^(?:n:\s*(?:n\s+)?)+/i, ''), x.includes('@') ? x.toLowerCase() : /[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(x) ? 'n:' + nameKey(x) : ph(x));
 export const parseList = (raw) => [...new Set(String(raw || '').split(/[\n;]+/).map((x) => x.trim()).filter(Boolean).map(entry).filter((x) => x.length >= 5))].slice(0, 3000);
-const listed = (c, email, phone, name) => (c.allow || []).some((x) => (x.startsWith('n:') ? !!name && x === 'n:' + nameKey(name) : x.includes('@') ? x === String(email || '').toLowerCase() : !!ph(phone) && x === ph(phone)));
+const listed = (c, email, phone, name) => (c.allow || []).map((x) => String(x).replace(/^n:(?:n )+/, 'n:')).some((x) => (x.startsWith('n:') ? !!name && x === 'n:' + nameKey(name) : x.includes('@') ? x === String(email || '').toLowerCase() : !!ph(phone) && x === ph(phone)));
 
 // Sonuç: { ok:true, code, discount, total, label } ya da { ok:false, reason }
 // reason: invalid | inactive | expired | not_started | used_up | program | used_by_you | min_total | need_contact | not_listed
