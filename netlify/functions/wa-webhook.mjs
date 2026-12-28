@@ -91,7 +91,7 @@ async function maybeReply(waid, msgId) {
     if (sub.ok) { c.newsEmail = email; await saveChat(c); }
   }
   const news = c.newsEmail ? 'subscribed' : c.newsAsked ? 'asked' : '';
-  const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, by: m.by, type: m.type, text: m.text, media: m.media })), { news });
+  const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, by: m.by, type: m.type, text: m.text, media: m.media })), { news, waid });
   if (!r) {
     // Asistan susmasın: Claude'a ulaşılamazsa butonlu program listesi gider.
     await diag('fallback', 'Claude cevap üretmedi');

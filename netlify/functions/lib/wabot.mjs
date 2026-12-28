@@ -7,6 +7,7 @@ async function learnedText() { const c = await getConfig(); return typeof c.lear
 import kb from '../../../data/wa_kb.json' with { type: 'json' };
 import { computeStatus } from './status.mjs';
 import { codes as codeStore, norm as codeNorm } from './codes.mjs';
+import { apps as appStore } from './apps.mjs';
 
 export const botReady = () => !!process.env.ANTHROPIC_API_KEY;
 const MODEL = () => process.env.WA_MODEL || 'claude-haiku-5-5';
@@ -155,6 +156,30 @@ async function codeFacts(history) {
   return out.length ? `\n\nİNDİRİM KODU KONTROLÜ (sistemden canlı doğrulandı, ekibimizin tanımladığı kodlar):\n${out.join('\n')}\nMüşteri bu kodlardan birini sorarsa bu bilgiye göre net cevap ver: geçerliyse "kodunuz geçerli" de, kodun ödeme adımında "İndirim kodun var mı?" alanına girildiğini anlat. Kodu ve kampanyayı kendiliğinden başka kişilere duyurma. Bir ödemede tek kod kullanılır; iki kodu (ör. kampanya + kredi) birlikte kullanmak isteyen olursa bunu ekibe ilet.` : '';
 }
 
+// Bu WhatsApp numarasına ait başvurular (durum, tutar, kod) asistana verilir; böylece dekont gönderen ya da ödemesini soran
+// müşteriye "kontrol edemiyorum" demek yerine net bilgi verir (Serkan, 29.12.2026).
+const ST = { pending: 'inceleniyor', approved: 'onaylandı, ödeme bekleniyor', payment_reported: 'havale bildirildi (dekont geldi), ekip hesaba yansımasını onaylayacak', paid: 'ödendi, kayıt kesin', cancelled: 'iptal', rejected: 'olumsuz', refunded: 'iade edildi', transferred: 'aktarıldı' };
+async function appFacts(waid) {
+  const ph = String(waid || '').replace(/\D/g, '').slice(-10);
+  if (ph.length < 10) return '';
+  const store = appStore();
+  const { blobs } = await store.list();
+  const all = (await Promise.all(blobs.slice(-400).map((b) => store.get(b.key, { type: 'json' }).catch(() => null)))).filter(Boolean);
+  const mine = all.filter((a) => String(a.phone || '').replace(/\D/g, '').slice(-10) === ph).slice(-6);
+  if (!mine.length) return '';
+  const names = Object.fromEntries((kb.programs || []).map((p) => [p.id, p.baslik]));
+  const tl = (n) => Number(n).toLocaleString('tr-TR') + ' TL';
+  const lines = mine.map((a) => {
+    const due = a.amountDue ? ` · ödenecek tutar (havale, KDV dahil) ${tl(a.amountDue)}` : '';
+    const paid = a.paidAmount || a.amount ? ` · ödenen ${tl(a.paidAmount || a.amount)}` : '';
+    const plan = a.plan ? ` · parçalı ödeme: ödenen ${tl(a.plan.paid || 0)}, kalan ${tl(a.plan.remaining || 0)}` : '';
+    return `- ${names[a.programId] || a.programId}${a.trackLabel ? ' (' + a.trackLabel + ')' : ''} · başvuru ${a.id} · ${a.name || ''} · durum: ${ST[a.status] || a.status}${a.code ? ' · kullanılan kod ' + a.code + (a.discount ? ' (' + tl(a.discount) + ' indirim)' : '') : ''}${due}${paid}${plan}`;
+  });
+  return `\n\nBU MÜŞTERİNİN BAŞVURULARI (sistemden canlı, bu WhatsApp numarasıyla eşleşen):\n${lines.join('\n')}\n` +
+    `Bu bilgiyi kullan: Müşteri dekont ya da ödenen tutar paylaşırsa, tutarı yukarıdaki "ödenecek tutar" ile karşılaştır. Aynıysa "tutar doğru, kodunuz ve havale indirimi uygulanmış; ekibimiz hesaba yansımasını onaylayınca kaydınız kesinleşecek" de; tutarın doğruluğu hakkında şüphe yaratma, liste fiyatıyla (+KDV) karşılaştırma yapma. Farklıysa farkı yaz ve ekibe ilet. ` +
+    `Durumu "havale bildirildi" ya da "ödendi" olan kişiye ödeme hatırlatması ya da "24 saat içinde ödeyin" deme. "Ben kontrol edemiyorum / göremiyorum" cümlesini kullanma; gerçekten bilmediğin bir şey varsa bunu bir kez, kısaca söyleyip ekibe ilet.`;
+}
+
 async function botReplyOnce(history, opts = {}) {
   if (!botReady()) return null;
   const msgs = [];
@@ -186,7 +211,7 @@ async function botReplyOnce(history, opts = {}) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText(), opts.news || '') + (await codeFacts(history).catch(() => '')), messages: msgs }),
+      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText(), opts.news || '') + (await codeFacts(history).catch(() => '')) + (await appFacts(opts.waid).catch(() => '')), messages: msgs }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return r.status === 429 || r.status >= 500 ? RETRY : null; }
