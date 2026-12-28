@@ -6,6 +6,7 @@ async function learnedText() { const c = await getConfig(); return typeof c.lear
 // Tüm sohbetlere kendisi cevap verir. İade taleplerinde ve cevabını bilmediği sorularda sohbet işaretlenir, ekibe e-posta gider.
 import kb from '../../../data/wa_kb.json' with { type: 'json' };
 import { computeStatus } from './status.mjs';
+import { codes as codeStore, norm as codeNorm } from './codes.mjs';
 
 export const botReady = () => !!process.env.ANTHROPIC_API_KEY;
 const MODEL = () => process.env.WA_MODEL || 'claude-haiku-5-5';
@@ -130,6 +131,30 @@ export async function botReply(history, opts = {}) {
 }
 const RETRY = Symbol('retry');
 
+
+// Müşteri mesajında bir indirim/kredi kodu geçiyorsa kod sistemden okunur ve asistana doğrulanmış bilgi olarak verilir
+// (Serkan, 28.12.2026: asistan ekibin gönderdiği kampanya kodlarını "doğrulayamıyorum" diye reddediyordu).
+async function codeFacts(history) {
+  const txt = history.slice(-14).filter((m) => m.dir === 'in').map((m) => String(m.text || '')).join(' ');
+  const toks = [...new Set((txt.match(/\b[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9]{2,}(?:-[A-Za-zÇĞİÖŞÜçğıöşü0-9]+)*\b/g) || [])
+    .filter((t) => /\d|-/.test(t) && t.length >= 5).map((t) => codeNorm(t)))].slice(0, 6);
+  if (!toks.length) return '';
+  const names = Object.fromEntries((kb.programs || []).map((p) => [p.id, p.baslik]));
+  const out = [];
+  for (const k of toks) {
+    let c = null; try { c = await codeStore().get(k, { type: 'json' }); } catch {}
+    if (!c) continue;
+    const now = Date.now();
+    const expired = c.until && now > new Date(c.until + 'T23:59:59+03:00').getTime();
+    const left = c.maxUses ? Math.max(0, c.maxUses - (c.uses || 0)) : null;
+    const ok = c.active && !expired && (left === null || left > 0);
+    const where = (c.programs || []).length ? c.programs.map((id) => names[id] || id).join(', ') : ((c.types || []).includes('kamp') ? 'atölye ve kamplar' : 'atölyeler');
+    const amount = c.type === 'percent' ? `%${c.value} indirim` : c.type === 'gift' ? `${c.balance ?? c.value} TL kredi/hediye bakiyesi` : `${c.value} TL indirim`;
+    out.push(`- ${k}: ${ok ? 'GEÇERLİ' : 'GEÇERSİZ (' + (!c.active ? 'pasif' : expired ? 'süresi doldu' : 'kontenjanı doldu') + ')'} · ${amount} · geçerli olduğu yer: ${where}${c.until ? ' · son gün ' + c.until + ' 23:59' : ''}${left !== null ? ' · kalan kullanım ' + left : ''}${(c.allow || []).length ? ' · kişiye özel (başvurudaki ad/e-posta/telefonla eşleşmeli)' : ''}${c.noBank ? ' · net fiyat: havale indirimi eklenmez' : ''}`);
+  }
+  return out.length ? `\n\nİNDİRİM KODU KONTROLÜ (sistemden canlı doğrulandı, ekibimizin tanımladığı kodlar):\n${out.join('\n')}\nMüşteri bu kodlardan birini sorarsa bu bilgiye göre net cevap ver: geçerliyse "kodunuz geçerli" de, kodun ödeme adımında "İndirim kodun var mı?" alanına girildiğini anlat. Kodu ve kampanyayı kendiliğinden başka kişilere duyurma. Bir ödemede tek kod kullanılır; iki kodu (ör. kampanya + kredi) birlikte kullanmak isteyen olursa bunu ekibe ilet.` : '';
+}
+
 async function botReplyOnce(history, opts = {}) {
   if (!botReady()) return null;
   const msgs = [];
@@ -161,7 +186,7 @@ async function botReplyOnce(history, opts = {}) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText(), opts.news || ''), messages: msgs }),
+      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText(), opts.news || '') + (await codeFacts(history).catch(() => '')), messages: msgs }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return r.status === 429 || r.status >= 500 ? RETRY : null; }
