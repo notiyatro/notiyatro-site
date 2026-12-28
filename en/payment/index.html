@@ -1248,20 +1248,20 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
   const PLT = {"line":"Today {f} · pay the remaining {r} by card in amounts of your choice (minimum {m} each) by {d}, 23:59 (Turkey time).","note":"No discount codes, card instalments or bank transfer discount apply to instalment payments. With Come Together, instalments work with the “each pays their own share” option: each of you pays 7,000 TL at registration and pays the rest of their own share in instalments. You choose the amount each time; the payment link is sent to your email. If the full amount is not paid by {d}, 23:59, your registration is cancelled; {p}% of the programme fee is deducted from the amount paid as a service fee and the rest is issued as a personal credit code (Camp Participation Agreement, clause 4.1.3).","err":"Instalment payment is not available for this registration right now.","loc":"en-GB"}; let PLAN = false;
   const plF = n => new Intl.NumberFormat(PLT.loc, {maximumFractionDigits: 2}).format(n) + ' TL';
   const plD = d => new Date(d + 'T12:00:00+03:00').toLocaleDateString(PLT.loc, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul'});
-  const FINAL = () => PLAN && APP && APP.plan ? APP.plan.first : METHOD === 'bank' ? r2(TOTAL * 0.95) : r2(TOTAL * (1 + RATE(instN()) / 100));
-  let APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';
+  const FINAL = () => PLAN && APP && APP.plan ? APP.plan.first : METHOD === 'bank' ? r2(TOTAL * (NB ? 1 : 0.95)) : r2(TOTAL * (1 + RATE(instN()) / 100));
+  let NB = false, APP = null, READ = false, CODE = null, BASE = null, TOTAL = null, VATR = null, CUR = 'TRY';
   const vatLine = () => { if (VATR) { const TOTAL_ = TOTAL; { const TOTAL = FINAL(); const net = TOTAL / (1 + VATR / 100); $('s-vat').textContent = T.vat.replace('{net}', fmt(Math.round(net * 100) / 100, CUR)).replace('{r}', VATR).replace('{v}', fmt(Math.round((TOTAL - net) * 100) / 100, CUR)); } } };
   const showTotal = () => {
     const F = FINAL(), n = instN(), r = METHOD === 'bank' ? 0 : RATE(n);
     $('s-total').textContent = fmt(F, CUR); $('s-old').textContent = (CODE || METHOD === 'bank') && F !== BASE ? fmt(BASE, CUR) : ''; vatLine();
-    $('s-line').textContent = METHOD === 'bank' ? T.pm.bank_disc + ': −' + fmt(r2(TOTAL - F), CUR) : (n > 1 ? (r ? T.pm.inst_fee.replace('{r}', r) + ': +' + fmt(r2(F - TOTAL), CUR) + ' · ' : '') + T.pm.inst_line.replace('{n}', n).replace('{m}', fmt(r2(F / n), CUR)) : '');
-    if ($('b-amt').textContent) $('b-amt').textContent = fmt(r2(TOTAL * 0.95), CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
+    $('s-line').textContent = METHOD === 'bank' ? NB ? '' : T.pm.bank_disc + ': −' + fmt(r2(TOTAL - F), CUR) : (n > 1 ? (r ? T.pm.inst_fee.replace('{r}', r) + ': +' + fmt(r2(F - TOTAL), CUR) + ' · ' : '') + T.pm.inst_line.replace('{n}', n).replace('{m}', fmt(r2(F / n), CUR)) : '');
+    if ($('b-amt').textContent) $('b-amt').textContent = fmt(r2(TOTAL * (NB ? 1 : 0.95)), CUR) + ($('s-vat').textContent ? ' (' + T.vat_in + ')' : '');
     if (PLAN && APP && APP.plan) { const P = APP.plan; $('s-line').textContent = PLT.line.replace('{f}', plF(P.first)).replace('{r}', plF(BASE - P.first)).replace('{d}', plD(P.due)).replace('{m}', plF(P.min)); $('s-old').textContent = ''; }
     const FREE = !!p && METHOD !== 'bank' && F === 0; $('card-fs').hidden = FREE; $('free-note').hidden = !FREE; if (FREE) { $('inst-wrap').hidden = true; $('s-line').textContent = ''; } else if (p && p.max > 1 && METHOD !== 'bank') $('inst-wrap').hidden = !!PLAN;
     if (p && !$('pay-form').hidden) $('paybtn').textContent = FREE ? T.free_btn : LANG === 'tr' ? fmt(F, CUR) + ' ' + T.pay : T.pay + ' ' + fmt(F, CUR);
   };
   const dmsg = (t, ok) => { $('d-msg').textContent = t || ''; $('d-msg').className = 'dmsg' + (ok ? ' ok' : t ? ' no' : ''); };
-  const clearCode = () => { CODE = null; TOTAL = BASE; $('d-apply').textContent = T.dc.apply; $('d-in').disabled = false; $('d-in').value = ''; dmsg(''); showTotal(); };
+  const clearCode = () => { CODE = null; NB = false; TOTAL = BASE; $('d-apply').textContent = T.dc.apply; $('d-in').disabled = false; $('d-in').value = ''; dmsg(''); showTotal(); };
   const initCode = (prog, base, cur, vat) => {
     BASE = TOTAL = base; CUR = cur || 'TRY'; VATR = vat || null; $('dcode').hidden = false;
     $('d-open').addEventListener('click', () => { const o = $('d-row').hidden; $('d-row').hidden = !o; $('d-open').setAttribute('aria-expanded', o); if (o) $('d-in').focus(); });
@@ -1275,7 +1275,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
       $('d-apply').disabled = false;
       if (!r) { dmsg(T.dc.e.network); return; }
       if (!r.ok) { dmsg(T.dc.e[r.reason] || T.dc.e.invalid); return; }
-      CODE = r.code; TOTAL = r.total; $('d-in').value = r.code; $('d-in').disabled = true; $('d-apply').textContent = T.dc.rm;
+      CODE = r.code; NB = !!r.noBank; TOTAL = r.total; $('d-in').value = r.code; $('d-in').disabled = true; $('d-apply').textContent = T.dc.rm;
       dmsg(T.dc.ok.replace('{c}', r.code) + ' · −' + fmt(r.discount, CUR), true); showTotal();
     });
   };

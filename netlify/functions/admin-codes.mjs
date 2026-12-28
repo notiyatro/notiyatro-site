@@ -49,6 +49,7 @@ export default async (req) => {
         maxUses: Math.max(0, Math.min(100000, parseInt(b.maxUses, 10) || 0)),
         onePerPerson: b.onePerPerson === true, active: b.active !== false, note: clean(b.note, 120),
         allow: parseList(b.allow),
+        noBank: b.noBank === undefined ? !!(old && old.noBank) : b.noBank === true, // net fiyatlı kampanya: havale indirimi eklenmez
         types: Array.isArray(b.types) ? b.types.filter((x) => ['atolye', 'kamp', 'uyelik'].includes(x)) : ((old && old.types) || []),
       });
     }

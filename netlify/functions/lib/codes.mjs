@@ -60,7 +60,7 @@ export async function evaluate(raw, program, email, phone, name) {
   discount = r2(Math.min(discount, price));
   const total = r2(price - discount);
   if (total < 1) return { ok: false, reason: 'min_total' };
-  return { ok: true, code, discount, total, label: c.type === 'amount' ? `${c.value} TL` : `%${c.value}` };
+  return { ok: true, code, discount, total, noBank: !!c.noBank, label: c.type === 'amount' ? `${c.value} TL` : `%${c.value}` };
 }
 
 // Hediye çeki bakiyesi aynı anda iki ödemede harcanmasın diye ödeme başlarken bakiye 30 dakikalığına

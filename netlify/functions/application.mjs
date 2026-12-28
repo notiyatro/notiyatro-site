@@ -71,7 +71,8 @@ export default async (req) => {
       const r = prog ? await evaluate(b.code, prog, a.email, a.phone, a.name) : { ok: false, reason: 'program' };
       if (!r.ok) return json(400, { error: 'code', reason: r.reason });
       if (b.pair === true && !r.gift) return json(400, { error: 'code', reason: 'pair' });
-      a.code = r.code; a.discount = r.discount; a.amountDue = Math.round(r.total * 0.95 * 100) / 100;
+      // Net fiyatlı kampanya kodlarında (noBank) havale indirimi eklenmez (Serkan, 28.12.2026).
+      a.code = r.code; a.discount = r.discount; a.amountDue = Math.round(r.total * (r.noBank ? 1 : 0.95) * 100) / 100; if (r.noBank) a.bankDiscount = 0;
       await markUsed(r.code, a.email, r.discount);
     }
     a.status = 'payment_reported'; a.reportedAt = new Date().toISOString();

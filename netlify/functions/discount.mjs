@@ -22,6 +22,6 @@ export default async (req) => {
   let r = await evaluate(b.code, program, email || null, phone || null, name || null);
   if (r.ok && program.isPair && !r.gift) r = { ok: false, reason: 'pair' };
   if (!r.ok) await new Promise((res) => setTimeout(res, 600)); // kod tahminini yavaşlat
-  return json(200, r.ok ? { ok: true, code: r.code, discount: r.discount, total: r.total, label: r.label, price: program.price } : r);
+  return json(200, r.ok ? { ok: true, code: r.code, discount: r.discount, total: r.total, label: r.label, noBank: !!r.noBank, price: program.price } : r);
 };
 export const config = { path: '/api/discount' };
