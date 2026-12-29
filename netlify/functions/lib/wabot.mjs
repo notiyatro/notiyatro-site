@@ -211,7 +211,7 @@ async function botReplyOnce(history, opts = {}) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText(), opts.news || '') + (await codeFacts(history).catch(() => '')) + (await appFacts(opts.waid).catch(() => '')), messages: msgs }),
+      body: JSON.stringify({ model: MODEL(), max_tokens: 1500, system: SYSTEM(await knowledge(), now, await teachText(), await learnedText(), opts.news || '') + (await codeFacts(history).catch(() => '')) + (await appFacts(opts.waid).catch(() => '')) + (opts.contactName ? `\n\nHİTAP: Bu sohbetteki kişinin WhatsApp adı "${String(opts.contactName).slice(0, 60)}". Ona yalnızca kendi adıyla hitap et (ör. "${String(opts.contactName).split(' ')[0]} Hanım/Bey" ya da adıyla); sohbette geçen başka birinin (arkadaşı, eşi, Birlikte Gel partneri) adıyla asla hitap etme. Cinsiyetinden emin değilsen yalnızca adını kullan.` : ''), messages: msgs }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { console.error('claude failed', r.status, d.error?.type, d.error?.message); await diag('claude_failed', `${r.status} ${d.error?.type || ''} ${d.error?.message || ''}`); return r.status === 429 || r.status >= 500 ? RETRY : null; }
