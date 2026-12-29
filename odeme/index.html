@@ -1282,7 +1282,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
       // Arkadaşı kendi payını ödedi: yalnızca Birlikte Gel payı ödenebilir.
       PAIR = true; SPLIT = true; LOCK = true;
       document.querySelectorAll('.ptb:not(.psb)').forEach(b => { const on = b.dataset.pair === '1'; b.setAttribute('aria-checked', String(on)); if (!on) b.hidden = true; });
-      $('pair-fs').hidden = false; $('psplit').hidden = true; $('psplit').style.display = 'none'; $('p-email-w').hidden = true; $('dcode').hidden = true;
+      $('pair-fs').hidden = false; $('psplit').hidden = true; $('psplit').style.display = 'none'; $('p-email-w').hidden = true; $('dcode').hidden = false;
       $('pt-note').textContent = T.pt.locked.replace('{n}', lock.partner || '').replace('{m}', fmt(lock.share, prog.cur));
       reprice();
     }

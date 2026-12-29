@@ -1,5 +1,6 @@
 // Yönetim paneli: başvuruları listele, onayla/reddet/ödendi işaretle
-import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp, requestPartnerConsent, consentLink } from './lib/apps.mjs';
+import { apps, tokens, newToken, adminGate, json, payLink, clean, syncPartnerApp, requestPartnerConsent, consentLink, splitShare } from './lib/apps.mjs';
+import { findProgram, pairOf } from './lib/catalog.mjs';
 import { sendMail, mailReady } from './lib/mail.mjs';
 import { T as M } from './lib/templates.mjs';
 import { removeApp } from './lib/remove.mjs';
@@ -93,6 +94,22 @@ export default async (req) => {
       await iscPerk(a);
       await store.setJSON(a.id, a);
       return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null } });
+    }
+    // Birlikte Gel'de payını panel dışında ödemiş kişiyi (ör. havale + çek) eşine bağlar: eşin ödeme sayfası
+    // "herkes kendi payını öder" olarak açılır ve yalnızca kendi payını öder. Kimseye bildirim gitmez (29.12.2026).
+    if (action === 'linkSplit') {
+      const partner = b.partnerId ? await store.get(String(b.partnerId), { type: 'json' }) : null;
+      if (!partner || partner.programId !== a.programId || partner.id === a.id) return json(400, { error: 'partner' });
+      if (a.status !== 'paid') return json(409, { error: 'payer_unpaid' });
+      if (partner.status === 'paid') return json(409, { error: 'already_paid' });
+      const pp = pairOf(findProgram(a.programId));
+      if (!pp) return json(400, { error: 'pair' });
+      const share = splitShare(pp.price), now = new Date().toISOString();
+      Object.assign(a, { pair: true, pairSplit: true, pairSplitShare: a.pairSplitShare || share, partnerAppId: partner.id, partner: { name: partner.name, email: partner.email, phone: partner.phone, appId: partner.id } });
+      a.history = [...(a.history || []), { at: now, status: a.status, by: `${P} · Birlikte Gel eşi bağlandı: ${partner.name}` }];
+      await store.setJSON(a.id, a);
+      const p2 = await syncPartnerApp(partner.id, { pair: true, pairSplitWith: a.id, pairSplitShare: share }, `${P} · Birlikte Gel · ${a.name} kendi payını ödedi`);
+      return json(200, { application: a, partner: p2 });
     }
     if (action === 'mailTransferred') {
       const now = new Date().toISOString();
