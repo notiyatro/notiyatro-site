@@ -61,16 +61,17 @@ export default async (req) => {
       if (!progB) return json(400, { error: 'pair' });
       const f = await resolvePair(a, b.partner && b.partner.email, b.split === true); if (f.error) return json(400, { error: f.error });
       split = f.split; second = f.second;
-      if (split && b.code) return json(400, { error: 'code', reason: 'pair' });
+      // Kendi payını ödeyende yalnızca hediye/kredi çeki geçer (aşağıda kontrol edilir ve paydan düşülür).
       a.pair = true; a.partner = { name: f.app.name, email: f.app.email, phone: f.app.phone, appId: f.app.id }; a.partnerAppId = f.app.id; a.seats = 1; a.program = `${(single.title && single.title.tr) || a.program} · ${PAIR_LABEL.tr}`;
       if (split) { a.pairSplit = true; a.pairSplitShare = splitShare(progB.price); if (second) { a.pairWith = f.app.id; a.pairSplitDone = true; } }
     }
     if (progB) { a.amountDue = Math.round((split ? a.pairSplitShare : progB.price) * 0.95 * 100) / 100; a.bankDiscount = 5; }
     if (b.code) {
       const prog = progB;
-      const r = prog ? await evaluate(b.code, prog, a.email, a.phone, a.name) : { ok: false, reason: 'program' };
+      let r = prog ? await evaluate(b.code, prog, a.email, a.phone, a.name) : { ok: false, reason: 'program' };
       if (!r.ok) return json(400, { error: 'code', reason: r.reason });
       if (b.pair === true && !r.gift) return json(400, { error: 'code', reason: 'pair' });
+      if (split && r.gift) { const use = Math.min(r.discount, a.pairSplitShare); r = { ...r, discount: use, total: Math.round((a.pairSplitShare - use) * 100) / 100 }; }
       // Net fiyatlı kampanya kodlarında (noBank) havale indirimi eklenmez (Serkan, 28.12.2026).
       a.code = r.code; a.discount = r.discount; a.amountDue = Math.round(r.total * (r.noBank ? 1 : 0.95) * 100) / 100; if (r.noBank) a.bankDiscount = 0;
       await markUsed(r.code, a.email, r.discount);

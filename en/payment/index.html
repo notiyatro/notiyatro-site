@@ -1271,7 +1271,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
       const code = $('d-in').value.trim(); if (!code) { $('d-in').focus(); return; }
       $('d-apply').disabled = true; dmsg(T.dc.checking);
       let r = null;
-      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, pair: PAIR || undefined, code, email: BT ? undefined : $('f-email').value.trim(), phone: BT ? undefined : $('f-phone').value.trim(), name: BT ? undefined : $('f-name').value.trim()})}); r = await res.json(); } catch {}
+      try { const res = await fetch('/api/discount', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({b: BT || undefined, program: prog.id, pair: PAIR || undefined, split: (PAIR && SPLIT) || undefined, code, email: BT ? undefined : $('f-email').value.trim(), phone: BT ? undefined : $('f-phone').value.trim(), name: BT ? undefined : $('f-name').value.trim()})}); r = await res.json(); } catch {}
       $('d-apply').disabled = false;
       if (!r) { dmsg(T.dc.e.network); return; }
       if (!r.ok) { dmsg(T.dc.e[r.reason] || T.dc.e.invalid); return; }
@@ -1293,7 +1293,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
     if (LOCK || on === SPLIT) return; SPLIT = on;
     document.querySelectorAll('.psb').forEach(b => b.setAttribute('aria-checked', String((b.dataset.split === '1') === on)));
     $('m-psplit').textContent = ''; $('pt-note').textContent = on ? T.pt.note_split : T.pt.note_app;
-    if (CODE) clearCode(); $('dcode').hidden = !!on;
+    if (CODE) clearCode(); $('dcode').hidden = false;
     reprice();
   };
   const initPair = (prog, lock) => {
@@ -1475,7 +1475,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
           const b0 = () => document.querySelector('.psb[data-split="0"]'), b1 = () => document.querySelector('.psb[data-split="1"]');
           const sync = () => { if (b0()) b0().style.display = PLAN ? 'none' : ''; if (PLAN && PAIR && SPLIT !== true && b1()) b1().click(); if (PLAN) $('dcode').hidden = true; showTotal(); };
           const setPl = on => { PLAN = on; document.querySelectorAll('.plb').forEach(b => b.setAttribute('aria-checked', String((b.dataset.pl === '1') === on)));
-            if (on && CODE) clearCode(); $('dcode').hidden = on || LOCK || !!(PAIR && SPLIT); $('pl-note').hidden = !on;
+            if (on && CODE) clearCode(); $('dcode').hidden = on || LOCK; $('pl-note').hidden = !on;
             $('pl-note').textContent = PLT.note.replace(/\{d\}/g, plD(d.plan.due)).replace('{p}', d.plan.feePct); sync(); };
           window.planVis = () => { const ok = METHOD === 'card'; $('planm').hidden = !ok; if (!ok && PLAN) setPl(false); };
           document.querySelectorAll('.plb').forEach(b => b.addEventListener('click', () => setPl(b.dataset.pl === '1')));

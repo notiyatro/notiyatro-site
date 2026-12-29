@@ -130,9 +130,11 @@ export default async (req) => {
     // Birlikte Gel zaten indirimli: yalnızca hediye çeki birlikte kullanılabilir.
     if (wantPair && !disc.gift) return json(400, { error: 'code', reason: 'pair' });
   }
-  // Herkes kendi payını öderse: Birlikte Gel fiyatının yarısı; indirim kodu bu seçenekle birlikte kullanılamaz.
-  if (split && b.code) return json(400, { error: 'code', reason: 'pair' });
+  // Herkes kendi payını öderse: Birlikte Gel fiyatının yarısı. İndirim kodu bu seçenekle birleşmez; hediye/kredi çeki ise
+  // kişinin kendi payından düşülür (Serkan, 29.12.2026).
+  if (split && b.code && !(disc && disc.gift)) return json(400, { error: 'code', reason: 'pair' });
   const share = split ? splitShare(program.price) : null;
+  if (split && disc && disc.gift) { const use = Math.min(disc.discount, share); disc = { ...disc, discount: use, total: Math.round((share - use) * 100) / 100 }; }
   // Parçalı ödeme (yalnızca ISC Winter, kartla, onaylı başvuru): kayıtta sabit ilk ödeme; indirim, Birlikte Gel ve taksit yok.
   const planCfg = b.plan === 'parcali' ? planFor(program.id) : null;
   if (b.plan === 'parcali') {
