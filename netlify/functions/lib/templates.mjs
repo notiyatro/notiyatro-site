@@ -39,6 +39,12 @@ export const T = {
       ? { subject: `Please accept your participation agreement · ${a.program}`, ...wrap('en', [...greet(a, 'en'), `Your place on <b>${esc(a.program)}</b> has been paid by <b>${esc(payerName)}</b> with the Come Together registration. Welcome!`, 'To complete your registration, the participation agreement must also be accepted in your own name. It takes a minute: open the link, read the agreement and confirm.', 'Thank you,<br>NO Tiyatro'], { href: link, label: 'Read and accept the agreement' }) }
       : { subject: `Katılım sözleşmeni onaylar mısın? · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `<b>${esc(a.program)}</b> kaydının ücretini Birlikte Gel ile <b>${esc(payerName)}</b> ödedi. Aramıza hoş geldin!`, 'Kaydının tamamlanması için katılım sözleşmesinin senin adına da onaylanması gerekiyor. Bir dakikanı alır: bağlantıyı aç, sözleşmeyi oku ve onayla.', 'Teşekkürler,<br>NO Tiyatro'], { href: link, label: 'Sözleşmeyi oku ve onayla' }) };
   },
+  // Havale (ya da panelden işlenen ödeme) sözleşme onayı olmadan kesinleşti: kayıt onayı + sözleşme onay bağlantısı (29.12.2026).
+  bankConsent(a, link) {
+    return a.lang === 'en'
+      ? { subject: `Your registration is confirmed: one last step · ${a.program}`, ...wrap('en', [...greet(a, 'en'), `We have received your payment and your place on <b>${esc(a.program)}</b> is confirmed.`, 'One last step: please read and accept the participation agreement' + (a.minor ? ' as parent / legal guardian' : '') + '. It takes a minute: open the link, read the agreement and confirm.', ...this._iscPerk(a, true), 'See you soon,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Read and accept the agreement' }) }
+      : { subject: `Kaydın kesinleşti: son bir adım · ${a.program}`, ...wrap('tr', [...greet(a, 'tr'), `Ödemen bize ulaştı; <b>${esc(a.program)}</b> kaydın kesinleşti.`, 'Son bir adım kaldı: Katılım sözleşmesini ' + (a.minor ? 'veli / yasal temsilci olarak ' : '') + 'okuyup onaylaman gerekiyor. Bir dakikanı alır: bağlantıyı aç, sözleşmeyi oku ve onayla.', ...this._iscPerk(a, false), 'Görüşmek üzere,<br>NO Tiyatro &amp; Vajra Theatre'], { href: link, label: 'Sözleşmeyi oku ve onayla' }) };
+  },
   // Ödeme hatırlatması (onaydan 24 saat sonra, panelden elle). hon: 'Bey' | 'Hanım' | '' — kibar, baskısız.
   // deadline: ISO tarih verilirse "bu tarihe kadar tamamlanmazsa yer açılır" notu eklenir (otomatik hatırlatma).
   reminder(a, link, hon, deadline) {

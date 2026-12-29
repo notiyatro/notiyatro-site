@@ -126,6 +126,14 @@ export default async (req) => {
     if (action === 'consentRequest') {
       if (a.consent && a.consent.at) return json(409, { error: 'already' });
       const payer = a.pairWith ? await store.get(a.pairWith, { type: 'json' }) : null;
+      // Havale / panelden işlenen ödeme: kayıt onayı + sözleşme onay bağlantısı (29.12.2026)
+      if (!payer && a.paidBy !== 'transfer' && a.status === 'paid') {
+        if (!a.token) { a.token = newToken(); await tokens().set(a.token, a.id); }
+        if (!a.paidBy) a.paidBy = 'bank';
+        const r = await sendMail(a.email, M.bankConsent(a, consentLink(req, a))).catch(() => false);
+        a.consentRequests = [...(a.consentRequests || []), { at: new Date().toISOString(), mail: !!r }]; await store.setJSON(a.id, a);
+        return json(r ? 200 : 502, { application: { ...a, payLink: payLink(req, a), consentLink: consentLink(req, a) }, mailed: r });
+      }
       const ok = a.paidBy === 'transfer' ? await (async () => { const r = await sendMail(a.email, M.transferred(a, consentLink(req, a))).catch(() => false); a.consentRequests = [...(a.consentRequests || []), { at: new Date().toISOString(), mail: !!r }]; await store.setJSON(a.id, a); return r; })() : await requestPartnerConsent(req, a, payer ? payer.name : '', sendMail, M);
       return json(ok ? 200 : 502, { application: { ...a, payLink: a.token ? payLink(req, a) : null }, mailed: ok });
     }
@@ -179,7 +187,11 @@ export default async (req) => {
     }
     if (action === 'reject' && notify) { mailed = await sendMail(a.email, M.rejected(a)); if ((waSent = await waNotify(a, 'rejected'))) a.waSent = [...(a.waSent || []), { at: now, type: 'rejected' }]; }
     if (action === 'paid') {
-      a.paidAt = now; if (notify) { mailed = await sendMail(a.email, M.paid(a)); if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
+      a.paidAt = now; if (!a.paidBy) a.paidBy = 'bank';
+      // Sözleşmeyi henüz onaylamamışsa (ör. sitede "ödemeyi yaptım" demeden havale yaptı) kayıt onayıyla birlikte onay bağlantısı gider.
+      const noConsent = !(a.consent && a.consent.at);
+      if (noConsent && !a.token) { a.token = newToken(); await tokens().set(a.token, a.id); }
+      if (notify) { mailed = await sendMail(a.email, noConsent ? M.bankConsent(a, consentLink(req, a)) : M.paid(a)); if (noConsent && mailed) a.consentRequests = [...(a.consentRequests || []), { at: now, mail: true }]; if ((waSent = await waNotify(a, 'paid'))) a.waSent = [...(a.waSent || []), { at: now, type: 'paid' }]; }
       if (a.partnerAppId && !a.pairSplit) { const p = await syncPartnerApp(a.partnerAppId, { status: 'paid', paidAt: now, paidBy: 'pair', pair: true, pairWith: a.id, program: a.program }, `${P} · Birlikte Gel`); if (p && notify) { await sendMail(p.email, M.paid(p)).catch(() => {}); await requestPartnerConsent(req, p, a.name, sendMail, M).catch(() => {}); } }
     }
     if (action === 'paid') await iscPerk(a);

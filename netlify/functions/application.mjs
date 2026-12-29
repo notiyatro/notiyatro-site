@@ -20,7 +20,7 @@ export default async (req) => {
     const p = program(a.programId) || {};
     const tosla = !!(process.env.TOSLA_CLIENT_ID && process.env.TOSLA_API_USER && process.env.TOSLA_API_PASS);
     return json(200, {
-      id: a.id, name: a.name, status: a.status, programId: a.programId,
+      id: a.id, name: a.name, status: a.status, programId: a.programId, consentDone: !!(a.consent && a.consent.at),
       minor: !!a.minor, guardianName: a.guardian ? a.guardian.name : null, guardianRelation: a.guardian ? (REL_TR[a.guardian.relation] || null) : null,
       title: p.title || { tr: a.program, en: a.program }, date: p.date || null, priceText: p.priceText || null,
       price: typeof p.price === 'number' ? p.price : null, pair: typeof p.pair === 'number' ? p.pair : null, pairNet: p.pairNet ?? null, net: p.net ?? null, vat: p.vat ?? null, currency: p.currency || 'TRY',
@@ -40,6 +40,24 @@ export default async (req) => {
     const limited = await limit(req, 'report', 10, 3600); if (limited) return limited;
     let b; try { b = await req.json(); } catch { return json(400, { error: 'bad_json' }); }
     const a = await byToken(b.b);
+    // Havale: sözleşme, banka bilgileri gösterilmeden önce onaylanır ve kayda geçer (29.12.2026). Durum değişmez.
+    if (b.action === 'consent') {
+      if (!a) return json(404, { error: 'not_found' });
+      if (a.consent && a.consent.at) return json(200, { ok: true, already: true });
+      if (!['approved', 'payment_reported', 'paid'].includes(a.status)) return json(409, { error: 'status' });
+      if (b.consent !== true) return json(400, { error: 'consent' });
+      const gn = String(b.guardianName || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 100);
+      if (a.minor && (b.guardianConsent !== true || gn.length < 3)) return json(400, { error: 'g_consent' });
+      a.consent = consentRecord(req, a.minor ? 'guardian' : 'participant', a.minor ? gn : a.name);
+      a.consent.via = 'bank_page';
+      a.consent.texts = legalBundle(/^isc-/.test(a.programId || '') ? 'kamp' : 'atolye', a.lang === 'en' ? 'en' : 'tr');
+      a.consent.ua = String(req.headers.get('user-agent') || '').slice(0, 300);
+      a.consent.media = b.media === true; a.media = b.media === true;
+      a.history = [...(a.history || []), { at: a.consent.at, status: a.status, by: 'Sözleşme onaylandı (havale bilgileri öncesi)' }];
+      await logEvidence('consent_bank_page', a.id, { programId: a.programId, program: a.program, name: a.name, minor: !!a.minor, consent: a.consent }, req);
+      await apps().setJSON(a.id, a);
+      return json(200, { ok: true });
+    }
     if (!a || a.status !== 'approved') return json(a ? 200 : 404, { status: a?.status || 'not_found' });
     if (b.consent !== true) return json(400, { error: 'consent' });
     const ri = readInvoice(b.inv, a.name); if (ri.error) return json(400, { error: ri.error });
