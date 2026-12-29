@@ -33,7 +33,9 @@ export async function evaluate(raw, program, email, phone, name) {
   if (c.maxUses && (c.uses || 0) >= c.maxUses) return { ok: false, reason: 'used_up' };
   if (Array.isArray(c.programs) && c.programs.length && !c.programs.includes(program.id)) return { ok: false, reason: 'program' };
   if (Array.isArray(c.types) && c.types.length && !c.types.includes(program.type || 'atolye')) return { ok: false, reason: 'program' };
-  if (Array.isArray(c.allow) && c.allow.length) {
+  // Kişiye bağlı avantaj kodları (Ankara ikilisi, Kamp → GITIS): liste boşken herkese açık DEĞİLDİR (29.12.2026).
+  const perkCode = !!c.perk || norm(code) === ISC_GITIS_CODE;
+  if ((Array.isArray(c.allow) && c.allow.length) || perkCode) {
     if (!email && !phone && !name) return { ok: false, reason: 'need_contact' };
     if (!listed(c, email, phone, name) && !(c.perk === 'ankara' && await ankaraEligible(code, c, email, phone, name))) return { ok: false, reason: 'not_listed' };
   }
