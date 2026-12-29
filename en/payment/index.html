@@ -1621,7 +1621,7 @@ let d=null;try{d=await (await fetch("/api/application?b="+encodeURIComponent(B))
 if(!d||d.status==="paid")return true;
 const n=document.createElement("p");n.id="b-gate-note";n.className="bnote";n.textContent=L.note;
 const btn=document.createElement("button");btn.type="button";btn.id="b-gate";btn.className="btn paybtn";btn.textContent=L.btn;
-const done=$("b-done");done.parentNode.insertBefore(btn,done);const ct=$("ctwrap");if(ct)ct.parentNode.insertBefore(n,ct);
+const done=$("b-done");done.parentNode.insertBefore(n,done);done.parentNode.insertBefore(btn,done);
 if(d.consentDone||d.status==="payment_reported"){reveal();return true}
 show(false);
 btn.addEventListener("click",async()=>{const m=$("m-bconsent");if(!c.checked){if(m)m.textContent=L.need;const b=$("ctbox");if(b)b.focus();return}
