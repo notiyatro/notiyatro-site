@@ -52,7 +52,7 @@ export async function evaluate(raw, program, email, phone, name) {
     const bal = available(c);
     if (bal <= 0) return { ok: false, reason: 'used_up' };
     const discount = r2(Math.min(bal, price));
-    return { ok: true, code, discount, total: r2(price - discount), gift: true, balance: bal, label: `${bal} TL` };
+    return { ok: true, code, discount, total: r2(price - discount), gift: true, noBank: !!c.noBank, balance: bal, label: `${bal} TL` };
   }
   let discount = c.type === 'amount' ? Number(c.value) : price * Number(c.value) / 100;
   // Üst sınır (cap): elle tanımlanan kodlarda uygulanır.
