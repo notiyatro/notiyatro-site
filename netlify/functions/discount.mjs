@@ -24,6 +24,6 @@ export default async (req) => {
   // Birlikte Gel'de herkes kendi payını öderse çek, kişinin payından düşülür.
   if (r.ok && program.isPair && r.gift && b.split === true) { const share = Math.round(program.price / 2 * 100) / 100; const use = Math.min(r.discount, share); r = { ...r, discount: use, total: Math.round((share - use) * 100) / 100 }; }
   if (!r.ok) await new Promise((res) => setTimeout(res, 600)); // kod tahminini yavaşlat
-  return json(200, r.ok ? { ok: true, code: r.code, discount: r.discount, total: r.total, label: r.label, noBank: !!r.noBank, price: program.price } : r);
+  return json(200, r.ok ? { ok: true, code: r.code, discount: r.discount, total: r.total, label: r.label, noBank: !!r.noBank, gift: !!r.gift, price: program.price } : r);
 };
 export const config = { path: '/api/discount' };

@@ -21,6 +21,8 @@ export async function afterPaid(order) {
     const r = await recordPlanPayment(order).catch((e) => { console.error('plan record', orderId, e); return null; });
     if (!r) { await sendMail(ADMIN(), { subject: `Kontrol et: parçalı ödeme işlenemedi · ${order.name} · ${orderId}`, html: `<p>${order.name} · ${order.email}<br>${order.program} · ${order.amount} TL · ${orderId}</p>` }).catch(() => {}); return; }
     if (r.dup) return;
+    // Parçalı ödemede kullanılan hediye/kredi çeki ilk ödemeyle düşülür.
+    if (r.first && order.code) await markUsed(order.code, order.email, order.discount, order.orderId, order.programId).catch((e) => console.error('code use', e));
     if (r.first && order.split && order.partnerAppId) await linkSplitPartner({ url: process.env.URL || 'https://notiyatro.com' }, { id: r.a.id, name: r.a.name, plan: true, pairSplitShare: order.splitShare, pairSplitShareText: ptl(order.splitShare) }, order.partnerAppId, !!order.splitSecond, { sendMail, label: order.program }).catch((e) => console.error('plan split partner', e));
     const m = planMail(r.done ? 'done' : r.first ? 'first' : 'part', r.a, { amount: order.amount });
     await sendMail(r.a.email, T.custom(m.lang, m.subject, m.paras, m.button)).catch((e) => console.error('plan mail', e));

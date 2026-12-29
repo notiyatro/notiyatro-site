@@ -140,7 +140,8 @@ export default async (req) => {
   if (b.plan === 'parcali') {
     // Birlikte Gel yalnızca "herkes kendi payını öder" seçeneğiyle: kişi başı pay üzerinden parçalı ödeme.
     if (!planCfg || !app || (wantPair && !split)) return json(400, { error: 'plan' });
-    if (b.code) return json(400, { error: 'code', reason: 'plan' });
+    // Parçalı ödemede indirim kodu geçmez; hediye/kredi çeki ise plan toplamından düşülür (Serkan, 29.12.2026).
+    if (b.code && !(disc && disc.gift)) return json(400, { error: 'code', reason: 'plan' });
     if (!isOpen(planCfg)) return json(400, { error: 'plan_closed' });
   }
   const base = planCfg ? planCfg.first : disc ? disc.total : split ? share : program.price;
@@ -148,7 +149,7 @@ export default async (req) => {
 
   const record = (orderId, extra) => ({
     orderId, programId: program.id, program: wantPair ? `${program.title.tr} · ${PAIR_LABEL.tr}` : program.title.tr, split, splitSecond, splitShare: share, minor, guardian, consent, pair: wantPair, partner, partnerAppId: partnerApp ? partnerApp.id : null, seats: wantPair && !partnerApp ? 2 : 1, amount: total, listPrice: program.price, instRate: rate, code: disc ? disc.code : null, discount: disc ? disc.discount : 0, giftUsed: disc && disc.gift ? disc.discount : 0, currency: program.currency,
-    type: program.type || 'atolye', member, invoice, acceptance, installment: planCfg ? 1 : installment, ...(planCfg ? { plan: 'first', planTotal: split ? share : program.price, instRate: 0 } : {}), name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
+    type: program.type || 'atolye', member, invoice, acceptance, installment: planCfg ? 1 : installment, ...(planCfg ? { plan: 'first', planTotal: (disc && disc.gift) ? disc.total : (split ? share : program.price), instRate: 0 } : {}), name, email, phone, lang, appId: app ? app.id : null, marketing: b.marketing === true, createdAt: new Date().toISOString(), ...extra,
   });
 
   // Hediye çeki fiyatın tamamını karşılıyorsa kart gerekmez: kayıt doğrudan "ödendi" olur.
