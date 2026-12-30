@@ -31,7 +31,7 @@ const PRIZES = [
   { id: 'p25', kind: 'pct', pct: 25, cap: 10 },
   { id: 'p30', kind: 'pct', pct: 30, cap: 5 },
 ];
-const TERMS_VER = '2026-12-24b';
+const TERMS_VER = '2026-12-30';
 // 15.12.2026: Serkan'ın kararıyla indirim üst sınırı kaldırıldı; indirimler kazanılan oranın tamamı kadar uygulanır.
 
 const store = () => getStore({ name: 'wheel', consistency: 'strong' });
@@ -74,7 +74,16 @@ async function reserve(p) {
 const left = (c2) => PRIZES.map((p) => [p, Math.max(0, p.cap - (c2[p.id] || 0))]);
 async function counts2() { return (await store().get('counts-v2', { type: 'json' }).catch(() => null)) || {}; }
 
+// 30.12.2026 (Serkan): bugün çarkta yalnızca %5 çıkar. Bu günlerde %5 adedi dolmuş olsa da %5 verilir.
+const ONLY_P5_DAYS = ['2026-12-30'];
+const onlyP5 = () => ONLY_P5_DAYS.includes(new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }));
 async function pick() {
+  if (onlyP5()) {
+    const p5 = PRIZES.find((p) => p.id === 'p5');
+    const s = store(); const r = await s.get('counts-v2', { type: 'json' }).catch(() => null) || {};
+    await s.setJSON('counts-v2', { ...r, p5: (r.p5 || 0) + 1 }).catch(() => {});
+    return p5;
+  }
   for (let t = 0; t < 8; t++) {
     const rest = left(await counts2()).filter(([, n]) => n > 0);
     const total = rest.reduce((a, [, n]) => a + n, 0);
