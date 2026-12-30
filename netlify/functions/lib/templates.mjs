@@ -31,7 +31,9 @@ function greet(a, lang) {
 export const T = {
   // Panelden serbest metinli, markalı e-posta (paragraflar düz metin; satır sonları korunur).
   custom(lang, subject, paras, button) {
-    return { subject, ...wrap(lang === 'en' ? 'en' : 'tr', paras.map((x) => esc(x).replace(/\n/g, '<br>')), button || null) };
+    // 30.12.2026: <b>, <i>, <br> ve **kalın** yazımı biçim olarak uygulanır; başka HTML kaçışlanır (e-postada kod görünmesin).
+    const fmt = (x) => esc(x).replace(/&lt;(\/?)(b|strong|i|em)&gt;/gi, '<$1$2>').replace(/&lt;br\s*\/?&gt;/gi, '<br>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    return { subject, ...wrap(lang === 'en' ? 'en' : 'tr', paras.map(fmt), button || null) };
   },
   // Birlikte Gel: ücreti arkadaşı ödeyen katılımcıdan kendi sözleşme onayı istenir.
   pairConsent(a, link, payerName) {
