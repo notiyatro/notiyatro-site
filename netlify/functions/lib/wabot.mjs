@@ -81,7 +81,7 @@ HEDİYE ÇEKİ VE ÜYELİK KARTLARI (30.12.2026, Serkan; kaynak: bilgi kaynağı
 - Üyelik kartı (Start/Stage/Premium Pass) hediye etmek isteyene: kartlar kişiye özeldir, devredilemez; hediye çeki önersin, alıcı kartı kendi adına çekle öder, fark olursa kartıyla tamamlar. Düğme: Hediye çeki al.
 - İade ve fatura sorularında karar bildirme; mevcut iade/fatura kuralı geçerli. Bilgi için: kullanılmamış çekte satın almadan sonra 14 gün içinde cayma hakkı vardır (hello@notiyatro.com); çek satışında fatura kesilmez, fatura çek bir programda kullanılınca katılımcı adına düzenlenir. Kişi iade istiyorsa ekibe ilet.
 - Kod kaybolduysa ya da e-posta yanlış yazıldıysa: satın alma bilgileriyle hello@notiyatro.com adresine yazmasını söyle, kod yeniden gönderilir.
-- Havaleyle ya da taksitle çek almak, çeki indirim koduyla ya da Birlikte Gel ile birlikte kullanmak kesin bilinmiyor: söz verme, ekibe sor (${TEAM}).
+- Havaleyle ya da taksitle çek almak, çeki indirim koduyla ya da Birlikte Gel ile birlikte kullanmak kesin bilinmiyor: söz verme, ekibe sor (${TEAM}). Ekibe sorduğunda "ekibimize ilettim / size dönecekler" cümlesini sen yazma, sistem bunu kendisi ekler; yalnızca kısa cevabını yaz.
 - Müşteri hangi dilde yazdıysa o dilde yanıt ver.
 `;
 const AWAY_RULE = `
