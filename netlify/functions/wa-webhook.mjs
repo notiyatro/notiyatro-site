@@ -75,6 +75,9 @@ async function maybeReply(waid, msgId) {
   if (!last || last.id !== msgId) return diag('skip', 'daha yeni mesaj var');
   const tail = c.msgs[c.msgs.length - 1];
   if (tail.dir === 'out' && tail.by !== 'auto') return diag('skip', 'son mesaj bizden'); // bu arada ekipten biri cevap yazdıysa asistan karışmaz
+  // Aynı mesaja iki kez cevap verme: WhatsApp yavaş cevapta mesajı yeniden gönderir (30.12.2026).
+  if (c.botLock && c.botLock.id === msgId && Date.now() - Date.parse(c.botLock.at) < 120e3) return diag('skip', 'bu mesaja zaten cevap hazırlanıyor');
+  c.botLock = { id: msgId, at: new Date().toISOString() }; await saveChat(c);
   const d = day();
   const used = c.botDay === d ? c.botCount || 0 : 0;
   if (used >= CHAT_DAILY) return diag('skip', 'sohbet günlük sınırı');
@@ -92,6 +95,10 @@ async function maybeReply(waid, msgId) {
   }
   const news = c.newsEmail ? 'subscribed' : c.newsAsked ? 'asked' : '';
   const r = await botReply(c.msgs.map((m) => ({ dir: m.dir, by: m.by, type: m.type, text: m.text, media: m.media })), { news, waid, contactName: c.name || '' });
+  {
+    const cx = await getChat(waid); const li = cx.msgs.map((m) => m.id).lastIndexOf(msgId);
+    if (li >= 0 && cx.msgs.slice(li + 1).some((m) => m.dir === 'out')) return diag('skip', 'bu arada cevap verilmiş');
+  }
   if (!r) {
     // Asistan susmasın: Claude'a ulaşılamazsa butonlu program listesi gider.
     await diag('fallback', 'Claude cevap üretmedi');

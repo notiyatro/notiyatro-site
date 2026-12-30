@@ -3,7 +3,8 @@ import { adminGate } from './lib/apps.mjs';
 import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate, readMedia, sendTemplate } from './lib/wa.mjs';
 import { templateDefs, templateName } from './lib/wanotify.mjs';
 const PREVIEW_TPL = { shipped: (p) => `Kargo bildirimi: ${p[1]} · ${p[2]}`, code: (p) => `İndirim kodu bildirimi: ${p[1]} · ${p[2]}` };
-import { botReady, teachText } from './lib/wabot.mjs';
+import { botReady, teachText, programMenu, programCard } from './lib/wabot.mjs';
+import { sendInteractive } from './lib/wa.mjs';
 import { actorLabel } from './lib/adminauth.mjs';
 import { learnSig } from './lib/walearn.mjs';
 
@@ -75,6 +76,25 @@ export default async (req) => {
   }
   const id = cleanId(b.id);
   const c = id && await getChat(id); if (!c) return json(404, { error: 'not_found' });
+  // Panelden butonlu mesaj: program listesi ([Programları gör]) ya da tek program kartı ([Detaylar ve başvuru]) (30.12.2026)
+  if (b.action === 'sendmenu' || b.action === 'sendcard') {
+    if (!windowOpen(c)) return json(409, { error: 'window_closed' });
+    const lang = /^[a-z]{2}$/.test(b.lang || '') ? b.lang : 'tr';
+    const text = String(b.text || '').trim().slice(0, 1000);
+    let r;
+    if (b.action === 'sendmenu') {
+      const sections = await programMenu(lang); if (!sections.length || !text) return json(400, { error: 'menu' });
+      const btn = lang === 'en' ? 'See programmes' : 'Programları gör';
+      r = await sendInteractive(id, { type: 'list', body: { text }, action: { button: btn, sections } }, `${text}\n\n[Liste: ${btn}]`, actorLabel(req));
+    } else {
+      const card = programCard(String(b.program || ''), lang); if (!card) return json(400, { error: 'program' });
+      const body = text || card.text; const label = lang === 'en' ? 'Details & apply' : 'Detaylar ve başvuru';
+      r = await sendInteractive(id, { type: 'cta_url', body: { text: body }, action: { name: 'cta_url', parameters: { display_text: label, url: card.url } } }, `${body}\n\n[Buton: ${card.url}]`, actorLabel(req));
+    }
+    if (!r.ok) return json(502, { error: r.error, detail: r.detail });
+    const n = await getChat(id); n.pausedUntil = new Date(Date.now() + 1 * 3600e3).toISOString(); n.unread = 0; n.teamQ = false; await saveChat(n);
+    return json(200, { ok: true });
+  }
   if (b.action === 'send') {
     const text = String(b.text || '').trim().slice(0, 4000);
     if (!text) return json(400, { error: 'text' });

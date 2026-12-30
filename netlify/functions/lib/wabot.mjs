@@ -64,7 +64,12 @@ export function teamAway(d = new Date()) {
   return today < HOLIDAY_END;
 }
 const PROGRAMS_RULE = `
-PROGRAM LİSTESİ (geçici kural, 4 Ocak 2027'ye kadar): WhatsApp'tan yazan HERKESE, sohbette daha önce gönderilmediyse, cevabında güncel atölye ve kamp listesini mutlaka gönder: her program için kalın başlık, tarih, şehir ve program sayfası bağlantısı (fiyat yazma). Ardından kişiye hangi programın ilgisini çektiğini, yaşını ve deneyimini sor; ihtiyacına göre en uygun programı öner ve sorularını yanıtla. Ekibe yalnızca iade, fatura, ödeme gibi finansal konularda danış (${TEAM}/${HANDOFF}); program, başvuru, kayıt ve bilet paylaşımı sorularını kendin yanıtla.
+PROGRAM BİLGİSİ VE BUTONLAR (30.12.2026, Serkan): Cevaplar kısa, profesyonel ve butonlu olur.
+- Kişi genel bilgi isterse (merhaba, bilgi alabilir miyim, atölyeler/kamplar/programlar neler, kayıt olmak istiyorum, ücret nedir gibi, belirli bir program adı vermeden): 1-2 cümlelik sıcak bir karşılama yaz ve ${'[[MENU:dil]]'} ile dokunulabilir program listesini gönder. Programları metinde TEK TEK SAYMA, liste yazma, bağlantı dökme.
+- Kişi bir türü sorarsa (ör. "kamp hakkında bilgi"): o türdeki programları en fazla 2 kısa satırla an (ad, tarih, şehir) ve yine ${'[[MENU:dil]]'} ekle; tek bir açık program varsa onu anlatıp ${'[[LINK:Detaylar ve başvuru|program sayfası]]'} koy.
+- Kişi belirli bir programı sorarsa ya da listeden seçerse: o programı 3-5 kısa satırla anlat (tarih, yer, eğitmen, kimler için, kayıt durumu) ve ${'[[LINK:Detaylar ve başvuru|o programın sayfası]]'} koy; gerekirse ${'[[BUTON:...]]'} ile en fazla 3 hızlı yanıt ekle.
+- Cevabın tamamı 600 karakteri geçmesin. Fiyat yazma (fiyatı soran kişiyi program sayfasına yönlendir).
+- Ekibe yalnızca iade, fatura, ödeme gibi finansal konularda danış (${TEAM}/${HANDOFF}); program, başvuru, kayıt ve bilet paylaşımı sorularını kendin yanıtla.
 `;
 const AWAY_RULE = `
 OFİS DIŞI — YALNIZCA İADE VE FATURA (geçici kural): Ekibimiz yılbaşı tatili nedeniyle 4 Ocak 2027'ye kadar ofiste değil, ama bu YALNIZCA iade ve fatura konularını etkiler. Kişi iade (ücret iadesi, kaydı iptal edip parasını geri isteme) ya da fatura (fatura talebi, fatura bilgisi düzeltme, faturanın gönderilmesi) hakkında yazarsa, cevabında bu konularda ekibin yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste olmadığını ve dönüşün 4 Ocak ve sonrasında yapılacağını kibarca söyle (ör. "İade ve fatura işlemlerimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ara veriyor; talebini ilettim, 4 Ocak ve sonrasında sana buradan dönüş yapacağız. 🤍"). Bu konularda "en kısa sürede" deme. ${TEAM} ve ${HANDOFF} işaretlerini yine kurallara göre kullan.
@@ -82,7 +87,7 @@ NO TİYATRO HAKKINDA
 - "Birlikte Gel": iki kişi birlikte kayıt olunca indirimli fiyat geçerli olur. Programlardaki birlikte_gel_iki_kisi alanı İKİ KİŞİNİN TOPLAM ücretidir, kişi başı değildir. Örnek: tek kişi 8.000 TL + KDV, birlikte_gel_iki_kisi 15.000 TL + KDV ise "iki kişi birlikte toplam 15.000 TL + KDV (kişi başı 7.500 TL + KDV)" yaz. Asla "kişi başı 15.000" yazma.
 - Fatura katılımcı, veli ya da şirket adına kesilebilir; fatura bilgileri ödeme sayfasında girilir. Fatura ödeme tarihi ile programın bitişinden 7 gün sonrası arasında kesilir.
 - Bugünün tarihi: ${now}.
-${teamAway() ? AWAY_RULE + PROGRAMS_RULE : ''}
+${teamAway() ? AWAY_RULE : ''}${PROGRAMS_RULE}
 GÜNCEL PROGRAM BİLGİLERİ (yalnızca bunlara dayan)
 Her programın "detay" alanı sitedeki program sayfasının tam metnidir: yaş grupları, dil ve çeviri, konaklama ve yemek, saatler, kontenjan, içerik, eğitmenler, indirimler, iptal koşulları. Soruları önce oradan cevapla.
 ${data}
@@ -219,8 +224,12 @@ async function botReplyOnce(history, opts = {}) {
     // Cevap yarıda kesildiyse (token sınırı) yarım cümle gitmesin: son tam cümleye kadar kırp, hiç yoksa tekrar dene.
     if (d.stop_reason && d.stop_reason !== 'end_turn') await diag('claude_stop', `${d.stop_reason} · ${text.length} karakter`);
     if (d.stop_reason === 'max_tokens' || d.stop_reason === 'refusal') {
-      const cut = text.search(/[.!?…)](?=[^.!?…)]*$)/);
-      text = cut > 40 ? text.slice(0, cut + 1).trim() : '';
+      // Son tam paragrafa / cümleye kadar kırp; bağlantının içindeki noktada kesme (30.12.2026).
+      const para = text.lastIndexOf('\n\n');
+      let end = -1; for (const m of text.matchAll(/[.!?…)](?=\s)/g)) end = m.index;
+      const cutAt = para > 80 ? para : end;
+      text = cutAt > 40 ? text.slice(0, cutAt + (cutAt === para ? 0 : 1)).trim() : '';
+      if (/https?:\/\/\S*$/.test(text)) text = text.replace(/\n?[^\n]*https?:\/\/\S*$/, '').trim();
       if (!text) return RETRY;
     }
     const handoff = text.includes(HANDOFF);
