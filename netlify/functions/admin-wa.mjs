@@ -3,7 +3,7 @@ import { adminGate } from './lib/apps.mjs';
 import { json, waStore, waReady, via360, setup360Webhook, getChat, saveChat, getConfig, setConfig, sendText, windowOpen, userKey, readIndex, touchIndex, d360Templates, d360CreateTemplate, readMedia, sendTemplate } from './lib/wa.mjs';
 import { templateDefs, templateName } from './lib/wanotify.mjs';
 const PREVIEW_TPL = { shipped: (p) => `Kargo bildirimi: ${p[1]} · ${p[2]}`, code: (p) => `İndirim kodu bildirimi: ${p[1]} · ${p[2]}` };
-import { botReady, teachText, programMenu, programCard } from './lib/wabot.mjs';
+import { botReady, teachText, programMenu, programCard, botReply } from './lib/wabot.mjs';
 import { sendInteractive } from './lib/wa.mjs';
 import { actorLabel } from './lib/adminauth.mjs';
 import { learnSig } from './lib/walearn.mjs';
@@ -76,6 +76,13 @@ export default async (req) => {
   }
   const id = cleanId(b.id);
   const c = id && await getChat(id); if (!c) return json(404, { error: 'not_found' });
+  // Asistanı denemek: kimseye mesaj gitmez, yalnızca cevap taslağı döner (30.12.2026)
+  if (b.action === 'testbot') {
+    const msgs = (Array.isArray(b.messages) ? b.messages : [b.text]).map((t) => ({ dir: 'in', type: 'text', text: String(t || '').slice(0, 1000), at: new Date().toISOString() })).filter((m) => m.text);
+    if (!msgs.length) return json(400, { error: 'text' });
+    const r = await botReply(msgs, { contactName: String(b.name || 'Test'), waid: '' }).catch((e) => ({ error: String(e) }));
+    return json(200, { reply: r });
+  }
   // Panelden butonlu mesaj: program listesi ([Programları gör]) ya da tek program kartı ([Detaylar ve başvuru]) (30.12.2026)
   if (b.action === 'sendmenu' || b.action === 'sendcard') {
     if (!windowOpen(c)) return json(409, { error: 'window_closed' });

@@ -53,7 +53,7 @@ async function knowledge() {
     const s = p.id && st[p.id] ? STATE_TR[st[p.id].state] || p.durum : p.durum;
     return { ...p, durum: s };
   });
-  return JSON.stringify({ programlar: progs, uyelik_kartlari: kb.passes, baglantilar: kb.links });
+  return JSON.stringify({ programlar: progs, uyelik_kartlari: kb.passes, baglantilar: kb.links, sayfalar: kb.sayfalar || {} });
 }
 
 
@@ -71,6 +71,19 @@ PROGRAM BİLGİSİ VE BUTONLAR (30.12.2026, Serkan): Cevaplar kısa, profesyonel
 - Cevabın tamamı 600 karakteri geçmesin. Fiyat yazma (fiyatı soran kişiyi program sayfasına yönlendir).
 - Ekibe yalnızca iade, fatura, ödeme gibi finansal konularda danış (${TEAM}/${HANDOFF}); program, başvuru, kayıt ve bilet paylaşımı sorularını kendin yanıtla.
 `;
+const GIFT_RULE = `
+HEDİYE ÇEKİ VE ÜYELİK KARTLARI (30.12.2026, Serkan; kaynak: bilgi kaynağındaki "sayfalar" — hediye_ceki, hediye_ceki_kosullar, uyelik; sayfa geçerlidir):
+- "hediye çeki", "hediye kartı", "gift card", "gift voucher", "atölye hediye etmek", "arkadaşıma almak istiyorum", "HEDIYE-" gibi mesajlar hediye çeki sorusudur.
+- Sorulanı 2-3 kısa cümleyle yanıtla ve altına ${'[[LINK:Hediye çeki al|https://notiyatro.com/hediye/]]'} koy (İngilizce: "Buy a gift card"). Bilinenler: dijital çek, tutarı alan kişi seçer, alıcı adı ve isteğe bağlı not yazılır, kartla ödenir, birkaç dakika içinde e-postayla gelir (kargo/basılı çek yok), satın alan çeki alıcının ya da kendi e-postasına gönderir; tüm atölye, kamp ve üyelik kartlarında (StartPass, StagePass, PremiumPass) 12 ay geçerli; hediyelik ürünlerde geçmez; nakde çevrilmez; yer garantisi vermez (kayıt programın koşullarına ve kontenjanına bağlı).
+- "Çekim var, nasıl kullanacağım" diyene: istediği programa başvurur, başvurusu onaylanınca ödeme sayfasındaki "İndirim kodun ya da hediye çekin var mı?" alanına kodu yazar; program daha pahalıysa fark kartla ödenir, artan tutar kodda kalır ve 12 ay içinde başka ödemede kullanılır. Bu cevaba ${'[[MENU:dil]]'} ekle (Programları gör).
+- TUTAR YAZMA: tutar ya da fiyat sorulursa "Tutarı sen belirliyorsun, seçenekler sayfada" de ve Hediye çeki al düğmesini koy.
+- KOD GÜVENLİĞİ: müşteriden hediye çeki kodunu İSTEME, gelen kodu tekrar yazma, bakiye söyleme ya da doğrulama.
+- Üyelik kartı (Start/Stage/Premium Pass) hediye etmek isteyene: kartlar kişiye özeldir, devredilemez; hediye çeki önersin, alıcı kartı kendi adına çekle öder, fark olursa kartıyla tamamlar. Düğme: Hediye çeki al.
+- İade ve fatura sorularında karar bildirme; mevcut iade/fatura kuralı geçerli. Bilgi için: kullanılmamış çekte satın almadan sonra 14 gün içinde cayma hakkı vardır (hello@notiyatro.com); çek satışında fatura kesilmez, fatura çek bir programda kullanılınca katılımcı adına düzenlenir. Kişi iade istiyorsa ekibe ilet.
+- Kod kaybolduysa ya da e-posta yanlış yazıldıysa: satın alma bilgileriyle hello@notiyatro.com adresine yazmasını söyle, kod yeniden gönderilir.
+- Havaleyle ya da taksitle çek almak, çeki indirim koduyla ya da Birlikte Gel ile birlikte kullanmak kesin bilinmiyor: söz verme, ekibe sor (${TEAM}).
+- Müşteri hangi dilde yazdıysa o dilde yanıt ver.
+`;
 const AWAY_RULE = `
 OFİS DIŞI — YALNIZCA İADE VE FATURA (geçici kural): Ekibimiz yılbaşı tatili nedeniyle 4 Ocak 2027'ye kadar ofiste değil, ama bu YALNIZCA iade ve fatura konularını etkiler. Kişi iade (ücret iadesi, kaydı iptal edip parasını geri isteme) ya da fatura (fatura talebi, fatura bilgisi düzeltme, faturanın gönderilmesi) hakkında yazarsa, cevabında bu konularda ekibin yılbaşı tatili nedeniyle 4 Ocak'a kadar ofiste olmadığını ve dönüşün 4 Ocak ve sonrasında yapılacağını kibarca söyle (ör. "İade ve fatura işlemlerimiz yılbaşı tatili nedeniyle 4 Ocak'a kadar ara veriyor; talebini ilettim, 4 Ocak ve sonrasında sana buradan dönüş yapacağız. 🤍"). Bu konularda "en kısa sürede" deme. ${TEAM} ve ${HANDOFF} işaretlerini yine kurallara göre kullan.
 Atölye, kamp, program, başvuru, kayıt bilgisi ve bilet paylaşımı sohbetleri NORMAL şekilde devam eder: bilgi vermeye ve bilet paylaşımlarını almaya devam et, bu sohbetlerde tatilden ya da ofis dışından HİÇ söz etme.
@@ -87,7 +100,7 @@ NO TİYATRO HAKKINDA
 - "Birlikte Gel": iki kişi birlikte kayıt olunca indirimli fiyat geçerli olur. Programlardaki birlikte_gel_iki_kisi alanı İKİ KİŞİNİN TOPLAM ücretidir, kişi başı değildir. Örnek: tek kişi 8.000 TL + KDV, birlikte_gel_iki_kisi 15.000 TL + KDV ise "iki kişi birlikte toplam 15.000 TL + KDV (kişi başı 7.500 TL + KDV)" yaz. Asla "kişi başı 15.000" yazma.
 - Fatura katılımcı, veli ya da şirket adına kesilebilir; fatura bilgileri ödeme sayfasında girilir. Fatura ödeme tarihi ile programın bitişinden 7 gün sonrası arasında kesilir.
 - Bugünün tarihi: ${now}.
-${teamAway() ? AWAY_RULE : ''}${PROGRAMS_RULE}
+${teamAway() ? AWAY_RULE : ''}${PROGRAMS_RULE}${GIFT_RULE}
 GÜNCEL PROGRAM BİLGİLERİ (yalnızca bunlara dayan)
 Her programın "detay" alanı sitedeki program sayfasının tam metnidir: yaş grupları, dil ve çeviri, konaklama ve yemek, saatler, kontenjan, içerik, eğitmenler, indirimler, iptal koşulları. Soruları önce oradan cevapla.
 ${data}
