@@ -86,11 +86,12 @@ export default async (req) => {
     // Panelden ödeme kaydı düzeltme (ör. Birlikte Gel'de her biri havaleyle kendi payını ödedi): yöntem + tutar + partner bağı.
     if (action === 'setPayment') {
       const now = new Date().toISOString();
-      const by = ['bank', 'card', 'transfer', 'gift', 'pair'].includes(b.paidBy) ? b.paidBy : 'bank';
+      const by = ['bank', 'card', 'transfer', 'gift', 'pair', 'pass'].includes(b.paidBy) ? b.paidBy : 'bank';
       const amt = Math.max(0, Math.round(Number(b.amount) * 100) / 100 || 0);
-      Object.assign(a, { status: 'paid', paidAt: a.paidAt || now, paidBy: by, amountDue: amt || a.amountDue || null, paymentNote: clean(b.note || '', 200) || a.paymentNote || null });
+      // 'pass': üyelik kartı (ör. Premium Pass) kapsamında ücretsiz katılım, tutar 0 TL (30.12.2026)
+      Object.assign(a, { status: 'paid', paidAt: a.paidAt || now, paidBy: by, amountDue: by === 'pass' ? 0 : (amt || a.amountDue || null), paymentNote: clean(b.note || '', 200) || a.paymentNote || null });
       if (b.partnerName) Object.assign(a, { pair: true, partner: { ...(a.partner || {}), name: clean(b.partnerName, 100) } });
-      a.history = [...(a.history || []), { at: now, status: 'paid', by: `${P} · ödeme kaydı: ${by === 'bank' ? 'havale' : by}${amt ? ' ' + amt + ' TL' : ''}` }];
+      a.history = [...(a.history || []), { at: now, status: 'paid', by: `${P} · ödeme kaydı: ${by === 'bank' ? 'havale' : by === 'pass' ? 'üyelik kartı (0 TL)' : by}${amt ? ' ' + amt + ' TL' : ''}` }];
       await iscPerk(a);
       await store.setJSON(a.id, a);
       return json(200, { application: { ...a, payLink: a.token ? payLink(req, a) : null } });

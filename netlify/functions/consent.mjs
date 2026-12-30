@@ -25,7 +25,7 @@ async function applyPreset(a) {
 }
 // Önceden girilen ödeme işlendiyse kişiye kayıt onayı (e-posta + izin verdiyse WhatsApp) gider.
 // Onay bağlantısının gerekçesi: aktarım, Birlikte Gel (ücreti eşi ödedi) ya da havale/panelden işlenen ödeme (29.12.2026).
-const why = (a) => a.paidBy === 'transfer' ? 'transfer' : (a.pairWith || a.paidBy === 'pair') ? 'pair' : 'bank';
+const why = (a) => a.paidBy === 'transfer' ? 'transfer' : a.paidBy === 'pass' ? 'pass' : (a.pairWith || a.paidBy === 'pair') ? 'pair' : 'bank';
 async function notifyPreset(a) {
   const now = new Date().toISOString();
   const ok = await sendMail(a.email, T.transferred(a, null)).catch(() => false);
