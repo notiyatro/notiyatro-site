@@ -10,6 +10,7 @@ import { T as M } from './lib/templates.mjs';
 import { waNotify } from './lib/wanotify.mjs';
 import { removeApp } from './lib/remove.mjs';
 import { logEvidence } from './lib/evidence.mjs';
+import { sweepPremium } from './lib/premium.mjs';
 
 const H = 3600e3;
 const PURGE_AFTER = 30 * 24 * H;
@@ -24,6 +25,8 @@ export async function followup({ dry = false } = {}) {
   const { blobs } = await store.list();
   const now = Date.now(), iso = new Date(now).toISOString();
   const out = { reminded: [], cancelled: [], purged: [] };
+  // Premium Pass sahiplerinin başvuruları önce 0 TL "ödendi" yapılır; onlara hatırlatma/iptal gitmez.
+  out.premium = await sweepPremium({ dry }).catch((e) => { console.error('premium sweep', e.message); return []; });
   for (const b of blobs) {
     const a = await store.get(b.key, { type: 'json' }).catch(() => null);
     if (a && a.status === 'cancelled') {
@@ -94,6 +97,12 @@ export default async () => {
   if ((process.env.AUTO_FOLLOWUP || '').toLowerCase() === 'off') return new Response('off');
   const r = await followup();
   console.log('payment-followup', JSON.stringify({ reminded: r.reminded.map((x) => x.id), cancelled: r.cancelled.map((x) => x.id), purged: r.purged.map((x) => x.id) }));
+  if (r.premium && r.premium.length) {
+    await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', {
+      subject: `Premium Pass · ${r.premium.length} başvuru 0 TL olarak işlendi`,
+      text: `Premium Pass sahibi olduğu için şu başvurular ödendi (Premium Pass · 0 TL) yapıldı. Kişiye mesaj gönderilmedi; sözleşme onayı ayrıca istenecek.\n\n${r.premium.map((x) => `• ${x.name} · ${x.program} (${x.id})`).join('\n')}`,
+    }).catch(() => {});
+  }
   if (r.reminded.length || r.cancelled.length) {
     const to = process.env.ADMIN_EMAIL || 'hello@notiyatro.com';
     const line = (x) => `• ${x.name} · ${x.program} (${x.id})`;

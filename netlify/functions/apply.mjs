@@ -8,6 +8,7 @@ import { ageAt, readGuardian } from './lib/minor.mjs';
 import { timeSpan } from './lib/tosla.mjs';
 import { limit } from './lib/guard.mjs';
 import { waNotify } from './lib/wanotify.mjs';
+import { sweepPremium } from './lib/premium.mjs';
 import { applyOverrides } from './lib/progcfg.mjs';
 import { source, campaignOf } from './lib/source.mjs';
 import { rawDay, trDay } from './lib/analytics.mjs';
@@ -113,6 +114,8 @@ export default async (req) => {
   if (fresh.length && !suspect && b.waOptIn === true) {
     await waNotify({ name: f.name, phone: minor ? guardian.phone : f.phone, lang, minor, guardian, waOptIn: true }, 'received', { program: fresh.map((x) => x.program).join(', ') });
   }
+  // Premium Pass sahibiyse atölye başvuruları hemen 0 TL "ödendi" olur (mesaj göndermez).
+  if (fresh.length) await sweepPremium({ onlyEmail: minor ? guardian.email : f.email }).catch((e) => console.error('premium', e.message));
   return json(200, { applications: out, id: out[0].id });
 };
 export const config = { path: '/api/apply' };
