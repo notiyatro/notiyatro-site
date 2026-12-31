@@ -100,7 +100,7 @@ export default async () => {
   if (r.premium && r.premium.length) {
     await sendMail(process.env.ADMIN_EMAIL || 'hello@notiyatro.com', {
       subject: `Premium Pass · ${r.premium.length} başvuru 0 TL olarak işlendi`,
-      text: `Premium Pass sahibi olduğu için şu başvurular ödendi (Premium Pass · 0 TL) yapıldı. Kişiye mesaj gönderilmedi; sözleşme onayı ayrıca istenecek.\n\n${r.premium.map((x) => `• ${x.name} · ${x.program} (${x.id})`).join('\n')}`,
+      text: `Premium Pass sahibi olduğu için şu başvurular ödendi (Premium Pass · 0 TL) yapıldı. Ödeme mesajı gitmedi. Üyelik onaylıysa kişiye tek bir onay e-postası gider; atölye sözleşmesi istenmez.\n\n${r.premium.map((x) => `• ${x.name} · ${x.program} (${x.id})`).join('\n')}`,
     }).catch(() => {});
   }
   if (r.reminded.length || r.cancelled.length) {
