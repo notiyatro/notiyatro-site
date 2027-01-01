@@ -103,7 +103,7 @@ export default async (req) => {
     const id = `B${timeSpan().slice(2, 8)}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const now = new Date().toISOString();
     const tr = trackOf(p) || null;
-    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, track: tr ? tr.id : '', trackLabel: tr ? tr.tr : '', lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, waOptIn: b.waOptIn === true, suspect, src, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
+    await store.setJSON(id, { id, programId: p.id, program: p.title.tr, track: tr ? tr.id : '', trackLabel: tr ? tr.tr : '', lang, ...f, ...contact, minor, age: yrs, guardian, filledBy, marketing: b.marketing === true, ...(b.cash === true ? { payCash: true, siteLang: 'ru' } : {}), waOptIn: b.waOptIn === true, suspect, src, status: 'pending', history: [{ at: now, status: 'pending' }], createdAt: now });
     out.push({ id, program: p.title[lang] + (tr ? ' · ' + (tr[lang] || tr.tr) : ''), programId: p.id, track: tr ? tr.tr : '' });
   }
   const fresh = out.filter((x) => !x.duplicate);

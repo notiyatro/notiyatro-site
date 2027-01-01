@@ -40,6 +40,7 @@ export async function followup({ dry = false } = {}) {
       continue;
     }
     if (!a || a.status !== 'approved' || !a.token || !a.approvedAt) continue;
+    if (a.payCash) continue; // Rusya'dan katılımcı: atölye günü nakit öder (01.01.2027), hatırlatma/iptal yok
     const age = now - Date.parse(a.approvedAt);
     const rem = (a.reminders || [])[0];
     // Panelden bu başvuruya özel son ödeme tarihi verildiyse (a.payUntil) 72 saat kuralı yerine o geçerli.

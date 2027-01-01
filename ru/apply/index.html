@@ -764,6 +764,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
     <p class="kick2">International Stage Lab.</p>
     <h1 id="h-ap">Форма заявки</h1>
     <p class="lede" style="margin:16px 0 30px">Мы рассмотрим вашу заявку и свяжемся с вами как можно скорее. После одобрения ссылка на оплату придёт по электронной почте и в WhatsApp (на английском).</p>
+    <p id="ru-cash" style="background:#F3EFD8;border-left:4px solid #E4452F;border-radius:10px;padding:14px 18px;font-size:15px;line-height:1.5;color:#1a1a1a;margin:0 0 26px"><b>Для участников из России.</b> Из-за ограничений на международные платежи вы можете оплатить участие <b>наличными в день мастерской</b>. Сначала отправьте заявку; после её одобрения достаточно прийти в день мастерской и оплатить на месте. Банковский перевод или оплата картой не требуются.</p>
     <div class="res" id="done" hidden></div>
     <form class="pay-form apform" id="apform" novalidate>
       <p class="pay-alert" id="alert" role="alert" hidden></p>
@@ -795,6 +796,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
         </div>
         <input type="text" id="a-website" name="no_fill_hp" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
+      <label class="consent" style="margin-top:18px"><input type="checkbox" id="a-cash"><span>Я оплачу участие наличными в день мастерской (для участников из России).</span></label>
       <label class="consent" style="margin-top:18px"><input type="checkbox" id="a-kvkk"><span id="kvkk-t" data-g="Как родитель / законный представитель участника (или с ведома и согласия моего законного представителя) я даю согласие на обработку персональных данных для рассмотрения этой заявки в соответствии с документом <a href=&quot;/ru/legal/kvkk/&quot; target=&quot;_blank&quot;>Уведомление о конфиденциальности (KVKK)</a>.">Я даю согласие на обработку моих персональных данных для рассмотрения заявки в соответствии с документом <a href="/ru/legal/kvkk/" target="_blank">Уведомление о конфиденциальности (KVKK)</a>.</span></label>
       <div class="msg" id="m-kvkk" style="color:var(--red);font-weight:700;font-size:13px;margin:-12px 0 14px"></div>
       <label class="consent"><input type="checkbox" id="a-wa" checked><span>Я также хочу получать новости о моей заявке и оплате в WhatsApp.</span></label>
@@ -965,7 +967,7 @@ html.nvx-lock,html.nvx-lock body{overflow:hidden!important}
     try {
       if (CVBUSY) await CVBUSY;
       if (CV) { v.cv = CV.key; v.cvName = CV.name; }
-      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, kvkk:true, marketing:$('a-mkt').checked, waOptIn:$('a-wa').checked, website:$('a-website').value, t: Date.now() - T0, land: (() => { try { return JSON.parse(sessionStorage.getItem('no-land') || 'null'); } catch (_) { return null; } })(), ref: new URLSearchParams(location.search).get('ref') || ''})});
+      const r = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...v, lang:LANG, cash:!!(document.getElementById('a-cash')||{}).checked, kvkk:true, marketing:$('a-mkt').checked, waOptIn:$('a-wa').checked, website:$('a-website').value, t: Date.now() - T0, land: (() => { try { return JSON.parse(sessionStorage.getItem('no-land') || 'null'); } catch (_) { return null; } })(), ref: new URLSearchParams(location.search).get('ref') || ''})});
       if (r.status === 404 || r.status >= 500) throw new TypeError('down');
       const d = await r.json();
       if (!r.ok) { const k = d.error in X.err ? d.error : 'gateway'; if (k.startsWith('g_')) syncMinor(); if (k in F || k === 'student') { setErr(k, X.err[k]); } else alertBox(esc(X.err[k])); btn.disabled = false; btn.textContent = label; return; }
@@ -1016,5 +1018,6 @@ const open=()=>{o.classList.add("on");D.classList.add("nvx-lock");btn.setAttribu
 const close=()=>{if(!o.classList.contains("on"))return;o.classList.remove("on");D.classList.remove("nvx-lock");btn.setAttribute("aria-expanded","false");h.classList.remove("open");btn.focus({preventScroll:true})};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#menu")){e.preventDefault();e.stopImmediatePropagation();open()}},true);
 o.addEventListener("click",e=>{if(e.target.closest(".nvc"))return close();const a=e.target.closest("a");if(a){const u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash)close()}});
-addEventListener("keydown",e=>{if(e.key==="Escape")close()});addEventListener("pageshow",()=>{o.classList.remove("on");D.classList.remove("nvx-lock")})})()</script><script id="popen-js">(()=>{document.querySelectorAll("label.pchk[data-open]").forEach(e=>{if(Date.now()<Date.parse(e.dataset.open))e.remove()})})()</script></body>
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});addEventListener("pageshow",()=>{o.classList.remove("on");D.classList.remove("nvx-lock")})})()</script><script id="popen-js">(()=>{document.querySelectorAll("label.pchk[data-open]").forEach(e=>{if(Date.now()<Date.parse(e.dataset.open))e.remove()})})()</script><script id="ru-cash-js">document.addEventListener("submit",function(){try{if(document.getElementById("a-cash").checked)localStorage.setItem("no-ru-cash","1")}catch(_){}},true)</script>
+</body>
 </html>
